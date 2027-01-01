@@ -1907,6 +1907,23 @@ const loreEntries = [
       ["UrbanTurf", "https://dc.urbanturf.com/"],
       ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
     ]
+  },
+  {
+    id: "west-hyattsville-metro", place: "Hyattsville", year: "1993 / 2018–2026", theme: "Transit",
+    title: "West Hyattsville Metro’s 25-year floodplain wait", label: "West Hyattsville Metro",
+    intro: "Opened in December 1993 surrounded by surface parking, an old industrial brownfield, and the Northwest Branch 100-year floodplain, West Hyattsville Metro waited a quarter-century before apartments and clinics finally arrived.",
+    story: "When the 7.96-mile Prince George’s County Green Line extension debuted on December 11, 1993, West Hyattsville stood out as a strangely isolated stop—wedged between Ager Road’s fast slip lanes, a 450-plus-space parking lot, the Northwest Branch floodplain, and contaminated warehouse parcels like the former M.S. Ginn site. Starting around 2018, Gilbane Development remediated 18.5 acres into The Riverfront at West Hyattsville—bringing townhomes, the Sovren apartments, a Kaiser Permanente medical center at 5620 Ager Road, and direct Northwest Branch Trail links—while the 2024–2025 West Hyattsville–Queens Chapel Sector Plan pushed to tame Hamilton and Ager Road intersections and build out Phase 2.",
+    media: {
+      wiki: "West_Hyattsville_station",
+      fallbackWiki: "Hyattsville,_Maryland",
+      commonsQuery: "West Hyattsville Metro station",
+      caption: "West Hyattsville Metro station, opened December 11, 1993 beside the Northwest Branch floodplain."
+    },
+    sources: [
+      ["West Hyattsville station (Wikipedia)", "https://en.wikipedia.org/wiki/West_Hyattsville_station"],
+      ["Prince George’s Planning — West Hyattsville–Queens Chapel Sector Plan", "https://www.pgplanning.org/"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
+    ]
   }
 ];
 
@@ -2347,5 +2364,11 @@ const loreConnections = [
   { from: "beltway-plaza-saga", to: "new-deal-town", kind: "thread", label: "Old vs. new Greenbelt", why: "Greenbelt’s 1963 Beltway Plaza sits right on Greenbelt Road outside the 1937 historic district, sparking years of debate over adding 2,500 new apartments." },
   { from: "beltway-plaza-saga", to: "fbi-hq-war", kind: "thread", label: "Greenbelt mega-project limbo", why: "Both huge Greenbelt real estate plans—redeveloping Beltway Plaza and building a federal FBI headquarters—spent years tangled in approvals and delays." },
   { from: "beltway-plaza-saga", to: "whole-foods-lawsuit", kind: "thread", label: "Mall & retail flashpoints", why: "Like Riverdale Park’s Whole Foods Station battle, Greenbelt’s Beltway Plaza overhaul pitted dense mixed-use growth against traffic and neighborhood worries." },
-  { from: "beltway-plaza-saga", to: "place:Berwyn Heights", kind: "place-link", label: "Right on Greenbelt Rd", why: "Beltway Plaza sits directly across Greenbelt Road from Berwyn Heights, making it a daily shopping hub and traffic concern for both towns." }
+  { from: "beltway-plaza-saga", to: "place:Berwyn Heights", kind: "place-link", label: "Right on Greenbelt Rd", why: "Beltway Plaza sits directly across Greenbelt Road from Berwyn Heights, making it a daily shopping hub and traffic concern for both towns." },
+  { from: "west-hyattsville-metro", to: "hyattsville-crossing", kind: "thread", label: "Next Green Line stop", why: "Both Hyattsville Green Line stations opened together on December 11, 1993—just one stop apart along the 7.96-mile Prince George’s County extension." },
+  { from: "west-hyattsville-metro", to: "lakeland-lake", kind: "thread", label: "1993 Green Line build", why: "West Hyattsville opened in the exact same December 1993 Green Line debut whose gravel excavation created Lake Artemesia up the tracks." },
+  { from: "west-hyattsville-metro", to: "anacostia-trails", kind: "thread", label: "NW Branch Trail access", why: "The paved Northwest Branch Trail runs directly beside West Hyattsville Metro and its Riverfront redevelopment." },
+  { from: "west-hyattsville-metro", to: "queens-chapel-barricade", kind: "thread", label: "Queens Chapel Road", why: "Both sit along the Queens Chapel Road corridor—and the 2024–2025 West Hyattsville–Queens Chapel Sector Plan tackles the same commuter-traffic friction that sparked University Park’s 1988 barricades." },
+  { from: "west-hyattsville-metro", to: "driskell-park", kind: "thread", label: "Down Hamilton Street", why: "Hamilton Street links West Hyattsville Metro directly east to David C. Driskell Community Park along the Northwest Branch corridor." },
+  { from: "west-hyattsville-metro", to: "crossing", kind: "thread", label: "Northwest Branch flood", why: "West Hyattsville Metro’s 25-year redevelopment delay hinged on the same Northwest Branch floodplain that flows under the Route 1 bridge downstream." }
 ];

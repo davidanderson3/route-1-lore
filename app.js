@@ -1062,9 +1062,10 @@ const CORRIDOR_POS = {
   "pyramid-atlantic":      { x:   160, y: -285 },
   "vigilante-meadworks":   { x:   310, y: -255 },
   "trolley-trail-day":     { x:   495, y: -290 },
-  "single-tax":            { x:  -545, y: -510 },
-  "morgan-wootten":        { x:   185, y: -560 },
-  "leaf-blower-chicken-wars": { x: -455, y: -775 },
+  "single-tax":               { x:  -545, y: -510 },
+  "morgan-wootten":           { x:   185, y: -560 },
+  "leaf-blower-chicken-wars": { x:  -455, y: -775 },
+  "west-hyattsville-metro":   { x:  -315, y: -620 },
 
   // Edmonston lore
   "matsudaira":         { x:   875, y:   80 },
