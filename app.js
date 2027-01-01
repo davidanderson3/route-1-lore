@@ -987,7 +987,8 @@ const CORRIDOR_POS = {
   "place:Riverdale Park":  { x:  565, y: -395 },
   "place:Riverdale":       { x: 1085, y: -425 },
   "place:College Park":    { x:  525, y: -770 },
-  "place:Greenbelt":       { x: 1010, y: -975 },
+  "place:Berwyn Heights":  { x:  920, y: -795 },
+  "place:Greenbelt":       { x: 1060, y: -1025 },
 
   // Brookland lore
   "mbt":              { x: -1130, y:  205 },
@@ -1119,7 +1120,13 @@ const CORRIDOR_POS = {
   "tool-library":          { x: 1445, y:  -975 },
   "greenbelt-reparations": { x: 1385, y: -1295 },
   "news-review-scotus":    { x: 1090, y: -1495 },
-  "mother-and-child":      { x: 1315, y: -1480 }
+  "mother-and-child":      { x: 1315, y: -1480 },
+
+  // Berwyn Heights lore
+  "charlton-heights":      { x: 1045, y: -670 },
+  "odea-tower":            { x: 1215, y: -715 },
+  "calvo-swat-raid":       { x:  915, y: -945 },
+  "indian-creek-trail":    { x:  745, y: -885 }
 };
 
 function nodeGroupName(n) {

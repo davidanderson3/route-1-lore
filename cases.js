@@ -1728,6 +1728,70 @@ const loreEntries = [
       ["Hyattsville Wire", "https://www.hyattsvillewire.com/"],
       ["WETA — Mount Rainier Guide", "https://weta.org/"]
     ]
+  },
+
+  // Berwyn Heights
+  {
+    id: "charlton-heights", place: "Berwyn Heights", year: "1888 / 1896", theme: "Names",
+    title: "From bankrupt Charlton Heights to Berwyn Heights", label: "Charlton to Berwyn",
+    intro: "Platted in 1888 as a Victorian hilltop getaway called Charlton Heights—complete with clear-day views of the U.S. Capitol—the suburb foreclosed in the 1890s and reborn as Berwyn Heights in 1896.",
+    story: "In 1888, Washington investors Edward Graves, James Waugh, and Benjamin Charlton bought roughly 400 acres rising 150 feet above the Indian Creek valley to market Charlton Heights to B&O Railroad commuters escaping city summer heat. When the 1891–1893 real estate slump bankrupted the Charlton Heights Improvement Company and sent tracts into foreclosure with Maryland banker Jacob Tome, residents regrouped and incorporated on April 2, 1896 as Berwyn Heights—borrowing the name from nearby Berwyn station and Berwyn Memorial Chapel, which a Pennsylvania donor had named in memory of his late young son.",
+    media: {
+      wiki: "Berwyn_Heights,_Maryland",
+      commonsQuery: "Berwyn Heights Maryland",
+      caption: "Berwyn Heights, incorporated April 2, 1896 on the ridge above the Indian Creek valley."
+    },
+    sources: [
+      ["Town of Berwyn Heights — History", "https://www.berwynheightsmd.gov/"],
+      ["Berwyn Heights, Maryland", "https://en.wikipedia.org/wiki/Berwyn_Heights,_Maryland"],
+      ["Berwyn Heights Historical Committee", "https://berwynheightshistory.com/"]
+    ]
+  },
+  {
+    id: "odea-tower", place: "Berwyn Heights", year: "1888–1892", theme: "Buildings",
+    title: "Pattern-book Victorians and the O’Dea House tower", label: "O’Dea House Tower",
+    intro: "Built straight from Victorian pattern books along a quirky grid of V- and U-shaped streets, Berwyn Heights’ 1888 O’Dea House still lifts its three-story octagonal tower above Ruatan Street.",
+    story: "Between 1888 and 1892, the Charlton Heights Improvement Company erected showcase Queen Anne and Victorian homes ordered from architectural pattern books along winding, angular streets laid out for early transit access. Standing at 5804 Ruatan Street (originally Keleher Avenue, named for the Keleher brothers who helped promote the subdivision), the 1888 O’Dea House—crowned by a three-story octagonal tower—survived the company’s collapse and today houses the Berwyn Heights Historical Committee.",
+    media: {
+      wiki: "Berwyn_Heights,_Maryland",
+      commonsQuery: "Berwyn Heights Maryland Victorian house",
+      caption: "Berwyn Heights preserves late-1880s Queen Anne pattern-book homes including the towered O’Dea House."
+    },
+    sources: [
+      ["Berwyn Heights Historical Committee", "https://berwynheightshistory.com/"],
+      ["Historical Marker Database — Berwyn Heights", "https://www.hmdb.org/"]
+    ]
+  },
+  {
+    id: "calvo-swat-raid", place: "Berwyn Heights", year: "2008", theme: "People",
+    title: "When a SWAT team raided the mayor of Berwyn Heights", label: "2008 Mayor SWAT Raid",
+    intro: "In July 2008, a Prince George’s County SWAT team burst unannounced into sitting Mayor Cheye Calvo’s home over a drug-drop package he knew nothing about—turning the quiet town into a national flashpoint.",
+    story: "On July 29, 2008, Prince George’s County narcotics officers executed a dynamic-entry SWAT raid on the home of Berwyn Heights Mayor Cheye Calvo after drug traffickers mailed a 32-pound box of marijuana to his doorstep to use his address as an unwitting drop. Officers fatally shot the family’s two Black Labrador retrievers and held Calvo and his mother-in-law at gunpoint before investigators completely cleared the mayor of any wrongdoing. The botched raid sparked federal scrutiny, lawsuits, and national debate over police militarization and no-knock warrants.",
+    media: {
+      wiki: "Berwyn_Heights,_Maryland",
+      commonsQuery: "Berwyn Heights Maryland",
+      caption: "Berwyn Heights drew national scrutiny in July 2008 after a botched SWAT raid on Mayor Cheye Calvo’s home."
+    },
+    sources: [
+      ["Berwyn Heights, Maryland", "https://en.wikipedia.org/wiki/Berwyn_Heights,_Maryland"],
+      ["The Washington Post", "https://www.washingtonpost.com/"]
+    ]
+  },
+  {
+    id: "indian-creek-trail", place: "Berwyn Heights", year: "Prehistory / 1960s–present", theme: "Transit",
+    title: "Indian Creek valley, Lake Artemesia, and the resident-built Sports Park", label: "Indian Creek Trail",
+    intro: "Centuries after Conoy peoples camped along Indian Creek, the paved Indian Creek Trail threads past Berwyn Heights’ 1960s volunteer-built Sports Park straight into Lake Artemesia.",
+    story: "Long before the 1888 railroad suburb rose on the ridge, indigenous Anacostank (Conoy) peoples lived along the Indian Creek valley, where archaeological excavations uncovered prehistoric artifacts. In the 1960s, Berwyn Heights residents pitched in to build their own community Sports Park along Berwyn Road and Ruatan Street before handing it into the county park system; today the paved Indian Creek Trail skirts the fields and links riders seamlessly into Lake Artemesia and the Anacostia Tributary Trail System.",
+    media: {
+      wiki: "Lake_Artemesia",
+      fallbackWiki: "Berwyn_Heights,_Maryland",
+      commonsQuery: "Indian Creek Trail Berwyn Heights Lake Artemesia",
+      caption: "The Indian Creek Trail links Berwyn Heights’ Sports Park directly into Lake Artemesia and the Anacostia trails."
+    },
+    sources: [
+      ["Town of Berwyn Heights — Parks", "https://www.berwynheightsmd.gov/"],
+      ["Anacostia Trails Heritage Area", "https://www.anacostiatrails.org/"]
+    ]
   }
 ];
 
@@ -1792,6 +1856,12 @@ const corridorPlaces = [
     media: { commonsCategory: "Category:College_Park,_Maryland", wiki: "College_Park,_Maryland", caption: "College Park, Maryland." }
   },
   {
+    name: "Berwyn Heights", code: "BH", region: "Prince George’s County, Maryland",
+    summary: "A Victorian hilltop railroad suburb platted in 1888 as Charlton Heights above the Indian Creek valley and incorporated on April 2, 1896—tucked between College Park, Lake Artemesia, and Greenbelt.",
+    detour: true,
+    media: { wiki: "Berwyn_Heights,_Maryland", commonsQuery: "Berwyn Heights Maryland", caption: "Berwyn Heights, Maryland." }
+  },
+  {
     name: "Greenbelt", code: "GB", region: "Prince George’s County, Maryland",
     summary: "One of three federally planned New Deal “greenbelt towns” built in 1937, famed for its Streamline Moderne cooperative center, pedestrian underpasses, and NASA Goddard Space Flight Center.",
     detour: true,
@@ -1817,6 +1887,9 @@ const corridorLinks = [
   { from: "place:Hyattsville", to: "place:Riverdale Park", kind: "corridor", label: "Route 1" },
   { from: "place:University Park", to: "place:College Park", kind: "corridor", label: "Route 1" },
   { from: "place:Riverdale Park", to: "place:College Park", kind: "corridor", label: "Route 1" },
+  { from: "place:College Park", to: "place:Berwyn Heights", kind: "detour", label: "Berwyn Rd / Indian Creek" },
+  { from: "place:Riverdale", to: "place:Berwyn Heights", kind: "detour", label: "Kenilworth Ave" },
+  { from: "place:Berwyn Heights", to: "place:Greenbelt", kind: "detour", label: "Greenbelt Rd" },
   { from: "place:College Park", to: "place:Greenbelt", kind: "detour", label: "Greenbelt Rd" }
 ];
 
@@ -2119,5 +2192,19 @@ const loreConnections = [
   { from: "potomac-fish-house", to: "terminal", kind: "thread", label: "1920s–30s streetcar block", why: "Potomac Fish House occupies one of the low-slung 1920s–30s Rhode Island Avenue storefronts originally built to serve riders stepping off Mount Rainier’s streetcar circle." },
   { from: "potomac-fish-house", to: "glut-coop", kind: "thread", label: "Old-school Mount Rainier", why: "Two fiercely unpretentious, longtime Mount Rainier food staples standing blocks apart—Glut’s bulk bins on 34th Street and Potomac Fish House’s fryers on Rhode Island Avenue." },
   { from: "potomac-fish-house", to: "subbs-by-carl", kind: "thread", label: "Rhode Island Ave counters", why: "Two beloved no-frills counter-service haunts right across the D.C.–Maryland line on Rhode Island Avenue—Woodridge’s Subbs by Carl and Mount Rainier’s Potomac Fish House." },
-  { from: "potomac-fish-house", to: "joes-movement", kind: "thread", label: "Town-center neighbors", why: "Steps apart near the Rhode Island Avenue and Bunker Hill Road crossroads in downtown Mount Rainier." }
+  { from: "potomac-fish-house", to: "joes-movement", kind: "thread", label: "Town-center neighbors", why: "Steps apart near the Rhode Island Avenue and Bunker Hill Road crossroads in downtown Mount Rainier." },
+
+  // Berwyn Heights threads
+  { from: "charlton-heights", to: "odea-tower", kind: "thread", label: "Same 1888 subdivision", why: "The Charlton Heights Improvement Company built showcase pattern-book homes like the 1888 O’Dea House before foreclosing in the 1890s." },
+  { from: "charlton-heights", to: "missing-s", kind: "thread", label: "1888–89 B&O suburbs", why: "Both Charlton Heights (1888) and Riverdale (1889) were platted back-to-back along the B&O Railroad—and both ended up changing their names." },
+  { from: "charlton-heights", to: "randalls", kind: "thread", label: "Renamed Prince George’s towns", why: "Just as Randallstown incorporated as North Brentwood, bankrupt Charlton Heights incorporated in 1896 as Berwyn Heights." },
+  { from: "charlton-heights", to: "place:College Park", kind: "place-link", label: "Named for Berwyn stop", why: "Berwyn Heights took its 1896 name from the adjacent Berwyn neighborhood and B&O station in today’s College Park." },
+  { from: "odea-tower", to: "sears-houses", kind: "thread", label: "Pattern-book & kit homes", why: "Berwyn Heights’ 1888–1892 Victorian pattern-book houses foreshadowed the mail-order Sears kit bungalows built down the tracks in Mount Rainier and Hyattsville." },
+  { from: "odea-tower", to: "browning-baines", kind: "thread", label: "1880s–90s rail suburbs", why: "Both trace late-19th-century Prince George’s County rail subdivisions built for Washington commuters along the B&O corridor." },
+  { from: "calvo-swat-raid", to: "route-1-beating", kind: "thread", label: "PG County policing scrutiny", why: "Two high-profile 2008–2010 incidents miles apart—the botched SWAT raid on Berwyn Heights’ mayor and the videotaped Route 1 beating in College Park—that forced national scrutiny of Prince George’s County policing." },
+  { from: "indian-creek-trail", to: "lakeland-lake", kind: "thread", label: "Trail meets Lake Artemesia", why: "The Indian Creek Trail runs right past Berwyn Heights’ Sports Park straight into Lake Artemesia on the town’s western edge." },
+  { from: "indian-creek-trail", to: "anacostia-trails", kind: "thread", label: "Anacostia trail network", why: "Indian Creek Trail feeds directly into the Northeast Branch Trail and the broader 30-plus-mile Anacostia Tributary Trail System." },
+  { from: "indian-creek-trail", to: "new-deal-town", kind: "thread", label: "Borders Greenbelt woods", why: "Greenbelt Road and the greenbelt of woods link Berwyn Heights’ Indian Creek valley directly into neighboring Greenbelt." },
+  { from: "indian-creek-trail", to: "place:College Park", kind: "place-link", label: "Shared Lake Artemesia", why: "Indian Creek and Lake Artemesia form the shared greenway border between Berwyn Heights and College Park." },
+  { from: "indian-creek-trail", to: "place:Greenbelt", kind: "place-link", label: "Trail north to Greenbelt", why: "The Indian Creek Trail heads north from Berwyn Heights straight along the edge of Greenbelt." }
 ];
