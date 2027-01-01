@@ -1,0 +1,2131 @@
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const themes = {
+  Transit: "#98602f",
+  "Air & Mail": "#436b91",
+  Names: "#a24e43",
+  Buildings: "#527659",
+  People: "#7d5379"
+};
+const categories = ["All", ...Object.keys(themes)];
+const pages = {
+  graph: [$("pageTitle").textContent, $("pageDesc").textContent],
+  archive: ["All lore", "Browse stories across the corridor by place, date, or theme."],
+  notebook: ["Saved", "Pinned lore and personal notes stored in this browser."],
+  about: ["About the atlas", "Mapping places, overlooked local history, and the threads between them."]
+};
+
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+// --- Build unified graph of Places & Lore ---
+const nodes = [];
+const nodeMap = new Map();
+const edges = [];
+const edgePairSet = new Set();
+const adj = new Map();
+
+function addNode(n) {
+  nodes.push(n);
+  nodeMap.set(n.id, n);
+  adj.set(n.id, []);
+}
+
+function addEdge(a, b, kind, label, color = null) {
+  if (!nodeMap.has(a) || !nodeMap.has(b) || a === b) return;
+  const key = a < b ? `${a}|${b}` : `${b}|${a}`;
+  if (edgePairSet.has(key)) return;
+  edgePairSet.add(key);
+  const edge = { id: key, a, b, kind, label, color };
+  edges.push(edge);
+  adj.get(a).push({ neighborId: b, edge });
+  adj.get(b).push({ neighborId: a, edge });
+}
+
+for (const item of loreEntries) {
+  addNode({
+    id: item.id,
+    type: "lore",
+    label: item.label,
+    title: item.title,
+    symbol: item.theme[0],
+    color: themes[item.theme],
+    data: item,
+    x: 0, y: 0, sx: 0, sy: 0, tx: 0, ty: 0,
+    hop: 0, el: null
+  });
+}
+
+for (const place of corridorPlaces) {
+  addNode({
+    id: `place:${place.name}`,
+    type: "place",
+    label: place.name,
+    title: place.name,
+    symbol: place.code,
+    color: "#b8ab79",
+    data: place,
+    x: 0, y: 0, sx: 0, sy: 0, tx: 0, ty: 0,
+    hop: 0, el: null
+  });
+}
+
+// Primary place membership edges
+for (const item of loreEntries) {
+  addEdge(item.id, `place:${item.place}`, "place", "Located in");
+}
+
+// Route 1 corridor & Brookland / Bladensburg detour edges
+for (const link of corridorLinks) {
+  addEdge(link.from, link.to, link.kind, link.label);
+}
+
+// Explicit curated historical threads between places and lore
+for (const conn of loreConnections) {
+  addEdge(conn.from, conn.to, conn.kind, conn.label);
+}
+
+// --- Live Wikimedia / Wikipedia Archival Photo Resolver ---
+const MEDIA_CACHE_PREFIX = "atlas.media.v3.";
+const mediaCache = new Map();
+const mediaInFlight = new Map();
+const mediaQueue = [];
+let mediaActive = 0;
+const MAX_CONCURRENT_MEDIA = 3;
+
+function runMediaQueue() {
+  while (mediaActive < MAX_CONCURRENT_MEDIA && mediaQueue.length) {
+    const job = mediaQueue.shift();
+    mediaActive++;
+    job().finally(() => {
+      mediaActive--;
+      runMediaQueue();
+    });
+  }
+}
+
+function enqueueMedia(fn) {
+  return new Promise((resolve, reject) => {
+    mediaQueue.push(() => fn().then(resolve, reject));
+    runMediaQueue();
+  });
+}
+
+function isGoodPhotoUrl(url, title = "") {
+  if (!url || !/^https?:\/\//i.test(url)) return false;
+  const hay = `${url} ${title}`.toLowerCase();
+  if (/(\.svg(\/|$|\?)|\.ogg|\.ogv|\.webm|\.pdf|\.djvu|\.tif(\?|$))/i.test(hay)) return false;
+  if (/(flag_of|seal_of|coat_of_arms|locator|location_map|map_of|blank_map|_highlighted|emblem|logo|icon|commons-logo|wiki-letter|ambox|padlock|question_book|stub|disambig|portrait_placeholder)/i.test(hay)) {
+    return false;
+  }
+  return true;
+}
+
+function verifyImageUrl(url, timeoutMs = 8000) {
+  return new Promise(resolve => {
+    if (!url) { resolve(false); return; }
+    let settled = false;
+    const img = new Image();
+    img.referrerPolicy = "no-referrer";
+    const done = ok => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      img.onload = img.onerror = null;
+      resolve(ok);
+    };
+    const timer = setTimeout(() => done(false), timeoutMs);
+    img.onload = () => done(img.naturalWidth > 40 && img.naturalHeight > 40);
+    img.onerror = () => done(false);
+    img.src = url;
+  });
+}
+
+function buildArchivalPlate(node) {
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+  const accent = node.type === "lore" ? node.color : "#b8ab79";
+  const topLabel = node.type === "lore"
+    ? `${node.data.theme.toUpperCase()} · ${node.data.year}`
+    : (node.data.detour ? "DETOUR · PLACE" : "US ROUTE 1 · PLACE");
+  const placeLabel = node.type === "lore" ? node.data.place : node.data.region;
+  const titleText = node.label;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+    <defs>
+      <radialGradient id="g" cx="50%" cy="45%" r="70%">
+        <stop offset="0%" stop-color="#2c473e"/>
+        <stop offset="100%" stop-color="#152622"/>
+      </radialGradient>
+      <pattern id="d" width="20" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="0.9" fill="#d9cca0" fill-opacity="0.16"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="400" fill="url(#g)"/>
+    <rect width="640" height="400" fill="url(#d)"/>
+    <rect x="18" y="18" width="604" height="364" rx="4" fill="none" stroke="#c8b37e" stroke-opacity="0.4" stroke-width="1.2"/>
+    <rect x="25" y="25" width="590" height="350" rx="2" fill="none" stroke="#c8b37e" stroke-opacity="0.18" stroke-dasharray="4 5"/>
+    <circle cx="320" cy="176" r="88" fill="none" stroke="${accent}" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="5 6"/>
+    <circle cx="320" cy="176" r="36" fill="${accent}" stroke="#f2dfb1" stroke-width="2"/>
+    <text x="320" y="186" text-anchor="middle" fill="#fff7e2" font-family="Georgia,serif" font-size="28" font-weight="600">${esc(node.symbol)}</text>
+    <text x="320" y="72" text-anchor="middle" fill="#d9c088" font-family="'Courier New',monospace" font-size="14" letter-spacing="2">${esc(topLabel)}</text>
+    <text x="320" y="266" text-anchor="middle" fill="#f7eed6" font-family="Georgia,serif" font-size="28">${esc(titleText)}</text>
+    <text x="320" y="302" text-anchor="middle" fill="#b7c8b6" font-family="'Courier New',monospace" font-size="14">${esc(placeLabel)}</text>
+  </svg>`;
+  return {
+    url: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`,
+    pageUrl: null,
+    credit: "Archival map plate",
+    isPlate: true
+  };
+}
+
+function loadCachedMedia(nodeId) {
+  if (mediaCache.has(nodeId)) return mediaCache.get(nodeId);
+  try {
+    const raw = localStorage.getItem(MEDIA_CACHE_PREFIX + nodeId);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.url && !parsed.isPlate) {
+        mediaCache.set(nodeId, parsed);
+        return parsed;
+      }
+    }
+  } catch { /* ignore storage errors */ }
+  return null;
+}
+
+function saveCachedMedia(nodeId, entry) {
+  mediaCache.set(nodeId, entry);
+  if (entry && entry.url && !entry.isPlate) {
+    try {
+      localStorage.setItem(MEDIA_CACHE_PREFIX + nodeId, JSON.stringify(entry));
+    } catch { /* ignore quota errors */ }
+  }
+}
+
+async function fetchWikiSummaryCandidates(title) {
+  try {
+    const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}?redirect=true`);
+    if (!res.ok) return [];
+    const data = await res.json();
+    const out = [];
+    const pageUrl = data.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`;
+    // Use Wikipedia's exact thumbnail URL verbatim (never mutate width)
+    const thumb = data.thumbnail?.source;
+    if (isGoodPhotoUrl(thumb)) {
+      out.push({ url: thumb, pageUrl, credit: "Wikipedia / Wikimedia Commons" });
+    }
+    const orig = data.originalimage?.source;
+    if (orig && orig !== thumb && isGoodPhotoUrl(orig) && (data.originalimage.width || 0) <= 1800) {
+      out.push({ url: orig, pageUrl, credit: "Wikipedia / Wikimedia Commons" });
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+function rankMediaPages(pagesObj) {
+  if (!pagesObj) return [];
+  return Object.values(pagesObj)
+    .map(p => {
+      const info = p.imageinfo?.[0];
+      if (!info) return null;
+      const url = info.thumburl || info.url;
+      if (!isGoodPhotoUrl(url, p.title)) return null;
+      const w = info.thumbwidth || info.width || 0;
+      const h = info.thumbheight || info.height || 0;
+      if (w < 180 || h < 120) return null;
+      const aspect = w / Math.max(h, 1);
+      const score = (aspect >= 0.75 && aspect <= 2.4 ? 10 : 0) + (/\.(jpe?g)$/i.test(p.title) ? 6 : 0);
+      const rawArtist = info.extmetadata?.Artist?.value || "";
+      const cleanArtist = rawArtist.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(0, 56);
+      return {
+        url,
+        pageUrl: info.descriptionurl || `https://commons.wikimedia.org/wiki/${encodeURIComponent(p.title)}`,
+        credit: cleanArtist ? `Wikimedia Commons · ${cleanArtist}` : "Wikimedia Commons",
+        score
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score);
+}
+
+async function fetchWikiEmbeddedCandidates(title) {
+  try {
+    const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&generator=images&gimlimit=15&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=500&format=json&origin=*`;
+    const res = await fetch(url);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return rankMediaPages(data.query?.pages).slice(0, 4);
+  } catch {
+    return [];
+  }
+}
+
+async function fetchCommonsCategoryCandidates(categoryTitle) {
+  try {
+    const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=${encodeURIComponent(categoryTitle)}&gcmtype=file&gcmlimit=15&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=500&format=json&origin=*`;
+    const res = await fetch(url);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return rankMediaPages(data.query?.pages).slice(0, 4);
+  } catch {
+    return [];
+  }
+}
+
+async function fetchCommonsSearchCandidates(query) {
+  try {
+    const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=10&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=500&format=json&origin=*`;
+    const res = await fetch(url);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return rankMediaPages(data.query?.pages).slice(0, 4);
+  } catch {
+    return [];
+  }
+}
+
+async function pickFirstWorkingCandidate(candidates, seenUrls) {
+  for (const c of candidates) {
+    if (!c?.url || seenUrls.has(c.url)) continue;
+    seenUrls.add(c.url);
+    if (await verifyImageUrl(c.url)) return c;
+  }
+  return null;
+}
+
+function resolveNodeMedia(nodeId, allowPlaceFallback = true) {
+  const cached = loadCachedMedia(nodeId);
+  if (cached) return Promise.resolve(cached);
+  if (mediaInFlight.has(nodeId)) return mediaInFlight.get(nodeId);
+
+  const n = nodeMap.get(nodeId);
+  if (!n) return Promise.resolve(null);
+  const spec = n.data?.media || {};
+
+  const promise = enqueueMedia(async () => {
+    const seen = new Set();
+    let found = null;
+
+    // Tier 1: Primary Wikipedia article summary thumbnail (verbatim URL)
+    if (!found && spec.wiki) {
+      found = await pickFirstWorkingCandidate(await fetchWikiSummaryCandidates(spec.wiki), seen);
+    }
+    // Tier 2: Embedded photos inside the primary Wikipedia article (skips county maps/SVGs!)
+    if (!found && spec.wiki) {
+      found = await pickFirstWorkingCandidate(await fetchWikiEmbeddedCandidates(spec.wiki), seen);
+    }
+    // Tier 3: Fallback Wikipedia article (summary + embedded)
+    if (!found && spec.fallbackWiki) {
+      found = await pickFirstWorkingCandidate(await fetchWikiSummaryCandidates(spec.fallbackWiki), seen);
+      if (!found) {
+        found = await pickFirstWorkingCandidate(await fetchWikiEmbeddedCandidates(spec.fallbackWiki), seen);
+      }
+    }
+    // Tier 4: Wikimedia Commons category
+    if (!found && spec.commonsCategory) {
+      found = await pickFirstWorkingCandidate(await fetchCommonsCategoryCandidates(spec.commonsCategory), seen);
+    }
+    // Tier 5: Wikimedia Commons search
+    if (!found && spec.commonsQuery) {
+      found = await pickFirstWorkingCandidate(await fetchCommonsSearchCandidates(spec.commonsQuery), seen);
+    }
+    // Tier 6: Parent place (for lore) or child lore (for place) so no node is left empty
+    if (!found && allowPlaceFallback) {
+      if (n.type === "lore") {
+        const placePhoto = await resolveNodeMedia(`place:${n.data.place}`, false);
+        if (placePhoto && !placePhoto.isPlate) found = placePhoto;
+      } else {
+        const childLore = loreEntries.find(item => item.place === n.data.name);
+        if (childLore) {
+          const childPhoto = await resolveNodeMedia(childLore.id, false);
+          if (childPhoto && !childPhoto.isPlate) found = childPhoto;
+        }
+      }
+    }
+
+    if (found) {
+      saveCachedMedia(nodeId, found);
+      mediaInFlight.delete(nodeId);
+      return found;
+    }
+
+    // Offline or unreachable fallback: bespoke archival SVG plate (never blank!)
+    mediaInFlight.delete(nodeId);
+    return buildArchivalPlate(n);
+  });
+
+  mediaInFlight.set(nodeId, promise);
+  return promise;
+}
+
+function applyFocalPhoto(nodeId, photo) {
+  const n = nodeMap.get(nodeId);
+  if (!n?.el) return;
+  const wrap = n.el.querySelector(".focal-photo");
+  const img = n.el.querySelector(".focal-photo img");
+  if (!wrap || !img) return;
+  if (photo && photo.url && !photo.isPlate) {
+    img.referrerPolicy = "no-referrer";
+    img.onload = () => {
+      if (img.naturalWidth > 40) wrap.classList.add("has-img");
+    };
+    img.onerror = () => {
+      wrap.classList.remove("has-img");
+    };
+    if (img.src !== photo.url) {
+      wrap.classList.remove("has-img");
+      img.src = photo.url;
+    } else if (img.complete && img.naturalWidth > 40) {
+      wrap.classList.add("has-img");
+    }
+    img.alt = n.data.media?.caption || n.title;
+  } else {
+    wrap.classList.remove("has-img");
+  }
+}
+
+function hydrateDossierPhoto(nodeId) {
+  const fig = $("dossierFigure");
+  if (!fig) return;
+  const n = nodeMap.get(nodeId);
+  const caption = n?.data?.media?.caption || n?.title || "";
+
+  const renderPhoto = photo => {
+    if (focusId !== nodeId) return;
+    const currentFig = $("dossierFigure");
+    if (!currentFig) return;
+    currentFig.classList.remove("is-loading", "is-empty");
+    const finalPhoto = photo && photo.url ? photo : buildArchivalPlate(n);
+    currentFig.classList.toggle("is-plate", Boolean(finalPhoto.isPlate));
+    const creditHtml = finalPhoto.pageUrl
+      ? `Photo: <a href="${finalPhoto.pageUrl}" target="_blank" rel="noopener">${finalPhoto.credit} ↗</a>`
+      : finalPhoto.credit;
+    currentFig.innerHTML = `
+      <img src="${finalPhoto.url}" alt="${caption.replace(/"/g, "&quot;")}" referrerpolicy="no-referrer" loading="eager">
+      <figcaption>${caption}<span class="photo-credit">${creditHtml}</span></figcaption>`;
+    const imgEl = currentFig.querySelector("img");
+    imgEl.onerror = () => {
+      const plate = buildArchivalPlate(n);
+      currentFig.classList.add("is-plate");
+      imgEl.onerror = null;
+      imgEl.src = plate.url;
+      const creditEl = currentFig.querySelector(".photo-credit");
+      if (creditEl) creditEl.textContent = plate.credit;
+      applyFocalPhoto(nodeId, null);
+    };
+    applyFocalPhoto(nodeId, finalPhoto);
+  };
+
+  const cached = loadCachedMedia(nodeId);
+  if (cached) {
+    renderPhoto(cached);
+    return;
+  }
+  resolveNodeMedia(nodeId).then(renderPhoto);
+}
+
+function prefetchNeighbors(rootId) {
+  const neighbors = (adj.get(rootId) || []).slice(0, 4);
+  neighbors.forEach(({ neighborId }, idx) => {
+    if (!loadCachedMedia(neighborId)) {
+      setTimeout(() => resolveNodeMedia(neighborId), 350 + idx * 240);
+    }
+  });
+}
+
+// --- Persistent Pins & Notes ---
+const pinned = new Set();
+try {
+  for (const item of loreEntries) {
+    if (localStorage.getItem(`bureau.pin.${item.id}`)) pinned.add(item.id);
+  }
+  $("notes").value = localStorage.getItem("bureau.notes") ?? "";
+} catch (error) {
+  $("noteStatus").textContent = `Cannot read saved notes: ${error.message}`;
+}
+
+$("notes").oninput = () => {
+  try {
+    localStorage.setItem("bureau.notes", $("notes").value);
+    $("noteStatus").textContent = "Saved in this browser.";
+  } catch (error) {
+    $("noteStatus").textContent = `Not saved: ${error.message}`;
+  }
+};
+
+// --- Application State ---
+let activePage = "graph";
+let focusId = "terminal";
+let prevFocusId = null;
+let viewMode = "local"; // "local" | "corridor"
+let category = "All";
+let visibleLore = loreEntries;
+let matchingNodeIds = new Set(nodes.map(n => n.id));
+let hoverId = null;
+let pivotHistory = [focusId];
+let trailIndex = 0;
+let suppressUrlSync = false;
+let urlZoomTimer = null;
+
+// --- URL State Encoding / Decoding ---
+function resolveUrlNodeId(raw) {
+  if (!raw) return null;
+  if (nodeMap.has(raw)) return raw;
+  if (nodeMap.has(`place:${raw}`)) return `place:${raw}`;
+  const lower = raw.toLowerCase();
+  for (const n of nodes) {
+    if (n.id.toLowerCase() === lower || n.label.toLowerCase() === lower) return n.id;
+  }
+  return null;
+}
+
+function buildStateUrl() {
+  const params = new URLSearchParams();
+  if (activePage !== "graph") {
+    params.set("page", activePage);
+    if (activePage === "archive") {
+      const aq = $("archiveSearch").value.trim();
+      const af = $("archiveFilter").value;
+      if (aq) params.set("q", aq);
+      if (af && af !== "All") params.set("theme", af);
+    }
+  } else {
+    if (focusId) params.set("node", focusId);
+    if (viewMode !== "local") params.set("view", viewMode);
+    if (category !== "All") params.set("theme", category);
+    const q = $("search").value.trim();
+    if (q) params.set("q", q);
+    if (initialized && viewMode === "local") {
+      const targetScale = camAnim ? camAnim.ts : cam.scale;
+      const ratio = targetScale / getLocalZoom();
+      if (Math.abs(ratio - 1) > 0.14) {
+        params.set("z", ratio.toFixed(2));
+      }
+    }
+  }
+  const qs = params.toString();
+  const base = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
+  return base;
+}
+
+function syncUrl(push = false) {
+  if (suppressUrlSync) return;
+  try {
+    const nextUrl = buildStateUrl();
+    const curUrl = `${window.location.pathname}${window.location.search}`;
+    if (nextUrl === curUrl) return;
+    const state = { activePage, focusId, viewMode, category };
+    if (push) history.pushState(state, "", nextUrl);
+    else history.replaceState(state, "", nextUrl);
+  } catch { /* file:// origins may restrict history API */ }
+}
+
+function scheduleZoomUrlSync() {
+  clearTimeout(urlZoomTimer);
+  urlZoomTimer = setTimeout(() => syncUrl(false), 260);
+}
+
+function applyUrlState(isInitial = false) {
+  const params = new URLSearchParams(window.location.search);
+  const nextPage = pages[params.get("page")] ? params.get("page") : "graph";
+  const nextView = params.get("view") === "corridor" ? "corridor" : "local";
+  const rawTheme = params.get("theme");
+  const nextTheme = categories.includes(rawTheme) ? rawTheme : "All";
+  const nextQuery = params.get("q") || "";
+  const nextNode = resolveUrlNodeId(params.get("node")) || "terminal";
+  const rawZ = params.get("z");
+  const rawZoomWord = params.get("zoom");
+
+  suppressUrlSync = true;
+  if (nextPage === "archive") {
+    $("archiveSearch").value = nextQuery;
+    $("archiveFilter").value = nextTheme;
+    renderArchive();
+  } else {
+    category = nextTheme;
+    $("search").value = nextQuery;
+    updateFilterMatches();
+    for (const button of $("filters").children) {
+      button.classList.toggle("active", button.textContent === category);
+    }
+  }
+
+  viewMode = nextView;
+  showPage(nextPage, { sync: false });
+  pivotTo(nextNode, {
+    recordHistory: !isInitial,
+    forceFocusZoom: !rawZ && rawZoomWord !== "out",
+    instant: isInitial,
+    sync: false
+  });
+
+  if (viewMode === "local") {
+    if (rawZoomWord === "out") {
+      animateCameraTo(getOverviewCamera(), isInitial ? 0 : 480);
+    } else if (rawZ && Number.isFinite(Number(rawZ))) {
+      const ratio = clamp(Number(rawZ), 0.25, 2.0);
+      animateCameraTo(getLocalFocusCamera(getLocalZoom() * ratio), isInitial ? 0 : 480);
+    }
+  }
+  suppressUrlSync = false;
+  if (isInitial) syncUrl(false);
+}
+
+window.addEventListener("popstate", () => applyUrlState(false));
+
+// Camera & Animation State
+const viewport = $("graphWindow");
+const canvas = $("edges");
+const ctx = canvas.getContext("2d");
+
+const cam = { x: 0, y: 0, scale: 1 };
+let camAnim = null;
+let layoutAnim = null;
+let pulseAnim = null;
+let corridorBlend = 0;
+let localFactor = 1;
+let initialized = false;
+let rafId = null;
+
+// --- Page Navigation ---
+function showPage(name, options = {}) {
+  const { sync = true } = options;
+  activePage = name;
+  for (const key of Object.keys(pages)) {
+    $(key + "Page").classList.toggle("hidden", key !== name);
+    $(key + "Page").classList.toggle("show-page", key === name && key !== "graph");
+  }
+  for (const button of document.querySelectorAll("[data-page]")) {
+    button.classList.toggle("active", button.dataset.page === name);
+  }
+  [$("pageTitle").textContent, $("pageDesc").textContent] = pages[name];
+  if (name === "graph") {
+    resizeCanvas();
+    requestFrame();
+  } else if (name === "archive") {
+    hydrateGridPhotos($("archiveGrid"));
+  } else if (name === "notebook") {
+    hydrateGridPhotos($("savedGrid"));
+  }
+  if (sync) syncUrl(true);
+  window.scrollTo(0, 0);
+}
+
+for (const button of document.querySelectorAll("[data-page]")) {
+  button.onclick = () => showPage(button.dataset.page);
+}
+
+// --- Search & Filtering ---
+function searchLore(query, theme) {
+  const term = query.trim().toLowerCase();
+  const exactPlace = loreEntries.some(item => item.place.toLowerCase() === term);
+  return loreEntries.filter(item =>
+    (theme === "All" || theme === item.theme) &&
+    (!term || (exactPlace ? item.place.toLowerCase() === term :
+      [item.place, item.title, item.label, item.theme, item.year, item.intro, item.story]
+        .join(" ").toLowerCase().includes(term)))
+  );
+}
+
+function updateFilterMatches() {
+  const q = $("search").value;
+  visibleLore = searchLore(q, category);
+  const filtering = q.trim() !== "" || category !== "All";
+  if (!filtering) {
+    matchingNodeIds = new Set(nodes.map(n => n.id));
+    return;
+  }
+  const set = new Set();
+  const term = q.trim().toLowerCase();
+  for (const item of visibleLore) {
+    set.add(item.id);
+    set.add(`place:${item.place}`);
+  }
+  if (term && category === "All") {
+    for (const p of corridorPlaces) {
+      if (p.name.toLowerCase().includes(term) || p.summary.toLowerCase().includes(term)) {
+        set.add(`place:${p.name}`);
+      }
+    }
+  }
+  matchingNodeIds = set;
+}
+
+function empty(message) {
+  return `<p class="empty">${message}</p>`;
+}
+
+// --- Archive & Saved Pages ---
+const cardPhotoObserver = typeof IntersectionObserver !== "undefined"
+  ? new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const card = entry.target;
+        cardPhotoObserver.unobserve(card);
+        loadCardThumb(card);
+      }
+    }, { rootMargin: "220px" })
+  : null;
+
+function loadCardThumb(card) {
+  const id = card.dataset.loreId;
+  const thumb = card.querySelector(".archive-thumb");
+  if (!thumb || thumb.dataset.hydrated) return;
+  thumb.dataset.hydrated = "1";
+  const node = nodeMap.get(id);
+  const apply = photo => {
+    const chosen = photo && photo.url ? photo : (node ? buildArchivalPlate(node) : null);
+    if (!chosen) return;
+    thumb.innerHTML = `<img src="${chosen.url}" alt="" referrerpolicy="no-referrer" loading="lazy">`;
+    const imgEl = thumb.querySelector("img");
+    imgEl.onerror = () => {
+      if (node && !chosen.isPlate) {
+        imgEl.onerror = null;
+        imgEl.src = buildArchivalPlate(node).url;
+      } else {
+        thumb.classList.remove("has-img");
+      }
+    };
+    thumb.classList.add("has-img");
+  };
+  const cached = loadCachedMedia(id);
+  if (cached) apply(cached);
+  else resolveNodeMedia(id).then(apply);
+}
+
+function hydrateGridPhotos(grid) {
+  const cards = [...grid.querySelectorAll("[data-lore-id]")];
+  cards.forEach(card => {
+    if (cardPhotoObserver) cardPhotoObserver.observe(card);
+    else loadCardThumb(card);
+  });
+}
+
+function renderCards(grid, items, message) {
+  grid.innerHTML = items.map(item => `
+    <button class="archive-card" data-lore-id="${item.id}" style="--node:${themes[item.theme]}">
+      <span class="archive-thumb"></span>
+      <span class="archive-body">
+        <span class="case-tag">${item.theme} · ${item.year}</span>
+        <h3>${item.title}</h3><p>${item.intro}</p>
+        <span class="case-meta">${item.place} →</span>
+      </span>
+    </button>`).join("") || empty(message);
+  grid.querySelectorAll("button").forEach((button, i) => {
+    button.onclick = () => {
+      category = "All";
+      $("search").value = "";
+      showPage("graph");
+      viewMode = "local";
+      pivotTo(items[i].id, { forceFocusZoom: true });
+    };
+  });
+  if (grid.closest(".show-page")) hydrateGridPhotos(grid);
+}
+
+function renderArchive() {
+  renderCards(
+    $("archiveGrid"),
+    searchLore($("archiveSearch").value, $("archiveFilter").value),
+    "No matching lore. Try another place or theme."
+  );
+}
+
+function renderNotebook() {
+  $("savedCount").textContent = pinned.size ? `(${pinned.size})` : "";
+  renderCards(
+    $("savedGrid"),
+    loreEntries.filter(item => pinned.has(item.id)),
+    "Open any lore entry and pin it here to revisit it."
+  );
+}
+
+// --- Sidebar Index ---
+function renderIndex() {
+  const focusNode = nodeMap.get(focusId);
+  const focusedPlace = focusNode?.type === "place" ? focusNode.data.name : null;
+  $("caseCount").textContent = `${visibleLore.length} / ${loreEntries.length}`;
+  $("caseList").innerHTML = visibleLore.map(item => {
+    const isSelected = item.id === focusId;
+    const isPlaceMatch = focusedPlace && item.place === focusedPlace;
+    return `
+      <button class="case-item ${isSelected ? "selected" : ""} ${isPlaceMatch ? "place-match" : ""}">
+        <span class="mini" style="--node:${themes[item.theme]}">${item.theme[0]}</span>
+        <span><strong>${item.title}</strong><small>${item.place} · ${item.year}</small></span>
+        ${pinned.has(item.id) ? '<span class="saved-dot" aria-label="Pinned">★</span>' : ""}
+      </button>`;
+  }).join("") || empty("No matching lore.");
+  $("caseList").querySelectorAll("button").forEach((button, i) => {
+    button.onclick = () => {
+      pivotTo(visibleLore[i].id, { forceFocusZoom: viewMode === "local" });
+    };
+  });
+}
+
+// --- Dossier Panel (Lore OR Place) ---
+function relationSummary(fromNode, neighborNode, edge) {
+  if (edge.kind === "place") {
+    return fromNode.type === "lore" ? "Place" : `${neighborNode.data.theme} · ${neighborNode.data.year}`;
+  }
+  return edge.label;
+}
+
+function renderDossier() {
+  const panel = $("dossier");
+  const focused = nodeMap.get(focusId);
+  if (!focused) {
+    panel.innerHTML = empty("Select any place or lore node on the graph.");
+    return;
+  }
+
+  const neighbors = (adj.get(focusId) || []).map(({ neighborId, edge }) => ({
+    node: nodeMap.get(neighborId),
+    edge
+  }));
+
+  if (focused.type === "place") {
+    const place = focused.data;
+    const loreLinks = neighbors.filter(n => n.node.type === "lore");
+    const stopLinks = neighbors.filter(n => n.node.type === "place");
+    panel.innerHTML = `
+      <div class="case-tag">${place.detour ? "Detour" : "Route 1 stop"}<span class="status place-badge">Place</span></div>
+      <h2>${place.name}</h2>
+      <div class="case-meta">${place.region}</div>
+      <figure class="dossier-figure is-loading" id="dossierFigure"></figure>
+      <p class="synopsis">${place.summary}</p>
+      <h3>Lore connected here (${loreLinks.length})</h3>
+      ${loreLinks.map(({ node: n, edge }) => `
+        <button class="connection" data-pivot="${n.id}">
+          <span><strong>${n.title}</strong><small>${edge.kind === "place" ? `${n.data.theme} · ${n.data.year}` : `${edge.label} · ${n.data.place}`}</small></span>
+          <span class="conn-arrow">Pivot →</span>
+        </button>`).join("") || empty("No lore linked yet.")}
+      <h3>Neighboring stops</h3>
+      ${stopLinks.map(({ node: n, edge }) => `
+        <button class="connection" data-pivot="${n.id}">
+          <span><strong>${n.title}</strong><small>${edge.label}</small></span>
+          <span class="conn-arrow">Pivot →</span>
+        </button>`).join("")}`;
+  } else {
+    const item = focused.data;
+    const saved = pinned.has(item.id);
+    const placeLinks = neighbors.filter(n => n.node.type === "place");
+    const loreLinks = neighbors.filter(n => n.node.type === "lore");
+    panel.innerHTML = `
+      <div class="case-tag">${item.theme}<span class="status doc">Documented</span></div>
+      <h2>${item.title}</h2>
+      <div class="case-meta">${item.place} · ${item.year}</div>
+      <figure class="dossier-figure is-loading" id="dossierFigure"></figure>
+      <p class="synopsis">${item.intro}</p>
+      <p>${item.story}</p>
+      <h3>Places</h3>
+      ${placeLinks.map(({ node: n, edge }) => `
+        <button class="connection" data-pivot="${n.id}">
+          <span><strong>${n.title}</strong><small>${edge.kind === "place" ? n.data.region : edge.label}</small></span>
+          <span class="conn-arrow">Pivot →</span>
+        </button>`).join("")}
+      <h3>Connected lore</h3>
+      ${loreLinks.map(({ node: n, edge }) => `
+        <button class="connection" data-pivot="${n.id}">
+          <span><strong>${n.title}</strong><small>${n.data.place} · ${relationSummary(focused, n, edge)}</small></span>
+          <span class="conn-arrow">Pivot →</span>
+        </button>`).join("")}
+      <h3>Sources</h3>
+      <div class="evidence">${item.sources.map(([name, url]) =>
+        `<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>`).join("")}</div>
+      <button class="save ${saved ? "is-saved" : ""}" aria-pressed="${saved}">
+        ${saved ? "Unpin from saved" : "Pin to saved"}</button>`;
+
+    panel.querySelector(".save").onclick = event => {
+      const key = `bureau.pin.${item.id}`;
+      const isSaved = pinned.has(item.id);
+      try {
+        if (isSaved) localStorage.removeItem(key);
+        else localStorage.setItem(key, "1");
+      } catch (error) {
+        event.currentTarget.textContent = `Pin unchanged: ${error.message}`;
+        return;
+      }
+      if (isSaved) pinned.delete(item.id);
+      else pinned.add(item.id);
+      renderNotebook();
+      renderIndex();
+      event.currentTarget.classList.toggle("is-saved", !isSaved);
+      event.currentTarget.setAttribute("aria-pressed", String(!isSaved));
+      event.currentTarget.textContent = !isSaved ? "Unpin from saved" : "Pin to saved";
+    };
+  }
+
+  panel.scrollTop = 0;
+  hydrateDossierPhoto(focusId);
+  prefetchNeighbors(focusId);
+
+  panel.querySelectorAll("[data-pivot]").forEach(btn => {
+    btn.onclick = () => {
+      if (viewMode === "corridor") viewMode = "local";
+      pivotTo(btn.dataset.pivot, { forceFocusZoom: true });
+    };
+  });
+}
+
+// --- Pivot Trail Breadcrumbs ---
+function renderTrail() {
+  const container = $("pivotTrail");
+  if (pivotHistory.length <= 1) {
+    container.classList.add("empty");
+    container.innerHTML = "";
+    return;
+  }
+  container.classList.remove("empty");
+  const start = Math.max(0, pivotHistory.length - 5);
+  const slice = pivotHistory.slice(start);
+  let html = "";
+  if (trailIndex > 0) {
+    html += `<button class="trail-back" id="trailBack" title="Step back ([)">← Back</button>`;
+  }
+  slice.forEach((id, idx) => {
+    const absIdx = start + idx;
+    const n = nodeMap.get(id);
+    if (!n) return;
+    if (idx > 0) html += `<span class="trail-sep">›</span>`;
+    html += `<button class="trail-crumb ${absIdx === trailIndex ? "current" : ""}" data-trail-idx="${absIdx}">${n.label}</button>`;
+  });
+  container.innerHTML = html;
+
+  const backBtn = $("trailBack");
+  if (backBtn) backBtn.onclick = () => stepBack();
+  container.querySelectorAll("[data-trail-idx]").forEach(btn => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.trailIdx);
+      if (idx === trailIndex) return;
+      trailIndex = idx;
+      pivotTo(pivotHistory[idx], { recordHistory: false, forceFocusZoom: viewMode === "local" });
+    };
+  });
+}
+
+function stepBack() {
+  if (trailIndex <= 0) return;
+  trailIndex--;
+  pivotTo(pivotHistory[trailIndex], { recordHistory: false, forceFocusZoom: viewMode === "local" });
+}
+
+// --- Graph Layouts (49 nodes: 8 Places + 41 Lore Entries) ---
+// Stylized real-world geography (North = up, East = right) with generous spacing
+const CORRIDOR_POS = {
+  // 8 Places
+  "place:Brookland":       { x: -860, y:  330 },
+  "place:Woodridge":       { x: -450, y:  380 },
+  "place:Mount Rainier":   { x: -180, y:  155 },
+  "place:North Brentwood": { x:   95, y:    5 },
+  "place:Bladensburg":     { x:  520, y:  280 },
+  "place:Hyattsville":     { x:  255, y: -260 },
+  "place:Riverdale Park":  { x:  590, y: -390 },
+  "place:College Park":    { x:  520, y: -760 },
+
+  // Brookland lore
+  "mbt":              { x: -1130, y:  205 },
+  "bellair":          { x: -1120, y:  440 },
+  "bunche-house":     { x:  -930, y:  575 },
+  "catacombs":        { x:  -895, y:   70 },
+  "fort-bunker-hill": { x:  -650, y:   85 },
+
+  // Woodridge lore
+  "chuck-brown":      { x:  -715, y:  570 },
+  "library":          { x:  -480, y:  615 },
+  "line-82":          { x:  -255, y:  605 },
+  "fort-lincoln":     { x:   -45, y:  535 },
+
+  // Mount Rainier lore
+  "boundary-stone":   { x:  -415, y:  -65 },
+  "sears-houses":     { x:  -415, y:  165 },
+  "terminal":         { x:  -195, y:  385 },
+  "exorcist-lore":    { x:    85, y:  315 },
+
+  // North Brentwood lore
+  "windom-barrier":   { x:  -165, y: -110 },
+  "randalls":         { x:  -190, y: -325 },
+  "bartlett-usct":    { x:  -390, y: -285 },
+  "siss-tavern":      { x:    25, y: -225 },
+
+  // Bladensburg lore
+  "peace-cross":      { x:   245, y:  485 },
+  "dueling-grounds":  { x:   455, y:  545 },
+  "bostwick":         { x:   735, y:  145 },
+  "bladensburg-1814": { x:   790, y:  355 },
+  "silted-port":      { x:   685, y:  555 },
+  "anacostia-trails": { x:   920, y:  525 },
+
+  // Hyattsville lore
+  "crossing":         { x:   340, y:   25 },
+  "armory":           { x:     5, y: -455 },
+  "franklins":        { x:   215, y: -480 },
+  "postmaster":       { x:   420, y: -515 },
+  "lustine-glass":    { x:  -205, y: -545 },
+  "driskell-park":    { x:    25, y: -675 },
+
+  // Riverdale Park lore
+  "trolley-trail":    { x:   590, y: -125 },
+  "missing-s":        { x:   845, y:  -85 },
+  "plummer-diary":    { x:   875, y: -295 },
+  "rosalie-letters":  { x:  1065, y: -175 },
+  "ercoupe":          { x:   870, y: -505 },
+
+  // College Park lore
+  "rossborough":      { x:   245, y: -710 },
+  "great-fire":       { x:   245, y: -925 },
+  "henson":           { x:    25, y: -885 },
+  "lakeland-lake":    { x:   515, y: -990 },
+  "van-deman":        { x:   755, y: -940 },
+  "airmail":          { x:   785, y: -730 },
+  "berliner":         { x:  1015, y: -690 }
+};
+
+function computeHops(rootId) {
+  const hops = new Map();
+  const queue = [rootId];
+  hops.set(rootId, 0);
+  while (queue.length) {
+    const cur = queue.shift();
+    const d = hops.get(cur);
+    for (const { neighborId } of adj.get(cur)) {
+      if (!hops.has(neighborId)) {
+        hops.set(neighborId, d + 1);
+        queue.push(neighborId);
+      }
+    }
+  }
+  for (const n of nodes) {
+    n.hop = hops.has(n.id) ? hops.get(n.id) : 4;
+  }
+  return hops;
+}
+
+function ringRadius(hop) {
+  if (hop === 0) return 0;
+  if (hop === 1) return 285;
+  if (hop === 2) return 485;
+  if (hop === 3) return 670;
+  return 845 + Math.min(hop - 4, 2) * 80;
+}
+
+function normalizeAngle(a) {
+  return ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+}
+
+function computeLocalLayout(rootId, prevId) {
+  const hops = computeHops(rootId);
+  const targets = new Map();
+  const rootNode = nodeMap.get(rootId);
+  targets.set(rootId, { x: 0, y: 0, angle: 0, radius: 0 });
+
+  // Ring 1 with minimal-rotation angular continuity
+  const ring1 = nodes.filter(n => hops.get(n.id) === 1);
+  let orderedRing1 = ring1.slice();
+  let anchorAngle;
+
+  const prevNode = prevId ? nodeMap.get(prevId) : null;
+  const canContinue = initialized && prevNode && rootNode &&
+    Math.hypot(prevNode.x - rootNode.x, prevNode.y - rootNode.y) > 8;
+
+  if (canContinue && hops.get(prevId) === 1) {
+    anchorAngle = Math.atan2(prevNode.y - rootNode.y, prevNode.x - rootNode.x);
+    const others = ring1
+      .filter(n => n.id !== prevId)
+      .sort((a, b) => {
+        const da = normalizeAngle(Math.atan2(a.y - rootNode.y, a.x - rootNode.x) - anchorAngle);
+        const db = normalizeAngle(Math.atan2(b.y - rootNode.y, b.x - rootNode.x) - anchorAngle);
+        return da - db;
+      });
+    orderedRing1 = [prevNode, ...others];
+  } else if (canContinue && ring1.length) {
+    orderedRing1.sort((a, b) =>
+      Math.atan2(a.y - rootNode.y, a.x - rootNode.x) -
+      Math.atan2(b.y - rootNode.y, b.x - rootNode.x)
+    );
+    anchorAngle = Math.atan2(orderedRing1[0].y - rootNode.y, orderedRing1[0].x - rootNode.x);
+  } else {
+    // Balanced opening angles keeping the space directly beneath the focal card airy
+    if (ring1.length === 2) anchorAngle = -Math.PI;
+    else if (ring1.length === 3) anchorAngle = -Math.PI / 2;
+    else if (ring1.length === 4) anchorAngle = -3 * Math.PI / 4;
+    else if (ring1.length === 5) anchorAngle = -Math.PI / 2;
+    else anchorAngle = -Math.PI / 2 - Math.PI / Math.max(ring1.length, 1);
+  }
+
+  const r1 = ringRadius(1);
+  orderedRing1.forEach((n, i) => {
+    const angle = anchorAngle + (Math.PI * 2 * i) / orderedRing1.length;
+    targets.set(n.id, {
+      x: Math.cos(angle) * r1,
+      y: Math.sin(angle) * r1,
+      angle,
+      radius: r1
+    });
+  });
+
+  // Ring 2+ positioned outward along mean vector of closer neighbors
+  const maxHop = Math.max(...nodes.map(n => n.hop));
+  for (let d = 2; d <= maxHop; d++) {
+    const layer = nodes.filter(n => n.hop === d);
+    const r = ringRadius(d);
+    const proposals = layer.map(n => {
+      let vx = 0, vy = 0, count = 0;
+      for (const { neighborId } of adj.get(n.id)) {
+        const nb = nodeMap.get(neighborId);
+        if (nb.hop < d && targets.has(neighborId)) {
+          const t = targets.get(neighborId);
+          const len = Math.hypot(t.x, t.y) || 1;
+          vx += t.x / len;
+          vy += t.y / len;
+          count++;
+        }
+      }
+      let angle;
+      if (count > 0 && Math.hypot(vx, vy) > 0.05) {
+        angle = Math.atan2(vy, vx);
+      } else if (initialized) {
+        angle = Math.atan2(n.y - rootNode.y, n.x - rootNode.x);
+      } else {
+        angle = (nodes.indexOf(n) / nodes.length) * Math.PI * 2;
+      }
+      return { n, angle };
+    });
+
+    proposals.sort((a, b) => a.angle - b.angle);
+    const minAngularGap = Math.min(0.42, (Math.PI * 1.85) / Math.max(proposals.length, 1));
+    for (let pass = 0; pass < 6; pass++) {
+      for (let i = 0; i < proposals.length; i++) {
+        const a = proposals[i];
+        const b = proposals[(i + 1) % proposals.length];
+        const diff = normalizeAngle(b.angle - a.angle);
+        if (proposals.length > 1 && diff < minAngularGap) {
+          const push = (minAngularGap - diff) * 0.5;
+          a.angle -= push;
+          b.angle += push;
+        }
+      }
+    }
+
+    for (const { n, angle } of proposals) {
+      targets.set(n.id, {
+        x: Math.cos(angle) * r,
+        y: Math.sin(angle) * r,
+        angle,
+        radius: r
+      });
+    }
+  }
+
+  // Deterministic anti-overlap relaxation while keeping ring structure crisp
+  const pos = nodes.map(n => {
+    const t = targets.get(n.id);
+    return { id: n.id, hop: n.hop, x: t.x, y: t.y, r: t.radius, ax: t.x, ay: t.y };
+  });
+
+  for (let iter = 0; iter < 40; iter++) {
+    for (let i = 0; i < pos.length; i++) {
+      for (let j = i + 1; j < pos.length; j++) {
+        const a = pos[i], b = pos[j];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy) || 0.01;
+        const minDist = (a.hop <= 1 || b.hop <= 1) ? 168 : 138;
+        if (dist < minDist) {
+          const overlap = (minDist - dist) * 0.45;
+          const ux = dx / dist, uy = dy / dist;
+          if (a.hop > 0) {
+            const w = a.hop === 1 ? 0.25 : 0.65;
+            a.x -= ux * overlap * w;
+            a.y -= uy * overlap * w;
+          }
+          if (b.hop > 0) {
+            const w = b.hop === 1 ? 0.25 : 0.65;
+            b.x += ux * overlap * w;
+            b.y += uy * overlap * w;
+          }
+        }
+      }
+    }
+    for (const p of pos) {
+      if (p.hop === 0) { p.x = 0; p.y = 0; continue; }
+      const d = Math.hypot(p.x, p.y) || 1;
+      const pull = p.hop === 1 ? 0.5 : 0.35;
+      const nr = d + (p.r - d) * pull;
+      p.x = (p.x / d) * nr;
+      p.y = (p.y / d) * nr;
+      if (p.hop === 1) {
+        p.x = p.x * 0.86 + p.ax * 0.14;
+        p.y = p.y * 0.86 + p.ay * 0.14;
+      }
+    }
+  }
+
+  const out = new Map();
+  for (const p of pos) out.set(p.id, { x: p.x, y: p.y });
+  return out;
+}
+
+function computeCorridorLayout() {
+  computeHops(focusId);
+  const out = new Map();
+  for (const n of nodes) {
+    const p = CORRIDOR_POS[n.id] || { x: 0, y: 0 };
+    out.set(n.id, { x: p.x, y: p.y });
+  }
+  return out;
+}
+
+// --- Camera Helpers ---
+function getLocalZoom() {
+  const w = viewport.clientWidth || 720;
+  const h = viewport.clientHeight || 560;
+  return Math.max(0.64, Math.min(0.98, Math.min(w / 750, h / 650)));
+}
+
+function getOverviewCamera(targetPositions) {
+  const w = viewport.clientWidth || 720;
+  const h = viewport.clientHeight || 560;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const n of nodes) {
+    const p = targetPositions ? targetPositions.get(n.id) : { x: n.tx, y: n.ty };
+    minX = Math.min(minX, p.x);
+    maxX = Math.max(maxX, p.x);
+    minY = Math.min(minY, p.y);
+    maxY = Math.max(maxY, p.y);
+  }
+  const padX = 140, padY = 110;
+  const bw = (maxX - minX) + padX * 2;
+  const bh = (maxY - minY) + padY * 2;
+  const s = Math.max(0.15, Math.min(0.92, Math.min(w / bw, (h - 36) / bh)));
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  return { x: w / 2 - cx * s, y: (h - 14) / 2 - cy * s, scale: s };
+}
+
+function getLocalFocusCamera(scale = getLocalZoom()) {
+  const w = viewport.clientWidth || 720;
+  const h = viewport.clientHeight || 560;
+  return { x: w / 2, y: h * 0.43, scale };
+}
+
+function animateCameraTo(target, duration = 600) {
+  if (reducedMotion.matches || duration <= 0 || !initialized) {
+    cam.x = target.x;
+    cam.y = target.y;
+    cam.scale = target.scale;
+    camAnim = null;
+    requestFrame();
+    return;
+  }
+  camAnim = {
+    sx: cam.x, sy: cam.y, ss: cam.scale,
+    tx: target.x, ty: target.y, ts: target.scale,
+    start: performance.now(),
+    duration
+  };
+  requestFrame();
+}
+
+// --- Core Pivot & Mode Transitions ---
+function pivotTo(nextId, options = {}) {
+  const { recordHistory = true, forceFocusZoom = false, instant = false, sync = true } = options;
+  if (!nodeMap.has(nextId)) return;
+
+  const changed = nextId !== focusId;
+  prevFocusId = changed ? focusId : prevFocusId;
+  focusId = nextId;
+
+  if (changed && recordHistory) {
+    pivotHistory = pivotHistory.slice(0, trailIndex + 1);
+    if (pivotHistory[pivotHistory.length - 1] !== focusId) {
+      pivotHistory.push(focusId);
+      trailIndex = pivotHistory.length - 1;
+    }
+  }
+
+  const targetPositions = viewMode === "local"
+    ? computeLocalLayout(focusId, prevFocusId)
+    : computeCorridorLayout();
+
+  const dur = (instant || reducedMotion.matches || !initialized) ? 0 : 620;
+  const now = performance.now();
+
+  for (const n of nodes) {
+    const t = targetPositions.get(n.id);
+    n.sx = initialized ? n.x : t.x;
+    n.sy = initialized ? n.y : t.y;
+    n.tx = t.x;
+    n.ty = t.y;
+    if (dur === 0) {
+      n.x = t.x;
+      n.y = t.y;
+    }
+  }
+  layoutAnim = dur > 0 ? { start: now, duration: dur } : null;
+
+  if (changed && prevFocusId && dur > 0) {
+    pulseAnim = { fromId: prevFocusId, toId: focusId, start: now, duration: 760 };
+  }
+
+  if (viewMode === "local") {
+    const baseZoom = getLocalZoom();
+    const desiredScale = (!initialized || forceFocusZoom || cam.scale < baseZoom * 0.72)
+      ? baseZoom
+      : Math.min(1.45, cam.scale);
+    animateCameraTo(getLocalFocusCamera(desiredScale), dur);
+  } else if (!initialized || forceFocusZoom) {
+    animateCameraTo(getOverviewCamera(targetPositions), dur);
+  }
+
+  initialized = true;
+  syncNodeContent();
+  updateToolbarAndMetrics();
+  renderIndex();
+  renderDossier();
+  renderTrail();
+  if (sync) syncUrl(changed);
+  requestFrame();
+}
+
+function setViewMode(mode) {
+  if (viewMode === mode && initialized) {
+    if (mode === "local") animateCameraTo(getLocalFocusCamera(getLocalZoom()), 520);
+    else animateCameraTo(getOverviewCamera(), 520);
+    scheduleZoomUrlSync();
+    return;
+  }
+  viewMode = mode;
+  const targetPositions = mode === "local"
+    ? computeLocalLayout(focusId, null)
+    : computeCorridorLayout();
+
+  const dur = reducedMotion.matches ? 0 : 680;
+  const now = performance.now();
+  for (const n of nodes) {
+    const t = targetPositions.get(n.id);
+    n.sx = n.x;
+    n.sy = n.y;
+    n.tx = t.x;
+    n.ty = t.y;
+    if (dur === 0) { n.x = t.x; n.y = t.y; }
+  }
+  layoutAnim = dur > 0 ? { start: now, duration: dur } : null;
+
+  if (mode === "local") {
+    animateCameraTo(getLocalFocusCamera(getLocalZoom()), dur);
+  } else {
+    animateCameraTo(getOverviewCamera(targetPositions), dur);
+  }
+
+  syncNodeContent();
+  updateToolbarAndMetrics();
+  syncUrl(true);
+  requestFrame();
+}
+
+function updateToolbarAndMetrics() {
+  $("localMode").classList.toggle("active", viewMode === "local");
+  $("corridorMode").classList.toggle("active", viewMode === "corridor");
+  const focusNode = nodeMap.get(focusId);
+  const directCount = (adj.get(focusId) || []).length;
+  if (viewMode === "local") {
+    $("networkMetrics").textContent = `${focusNode.label} · ${directCount} direct links`;
+    $("graphHint").textContent = "Click any node to pivot · Scroll to zoom out · Drag to pan";
+  } else {
+    $("networkMetrics").textContent = `${loreEntries.length} stories · ${corridorPlaces.length} places`;
+    $("graphHint").textContent = "Click to inspect · Double-click to pivot · Scroll to zoom";
+  }
+}
+
+// --- Persistent DOM Nodes ---
+function createNodeElements() {
+  const layer = $("nodes");
+  layer.replaceChildren();
+
+  for (const n of nodes) {
+    const btn = document.createElement("button");
+    btn.className = `node ${n.type}`;
+    btn.dataset.id = n.id;
+    if (n.type === "lore") btn.style.setProperty("--node", n.color);
+
+    btn.setAttribute("aria-label", n.type === "lore"
+      ? `${n.title} — ${n.data.place} (${n.data.theme})`
+      : `${n.title} — Place`);
+
+    btn.innerHTML = `
+      <span class="symbol" aria-hidden="true">${n.symbol}</span>
+      <span class="node-meta">
+        <span class="node-label">${n.label}</span>
+        <span class="node-rel"></span>
+        <span class="pivot-pill" role="button" tabindex="-1">Pivot here ↻</span>
+      </span>
+      <div class="focal-card" aria-hidden="true">
+        <div class="focal-photo"><img alt=""></div>
+        <div class="focal-body">
+          <div class="focal-eyebrow"><span class="fc-left"></span><span class="fc-right"></span></div>
+          <h4 class="focal-title"></h4>
+          <p class="focal-intro"></p>
+          <div class="focal-foot"><span class="fc-links"></span><span class="focal-action">Full file</span></div>
+        </div>
+      </div>`;
+
+    btn.addEventListener("pointerenter", () => {
+      hoverId = n.id;
+      syncHoverClasses();
+      requestFrame();
+    });
+    btn.addEventListener("pointerleave", () => {
+      if (hoverId === n.id) {
+        hoverId = null;
+        syncHoverClasses();
+        requestFrame();
+      }
+    });
+
+    btn.addEventListener("click", event => {
+      if (event.target.closest(".pivot-pill")) {
+        event.stopPropagation();
+        viewMode = "local";
+        pivotTo(n.id, { forceFocusZoom: true });
+        return;
+      }
+      if (event.target.closest(".focal-action")) {
+        event.stopPropagation();
+        $("dossier").focus({ preventScroll: false });
+        if (matchMedia("(max-width:680px)").matches) {
+          $("dossier").scrollIntoView({ behavior: "smooth" });
+        }
+        return;
+      }
+
+      if (viewMode === "local") {
+        if (n.id === focusId) {
+          animateCameraTo(getLocalFocusCamera(getLocalZoom()), 460);
+        } else {
+          pivotTo(n.id);
+        }
+      } else {
+        if (n.id === focusId) {
+          viewMode = "local";
+          pivotTo(n.id, { forceFocusZoom: true });
+        } else {
+          pivotTo(n.id, { forceFocusZoom: false });
+        }
+      }
+    });
+
+    btn.addEventListener("dblclick", event => {
+      event.stopPropagation();
+      viewMode = "local";
+      pivotTo(n.id, { forceFocusZoom: true });
+    });
+
+    n.el = btn;
+    layer.append(btn);
+  }
+}
+
+function syncNodeContent() {
+  const focusNode = nodeMap.get(focusId);
+  const directEdgeMap = new Map();
+  for (const { neighborId, edge } of (adj.get(focusId) || [])) {
+    directEdgeMap.set(neighborId, edge);
+  }
+
+  for (const n of nodes) {
+    const el = n.el;
+    if (!el) continue;
+    const isFocal = n.id === focusId;
+    const isHop1 = n.hop === 1;
+    el.classList.toggle("is-focal", isFocal);
+    el.classList.toggle("is-hop-1", isHop1);
+    el.classList.toggle("is-filtered-out", !matchingNodeIds.has(n.id));
+    el.classList.toggle("show-pivot-pill", viewMode === "corridor" && isFocal);
+    el.setAttribute("aria-pressed", String(isFocal));
+
+    const relEl = el.querySelector(".node-rel");
+    if (isHop1 && directEdgeMap.has(n.id)) {
+      const edge = directEdgeMap.get(n.id);
+      relEl.textContent = edge.kind === "place"
+        ? (focusNode.type === "lore" ? "Place" : "Lore here")
+        : edge.label;
+    } else {
+      relEl.textContent = "";
+    }
+
+    if (isFocal) {
+      const left = el.querySelector(".fc-left");
+      const right = el.querySelector(".fc-right");
+      const title = el.querySelector(".focal-title");
+      const intro = el.querySelector(".focal-intro");
+      const links = el.querySelector(".fc-links");
+      const count = (adj.get(n.id) || []).length;
+
+      if (n.type === "lore") {
+        left.textContent = `${n.data.theme} · ${n.data.place}`;
+        right.textContent = n.data.year;
+        title.textContent = n.data.title;
+        intro.textContent = n.data.intro;
+      } else {
+        left.textContent = n.data.detour ? "Detour" : "Route 1";
+        right.textContent = "Place";
+        title.textContent = n.data.name;
+        intro.textContent = n.data.summary;
+      }
+      links.textContent = `${count} direct ${count === 1 ? "link" : "links"}`;
+
+      const cached = loadCachedMedia(n.id);
+      applyFocalPhoto(n.id, cached);
+    }
+  }
+  syncHoverClasses();
+}
+
+function syncHoverClasses() {
+  const hoverNeighbors = new Set();
+  if (hoverId) {
+    for (const { neighborId } of (adj.get(hoverId) || [])) {
+      hoverNeighbors.add(neighborId);
+    }
+  }
+  for (const n of nodes) {
+    if (!n.el) continue;
+    n.el.classList.toggle("is-hover", n.id === hoverId);
+    n.el.classList.toggle("is-hover-neighbor", hoverNeighbors.has(n.id));
+  }
+}
+
+// --- Canvas & Frame Loop ---
+function resizeCanvas() {
+  const w = viewport.clientWidth;
+  const h = viewport.clientHeight;
+  if (!w || !h) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function easeOutQuint(t) {
+  return 1 - Math.pow(1 - t, 5);
+}
+
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function worldToScreen(wx, wy) {
+  return { x: cam.x + wx * cam.scale, y: cam.y + wy * cam.scale };
+}
+
+function edgeControlPoint(ax, ay, bx, by, edge) {
+  const mx = (ax + bx) / 2;
+  const my = (ay + by) / 2;
+  const dx = bx - ax;
+  const dy = by - ay;
+  const dist = Math.hypot(dx, dy) || 1;
+  const nx = -dy / dist;
+  const ny = dx / dist;
+
+  let bend = 0;
+  if (edge.kind === "thread") bend = -Math.min(54, dist * 0.14);
+  else if (edge.kind === "place-link") bend = Math.min(44, dist * 0.12);
+  else if (edge.kind === "corridor") bend = Math.min(12, dist * 0.03);
+  else bend = Math.min(16, dist * 0.05);
+
+  return { cx: mx + nx * bend, cy: my + ny * bend };
+}
+
+function drawPill(x, y, text, alpha, accent = false) {
+  if (alpha < 0.05) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.font = "600 10.5px 'Courier New', monospace";
+  const padX = 7;
+  const tw = ctx.measureText(text).width;
+  const w = tw + padX * 2;
+  const h = 19;
+  const rx = x - w / 2;
+  const ry = y - h / 2;
+
+  ctx.fillStyle = accent ? "rgba(38,59,49,0.96)" : "rgba(21,36,31,0.9)";
+  ctx.strokeStyle = accent ? "rgba(232,202,135,0.75)" : "rgba(195,184,144,0.38)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(rx, ry, w, h, 9);
+  else ctx.rect(rx, ry, w, h);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = accent ? "#f7e5b7" : "#d8d1b5";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, x, y + 0.5);
+  ctx.restore();
+}
+
+function drawCanvas(now) {
+  const w = viewport.clientWidth;
+  const h = viewport.clientHeight;
+  if (!w || !h) return;
+  ctx.clearRect(0, 0, w, h);
+
+  const focusNode = nodeMap.get(focusId);
+  const focusScreen = worldToScreen(focusNode.x, focusNode.y);
+
+  // 1. Subtle spotlight behind focused node
+  const spotR = Math.max(160, 300 * cam.scale);
+  const grad = ctx.createRadialGradient(focusScreen.x, focusScreen.y, 10, focusScreen.x, focusScreen.y, spotR);
+  grad.addColorStop(0, `rgba(219,195,147,${0.12 * localFactor + 0.04})`);
+  grad.addColorStop(1, "rgba(219,195,147,0)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // 2. Concentric local rings (fade cleanly as you zoom out or switch to corridor map)
+  const ringAlpha = localFactor * (1 - corridorBlend);
+  if (ringAlpha > 0.02) {
+    const origin = worldToScreen(0, 0);
+    ctx.save();
+    for (const [r, tag] of [[ringRadius(1), "DIRECT LINKS"], [ringRadius(2), "2 HOPS"]]) {
+      const sr = r * cam.scale;
+      ctx.strokeStyle = `rgba(214,193,144,${0.16 * ringAlpha})`;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 7]);
+      ctx.beginPath();
+      ctx.arc(origin.x, origin.y, sr, 0, Math.PI * 2);
+      ctx.stroke();
+
+      if (sr > 110) {
+        ctx.setLineDash([]);
+        ctx.font = "600 10px 'Courier New', monospace";
+        ctx.fillStyle = `rgba(205,192,150,${0.44 * ringAlpha})`;
+        ctx.textAlign = "center";
+        ctx.fillText(tag, origin.x, origin.y - sr - 8);
+      }
+    }
+    ctx.restore();
+  }
+
+  // 3. Stylized cartographic geography in Corridor Map mode (D.C.–MD line, Anacostia branches, compass)
+  if (corridorBlend > 0.04) {
+    ctx.save();
+    ctx.globalAlpha = corridorBlend;
+
+    // Stylized Anacostia River + NW & NE Branches meeting at Bladensburg
+    const drawWater = pts => {
+      const sp = pts.map(([wx, wy]) => worldToScreen(wx, wy));
+      ctx.beginPath();
+      ctx.moveTo(sp[0].x, sp[0].y);
+      for (let i = 1; i < sp.length - 1; i++) {
+        const mx = (sp[i].x + sp[i + 1].x) / 2;
+        const my = (sp[i].y + sp[i + 1].y) / 2;
+        ctx.quadraticCurveTo(sp[i].x, sp[i].y, mx, my);
+      }
+      ctx.lineTo(sp[sp.length - 1].x, sp[sp.length - 1].y);
+      ctx.stroke();
+    };
+
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "rgba(102,175,172,0.22)";
+    ctx.lineWidth = Math.max(5, 18 * cam.scale);
+    // Northwest Branch (NW -> between North Brentwood & Hyattsville -> Bladensburg)
+    drawWater([[-420, -730], [-160, -455], [110, -165], [270, -55], [385, 115], [490, 305]]);
+    // Northeast Branch (NNE -> east of College Park & Riverdale Park -> Bladensburg)
+    drawWater([[745, -1010], [720, -660], [735, -280], [675, 35], [490, 305]]);
+    // Main Anacostia River flowing southwest out of Bladensburg
+    ctx.lineWidth = Math.max(7, 24 * cam.scale);
+    drawWater([[490, 305], [310, 495], [85, 725]]);
+
+    // River labels
+    ctx.font = "600 10px 'Courier New', monospace";
+    ctx.fillStyle = "rgba(136,204,198,0.52)";
+    ctx.textAlign = "center";
+    const nwLbl = worldToScreen(190, -90);
+    const neLbl = worldToScreen(745, -430);
+    const anaLbl = worldToScreen(205, 620);
+    ctx.fillText("NW BRANCH", nwLbl.x, nwLbl.y);
+    ctx.fillText("NE BRANCH", neLbl.x, neLbl.y);
+    ctx.fillText("ANACOSTIA RIVER", anaLbl.x, anaLbl.y);
+
+    // D.C. – Maryland diagonal border (Eastern Avenue, 1791)
+    const b1 = worldToScreen(-720, -180);
+    const b2 = worldToScreen(-10, 680);
+    ctx.strokeStyle = "rgba(222,199,148,0.38)";
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    ctx.moveTo(b1.x, b1.y);
+    ctx.lineTo(b2.x, b2.y);
+    ctx.stroke();
+
+    // Angled D.C. / Maryland border labels
+    const bm = worldToScreen(-365, 245);
+    const angle = Math.atan2(b2.y - b1.y, b2.x - b1.x);
+    ctx.save();
+    ctx.translate(bm.x, bm.y);
+    ctx.rotate(angle);
+    ctx.setLineDash([]);
+    ctx.font = "700 10px 'Courier New', monospace";
+    ctx.fillStyle = "rgba(224,205,158,0.52)";
+    ctx.textAlign = "center";
+    ctx.fillText("MARYLAND", 0, -9);
+    ctx.fillText("WASHINGTON, D.C.", 0, 16);
+    ctx.restore();
+
+    // Crisp North compass indicator (top-right of viewport)
+    const cx = w - 34, cy = 34;
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "rgba(219,195,147,0.45)";
+    ctx.fillStyle = "rgba(219,195,147,0.75)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 11);
+    ctx.lineTo(cx - 4, cy + 3);
+    ctx.lineTo(cx, cy);
+    ctx.lineTo(cx + 4, cy + 3);
+    ctx.closePath();
+    ctx.fill();
+    ctx.font = "700 9.5px 'Courier New', monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("N", cx, cy + 12);
+
+    ctx.restore();
+  }
+
+  // 4. Edges
+  const pendingLabels = [];
+  for (const edge of edges) {
+    const na = nodeMap.get(edge.a);
+    const nb = nodeMap.get(edge.b);
+    const sa = worldToScreen(na.x, na.y);
+    const sb = worldToScreen(nb.x, nb.y);
+
+    const touchesFocus = edge.a === focusId || edge.b === focusId;
+    const touchesHover = hoverId && (edge.a === hoverId || edge.b === hoverId);
+    const bothMatched = matchingNodeIds.has(edge.a) && matchingNodeIds.has(edge.b);
+
+    let alpha;
+    if (touchesHover) {
+      alpha = 0.96;
+    } else if (touchesFocus) {
+      alpha = 0.9;
+    } else if (viewMode === "corridor") {
+      if (edge.kind === "corridor") alpha = 0.78;
+      else if (edge.kind === "place" || edge.kind === "detour") alpha = 0.45;
+      else alpha = 0.22;
+    } else {
+      const maxHop = Math.max(na.hop, nb.hop);
+      const localAlpha = maxHop <= 2 ? 0.18 : 0.07;
+      const wideAlpha = edge.kind === "corridor" ? 0.72 : (edge.kind === "place" ? 0.42 : 0.26);
+      alpha = wideAlpha * (1 - localFactor) + localAlpha * localFactor;
+    }
+    if (!bothMatched) alpha *= 0.14;
+
+    const { cx, cy } = edgeControlPoint(sa.x, sa.y, sb.x, sb.y, edge);
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.lineCap = "round";
+
+    if (edge.kind === "corridor") {
+      ctx.strokeStyle = touchesFocus || touchesHover ? "#f0d79c" : "#bfa872";
+      ctx.lineWidth = touchesFocus || touchesHover ? 4.2 : 3.2;
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(sa.x, sa.y);
+      ctx.quadraticCurveTo(cx, cy, sb.x, sb.y);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#1d312b";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(sa.x, sa.y);
+      ctx.quadraticCurveTo(cx, cy, sb.x, sb.y);
+      ctx.stroke();
+    } else {
+      let color = "#9fb39c";
+      let dash = [];
+      let width = touchesFocus || touchesHover ? 2.4 : 1.45;
+
+      if (edge.kind === "thread") {
+        color = touchesFocus || touchesHover ? "#f3cb85" : "#d8a871";
+        dash = [7, 4, 2, 4];
+      } else if (edge.kind === "detour") {
+        color = touchesFocus || touchesHover ? "#f0d79c" : "#b8a373";
+        dash = [3, 5];
+      } else if (edge.kind === "place-link") {
+        color = touchesFocus || touchesHover ? "#d6ebd2" : "#8fb59f";
+        dash = [7, 4];
+      } else if (touchesFocus || touchesHover) {
+        color = "#e6d8ad";
+      }
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.setLineDash(dash);
+      ctx.beginPath();
+      ctx.moveTo(sa.x, sa.y);
+      ctx.quadraticCurveTo(cx, cy, sb.x, sb.y);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    if (bothMatched && (touchesHover || (touchesFocus && localFactor > 0.35))) {
+      const t = 0.52;
+      const mt = 1 - t;
+      const px = mt * mt * sa.x + 2 * mt * t * cx + t * t * sb.x;
+      const py = mt * mt * sa.y + 2 * mt * t * cy + t * t * sb.y;
+      const pillText = edge.kind === "place" ? "Place" : edge.label;
+      pendingLabels.push({
+        x: px, y: py,
+        text: pillText,
+        alpha: touchesHover ? 0.96 : clamp((localFactor - 0.35) / 0.4, 0, 0.92),
+        accent: Boolean(touchesHover)
+      });
+    }
+  }
+
+  // 5. Golden traversal spark along the pivot path
+  if (pulseAnim) {
+    const t = (now - pulseAnim.start) / pulseAnim.duration;
+    if (t >= 1) {
+      pulseAnim = null;
+    } else {
+      const na = nodeMap.get(pulseAnim.fromId);
+      const nb = nodeMap.get(pulseAnim.toId);
+      const sa = worldToScreen(na.x, na.y);
+      const sb = worldToScreen(nb.x, nb.y);
+      const key = na.id < nb.id ? `${na.id}|${nb.id}` : `${nb.id}|${na.id}`;
+      const matchEdge = edges.find(e => e.id === key);
+      const e = easeOutQuint(t);
+      let px, py;
+      if (matchEdge) {
+        const { cx, cy } = edgeControlPoint(sa.x, sa.y, sb.x, sb.y, matchEdge);
+        const mt = 1 - e;
+        px = mt * mt * sa.x + 2 * mt * e * cx + e * e * sb.x;
+        py = mt * mt * sa.y + 2 * mt * e * cy + e * e * sb.y;
+      } else {
+        px = sa.x + (sb.x - sa.x) * e;
+        py = sa.y + (sb.y - sa.y) * e;
+      }
+      ctx.save();
+      ctx.globalAlpha = 1 - t;
+      const r = 10 + t * 18;
+      const g = ctx.createRadialGradient(px, py, 1, px, py, r);
+      g.addColorStop(0, "rgba(255,244,205,0.95)");
+      g.addColorStop(0.45, "rgba(232,199,122,0.55)");
+      g.addColorStop(1, "rgba(232,199,122,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(px, py, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  for (const lbl of pendingLabels) {
+    drawPill(lbl.x, lbl.y, lbl.text, lbl.alpha, lbl.accent);
+  }
+}
+
+function updateNodeDOM() {
+  const baseZoom = getLocalZoom();
+  const zoomRatio = cam.scale / baseZoom;
+  localFactor = viewMode === "local"
+    ? clamp((zoomRatio - 0.54) / (0.86 - 0.54), 0, 1)
+    : 0;
+
+  const zoomVisualScale = clamp(Math.pow(cam.scale / baseZoom, 0.48), 0.58, 1.12);
+  const showFocalCard = viewMode === "local" && localFactor > 0.58;
+  const showRelBadges = viewMode === "local" && localFactor > 0.48;
+
+  for (const n of nodes) {
+    const el = n.el;
+    if (!el) continue;
+    const s = worldToScreen(n.x, n.y);
+
+    let depthScale = 1;
+    let opacity = 1;
+    if (viewMode === "local") {
+      if (n.hop === 0) {
+        depthScale = 1;
+        opacity = 1;
+      } else if (n.hop === 1) {
+        depthScale = 0.98;
+        opacity = 1;
+      } else if (n.hop === 2) {
+        depthScale = 0.94 - 0.12 * localFactor;
+        opacity = 0.96 - 0.36 * localFactor;
+      } else {
+        depthScale = 0.88 - 0.22 * localFactor;
+        opacity = 0.92 - 0.68 * localFactor;
+      }
+      if (n.id === hoverId) opacity = 1;
+    } else {
+      depthScale = n.id === focusId ? 1.08 : (n.type === "place" ? 1.02 : 0.86);
+      opacity = 1;
+    }
+
+    const finalScale = zoomVisualScale * depthScale;
+    el.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,0) scale(${finalScale.toFixed(3)})`;
+    el.style.opacity = opacity.toFixed(3);
+
+    el.classList.toggle("show-card", n.id === focusId && showFocalCard);
+    el.classList.toggle("show-rel", n.hop === 1 && showRelBadges);
+  }
+
+  $("zoomLabel").textContent = `${Math.round((cam.scale / baseZoom) * 100)}%`;
+  const fitBtn = $("fit");
+  if (viewMode === "local") {
+    fitBtn.textContent = localFactor > 0.45 ? "Zoom out" : "Focus in";
+  } else {
+    fitBtn.textContent = "Fit map";
+  }
+}
+
+function tick(now) {
+  rafId = null;
+  let needsMore = false;
+
+  if (layoutAnim) {
+    const t = clamp((now - layoutAnim.start) / layoutAnim.duration, 0, 1);
+    const e = easeOutQuint(t);
+    for (const n of nodes) {
+      n.x = n.sx + (n.tx - n.sx) * e;
+      n.y = n.sy + (n.ty - n.sy) * e;
+    }
+    if (t < 1) needsMore = true;
+    else layoutAnim = null;
+  }
+
+  if (camAnim) {
+    const t = clamp((now - camAnim.start) / camAnim.duration, 0, 1);
+    const e = easeOutQuint(t);
+    cam.x = camAnim.sx + (camAnim.tx - camAnim.sx) * e;
+    cam.y = camAnim.sy + (camAnim.ty - camAnim.sy) * e;
+    cam.scale = camAnim.ss + (camAnim.ts - camAnim.ss) * e;
+    if (t < 1) needsMore = true;
+    else camAnim = null;
+  }
+
+  const targetCorridor = viewMode === "corridor" ? 1 : 0;
+  if (Math.abs(corridorBlend - targetCorridor) > 0.005) {
+    corridorBlend += (targetCorridor - corridorBlend) * (reducedMotion.matches ? 1 : 0.16);
+    needsMore = true;
+  } else {
+    corridorBlend = targetCorridor;
+  }
+
+  if (pulseAnim) needsMore = true;
+
+  updateNodeDOM();
+  drawCanvas(now);
+
+  if (needsMore) requestFrame();
+}
+
+function requestFrame() {
+  if (!rafId) rafId = requestAnimationFrame(tick);
+}
+
+// --- Pan, Wheel Zoom, & Touch Pinch ---
+function zoomAt(factor, cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2) {
+  camAnim = null;
+  const next = clamp(cam.scale * factor, 0.15, 2.2);
+  cam.x = cx - (cx - cam.x) * (next / cam.scale);
+  cam.y = cy - (cy - cam.y) * (next / cam.scale);
+  cam.scale = next;
+  scheduleZoomUrlSync();
+  requestFrame();
+}
+
+function smoothZoom(factor) {
+  const cx = viewport.clientWidth / 2;
+  const cy = viewport.clientHeight / 2;
+  const next = clamp(cam.scale * factor, 0.15, 2.2);
+  animateCameraTo({
+    x: cx - (cx - cam.x) * (next / cam.scale),
+    y: cy - (cy - cam.y) * (next / cam.scale),
+    scale: next
+  }, 240);
+  setTimeout(() => syncUrl(false), 260);
+}
+
+viewport.addEventListener("wheel", event => {
+  event.preventDefault();
+  const rect = viewport.getBoundingClientRect();
+  const factor = event.deltaY < 0 ? 1.11 : 1 / 1.11;
+  zoomAt(factor, event.clientX - rect.left, event.clientY - rect.top);
+}, { passive: false });
+
+const activePointers = new Map();
+let dragState = null;
+let pinchState = null;
+
+viewport.addEventListener("pointerdown", event => {
+  if (event.target.closest("button,.zoom-controls,.pivot-trail-inner,.focal-card")) return;
+  viewport.setPointerCapture(event.pointerId);
+  activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+  if (activePointers.size === 1) {
+    camAnim = null;
+    dragState = { dx: event.clientX - cam.x, dy: event.clientY - cam.y };
+    pinchState = null;
+  } else if (activePointers.size === 2) {
+    const [p1, p2] = [...activePointers.values()];
+    const rect = viewport.getBoundingClientRect();
+    pinchState = {
+      dist: Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1,
+      scale: cam.scale,
+      cx: (p1.x + p2.x) / 2 - rect.left,
+      cy: (p1.y + p2.y) / 2 - rect.top,
+      camX: cam.x,
+      camY: cam.y
+    };
+    dragState = null;
+  }
+});
+
+viewport.addEventListener("pointermove", event => {
+  if (!activePointers.has(event.pointerId)) return;
+  activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+  if (activePointers.size === 2 && pinchState) {
+    const [p1, p2] = [...activePointers.values()];
+    const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+    const nextScale = clamp(pinchState.scale * (dist / pinchState.dist), 0.22, 2.2);
+    cam.scale = nextScale;
+    cam.x = pinchState.cx - (pinchState.cx - pinchState.camX) * (nextScale / pinchState.scale);
+    cam.y = pinchState.cy - (pinchState.cy - pinchState.camY) * (nextScale / pinchState.scale);
+    requestFrame();
+  } else if (activePointers.size === 1 && dragState) {
+    cam.x = event.clientX - dragState.dx;
+    cam.y = event.clientY - dragState.dy;
+    requestFrame();
+  }
+});
+
+function clearPointer(event) {
+  activePointers.delete(event.pointerId);
+  if (activePointers.size < 2) pinchState = null;
+  if (activePointers.size === 0) dragState = null;
+}
+viewport.addEventListener("pointerup", clearPointer);
+viewport.addEventListener("pointercancel", clearPointer);
+viewport.addEventListener("lostpointercapture", clearPointer);
+
+// --- Controls & Keyboard Shortcuts ---
+$("plus").onclick = () => smoothZoom(1.28);
+$("minus").onclick = () => smoothZoom(0.76);
+$("fit").onclick = () => {
+  if (viewMode === "local") {
+    if (localFactor > 0.45) animateCameraTo(getOverviewCamera(), 540);
+    else animateCameraTo(getLocalFocusCamera(getLocalZoom()), 540);
+    setTimeout(() => syncUrl(false), 560);
+  } else {
+    animateCameraTo(getOverviewCamera(), 540);
+  }
+};
+
+$("localMode").onclick = () => setViewMode("local");
+$("corridorMode").onclick = () => setViewMode("corridor");
+$("surprise").onclick = () => {
+  const pool = (visibleLore.length ? visibleLore : loreEntries).filter(item => item.id !== focusId);
+  const pick = pool[Math.floor(Math.random() * pool.length)] ?? loreEntries[0];
+  pivotTo(pick.id, { forceFocusZoom: viewMode === "local" });
+};
+$("shareLink").onclick = () => {
+  syncUrl(false);
+  const fullUrl = window.location.href;
+  const btn = $("shareLink");
+  const done = label => {
+    btn.textContent = label;
+    setTimeout(() => { btn.textContent = "Copy link"; }, 1800);
+  };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(fullUrl).then(() => done("Copied!")).catch(() => done("Link ready"));
+  } else {
+    done("Link ready");
+  }
+};
+
+function handleFilterChange() {
+  updateFilterMatches();
+  for (const button of $("filters").children) {
+    button.classList.toggle("active", button.textContent === category);
+  }
+  if (!matchingNodeIds.has(focusId) && visibleLore.length) {
+    pivotTo(visibleLore[0].id, { forceFocusZoom: viewMode === "local" });
+    return;
+  }
+  syncNodeContent();
+  renderIndex();
+  syncUrl(false);
+  requestFrame();
+}
+
+for (const name of categories) {
+  const button = document.createElement("button");
+  button.className = "filter";
+  button.textContent = name;
+  button.onclick = () => {
+    category = name;
+    handleFilterChange();
+  };
+  $("filters").append(button);
+  $("archiveFilter").add(new Option(name, name));
+}
+
+$("legend").innerHTML =
+  Object.entries(themes).map(([theme, color]) =>
+    `<span><i style="--node:${color}"></i>${theme}</span>`).join("") +
+  '<span><i class="place-icon"></i>Place</span>' +
+  '<span><i class="corridor-line"></i>Route 1</span>' +
+  '<span><i class="dashed"></i>Historical thread</span>';
+
+$("search").oninput = handleFilterChange;
+$("archiveSearch").oninput = () => { renderArchive(); syncUrl(false); };
+$("archiveFilter").onchange = () => { renderArchive(); syncUrl(false); };
+
+document.addEventListener("keydown", event => {
+  if (event.target.matches("input,textarea,select")) return;
+  if (event.key === "[") {
+    stepBack();
+  } else if (event.key === "0") {
+    $("fit").click();
+  } else if (event.key === "Escape" && ($("search").value || category !== "All")) {
+    $("search").value = "";
+    category = "All";
+    handleFilterChange();
+  }
+});
+
+new ResizeObserver(() => {
+  resizeCanvas();
+  if (initialized) {
+    if (viewMode === "local" && localFactor > 0.5) {
+      cam.x = viewport.clientWidth / 2;
+      cam.y = viewport.clientHeight * 0.43;
+    }
+    requestFrame();
+  }
+}).observe(viewport);
+
+// --- Initialize ---
+createNodeElements();
+updateFilterMatches();
+resizeCanvas();
+for (const button of $("filters").children) {
+  button.classList.toggle("active", button.textContent === category);
+}
+renderArchive();
+renderNotebook();
+applyUrlState(true);

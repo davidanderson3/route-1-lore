@@ -1,0 +1,795 @@
+const loreEntries = [
+  // --- BROOKLAND ---
+  {
+    id: "bellair", place: "Brookland", year: "1840", theme: "Buildings",
+    title: "The house before the neighborhood", label: "Bellair",
+    intro: "A brick house in Northeast D.C. goes by two names, and the neighborhood around it took a third.",
+    story: "Bellair, the Greek Revival brick estate house now called Brooks Mansion, dates to 1840. Colonel Jehiel Brooks’s 246-acre estate was later subdivided into the housing development called Brookland. The house predates the Baltimore and Ohio’s Metropolitan Branch tracks (1873) by more than three decades and later served as a home and school for several religious orders next to today’s Brookland–CUA station.",
+    media: {
+      wiki: "Brooks_Mansion",
+      commonsQuery: "Brooks Mansion Washington DC",
+      caption: "Brooks Mansion (originally Bellair, 1840) in Brookland, Washington, D.C."
+    },
+    sources: [
+      ["Brookland: Brooks Mansion and the railroad", "https://en.wikipedia.org/wiki/Brookland_(Washington,_D.C.)"],
+      ["Brooks Mansion", "https://en.wikipedia.org/wiki/Brooks_Mansion"]
+    ]
+  },
+  {
+    id: "fort-bunker-hill", place: "Brookland", year: "1861–1865", theme: "Names",
+    title: "The Civil War fort beneath the street names", label: "Fort Bunker Hill",
+    intro: "A one-block Northeast D.C. park hides the site of a 13-gun Union earthwork—and explains why Bunker Hill Road crosses into Maryland.",
+    story: "In the fall of 1861, soldiers of the 11th Massachusetts Volunteer Infantry built an earthen fortification on high ground carved from the Queen and Brooks estates, naming it after their home state’s Revolutionary War battle. Part of the Civil War Defenses of Washington, it mounted 13 heavy guns and mortars but never saw combat. Bounded today by 13th, 14th, Otis, and Perry Streets NE, the earthworks vanished after 1865, while the military supply road stayed behind as Bunker Hill Road.",
+    media: {
+      wiki: "Fort_Bunker_Hill_(Washington,_D.C.)",
+      commonsCategory: "Category:Fort_Bunker_Hill_(Washington,_D.C.)",
+      commonsQuery: "Fort Bunker Hill Washington DC",
+      caption: "Fort Bunker Hill site in Northeast Washington, D.C."
+    },
+    sources: [
+      ["Fort Bunker Hill (Washington, D.C.)", "https://en.wikipedia.org/wiki/Fort_Bunker_Hill_(Washington,_D.C.)"],
+      ["NPS: Civil War Defenses of Washington", "https://www.nps.gov/cwdw/index.htm"]
+    ]
+  },
+  {
+    id: "catacombs", place: "Brookland", year: "1899", theme: "Buildings",
+    title: "Roman catacombs beneath “Little Rome”", label: "Brookland catacombs",
+    intro: "Beneath a hilltop monastery in Northeast D.C. runs a full-scale replica of the ancient Christian catacombs of Rome.",
+    story: "Opened in 1899 atop Mount St. Sepulcher under Friar Godfrey Schilling and Italian architect Aristides Leonori, the Franciscan Monastery of the Holy Land in America was built for travelers who could not make a pilgrimage overseas. Below the Neo-Byzantine church run subterranean cement catacomb passages holding martyr relics alongside replicas of Jerusalem shrines. Together with Catholic University and Trinity nearby, the monastery earned Brookland the nickname “Little Rome.”",
+    media: {
+      wiki: "Franciscan_Monastery_of_the_Holy_Land_in_America",
+      commonsQuery: "Franciscan Monastery Washington DC",
+      caption: "Franciscan Monastery of the Holy Land in America (1899), Brookland."
+    },
+    sources: [
+      ["Franciscan Monastery of the Holy Land in America", "https://en.wikipedia.org/wiki/Franciscan_Monastery_of_the_Holy_Land_in_America"]
+    ]
+  },
+
+  {
+    id: "mbt", place: "Brookland", year: "1980s–present", theme: "Transit",
+    title: "A bike path beside the 1873 tracks", label: "Met Branch Trail",
+    intro: "Conceived in the late 1980s by Brookland planner Patrick Hare, an 8-mile bike trail traces the B&O railroad right past Brooks Mansion.",
+    story: "When the Baltimore and Ohio’s Metropolitan Branch opened on May 25, 1873, its tracks cut along Brookland’s western edge. More than a century later, neighborhood resident Patrick Hare proposed running a bike and walking path alongside the active rail line. Today the Metropolitan Branch Trail stretches roughly eight miles from Union Station through Edgewood, Brookland–CUA, and Fort Totten toward Silver Spring, running parallel to MARC, Amtrak, freight, and Red Line trains.",
+    media: {
+      wiki: "Metropolitan_Branch_Trail",
+      commonsQuery: "Metropolitan Branch Trail Brookland",
+      caption: "The Metropolitan Branch Trail running alongside the historic B&O tracks in Northeast D.C."
+    },
+    sources: [
+      ["Metropolitan Branch Trail", "https://en.wikipedia.org/wiki/Metropolitan_Branch_Trail"]
+    ]
+  },
+
+  {
+    id: "bunche-house", place: "Brookland", year: "1941", theme: "People",
+    title: "1510 Jackson Street and Brookland’s scholars", label: "Ralph Bunche’s house",
+    intro: "In 1941, future Nobel Peace Prize laureate Ralph Bunche commissioned a modernist house on Jackson Street—blocks from poet Sterling Brown’s salon.",
+    story: "While chairing Howard University’s political science department, Ralph Bunche hired pioneering Black architect Hilyard R. Robinson to design an International Style home at 1510 Jackson Street NE, where he lived until 1947 while working for the OSS and State Department. Nearby on Kearney Street, Howard poet and folklorist Sterling Brown hosted an informal salon of blues records and late-night debates with Bunche, historian Rayford Logan, and fellow scholars.",
+    media: {
+      wiki: "Ralph_Bunche",
+      commonsQuery: "Ralph Bunche House Jackson Street",
+      caption: "Ralph Bunche, who commissioned modernist architect Hilyard Robinson to design his 1941 Brookland home."
+    },
+    sources: [
+      ["Ralph Bunche", "https://en.wikipedia.org/wiki/Ralph_Bunche"],
+      ["Sterling Allen Brown", "https://en.wikipedia.org/wiki/Sterling_Allen_Brown"]
+    ]
+  },
+
+  // --- WOODRIDGE ---
+  {
+    id: "line-82", place: "Woodridge", year: "1908–1958", theme: "Transit",
+    title: "The last run of Line 82", label: "Line 82 streetcar",
+    intro: "For half a century, one electric streetcar line ran straight from downtown Washington up Rhode Island Avenue into Prince George’s County.",
+    story: "After Rhode Island Avenue NE reached the Maryland border between 1908 and 1910, the Route 82 streetcar carried commuters past new bungalows and rail-side suburbs from Woodridge and Mount Rainier through Hyattsville, Riverdale Park, College Park, and Branchville—at its peak all the way to Laurel. The final streetcar rolled back from the Branchville Loop on September 7, 1958; part of its old right-of-way is now the Rhode Island Avenue Trolley Trail.",
+    media: {
+      wiki: "Streetcars_in_Washington,_D.C.",
+      commonsQuery: "Capital Transit streetcar Washington DC",
+      caption: "Washington, D.C.’s electric streetcars, which ran up Rhode Island Avenue until 1958."
+    },
+    sources: [
+      ["Streetcars in Washington, D.C.", "https://en.wikipedia.org/wiki/Streetcars_in_Washington,_D.C."],
+      ["Rhode Island Avenue Trolley Trail", "https://en.wikipedia.org/wiki/Rhode_Island_Avenue_Trolley_Trail"]
+    ]
+  },
+  {
+    id: "library", place: "Woodridge", year: "1958 / 2016", theme: "Buildings",
+    title: "Two birthdays for one library", label: "Two birthdays",
+    intro: "The Woodridge library has a January birthday and a September one, 58 years apart.",
+    story: "DC Public Library dates the branch to January 16, 1958—eight months before the Route 82 streetcar stopped running—and its rebuilt, two-terrace reopening to September 26, 2016. Most neighbors walk there off Rhode Island Avenue NE, though the building’s mailing address sits around the corner at 1801 Hamlin Street NE.",
+    media: {
+      wiki: "Woodridge,_Washington,_D.C.",
+      fallbackWiki: "District_of_Columbia_Public_Library",
+      commonsQuery: "Woodridge Washington DC",
+      caption: "Woodridge Neighborhood Library in Northeast Washington, D.C."
+    },
+    sources: [
+      ["DC Public Library: Woodridge", "https://www.dclibrary.org/plan-visit/woodridge-library"]
+    ]
+  },
+
+  {
+    id: "chuck-brown", place: "Woodridge", year: "2014", theme: "People",
+    title: "The Godfather of Go-Go’s neighborhood park", label: "Chuck Brown Park",
+    intro: "Born and raised in Northeast D.C., go-go pioneer Chuck Brown is honored beside Langdon Park off 20th Street NE.",
+    story: "Guitarist and bandleader Charles Louis “Chuck” Brown invented Washington’s percussion-driven go-go sound in the 1970s, keeping crowds dancing between songs with nonstop conga and cowbell breakdowns. Following his death in 2012, the city opened Chuck Brown Memorial Park next to Langdon Park along 20th Street NE, complete with an amphitheater and a mosaic timeline of his career.",
+    media: {
+      wiki: "Chuck_Brown",
+      commonsQuery: "Chuck Brown Memorial Park Washington DC",
+      caption: "Go-go pioneer Chuck Brown, honored at the memorial park beside Langdon Park."
+    },
+    sources: [
+      ["Chuck Brown", "https://en.wikipedia.org/wiki/Chuck_Brown"]
+    ]
+  },
+  {
+    id: "fort-lincoln", place: "Woodridge", year: "1861", theme: "Buildings",
+    title: "The Civil War fort above Bladensburg Road", label: "Fort Lincoln",
+    intro: "Built in August 1861 by Massachusetts troops, a hilltop earthwork guarded the eastern road out of Washington and gave its name to the surrounding ridge.",
+    story: "Constructed by the 1st Massachusetts Volunteer Infantry on high ground overlooking the Anacostia River and old Baltimore Turnpike, the fortification was officially named Fort Lincoln on September 30, 1861. Part of the Fort Circle ring alongside Fort Bunker Hill and Fort Saratoga, its grounds later became Fort Lincoln Cemetery—where remnants of the earthworks sit near Boundary Stone NE #7.",
+    media: {
+      wiki: "Fort_Lincoln_(Washington,_D.C.)",
+      commonsQuery: "Fort Lincoln Washington DC Civil War",
+      caption: "Fort Lincoln site overlooking the eastern edge of Washington, D.C."
+    },
+    sources: [
+      ["Fort Lincoln (Washington, D.C.)", "https://en.wikipedia.org/wiki/Fort_Lincoln_(Washington,_D.C.)"]
+    ]
+  },
+
+  // --- MOUNT RAINIER ---
+  {
+    id: "boundary-stone", place: "Mount Rainier", year: "1791–1792", theme: "Names",
+    title: "The 1791 stones in iron cages", label: "Boundary Stone NE #6",
+    intro: "Seven hundred feet off Rhode Island Avenue at 34th and Eastern, one of the nation’s oldest federal monuments sits behind a cast-iron cage.",
+    story: "Placed between 1791 and 1792 to mark the ten-mile-square federal district, the 40 D.C. boundary stones were surveyed by Major Andrew Ellicott with astronomical observations by Benjamin Banneker. Northeast No. 6 stands near 34th Street and Eastern Avenue in Mount Rainier, while Northeast No. 5 sits in a private front yard up the street at 4609 Eastern Avenue and No. 7 rests inside Fort Lincoln Cemetery—all protected inside cast-iron fences placed by the Daughters of the American Revolution in 1916.",
+    media: {
+      commonsCategory: "Category:Boundary_Stones_(District_of_Columbia)",
+      wiki: "Boundary_markers_of_the_original_District_of_Columbia",
+      commonsQuery: "District of Columbia Boundary Stone",
+      caption: "Original 1791–1792 federal boundary stone along Eastern Avenue in Mount Rainier."
+    },
+    sources: [
+      ["Boundary markers of the original District of Columbia", "https://en.wikipedia.org/wiki/Boundary_markers_of_the_original_District_of_Columbia"],
+      ["NPS: D.C. Boundary Stones", "https://www.nps.gov/places/dc-boundary-stones.htm"]
+    ]
+  },
+  {
+    id: "terminal", place: "Mount Rainier", year: "1939", theme: "Transit",
+    title: "The stop inside the circle", label: "Streetcar terminal",
+    intro: "Before cars looped around the Mount Rainier traffic circle, 34th Street and Rhode Island Avenue was where people stepped off the streetcar.",
+    story: "Line 82 streetcars dropped riders beside a cluster of grocers, a laundry, and a barbershop. A new terminal went up at the intersection in 1939; the roundabout did not arrive until 2001. More than six decades later, the older storefronts still angle toward the vanished streetcar stop.",
+    media: {
+      commonsCategory: "Category:Mount_Rainier,_Maryland",
+      wiki: "Mount_Rainier,_Maryland",
+      commonsQuery: "Mount Rainier Maryland Rhode Island Avenue",
+      caption: "Historic streetcar-era commercial center of Mount Rainier, Maryland."
+    },
+    sources: [
+      ["Mount Rainier history", "https://en.wikipedia.org/wiki/Mount_Rainier,_Maryland"],
+      ["US 1 in Maryland: the roundabout", "https://en.wikipedia.org/wiki/U.S._Route_1_in_Maryland"]
+    ]
+  },
+  {
+    id: "exorcist-lore", place: "Mount Rainier", year: "1949", theme: "People",
+    title: "The wrong address of the 1949 exorcism", label: "The 1949 exorcism",
+    intro: "For decades, local legend pinned the real-life inspiration for The Exorcist to Bunker Hill Road in Mount Rainier—one town over from the actual house.",
+    story: "In January 1949, unexplained knockings and shaking furniture were reported around a 14-year-old boy long known only as “Roland Doe,” setting off a series of Jesuit exorcisms in St. Louis that inspired Georgetown student William Peter Blatty’s 1971 novel. Rumor placed the house on Bunker Hill Road in Mount Rainier, but records later confirmed the family lived in neighboring Cottage City—and that the boy, Ronald Hunkeler, grew up to become a NASA engineer on the Apollo program.",
+    media: {
+      wiki: "Mount_Rainier,_Maryland",
+      fallbackWiki: "Cottage_City,_Maryland",
+      commonsCategory: "Category:Mount_Rainier,_Maryland",
+      commonsQuery: "Mount Rainier Maryland",
+      caption: "Neighboring Cottage City and Mount Rainier, where the 1949 events unfolded."
+    },
+    sources: [
+      ["Exorcism of Roland Doe", "https://en.wikipedia.org/wiki/Exorcism_of_Roland_Doe"],
+      ["The Guardian: Identity of the boy who inspired The Exorcist", "https://www.theguardian.com/us-news/2021/dec/20/exorcist-boy-ronald-hunkeler-nasa"]
+    ]
+  },
+
+  {
+    id: "sears-houses", place: "Mount Rainier", year: "1908–1942", theme: "Buildings",
+    title: "Bungalows shipped by boxcar", label: "Sears kit houses",
+    intro: "Between 1908 and 1942, entire houses arrived by train in numbered lumber bundles—turning Mount Rainier and Hyattsville into catalog-home clusters.",
+    story: "Sears, Roebuck and Co.—alongside rivals Aladdin and Montgomery Ward—sold hundreds of mail-order home designs shipped by railcar complete with pre-cut framing, nails, plasterboard, and assembly manuals. Because the B&O tracks and Route 82 streetcar made building lots easy to reach, preservationists and kit-house researchers have documented dozens of authentic catalog bungalows across Mount Rainier and neighboring Hyattsville.",
+    media: {
+      wiki: "Sears_Modern_Homes",
+      commonsQuery: "Sears Modern Homes bungalow",
+      caption: "Early 20th-century Sears Modern Homes catalog bungalow architecture."
+    },
+    sources: [
+      ["Sears Modern Homes", "https://en.wikipedia.org/wiki/Sears_Modern_Homes"]
+    ]
+  },
+
+  // --- NORTH BRENTWOOD ---
+  {
+    id: "randalls", place: "North Brentwood", year: "1891–1924", theme: "Names",
+    title: "Before North Brentwood, Randallstown", label: "Randallstown",
+    intro: "Early records of the Randall family on Rhode Island Avenue also appear under an older street name: Holladay Avenue.",
+    story: "Henry Randall bought land in 1891 and built a home on Holladay; his son Peter built next door three years later. As more relatives settled nearby, neighbors called the community Randallstown (distinct from the town of the same name near Baltimore). In 1924 the historically Black community incorporated as North Brentwood—the first incorporated African American municipality in Prince George’s County.",
+    media: {
+      commonsCategory: "Category:North_Brentwood,_Maryland",
+      wiki: "North_Brentwood,_Maryland",
+      commonsQuery: "North Brentwood Maryland",
+      caption: "North Brentwood, Prince George’s County’s first incorporated African American municipality."
+    },
+    sources: [
+      ["North Brentwood: early settlement", "https://en.wikipedia.org/wiki/North_Brentwood,_Maryland"]
+    ]
+  },
+  {
+    id: "siss-tavern", place: "North Brentwood", year: "1912–1970", theme: "People",
+    title: "After hours at Sis’s Tavern", label: "Sis’s Tavern",
+    intro: "Built in 1912 by the Randall family under a deed barring alcohol, a corner grocery became a late-night Chitlin’ Circuit stop just over the D.C. line.",
+    story: "The wood-frame building at 4516 41st Avenue opened as a neighborhood grocery and passed in 1919 to Jeremiah Hawkins, who led North Brentwood’s 1924 incorporation and served as its first mayor. Its deed banned “intoxicating liquors” as long as the original owners’ descendants lived within half a mile. Once that restriction expired, Marie “Sis” Walls turned it into a lively 1950s tavern and music hall where Howard Theatre headliners—including Duke Ellington and Pearl Bailey—came across the Maryland line after midnight to eat and jam. Later run as Baby Dee’s Guest Club until 1996, the restored building now displays Chanel Compton’s mural “Play That Song, Mr. Ellington.”",
+    media: {
+      wiki: "Duke_Ellington",
+      fallbackWiki: "Howard_Theatre",
+      commonsQuery: "Howard Theatre Washington DC",
+      caption: "After Howard Theatre shows, artists like Duke Ellington headed across the D.C. line to Sis’s Tavern."
+    },
+    sources: [
+      ["Town of North Brentwood: History", "https://www.northbrentwood.com/"],
+      ["Prince George’s County Civil Rights Trail", "https://pgcivilrightstrail.org/"]
+    ]
+  },
+  {
+    id: "windom-barrier", place: "North Brentwood", year: "1957", theme: "Names",
+    title: "The metal barrier on Windom Road", label: "Windom Road barrier",
+    intro: "In 1957, a physical metal barricade went up on Windom Road to wall off Black North Brentwood from white Brentwood next door.",
+    story: "Just blocks from Sis’s Tavern and the Northwest Branch, the Windom Road barrier physically severed through-traffic between Prince George’s County’s first incorporated Black town and its white neighbor to the south. Decades later, the two towns reimagined the dividing line as Windom Road Historic Barrier Park, preserving the site as a public marker of segregation and reconciliation.",
+    media: {
+      commonsCategory: "Category:North_Brentwood,_Maryland",
+      wiki: "North_Brentwood,_Maryland",
+      commonsQuery: "North Brentwood Maryland",
+      caption: "North Brentwood, near the historic Windom Road dividing line."
+    },
+    sources: [
+      ["Town of North Brentwood: History", "https://www.northbrentwood.com/"]
+    ]
+  },
+
+  {
+    id: "bartlett-usct", place: "North Brentwood", year: "1887–1891", theme: "People",
+    title: "A Union officer’s 206-acre bet", label: "Capt. Wallace Bartlett",
+    intro: "A white Union officer who led Black Civil War troops bought 206 acres from Benjamin Holladay and deliberately sold lots to veterans of his regiment.",
+    story: "Captain Wallace A. Bartlett served with the 19th Regiment of the U.S. Colored Troops during the Civil War before becoming a patent examiner in Washington. In 1887 he bought a 206-acre farm from Benjamin Holladay and formed the Holladay Land and Improvement Company. Starting in 1891, he marketed affordable plots in the northern floodplain directly to Black Civil War veterans and their families—including Henry Randall and members of the Plummer family—setting aside land for churches and schools and laying the foundation for North Brentwood.",
+    media: {
+      wiki: "United_States_Colored_Troops",
+      commonsQuery: "United States Colored Troops Civil War",
+      caption: "Veterans of the U.S. Colored Troops settled North Brentwood on lots sold by Capt. Wallace Bartlett."
+    },
+    sources: [
+      ["North Brentwood, Maryland", "https://en.wikipedia.org/wiki/North_Brentwood,_Maryland"],
+      ["Town of North Brentwood: History", "https://www.northbrentwood.com/"]
+    ]
+  },
+
+  // --- BLADENSBURG ---
+  {
+    id: "silted-port", place: "Bladensburg", year: "1742–1840", theme: "Transit",
+    title: "The seaport that buried itself", label: "The silted port",
+    intro: "Ocean-going ships once sailed up the Anacostia River to dock at Bladensburg—until tobacco farming choked the harbor solid.",
+    story: "Founded in 1742 on the upper Anacostia (then called the Eastern Branch of the Potomac), Bladensburg was a deep-water colonial port shipping Maryland tobacco and flour straight to Europe. Intensive tobacco farming stripped surrounding hillsides of trees and grass, washing topsoil into the river with every storm. By 1840 the harbor had silted into mudflats and marshes, stranding an international seaport miles inland.",
+    media: {
+      wiki: "Bladensburg,_Maryland",
+      fallbackWiki: "Anacostia_River",
+      commonsQuery: "Bladensburg Waterfront Park",
+      caption: "Bladensburg along the upper Anacostia, once a colonial deep-water tobacco port."
+    },
+    sources: [
+      ["Bladensburg, Maryland: History", "https://en.wikipedia.org/wiki/Bladensburg,_Maryland"],
+      ["Anacostia River: Siltation and navigation", "https://en.wikipedia.org/wiki/Anacostia_River"]
+    ]
+  },
+  {
+    id: "dueling-grounds", place: "Bladensburg", year: "1808–1868", theme: "People",
+    title: "Blood Run, just past the D.C. line", label: "Dueling grounds",
+    intro: "More than fifty formal duels were fought beside a marshy creek five miles from the U.S. Capitol—safely beyond D.C. police jurisdiction.",
+    story: "As Bladensburg’s silted harbor receded into quiet marshland, a secluded hollow near Dueling Creek (nicknamed “Blood Run”) became America’s most notorious dueling ground. Senators, congressmen, and naval officers slipped across the 1791 Maryland border to settle scores—most famously Commodore Stephen Decatur’s fatal 1820 duel with James Barron, and the 1838 rifle duel between congressmen Jonathan Cilley and William Graves that finally moved Congress to ban dueling inside D.C. Even so, fights continued at Bladensburg until 1868.",
+    media: {
+      commonsCategory: "Category:Bladensburg_Dueling_Grounds",
+      wiki: "Bladensburg_Dueling_Grounds",
+      commonsQuery: "Bladensburg Dueling Grounds",
+      caption: "Historic Bladensburg Dueling Grounds near Dueling Creek."
+    },
+    sources: [
+      ["Bladensburg Dueling Grounds", "https://en.wikipedia.org/wiki/Bladensburg_Dueling_Grounds"]
+    ]
+  },
+  {
+    id: "peace-cross", place: "Bladensburg", year: "1925 / 2019", theme: "Buildings",
+    title: "The 40-foot cross at the highway fork", label: "Peace Cross",
+    intro: "Dedicated in 1925 to honor 49 local men killed in World War I, the 40-foot concrete cross at the Bladensburg fork reached the U.S. Supreme Court nearly a century later.",
+    story: "Cast in exposed pink-granite aggregate by concrete craftsman John J. Earley and dedicated on July 13, 1925 by Gold Star mothers and the American Legion, the Bladensburg World War I Memorial stands where Baltimore Avenue, Annapolis Road, and Bladensburg Road meet. After the state transferred the median to public park ownership in 1960, a 2014 First Amendment lawsuit went all the way to the U.S. Supreme Court, which ruled 7–2 in 2019 that the monument could stay.",
+    media: {
+      wiki: "Peace_Cross",
+      commonsCategory: "Category:Bladensburg_World_War_I_Memorial",
+      commonsQuery: "Bladensburg Peace Cross",
+      caption: "The 1925 Bladensburg Peace Cross WWI Memorial."
+    },
+    sources: [
+      ["Peace Cross (Bladensburg, Maryland)", "https://en.wikipedia.org/wiki/Peace_Cross"],
+      ["American Legion v. American Humanist Association", "https://en.wikipedia.org/wiki/American_Legion_v._American_Humanist_Association"]
+    ]
+  },
+
+  {
+    id: "anacostia-trails", place: "Bladensburg", year: "Present day", theme: "Transit",
+    title: "Thirty miles of river bike trails", label: "Anacostia Trails",
+    intro: "At Bladensburg Waterfront Park, where colonial ships once docked, two paved bike trails split upstream along the river’s branches.",
+    story: "Part of the 30-plus-mile Anacostia Tributary Trail System, Bladensburg Waterfront Park is the meeting point for riders heading north out of D.C. The Northeast Branch Trail follows a 3.5-mile levee past Riverdale Park straight into Lake Artemesia and College Park, while the Northwest Branch Trail runs paved past North Brentwood and under the US 1 bridge in Hyattsville on its way toward Adelphi and Wheaton.",
+    media: {
+      wiki: "Anacostia_Riverwalk_Trail",
+      fallbackWiki: "Northwest_Branch_Trail",
+      commonsQuery: "Anacostia River trail",
+      caption: "The Anacostia Tributary Trail System meeting at Bladensburg Waterfront Park."
+    },
+    sources: [
+      ["Northwest Branch Trail", "https://en.wikipedia.org/wiki/Northwest_Branch_Trail"],
+      ["Anacostia Trails Heritage Area", "https://www.anacostiatrails.org/"]
+    ]
+  },
+
+  {
+    id: "bostwick", place: "Bladensburg", year: "1746 / 1799", theme: "Buildings",
+    title: "The 1746 mansion held up by giant buttresses", label: "Bostwick House",
+    intro: "Perched on a ridge above the Anacostia, a colonial merchant’s brick manor leaned so hard that the first U.S. Secretary of the Navy braced it with massive masonry walls.",
+    story: "English-born merchant and shipbuilder Christopher Lowndes completed Bostwick in 1746, marking its southern chimney with a lead plate stamped “C.L. 1746.” When the heavy house began settling on its terraced hillside, Lowndes’s son-in-law Benjamin Stoddert—first U.S. Secretary of the Navy under John Adams—built sweeping brick buttresses along the south and west walls between 1799 and 1813. During the August 1814 Battle of Bladensburg, British commanders climbed the ridge around Bostwick to study the American defenses across the river.",
+    media: {
+      wiki: "Bostwick_(Bladensburg,_Maryland)",
+      commonsQuery: "Bostwick House Bladensburg Maryland",
+      caption: "Bostwick House (1746) in Bladensburg, braced by Benjamin Stoddert’s masonry buttresses."
+    },
+    sources: [
+      ["Bostwick (Bladensburg, Maryland)", "https://en.wikipedia.org/wiki/Bostwick_(Bladensburg,_Maryland)"]
+    ]
+  },
+  {
+    id: "bladensburg-1814", place: "Bladensburg", year: "1814", theme: "People",
+    title: "The “Bladensburg Races”", label: "Battle of Bladensburg",
+    intro: "On August 24, 1814, British rockets scattered American militia at the Anacostia bridge—opening the road to burn the Capitol and White House that night.",
+    story: "Marching on Washington during the War of 1812, battle-hardened British troops under General Robert Ross and Admiral George Cockburn forced a crossing at Bladensburg against hastily assembled American militia, regulars, and U.S. Marines. Under Congreve rocket fire, much of the militia broke and ran headlong toward Washington—a rout so swift that local wits dubbed it the “Bladensburg Races.” By nightfall, the Capitol and White House were in flames.",
+    media: {
+      wiki: "Battle_of_Bladensburg",
+      commonsQuery: "Battle of Bladensburg 1814",
+      caption: "The August 24, 1814 Battle of Bladensburg, which opened the road into Washington."
+    },
+    sources: [
+      ["Battle of Bladensburg", "https://en.wikipedia.org/wiki/Battle_of_Bladensburg"]
+    ]
+  },
+
+  // --- HYATTSVILLE ---
+  {
+    id: "postmaster", place: "Hyattsville", year: "1859", theme: "Air & Mail",
+    title: "A town on a job application", label: "The postmaster",
+    intro: "Christopher Clark Hyatt put Hyattsville on a job application decades before it was a city.",
+    story: "Hyatt ran a store and handled mail beside the Baltimore and Ohio Railroad. When he applied to become postmaster in 1859, he filled in the settlement’s name with his own. Formal incorporation did not follow until 1886—giving the postal address a 27-year head start on the town charter.",
+    media: {
+      wiki: "Hyattsville_Historic_District",
+      fallbackWiki: "Hyattsville,_Maryland",
+      commonsCategory: "Category:Hyattsville,_Maryland",
+      commonsQuery: "Hyattsville Maryland",
+      caption: "Hyattsville, whose name began on an 1859 postmaster application along the B&O line."
+    },
+    sources: [
+      ["Hyattsville: founding and incorporation", "https://en.wikipedia.org/wiki/Hyattsville,_Maryland"]
+    ]
+  },
+  {
+    id: "armory", place: "Hyattsville", year: "1918", theme: "Buildings",
+    title: "A granite castle on Route 1", label: "Hyattsville Armory",
+    intro: "With 18-inch granite walls, corner turrets, and crenellated parapets, Prince George’s County’s first armory looks like a medieval castle dropped onto Baltimore Avenue.",
+    story: "Completed in 1918 at 5340 Baltimore Avenue to designs by State Architect Robert Lawrence Harris, the Hyattsville Armory was the fifth armory built in Maryland and the first in Prince George’s County. It housed Company F of the First Maryland Infantry—which fought in World War I with the 115th Infantry Regiment, 29th Division—and carries the reverse side of the Great Seal of Maryland carved in stone above its arched limestone entrance.",
+    media: {
+      wiki: "Hyattsville_Armory",
+      commonsCategory: "Category:Hyattsville_Armory",
+      commonsQuery: "Hyattsville Armory",
+      caption: "The 1918 Hyattsville Armory at 5340 Baltimore Avenue."
+    },
+    sources: [
+      ["Hyattsville Armory", "https://en.wikipedia.org/wiki/Hyattsville_Armory"]
+    ]
+  },
+  {
+    id: "driskell-park", place: "Hyattsville", year: "1927 / 2021", theme: "Names",
+    title: "A whites-only deed rewritten", label: "Driskell Park",
+    intro: "Hyattsville’s flagship park spent nearly a century carrying a 1927 racial covenant before being renamed for the pioneering Black art historian who lived blocks away.",
+    story: "When former mayor William Pinkney Magruder donated roughly 32 acres to Hyattsville in 1927, the deed stipulated the land was “for the Caucasian inhabitants only.” Though unenforceable after 1948, the wording remained in the property records for decades. Following a public reckoning, the city moved to expunge the language and in 2021 renamed the grounds David C. Driskell Community Park—honoring the renowned scholar of African American art (1931–2020), a longtime Hyattsville neighbor born four years after the deed was written.",
+    media: {
+      wiki: "David_Driskell",
+      fallbackWiki: "Hyattsville_Historic_District",
+      commonsQuery: "Hyattsville Maryland park",
+      caption: "Scholar and artist David C. Driskell (1931–2020), for whom Hyattsville renamed the park in 2021."
+    },
+    sources: [
+      ["David C. Driskell", "https://en.wikipedia.org/wiki/David_Driskell"],
+      ["Hyattsville: Driskell Park history", "https://www.hyattsville.org/"]
+    ]
+  },
+  {
+    id: "crossing", place: "Hyattsville", year: "Present day", theme: "Transit",
+    title: "A river marks the handoff", label: "The crossing",
+    intro: "Heading north out of North Brentwood into Hyattsville, US 1 crosses the Northwest Branch of the Anacostia.",
+    story: "Just past the bridge, the highway runs beside the Camden Line railroad tracks. People often mistake the water for the Northeast Branch, which stays farther east until the two tributaries meet downstream near Bladensburg—not far from where US 1 and US 1 Alternate split.",
+    media: {
+      wiki: "Anacostia_River",
+      fallbackWiki: "Northwest_Branch_Anacostia_River",
+      commonsQuery: "Northwest Branch Anacostia River",
+      caption: "The Northwest Branch of the Anacostia River between North Brentwood and Hyattsville."
+    },
+    sources: [
+      ["US 1 in Maryland: route description", "https://en.wikipedia.org/wiki/U.S._Route_1_in_Maryland"],
+      ["Anacostia River: tributaries", "https://en.wikipedia.org/wiki/Anacostia_River"]
+    ]
+  },
+
+  {
+    id: "franklins", place: "Hyattsville", year: "1894–present", theme: "Buildings",
+    title: "Carriage factory, firehouse, hardware store, brewpub", label: "5121 Baltimore Ave",
+    intro: "One brick building on Baltimore Avenue has built horse carriages, parked fire engines, sold nails for eighty years, and brewed beer.",
+    story: "Constructed around 1894 as a carriage factory during Hyattsville’s early railroad boom, 5121 Baltimore Avenue served briefly as a local firehouse around 1910 before opening as the Hyattsville Hardware Co. For roughly eight decades it outfitted neighborhood homes and workshops until closing in 1992. Reopened by Mike and Debra Franklin as a general store, restaurant, and brewery, the shop still uses the hardware store’s original sliding ladders and metal nail bins.",
+    media: {
+      wiki: "Hyattsville_Historic_District",
+      commonsCategory: "Category:Hyattsville,_Maryland",
+      commonsQuery: "Hyattsville Maryland Baltimore Avenue",
+      caption: "Historic 5121 Baltimore Avenue in downtown Hyattsville."
+    },
+    sources: [
+      ["Hyattsville Historic District", "https://en.wikipedia.org/wiki/Hyattsville_Historic_District"]
+    ]
+  },
+  {
+    id: "lustine-glass", place: "Hyattsville", year: "1950", theme: "Buildings",
+    title: "The double-curved glass car showroom", label: "Lustine Showroom",
+    intro: "Around 1950, a Baltimore Avenue Chevrolet dealer wrapped postwar tailfins inside a sweeping, transparent double-curved glass showcase.",
+    story: "As automobile suburbs surged past the streetcar era, the Lustine Chevrolet Showroom on Baltimore Avenue became one of the boldest mid-century modern landmarks on Route 1. Designed with an expansive, double-curved glass curtain wall that put gleaming new cars on full display to passing highway traffic, it captured the exact moment cars overtook trolleys along the highway.",
+    media: {
+      wiki: "Hyattsville_Historic_District",
+      commonsQuery: "Chevrolet showroom 1950",
+      caption: "Mid-century automotive architecture along Baltimore Avenue in Hyattsville."
+    },
+    sources: [
+      ["Hyattsville Preservation Association", "https://www.hpahyattsville.org/"]
+    ]
+  },
+
+  // --- RIVERDALE PARK ---
+  {
+    id: "plummer-diary", place: "Riverdale Park", year: "1841–1905", theme: "People",
+    title: "Sixty years in a secret diary", label: "Plummer’s diary",
+    intro: "Enslaved at Riversdale plantation, Adam Francis Plummer learned to read in secret and kept a rare 60-year journal now preserved by the Smithsonian.",
+    story: "Born into slavery in 1819 and serving as foreman at the Calvert family’s Riversdale estate, Adam Francis Plummer was secretly taught to read and write by a Black preacher named John Bowser. Beginning in 1841—the year he married Emily Saunders—Plummer chronicled six decades of family life, the forced sale and separation of his wife and children, the Civil War, and emancipation, when he bought a 10-acre homestead nearby called Mount Rose. Preserved by his daughter, author Nellie Arnold Plummer, it is one of the rarest surviving diaries begun by an enslaved American and now resides at the Smithsonian’s Anacostia Community Museum.",
+    media: {
+      wiki: "Adam_Francis_Plummer",
+      fallbackWiki: "Riversdale_(Riverdale_Park,_Maryland)",
+      commonsQuery: "Riversdale House Maryland",
+      caption: "Adam Francis Plummer and the Riversdale estate where he began his 60-year diary in 1841."
+    },
+    sources: [
+      ["Smithsonian Magazine: Adam Francis Plummer’s diary", "https://www.smithsonianmag.com/history/diary-enslaved-man-shows-his-struggle-keep-his-family-together-180970276/"],
+      ["Riversdale House Museum", "https://en.wikipedia.org/wiki/Riversdale_(Riverdale_Park,_Maryland)"]
+    ]
+  },
+  {
+    id: "missing-s", place: "Riverdale Park", year: "1889", theme: "Names",
+    title: "The missing S", label: "The missing S",
+    intro: "Riversdale House stands in Riverdale Park. Both spellings are correct.",
+    story: "On the 1861 Martenet county map, the old Baltimore Turnpike (now Route 1) runs just west of the Riversdale plantation. When developers laid out a Victorian commuter subdivision on former estate land in 1889, they dropped the S to distinguish Riverdale Park from Riversdale—leaving one letter separating two eras on the same ground.",
+    media: {
+      wiki: "Riversdale_(Riverdale_Park,_Maryland)",
+      commonsQuery: "Riversdale Mansion Riverdale Park",
+      caption: "Riversdale House (c. 1807), whose “S” was dropped when Riverdale Park was platted in 1889."
+    },
+    sources: [
+      ["Riverdale Park: estate and subdivision", "https://en.wikipedia.org/wiki/Riverdale_Park,_Maryland"]
+    ]
+  },
+  {
+    id: "ercoupe", place: "Riverdale Park", year: "1937–1947", theme: "Air & Mail",
+    title: "The spin-proof airplane sold at Macy’s", label: "ERCO Ercoupe",
+    intro: "In a Riverdale factory off Route 1, engineers built a twin-tail airplane with no rudder pedals—certified incapable of spinning and sold on the floor of Macy’s.",
+    story: "In 1937, Henry Berliner bought 50 acres in Riverdale next to College Park Airport for his Engineering and Research Corporation (ERCO). Aeronautical engineer Fred Weick designed the Ercoupe there as a “safety airplane” that linked ailerons and rudders to one steering wheel, letting it steer like a car on the ground and earning CAA certification as incapable of spinning. After building aircraft gun turrets during WWII, ERCO turned out thousands of Ercoupes in 1946—even selling them inside Macy’s in New York.",
+    media: {
+      wiki: "ERCO_Ercoupe",
+      commonsQuery: "ERCO Ercoupe airplane",
+      caption: "The twin-tail ERCO Ercoupe, built in Riverdale."
+    },
+    sources: [
+      ["ERCO Ercoupe", "https://en.wikipedia.org/wiki/ERCO_Ercoupe"],
+      ["Engineering and Research Corporation", "https://en.wikipedia.org/wiki/Engineering_and_Research_Corporation"]
+    ]
+  },
+
+  {
+    id: "trolley-trail", place: "Riverdale Park", year: "2002–present", theme: "Transit",
+    title: "Riding the old streetcar bed", label: "Trolley Trail",
+    intro: "Nearly four miles of paved bike trail follow the ghost tracks of the Route 82 streetcar through Hyattsville, Riverdale Park, and College Park.",
+    story: "Built in stages starting in the early 2000s, the 3.8-mile Rhode Island Avenue Trolley Trail occupies the exact right-of-way where electric streetcars rattled between Washington and Laurel from 1899 until September 1958. Today cyclists roll car-free right past Hyattsville’s historic commercial blocks, through Riverdale Park, and up into College Park, connecting directly into the Anacostia river trails.",
+    media: {
+      wiki: "Rhode_Island_Avenue_Trolley_Trail",
+      commonsQuery: "Rhode Island Avenue Trolley Trail",
+      caption: "The Rhode Island Avenue Trolley Trail built on the former Route 82 streetcar line."
+    },
+    sources: [
+      ["Rhode Island Avenue Trolley Trail", "https://en.wikipedia.org/wiki/Rhode_Island_Avenue_Trolley_Trail"]
+    ]
+  },
+
+  {
+    id: "rosalie-letters", place: "Riverdale Park", year: "1795–1821", theme: "People",
+    title: "The Antwerp émigré who stayed through the 1814 battle", label: "Rosalie Calvert’s letters",
+    intro: "Fleeing Revolutionary France from Belgium, Rosalie Stier Calvert ran Riversdale and stayed put during the Battle of Bladensburg to guard her family’s art collection.",
+    story: "Born in Antwerp in 1778, Rosalie Stier escaped Europe with her wealthy family in 1794 and married George Calvert, managing the Riversdale estate after her parents returned to Belgium. Over twenty-five years she sent candid French letters home—skewering early Washington fashion and politics, and in August 1814 describing the cannon fire at nearby Bladensburg, the panic of the American retreat, and her face-to-face dealings with British commanders while protecting her father’s European paintings.",
+    media: {
+      wiki: "Rosalie_Stier_Calvert",
+      fallbackWiki: "Riversdale_(Riverdale_Park,_Maryland)",
+      commonsQuery: "Riversdale House Maryland",
+      caption: "Rosalie Stier Calvert (1778–1821), whose French letters chronicled Riversdale and the 1814 burning of Washington."
+    },
+    sources: [
+      ["Rosalie Stier Calvert", "https://en.wikipedia.org/wiki/Rosalie_Stier_Calvert"]
+    ]
+  },
+
+  // --- COLLEGE PARK ---
+  {
+    id: "great-fire", place: "College Park", year: "1912", theme: "People",
+    title: "The Thanksgiving fire with an empty water tower", label: "The 1912 fire",
+    intro: "On Thanksgiving weekend 1912, Maryland Agricultural College burned while its shot-through water tower sat drained and D.C. fire engines sat trapped on B&O flatcars.",
+    story: "Late on November 29, 1912, during a holiday dinner dance, fire swept through the administration building and the castle-like barracks housing all 265 cadets, the library, and college records. Days earlier a student had shot a hole in the campus water tower, leaving it drained for repair—so hoses ran dry—while D.C. fire engines rushed out on B&O Railroad flatcars couldn’t be unloaded. No lives were lost; classes resumed six days later with students boarding in Hyattsville and College Park, and the state took full control, ending mandatory military status, admitting women, and creating the modern University of Maryland.",
+    media: {
+      commonsQuery: "Maryland Agricultural College barracks",
+      wiki: "University_of_Maryland,_College_Park",
+      caption: "Historic campus of Maryland Agricultural College, reborn as the University of Maryland after 1912."
+    },
+    sources: [
+      ["University of Maryland: The Great Fire of 1912", "https://en.wikipedia.org/wiki/University_of_Maryland,_College_Park#History"]
+    ]
+  },
+  {
+    id: "airmail", place: "College Park", year: "1918", theme: "Air & Mail",
+    title: "The post office gets a runway", label: "Flying mail",
+    intro: "East of Baltimore Avenue, a letter could leave town without touching a train.",
+    story: "Wilbur Wright taught Army officers to fly at College Park in 1909, founding what is now the world’s oldest continuously operating airport. Nine years later, in August 1918, scheduled U.S. Postal Service airmail flights began departing from the same grass field toward Philadelphia and New York.",
+    media: {
+      wiki: "College_Park_Airport",
+      commonsQuery: "College Park Airport airmail",
+      caption: "College Park Airport (founded 1909), launchpad for scheduled U.S. airmail in 1918."
+    },
+    sources: [
+      ["College Park Aviation Museum", "https://www.pgparks.com/facilities/college-park-aviation-museum"],
+      ["College Park Airport", "https://en.wikipedia.org/wiki/College_Park_Airport"]
+    ]
+  },
+  {
+    id: "berliner", place: "College Park", year: "1920–1924", theme: "Air & Mail",
+    title: "A biplane that tried to hover", label: "Berliner helicopter",
+    intro: "Before modern helicopters existed, a gramophone inventor and his son bolted giant counter-rotating rotors onto a WWI fuselage at College Park Airport.",
+    story: "Emile Berliner (inventor of the flat gramophone record) and his engineer son Henry moved their vertical-flight workshop to College Park Airport in 1920. Merging a Nieuport 23 biplane fuselage with triplane wings and twin lifting rotors on outriggers, Henry achieved one of America’s earliest controlled horizontal helicopter flights on June 16, 1922, and publicly flew Model No. 5 on February 24, 1924 at roughly 40 mph. The surviving No. 5 craft—on loan from the Smithsonian—sits on display beside the runway today.",
+    media: {
+      wiki: "Berliner_Helicopter",
+      commonsQuery: "Berliner Helicopter College Park",
+      caption: "Henry Berliner’s experimental helicopter tested at College Park Airport (1920–1924)."
+    },
+    sources: [
+      ["Berliner Helicopter", "https://en.wikipedia.org/wiki/Berliner_Helicopter"],
+      ["College Park Airport: Field of Firsts", "https://en.wikipedia.org/wiki/College_Park_Airport"]
+    ]
+  },
+  {
+    id: "lakeland-lake", place: "College Park", year: "1890s / 1980s", theme: "Transit",
+    title: "The gravel pit that became Lake Artemesia", label: "Lake Artemesia",
+    intro: "What looks like a quiet 38-acre woodland lake began as a B&O Railroad stone quarry, doubled as a goldfish farm, and was excavated again as “Lake Metro.”",
+    story: "Workers building the B&O Washington Branch left a deep excavation pit that developer Edward Newman expanded in 1890 into a 7-acre lake named for his wife, Clara Artemesia, beside what grew into the historic African American community of Lakeland. Parts of the wetlands later operated as a commercial goldfish farm. In the 1980s, WMATA dredged the site for sand and gravel to build the Metro Green Line—nicknaming the pit “Lake Metro”—before funding its conversion into the 38-acre Lake Artemesia Natural Area at Lakeland.",
+    media: {
+      wiki: "Lake_Artemesia",
+      commonsCategory: "Category:Lake_Artemesia",
+      commonsQuery: "Lake Artemesia College Park",
+      caption: "Lake Artemesia Natural Area at Lakeland, beside the Metro Green Line."
+    },
+    sources: [
+      ["Lake Artemesia", "https://en.wikipedia.org/wiki/Lake_Artemesia"],
+      ["Lakeland, College Park", "https://en.wikipedia.org/wiki/Lakeland,_College_Park"]
+    ]
+  },
+  {
+    id: "rossborough", place: "College Park", year: "1798–1812", theme: "Buildings",
+    title: "The turnpike tavern that outlived the 1912 fire", label: "Rossborough Inn",
+    intro: "Built as a stagecoach tavern along the Washington–Baltimore Turnpike, the oldest building on UMD’s campus predates the university by half a century.",
+    story: "Landowner John Ross began building the Federal-style Rossborough Inn around 1798 (completing it by 1812) as a stagecoach stop on the turnpike that became Route 1. After the tavern closed, Charles Benedict Calvert folded it into his Rossburg Farm before conveying the tract in 1858 to establish the Maryland Agricultural College. Confederate troops briefly camped around it in 1864, and it stood untouched when the 1912 fire leveled the campus barracks nearby.",
+    media: {
+      wiki: "Rossborough_Inn",
+      commonsQuery: "Rossborough Inn College Park",
+      caption: "Rossborough Inn (1798–1812), the oldest building on the University of Maryland campus."
+    },
+    sources: [
+      ["Rossborough Inn", "https://en.wikipedia.org/wiki/Rossborough_Inn"]
+    ]
+  },
+  {
+    id: "van-deman", place: "College Park", year: "1909", theme: "Air & Mail",
+    title: "A string tied around her skirt", label: "Sarah Van Deman",
+    intro: "Before taking the first female airplane passenger aloft in the United States, Wilbur Wright tied a string around her long skirt to fight the prop wash.",
+    story: "On October 27, 1909, at the Army Signal Corps field in College Park, Sarah Van Deman—wife of Army Captain Ralph Van Deman—climbed onto the exposed lower wing of a Wright Model A Flyer beside Wilbur Wright. With no seat belts or cockpit walls to block the rushing wind, Wright and Lt. Frank Lahm first tied a string neatly around the hem of her ankle-length skirt before lifting off for a four-minute flight.",
+    media: {
+      wiki: "Wright_Model_A",
+      fallbackWiki: "College_Park_Airport",
+      commonsQuery: "Wilbur Wright College Park 1909",
+      caption: "Wilbur Wright’s 1909 Army training flights at College Park Airport."
+    },
+    sources: [
+      ["College Park Airport: 1909 flights", "https://en.wikipedia.org/wiki/College_Park_Airport"]
+    ]
+  },
+  {
+    id: "henson", place: "College Park", year: "1954–1960", theme: "People",
+    title: "Where the Muppets started", label: "Jim Henson",
+    intro: "Before Sesame Street or Kermit went global, a Hyattsville high school cartoonist enrolled at Maryland and built his first TV puppets right off Route 1.",
+    story: "Growing up in University Park beside Hyattsville, Jim Henson graduated from Northwestern High School in 1954 after illustrating student papers and building stage sets. Enrolling at the University of Maryland, College Park—where he studied studio art and graduated in home economics in 1960—Henson teamed up as a freshman with fellow student (and future wife) Jane Nebel to launch Sam and Friends on local WRC-TV, introducing an early prototype of Kermit. A bronze bench statue of Henson and Kermit now sits on campus blocks from Baltimore Avenue.",
+    media: {
+      wiki: "Jim_Henson",
+      commonsQuery: "Jim Henson statue University of Maryland",
+      caption: "Jim Henson, Northwestern High (1954) and University of Maryland (1960) alumnus."
+    },
+    sources: [
+      ["Jim Henson: Early life and University of Maryland", "https://en.wikipedia.org/wiki/Jim_Henson"]
+    ]
+  }
+];
+
+const corridorPlaces = [
+  {
+    name: "Brookland", code: "BK", region: "Northeast Washington, D.C.",
+    summary: "A Northeast D.C. neighborhood grown from Colonel Jehiel Brooks’s 1840 estate, later shaped by the 1873 B&O Metropolitan Branch and a dense cluster of Catholic institutions.",
+    detour: true,
+    media: { wiki: "Brookland_(Washington,_D.C.)", commonsQuery: "Brookland Washington DC", caption: "Brookland, Northeast Washington, D.C." }
+  },
+  {
+    name: "Woodridge", code: "WD", region: "Northeast Washington, D.C.",
+    summary: "A residential neighborhood of 1920s bungalows and tree-lined streets along Rhode Island Avenue NE, right up against the Maryland line.",
+    media: { wiki: "Woodridge,_Washington,_D.C.", commonsQuery: "Woodridge Washington DC", caption: "Woodridge, Northeast Washington, D.C." }
+  },
+  {
+    name: "Mount Rainier", code: "MR", region: "Prince George’s County, Maryland",
+    summary: "A Prince George’s County town just across Eastern Avenue from D.C., built up around the 34th Street streetcar stop and a 1930s brick commercial circle.",
+    media: { commonsCategory: "Category:Mount_Rainier,_Maryland", wiki: "Mount_Rainier,_Maryland", caption: "Mount Rainier, Maryland." }
+  },
+  {
+    name: "North Brentwood", code: "NB", region: "Prince George’s County, Maryland",
+    summary: "Incorporated in 1924 from the earlier Randallstown settlement, it became Prince George’s County’s first incorporated African American municipality.",
+    media: { commonsCategory: "Category:North_Brentwood,_Maryland", wiki: "North_Brentwood,_Maryland", caption: "North Brentwood, Maryland." }
+  },
+  {
+    name: "Bladensburg", code: "BL", region: "Prince George’s County, Maryland",
+    summary: "Founded in 1742 as a deep-water colonial tobacco port on the Anacostia before siltation left it inland—later known for its 19th-century dueling grounds and 1925 Peace Cross.",
+    detour: true,
+    media: { wiki: "Bladensburg,_Maryland", commonsQuery: "Bladensburg Maryland", caption: "Bladensburg, Maryland." }
+  },
+  {
+    name: "Hyattsville", code: "HY", region: "Prince George’s County, Maryland",
+    summary: "A railroad-era town named on an 1859 postmaster application along the B&O tracks, sitting just north of the Northwest Branch of the Anacostia.",
+    media: { commonsCategory: "Category:Hyattsville,_Maryland", wiki: "Hyattsville,_Maryland", caption: "Hyattsville, Maryland." }
+  },
+  {
+    name: "Riverdale Park", code: "RP", region: "Prince George’s County, Maryland",
+    summary: "Platted in 1889 on land from the Riversdale estate, spanning Calvert plantation history, a Victorian commuter town, and a postwar airplane factory.",
+    media: { commonsCategory: "Category:Riverdale_Park,_Maryland", wiki: "Riverdale_Park,_Maryland", caption: "Riverdale Park, Maryland." }
+  },
+  {
+    name: "College Park", code: "CP", region: "Prince George’s County, Maryland",
+    summary: "Home to the University of Maryland, the world’s oldest continuously operating airport, and the historic community of Lakeland beside Lake Artemesia.",
+    media: { commonsCategory: "Category:College_Park,_Maryland", wiki: "College_Park,_Maryland", caption: "College Park, Maryland." }
+  }
+];
+
+const corridorLinks = [
+  { from: "place:Brookland", to: "place:Woodridge", kind: "detour", label: "Detour west" },
+  { from: "place:Woodridge", to: "place:Mount Rainier", kind: "corridor", label: "Route 1 · D.C. line" },
+  { from: "place:Mount Rainier", to: "place:North Brentwood", kind: "corridor", label: "Route 1" },
+  { from: "place:North Brentwood", to: "place:Hyattsville", kind: "corridor", label: "Route 1" },
+  { from: "place:North Brentwood", to: "place:Bladensburg", kind: "detour", label: "US 1 Alt" },
+  { from: "place:Hyattsville", to: "place:Bladensburg", kind: "detour", label: "Anacostia fork" },
+  { from: "place:Hyattsville", to: "place:Riverdale Park", kind: "corridor", label: "Route 1" },
+  { from: "place:Riverdale Park", to: "place:College Park", kind: "corridor", label: "Route 1" }
+];
+
+const loreConnections = [
+  // Border & D.C.–Maryland line
+  { from: "boundary-stone", to: "place:Woodridge", kind: "place-link", label: "D.C.–MD line" },
+  { from: "boundary-stone", to: "dueling-grounds", kind: "thread", label: "Across the D.C. line" },
+  { from: "boundary-stone", to: "siss-tavern", kind: "thread", label: "Across the D.C. line" },
+
+  // Brookland & Bunker Hill Road
+  { from: "fort-bunker-hill", to: "bellair", kind: "thread", label: "Brooks farmland" },
+  { from: "fort-bunker-hill", to: "place:Woodridge", kind: "place-link", label: "Bunker Hill Rd" },
+  { from: "fort-bunker-hill", to: "exorcist-lore", kind: "thread", label: "Bunker Hill Rd" },
+  { from: "bellair", to: "catacombs", kind: "thread", label: "Little Rome" },
+  { from: "catacombs", to: "library", kind: "thread", label: "Northeast D.C." },
+  { from: "mbt", to: "bellair", kind: "thread", label: "1873 B&O tracks" },
+  { from: "mbt", to: "postmaster", kind: "thread", label: "B&O Railroad" },
+
+  // Streetcar, Trolley Trail & Rhode Island Ave
+  { from: "line-82", to: "terminal", kind: "thread", label: "Route 82 tracks" },
+  { from: "line-82", to: "trolley-trail", kind: "thread", label: "Old streetcar bed" },
+  { from: "line-82", to: "library", kind: "thread", label: "1958 milestone" },
+  { from: "line-82", to: "place:College Park", kind: "place-link", label: "Trolley to Branchville" },
+  { from: "trolley-trail", to: "place:Hyattsville", kind: "place-link", label: "Bike trail" },
+  { from: "trolley-trail", to: "place:College Park", kind: "place-link", label: "Bike trail" },
+  { from: "trolley-trail", to: "anacostia-trails", kind: "thread", label: "Connected bike trails" },
+  { from: "terminal", to: "randalls", kind: "thread", label: "Rhode Island Ave" },
+  { from: "terminal", to: "crossing", kind: "thread", label: "Route 1 transit" },
+
+  // North Brentwood, covenants & town names
+  { from: "randalls", to: "siss-tavern", kind: "thread", label: "Randall family & 1924" },
+  { from: "randalls", to: "windom-barrier", kind: "thread", label: "North Brentwood line" },
+  { from: "siss-tavern", to: "windom-barrier", kind: "thread", label: "Blocks apart" },
+  { from: "windom-barrier", to: "driskell-park", kind: "thread", label: "Jim Crow barriers" },
+  { from: "randalls", to: "missing-s", kind: "thread", label: "Renamed towns" },
+  { from: "siss-tavern", to: "driskell-park", kind: "thread", label: "Covenants & Jim Crow" },
+  { from: "driskell-park", to: "lakeland-lake", kind: "thread", label: "Black heritage & parks" },
+
+  // Anacostia River, Bike Trails & Bladensburg
+  { from: "crossing", to: "place:North Brentwood", kind: "place-link", label: "River handoff" },
+  { from: "crossing", to: "place:Bladensburg", kind: "place-link", label: "Branch confluence" },
+  { from: "crossing", to: "silted-port", kind: "thread", label: "Anacostia River" },
+  { from: "anacostia-trails", to: "silted-port", kind: "thread", label: "Waterfront Park" },
+  { from: "anacostia-trails", to: "crossing", kind: "thread", label: "Northwest Branch Trail" },
+  { from: "anacostia-trails", to: "lakeland-lake", kind: "thread", label: "Northeast Branch Trail" },
+  { from: "anacostia-trails", to: "place:North Brentwood", kind: "place-link", label: "Northwest Branch Trail" },
+  { from: "anacostia-trails", to: "mbt", kind: "thread", label: "D.C.–MD bike network" },
+  { from: "silted-port", to: "dueling-grounds", kind: "thread", label: "Silted marshland" },
+  { from: "dueling-grounds", to: "peace-cross", kind: "thread", label: "Bladensburg fork" },
+  { from: "exorcist-lore", to: "place:Bladensburg", kind: "place-link", label: "Cottage City border" },
+
+  // World War I & Postal / Rail
+  { from: "peace-cross", to: "armory", kind: "thread", label: "World War I" },
+  { from: "armory", to: "airmail", kind: "thread", label: "1918" },
+  { from: "postmaster", to: "bellair", kind: "thread", label: "B&O Railroad" },
+  { from: "postmaster", to: "airmail", kind: "thread", label: "Postal history" },
+  { from: "postmaster", to: "great-fire", kind: "thread", label: "B&O Railroad" },
+  { from: "great-fire", to: "lakeland-lake", kind: "thread", label: "B&O Railroad" },
+
+  // Riversdale & Aviation & UMD
+  { from: "plummer-diary", to: "missing-s", kind: "thread", label: "Riversdale estate" },
+  { from: "plummer-diary", to: "rosalie-letters", kind: "thread", label: "Same estate, two voices" },
+  { from: "rosalie-letters", to: "missing-s", kind: "thread", label: "Riversdale House" },
+  { from: "rosalie-letters", to: "bladensburg-1814", kind: "thread", label: "Eyewitness to 1814" },
+  { from: "plummer-diary", to: "silted-port", kind: "thread", label: "Tobacco & Anacostia" },
+  { from: "ercoupe", to: "berliner", kind: "thread", label: "Henry Berliner" },
+  { from: "ercoupe", to: "place:College Park", kind: "place-link", label: "Next to the airport" },
+  { from: "berliner", to: "airmail", kind: "thread", label: "College Park Airport" },
+  { from: "van-deman", to: "airmail", kind: "thread", label: "1909 Wright field" },
+  { from: "van-deman", to: "berliner", kind: "thread", label: "College Park Airport" },
+  { from: "rossborough", to: "great-fire", kind: "thread", label: "Survived 1912 fire" },
+  { from: "rossborough", to: "missing-s", kind: "thread", label: "Charles B. Calvert" },
+  { from: "rossborough", to: "postmaster", kind: "thread", label: "Baltimore Turnpike" },
+  { from: "great-fire", to: "henson", kind: "thread", label: "Univ. of Maryland" },
+  { from: "henson", to: "place:Hyattsville", kind: "place-link", label: "Northwestern High" },
+
+  // Additional deep threads across the map
+  { from: "bartlett-usct", to: "randalls", kind: "thread", label: "1891 first buyers" },
+  { from: "bartlett-usct", to: "plummer-diary", kind: "thread", label: "Plummer family settlers" },
+  { from: "bartlett-usct", to: "fort-bunker-hill", kind: "thread", label: "Civil War" },
+  { from: "bostwick", to: "bladensburg-1814", kind: "thread", label: "British ridge overlook" },
+  { from: "bostwick", to: "silted-port", kind: "thread", label: "1740s port merchant" },
+  { from: "fort-lincoln", to: "fort-bunker-hill", kind: "thread", label: "1861 Fort Circle" },
+  { from: "fort-lincoln", to: "boundary-stone", kind: "thread", label: "NE #7 in cemetery" },
+  { from: "fort-lincoln", to: "bladensburg-1814", kind: "thread", label: "Bladensburg Rd ridge" },
+  { from: "chuck-brown", to: "siss-tavern", kind: "thread", label: "D.C. music roots" },
+  { from: "chuck-brown", to: "library", kind: "thread", label: "Woodridge / Langdon" },
+  { from: "bunche-house", to: "driskell-park", kind: "thread", label: "Black scholars" },
+  { from: "bunche-house", to: "siss-tavern", kind: "thread", label: "Howard circles" },
+  { from: "bunche-house", to: "catacombs", kind: "thread", label: "1940s Brookland" },
+  { from: "sears-houses", to: "terminal", kind: "thread", label: "Streetcar suburb" },
+  { from: "sears-houses", to: "franklins", kind: "thread", label: "Hardware & building" },
+  { from: "sears-houses", to: "place:Hyattsville", kind: "place-link", label: "Kit house cluster" },
+  { from: "franklins", to: "armory", kind: "thread", label: "Baltimore Ave" },
+  { from: "franklins", to: "lustine-glass", kind: "thread", label: "Baltimore Ave" },
+  { from: "franklins", to: "trolley-trail", kind: "thread", label: "Beside the trail" },
+  { from: "lustine-glass", to: "terminal", kind: "thread", label: "Cars replace streetcars" }
+];
