@@ -1621,12 +1621,12 @@ function getNodeFocusCamera(id, targetPositions) {
   const w = viewport.clientWidth || 720;
   const h = viewport.clientHeight || 560;
   const p = targetPositions ? targetPositions.get(id) : { x: nodeMap.get(id)?.tx || 0, y: nodeMap.get(id)?.ty || 0 };
-  const minReadable = w < 560 ? 0.54 : 0.66;
+  const minReadable = w < 560 ? 0.58 : 0.74;
   const scale = clamp(Math.max(cam.scale, minReadable), minReadable, 1.25);
   return { x: w / 2 - p.x * scale, y: h * 0.5 - p.y * scale, scale };
 }
 
-function animateCameraTo(target, duration = 600) {
+function animateCameraTo(target, duration = 640) {
   if (reducedMotion.matches || duration <= 0 || !initialized) {
     cam.x = target.x;
     cam.y = target.y;
@@ -1635,9 +1635,17 @@ function animateCameraTo(target, duration = 600) {
     requestFrame();
     return;
   }
+  const w = viewport.clientWidth || 720;
+  const h = viewport.clientHeight || 560;
   camAnim = {
-    sx: cam.x, sy: cam.y, ss: cam.scale,
-    tx: target.x, ty: target.y, ts: target.scale,
+    swx: (w / 2 - cam.x) / cam.scale,
+    swy: (h / 2 - cam.y) / cam.scale,
+    ss: cam.scale,
+    twx: (w / 2 - target.x) / target.scale,
+    twy: (h / 2 - target.y) / target.scale,
+    ts: target.scale,
+    tx: target.x,
+    ty: target.y,
     start: performance.now(),
     duration
   };
@@ -2219,9 +2227,13 @@ function tick(now) {
   if (camAnim) {
     const t = clamp((now - camAnim.start) / camAnim.duration, 0, 1);
     const e = easeOutQuint(t);
-    cam.x = camAnim.sx + (camAnim.tx - camAnim.sx) * e;
-    cam.y = camAnim.sy + (camAnim.ty - camAnim.sy) * e;
+    const w = viewport.clientWidth || 720;
+    const h = viewport.clientHeight || 560;
+    const wx = camAnim.swx + (camAnim.twx - camAnim.swx) * e;
+    const wy = camAnim.swy + (camAnim.twy - camAnim.swy) * e;
     cam.scale = camAnim.ss + (camAnim.ts - camAnim.ss) * e;
+    cam.x = w / 2 - wx * cam.scale;
+    cam.y = h / 2 - wy * cam.scale;
     if (t < 1) needsMore = true;
     else camAnim = null;
   }
@@ -2394,6 +2406,8 @@ $("surprise").onclick = () => {
   const pool = (visibleLore.length ? visibleLore : loreEntries).filter(item => item.id !== focusId);
   const pick = pool[Math.floor(Math.random() * pool.length)] ?? loreEntries[0];
   pivotTo(pick.id, { focusCamera: true });
+  const selectedItem = $("caseList")?.querySelector(".case-item.selected");
+  if (selectedItem) selectedItem.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "auto" : "smooth" });
 };
 
 const indexToggleBtn = $("indexToggle");
