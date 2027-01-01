@@ -2059,9 +2059,9 @@ const loreEntries = [
     ]
   },
   {
-    id: "latina-mayors", place: "Mount Rainier", year: "2014–present", theme: "People",
+    id: "latina-mayors", place: "Brentwood", year: "2014–present", theme: "People",
     title: "Maryland’s first Latina mayors along the Gateway line", label: "Gateway Latina Mayors",
-    intro: "Along Route 1’s Gateway municipalities, Salvadoran-born Rocio Treminio-Lopez became Maryland’s first elected Latina mayor in Brentwood, joined next door by Mount Rainier’s Celina Benitez in 2021.",
+    intro: "Along Route 1’s Gateway municipalities, Salvadoran-born Rocio Treminio-Lopez became Maryland’s first elected Latina mayor in the Town of Brentwood, joined next door by Mount Rainier’s Celina Benitez in 2021.",
     story: "Reflecting the rapid growth and civic leadership of the corridor’s Latino community, Salvadoran immigrant Rocio Treminio-Lopez stepped in as interim mayor of the Town of Brentwood in late 2014 before winning election as Maryland’s first elected Latina mayor—later partnering with North Brentwood’s mayor to dismantle the Windom Road segregation barrier. Right across the municipal border in 2021, the City of Mount Rainier elected Celina Benitez as its own first Latina mayor.",
     media: {
       wiki: "Brentwood,_Maryland",
@@ -2285,6 +2285,40 @@ const loreEntries = [
       ["City of Greenbelt — Cemetery Preservation", "https://www.greenbeltmd.gov/"],
       ["Greenbelt Museum", "https://www.greenbeltmuseum.org/"]
     ]
+  },
+
+  // Town of Brentwood
+  {
+    id: "brentwood-arts-exchange", place: "Brentwood", year: "2000s–present", theme: "Civic & Arts",
+    title: "Brentwood Arts Exchange and the Gateway Arts Center", label: "Brentwood Arts Exchange",
+    intro: "At 3901 Rhode Island Avenue, M-NCPPC’s Brentwood Arts Exchange pairs a contemporary gallery, local craft shop, and live-music listening room beneath working artist studios upstairs.",
+    story: "Anchored in the Gateway Arts Center at 3901 Rhode Island Avenue—a public-private hub co-managed by the Gateway Community Development Corporation and M-NCPPC—the Brentwood Arts Exchange serves as Brentwood’s cultural living room. Downstairs, free contemporary exhibitions, a fine-craft boutique featuring local makers, and intimate live-music “listening room” shows draw neighbors right off Route 1, while upper-floor studio spaces house working artists across the Gateway Arts District.",
+    media: {
+      wiki: "Art_gallery",
+      fallbackWiki: "Brentwood,_Maryland",
+      commonsQuery: "contemporary art gallery craft exhibition",
+      caption: "Contemporary exhibitions, fine crafts, and listening-room concerts anchor the Brentwood Arts Exchange at 3901 Rhode Island Avenue."
+    },
+    sources: [
+      ["Town of Brentwood", "https://www.brentwoodmd.gov/"],
+      ["Visit Maryland — Brentwood Arts Exchange", "https://www.visitmaryland.org/"]
+    ]
+  },
+  {
+    id: "mixt-food-hall", place: "Brentwood", year: "2019–present", theme: "Civic & Arts",
+    title: "miXt Food Hall: Prince George’s County’s first food hall", label: "miXt Food Hall",
+    intro: "Opened in October 2019 on the ground floor of Studio 3807 at 3809 Rhode Island Avenue, miXt Food Hall debuted as Prince George’s County’s first food hall—pairing indie chefs with rotating art walls.",
+    story: "Originally launching in October 2019 as Savor at Studio 3807 inside Landex Development’s art-focused mixed-use apartment building at 3809 Rhode Island Avenue, miXt Food Hall brought Prince George’s County its very first chef-incubator food hall. Combining independent local kitchens, an in-house coffee bar, craft drinks, and rotating visual art exhibitions along Brentwood’s “Artists Row,” it turned a Route 1 block between Mount Rainier and North Brentwood into a neighborhood dining hub.",
+    media: {
+      wiki: "Food_hall",
+      fallbackWiki: "Brentwood,_Maryland",
+      commonsQuery: "modern food hall dining tables",
+      caption: "Opened in October 2019 at 3809 Rhode Island Avenue, miXt Food Hall was Prince George’s County’s first food hall."
+    },
+    sources: [
+      ["miXt Food Hall", "https://www.mixtfoodhall.com/"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
+    ]
   }
 ];
 
@@ -2304,6 +2338,11 @@ const corridorPlaces = [
     name: "Mount Rainier", code: "MR", region: "Prince George’s County, Maryland",
     summary: "An incorporated Prince George’s County city just across Eastern Avenue from D.C., built up around the 34th Street streetcar stop and a 1930s brick commercial circle.",
     media: { wiki: "Mount_Rainier_Historic_District", fallbackWiki: "Mount_Rainier,_Maryland", commonsCategory: "Category:Mount_Rainier_Historic_District", caption: "City of Mount Rainier Historic District, Maryland." }
+  },
+  {
+    name: "Brentwood", code: "BR", region: "Prince George’s County, Maryland",
+    summary: "An incorporated town chartered on July 12, 1922 from Captain Wallace Bartlett’s 1891 Holladay Land & Improvement Company subdivision—sitting along Rhode Island Avenue in the Gateway Arts District between Mount Rainier and North Brentwood.",
+    media: { wiki: "Brentwood,_Maryland", commonsQuery: "Brentwood Maryland", caption: "Town of Brentwood, Maryland." }
   },
   {
     name: "North Brentwood", code: "NB", region: "Prince George’s County, Maryland",
@@ -2365,7 +2404,9 @@ const corridorPlaces = [
 const corridorLinks = [
   { from: "place:Brookland", to: "place:Woodridge", kind: "detour", label: "Detour west" },
   { from: "place:Woodridge", to: "place:Mount Rainier", kind: "corridor", label: "Route 1 · D.C. line" },
-  { from: "place:Mount Rainier", to: "place:North Brentwood", kind: "corridor", label: "Route 1" },
+  { from: "place:Mount Rainier", to: "place:Brentwood", kind: "corridor", label: "Route 1" },
+  { from: "place:Brentwood", to: "place:North Brentwood", kind: "corridor", label: "Route 1" },
+  { from: "place:Brentwood", to: "place:Bladensburg", kind: "detour", label: "US 1 Alt" },
   { from: "place:North Brentwood", to: "place:Hyattsville", kind: "corridor", label: "Route 1" },
   { from: "place:North Brentwood", to: "place:Bladensburg", kind: "detour", label: "US 1 Alt" },
   { from: "place:Hyattsville", to: "place:Bladensburg", kind: "detour", label: "Anacostia fork" },
@@ -2815,5 +2856,18 @@ const loreConnections = [
   { from: "calvert-family-cemetery", to: "rossborough", kind: "thread", label: "UMD Foundation (2025)", why: "In 2025, Riversdale Historical Society transferred the cemetery—resting place of UMD co-founder Charles Benedict Calvert—to the University of Maryland Foundation." },
   { from: "greenbelt-hidden-cemeteries", to: "new-deal-town", kind: "thread", label: "Pre-1937 farm graves", why: "When the federal government assembled 2,623 acres of farmland in 1935 to build New Deal Greenbelt, it preserved the secluded Hamilton, Walker, and Turner family plots inside the woods." },
   { from: "greenbelt-hidden-cemeteries", to: "underpasses", kind: "thread", label: "Off the wooded footpaths", why: "Old Greenbelt’s famous pedestrian footpaths lead right past GHI’s community gardens to the hidden 1768 Hamilton family graves." },
-  { from: "greenbelt-hidden-cemeteries", to: "evergreen-cemetery-1725", kind: "thread", label: "1700s PG County graves", why: "Both preserve 18th-century Scottish-settler and colonial-era Prince George’s County burying grounds surrounded by modern suburbs." }
+  { from: "greenbelt-hidden-cemeteries", to: "evergreen-cemetery-1725", kind: "thread", label: "1700s PG County graves", why: "Both preserve 18th-century Scottish-settler and colonial-era Prince George’s County burying grounds surrounded by modern suburbs." },
+
+  // Brentwood threads
+  { from: "brentwood-arts-exchange", to: "joes-movement", kind: "thread", label: "Gateway Arts anchors", why: "Two flagship spaces of Prince George’s County’s Gateway Arts District minutes apart—Brentwood Arts Exchange (3901 Rhode Island Ave) and Joe’s Movement Emporium in Mount Rainier." },
+  { from: "brentwood-arts-exchange", to: "pgaamcc", kind: "thread", label: "Hosted interim museum shows", why: "Before PGAAMCC settled permanently in North Brentwood, the museum hosted interim exhibitions inside Gallery 110 at Brentwood’s Gateway Arts Center." },
+  { from: "brentwood-arts-exchange", to: "washington-glass-school", kind: "thread", label: "Gateway Arts District", why: "Brentwood Arts Exchange showcases contemporary craft and fine art from Gateway makers just blocks from the Washington Glass School on Otis Street." },
+  { from: "brentwood-arts-exchange", to: "mixt-food-hall", kind: "thread", label: "Same Artists Row block", why: "Standing a block apart at 3809 and 3901 Rhode Island Avenue, miXt Food Hall and Brentwood Arts Exchange anchor Brentwood’s Artists Row." },
+  { from: "mixt-food-hall", to: "pennyroyal-station", kind: "thread", label: "Gateway dining wave", why: "Opened a year apart along Rhode Island Avenue—miXt Food Hall in Brentwood (2019) and Pennyroyal Station in Mount Rainier (2020)." },
+  { from: "mixt-food-hall", to: "gateway-farmers-market", kind: "thread", label: "3700–3800 Rhode Island Ave", why: "Just one block up Rhode Island Avenue from the Saturday Gateway Farmers Market at the Bunker Hill Fire Station." },
+  { from: "windom-barrier", to: "place:Brentwood", kind: "place-link", label: "1957 dividing wall", why: "The 1957 metal crash barrier stood on Windom Road directly on the border dividing the Town of Brentwood from the Town of North Brentwood." },
+  { from: "windom-monument", to: "place:Brentwood", kind: "place-link", label: "Joint 2024 park", why: "The Town of Brentwood and Town of North Brentwood co-created Windom Road Historic Barrier Park, dedicated June 29, 2024." },
+  { from: "bartlett-usct", to: "place:Brentwood", kind: "place-link", label: "Platted Brentwood (1891)", why: "Captain Wallace Bartlett’s 1891 Holladay Land & Improvement Company platted the southern subdivision that incorporated as the Town of Brentwood on July 12, 1922." },
+  { from: "gateway-farmers-market", to: "place:Brentwood", kind: "place-link", label: "3716 Rhode Island Ave", why: "The Bunker Hill Fire Station lot hosting the Saturday Gateway Farmers Market straddles the Mount Rainier–Brentwood border." },
+  { from: "latina-mayors", to: "place:Mount Rainier", kind: "place-link", label: "Mount Rainier’s 2021 milestone", why: "Right next door to Brentwood’s Rocio Treminio-Lopez, the City of Mount Rainier elected Celina Benitez as its first Latina mayor in 2021." }
 ];

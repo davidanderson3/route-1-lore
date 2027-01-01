@@ -993,6 +993,7 @@ const CORRIDOR_GEO = {
   "place:Brookland":       [38.9333, -76.9936],
   "place:Woodridge":       [38.9285, -76.9735],
   "place:Mount Rainier":   [38.9415, -76.9649],
+  "place:Brentwood":       [38.9428, -76.9554],
   "place:North Brentwood": [38.9467, -76.9532],
   "place:Bladensburg":     [38.9393, -76.9338],
   "place:Hyattsville":     [38.9559, -76.9455],
@@ -1044,8 +1045,10 @@ const CORRIDOR_GEO = {
   "clay-and-glass":        [38.9454, -76.9603], // 4051 34th St & 3706 Otis St
   "washington-glass-school":[38.9459, -76.9598], // 3700 Otis St
   "backyard-wood-kiln":     [38.9445, -76.9585], // 3709 37th St
-  "gateway-farmers-market": [38.9438, -76.9567], // 3716 Rhode Island Ave (Bunker Hill Fire Station)
-  "latina-mayors":          [38.9433, -76.9563], // Brentwood / Mount Rainier border
+  "gateway-farmers-market":  [38.9438, -76.9567], // 3716 Rhode Island Ave (Bunker Hill Fire Station)
+  "mixt-food-hall":          [38.9439, -76.9556], // 3809 Rhode Island Ave (Studio 3807)
+  "brentwood-arts-exchange": [38.9445, -76.9547], // 3901 Rhode Island Ave (Gateway Arts Center)
+  "latina-mayors":           [38.9425, -76.9559], // Town of Brentwood / Mount Rainier border
   "exorcist-lore":         [38.9372, -76.9498], // Town of Cottage City / Bunker Hill Rd
 
   // North Brentwood lore
