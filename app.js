@@ -433,6 +433,8 @@ let activePage = "graph";
 let focusId = "terminal";
 let prevFocusId = null;
 let viewMode = "local"; // "local" | "corridor"
+let hubGroupFilter = "All"; // "All" | "Places" | <theme name> (active on busy hubs in Local mode)
+let activeRings = { r1Inner: 245, r1Outer: 245, r2: 435, dualR1: false, activeCount: 0, totalDirect: 0 };
 let category = "All";
 let visibleLore = loreEntries;
 let matchingNodeIds = new Set(nodes.map(n => n.id));
@@ -1066,6 +1068,91 @@ const CORRIDOR_POS = {
   "sergey-brin":       { x: 1295, y: -1125 }
 };
 
+function nodeGroupName(n) {
+  return n.type === "place" ? "Places" : n.data.theme;
+}
+
+const HUB_GROUP_ORDER = ["Places", ...Object.keys(themes)];
+const HUB_FILTER_THRESHOLD = 8;
+
+function getDirectNeighbors(rootId) {
+  return (adj.get(rootId) || []).map(({ neighborId, edge }) => ({
+    node: nodeMap.get(neighborId),
+    edge
+  }));
+}
+
+function renderHubFilters() {
+  const bar = $("hubFilters");
+  if (!bar) return;
+  const direct = getDirectNeighbors(focusId);
+  if (viewMode !== "local" || direct.length < HUB_FILTER_THRESHOLD) {
+    bar.classList.add("empty");
+    bar.innerHTML = "";
+    return;
+  }
+
+  const counts = new Map();
+  for (const { node: n } of direct) {
+    const g = nodeGroupName(n);
+    counts.set(g, (counts.get(g) || 0) + 1);
+  }
+  const presentGroups = HUB_GROUP_ORDER.filter(g => counts.has(g));
+  if (presentGroups.length <= 1) {
+    bar.classList.add("empty");
+    bar.innerHTML = "";
+    return;
+  }
+  if (hubGroupFilter !== "All" && !counts.has(hubGroupFilter)) {
+    hubGroupFilter = "All";
+  }
+
+  bar.classList.remove("empty");
+  const pills = [
+    `<button type="button" class="hub-pill ${hubGroupFilter === "All" ? "active" : ""}" data-hub-group="All">All <span class="pill-count">${direct.length}</span></button>`,
+    ...presentGroups.map(g => {
+      const dot = g === "Places"
+        ? `<i class="is-place" aria-hidden="true"></i>`
+        : `<i style="--dot:${themes[g]}" aria-hidden="true"></i>`;
+      return `<button type="button" class="hub-pill ${hubGroupFilter === g ? "active" : ""}" data-hub-group="${g}">${dot}${g} <span class="pill-count">${counts.get(g)}</span></button>`;
+    })
+  ];
+  bar.innerHTML = pills.join("");
+  bar.querySelectorAll("[data-hub-group]").forEach(btn => {
+    btn.onclick = () => {
+      const nextGroup = btn.dataset.hubGroup;
+      if (nextGroup === hubGroupFilter) return;
+      hubGroupFilter = nextGroup;
+      relayoutCurrentPivot(true);
+    };
+  });
+}
+
+function relayoutCurrentPivot(animateCam = true) {
+  const targetPositions = viewMode === "local"
+    ? computeLocalLayout(focusId, null)
+    : computeCorridorLayout();
+
+  const dur = reducedMotion.matches ? 0 : 540;
+  const now = performance.now();
+  for (const n of nodes) {
+    const t = targetPositions.get(n.id);
+    n.sx = n.x;
+    n.sy = n.y;
+    n.tx = t.x;
+    n.ty = t.y;
+    if (dur === 0) { n.x = t.x; n.y = t.y; }
+  }
+  layoutAnim = dur > 0 ? { start: now, duration: dur } : null;
+  if (animateCam && viewMode === "local") {
+    animateCameraTo(getLocalFocusCamera(getLocalZoom()), dur);
+  }
+  syncNodeContent();
+  renderHubFilters();
+  updateToolbarAndMetrics();
+  requestFrame();
+}
+
 function computeHops(rootId) {
   const hops = new Map();
   const queue = [rootId];
@@ -1082,16 +1169,10 @@ function computeHops(rootId) {
   }
   for (const n of nodes) {
     n.hop = hops.has(n.id) ? hops.get(n.id) : 4;
+    n.isActiveDirect = false;
+    n.isParkedDirect = false;
   }
   return hops;
-}
-
-function ringRadius(hop) {
-  if (hop === 0) return 0;
-  if (hop === 1) return 245;
-  if (hop === 2) return 435;
-  if (hop === 3) return 615;
-  return 785 + Math.min(hop - 4, 2) * 75;
 }
 
 function normalizeAngle(a) {
@@ -1102,18 +1183,40 @@ function computeLocalLayout(rootId, prevId) {
   const hops = computeHops(rootId);
   const targets = new Map();
   const rootNode = nodeMap.get(rootId);
-  targets.set(rootId, { x: 0, y: 0, angle: 0, radius: 0 });
+  targets.set(rootId, { x: 0, y: 0, angle: 0, radius: 0, rx: 0, ry: 0, tier: 0 });
 
-  // Ring 1 with minimal-rotation angular continuity
-  const ring1 = nodes.filter(n => hops.get(n.id) === 1);
+  const allRing1 = nodes.filter(n => hops.get(n.id) === 1);
+  const filteringHub = allRing1.length >= HUB_FILTER_THRESHOLD && hubGroupFilter !== "All";
+  const ring1 = filteringHub
+    ? allRing1.filter(n => nodeGroupName(n) === hubGroupFilter)
+    : allRing1.slice();
+  const parkedRing1 = filteringHub
+    ? allRing1.filter(n => nodeGroupName(n) !== hubGroupFilter)
+    : [];
+
+  for (const n of ring1) n.isActiveDirect = true;
+  for (const n of parkedRing1) n.isParkedDirect = true;
+
+  // Order Ring 1: preserve spatial continuity on single-step pivots, and group semantically on large hubs
   let orderedRing1 = ring1.slice();
   let anchorAngle;
-
   const prevNode = prevId ? nodeMap.get(prevId) : null;
   const canContinue = initialized && prevNode && rootNode &&
     Math.hypot(prevNode.x - rootNode.x, prevNode.y - rootNode.y) > 8;
 
-  if (canContinue && hops.get(prevId) === 1) {
+  const groupRank = n => HUB_GROUP_ORDER.indexOf(nodeGroupName(n));
+
+  if (ring1.length >= 10) {
+    // Group large hubs cleanly by Places -> Theme so visual clusters emerge naturally
+    const inRing1Prev = canContinue && ring1.some(n => n.id === prevId);
+    anchorAngle = inRing1Prev
+      ? Math.atan2(prevNode.y - rootNode.y, prevNode.x - rootNode.x)
+      : -Math.PI / 2;
+    const sorted = ring1
+      .filter(n => !inRing1Prev || n.id !== prevId)
+      .sort((a, b) => groupRank(a) - groupRank(b) || a.label.localeCompare(b.label));
+    orderedRing1 = inRing1Prev ? [prevNode, ...sorted] : sorted;
+  } else if (canContinue && ring1.some(n => n.id === prevId)) {
     anchorAngle = Math.atan2(prevNode.y - rootNode.y, prevNode.x - rootNode.x);
     const others = ring1
       .filter(n => n.id !== prevId)
@@ -1130,7 +1233,6 @@ function computeLocalLayout(rootId, prevId) {
     );
     anchorAngle = Math.atan2(orderedRing1[0].y - rootNode.y, orderedRing1[0].x - rootNode.x);
   } else {
-    // Balanced opening angles keeping the space directly beneath the focal card airy
     if (ring1.length === 2) anchorAngle = -Math.PI;
     else if (ring1.length === 3) anchorAngle = -Math.PI / 2;
     else if (ring1.length === 4) anchorAngle = -3 * Math.PI / 4;
@@ -1138,22 +1240,110 @@ function computeLocalLayout(rootId, prevId) {
     else anchorAngle = -Math.PI / 2 - Math.PI / Math.max(ring1.length, 1);
   }
 
-  const r1 = ringRadius(1);
-  orderedRing1.forEach((n, i) => {
-    const angle = anchorAngle + (Math.PI * 2 * i) / orderedRing1.length;
-    targets.set(n.id, {
-      x: Math.cos(angle) * r1,
-      y: Math.sin(angle) * r1,
-      angle,
-      radius: r1
-    });
-  });
+  // Adaptive Ring-1 geometry: single airy orbit for <=7, staggered dual-orbit (inner + outer) for >=8!
+  const k = orderedRing1.length;
+  const dualR1 = k >= 8;
+  let r1Inner, r1Outer;
+  if (!dualR1) {
+    r1Inner = Math.max(245, Math.round(k * 40));
+    r1Outer = r1Inner;
+  } else {
+    const innerCount = Math.floor(k / 2);
+    r1Inner = Math.max(260, Math.round((innerCount * 185) / (Math.PI * 2)));
+    r1Outer = r1Inner + 175;
+  }
 
-  // Ring 2+ positioned outward along mean vector of closer neighbors
+  // Gentle horizontal ellipse on busy hubs gives wide labels extra separation at top & bottom
+  const aspectX = dualR1 ? 1.15 : (k >= 6 ? 1.08 : 1.0);
+  const aspectY = dualR1 ? 0.94 : 1.0;
+
+  if (!dualR1) {
+    orderedRing1.forEach((n, i) => {
+      const angle = anchorAngle + (Math.PI * 2 * i) / Math.max(k, 1);
+      const rx = r1Inner * aspectX;
+      const ry = r1Inner * aspectY;
+      targets.set(n.id, {
+        x: Math.cos(angle) * rx,
+        y: Math.sin(angle) * ry,
+        angle,
+        radius: r1Inner,
+        rx,
+        ry,
+        tier: 1
+      });
+    });
+  } else {
+    // Split evenly into separate inner & outer rings (eliminates odd-k wraparound seam collisions)
+    const innerNodes = [];
+    const outerNodes = [];
+    orderedRing1.forEach((n, i) => {
+      if (i % 2 === 0 && innerNodes.length < Math.floor(k / 2)) innerNodes.push(n);
+      else outerNodes.push(n);
+    });
+    const innerStep = (Math.PI * 2) / Math.max(innerNodes.length, 1);
+    const outerStep = (Math.PI * 2) / Math.max(outerNodes.length, 1);
+    innerNodes.forEach((n, j) => {
+      const angle = anchorAngle + innerStep * j;
+      const rx = r1Inner * aspectX;
+      const ry = r1Inner * aspectY;
+      targets.set(n.id, {
+        x: Math.cos(angle) * rx,
+        y: Math.sin(angle) * ry,
+        angle,
+        radius: r1Inner,
+        rx,
+        ry,
+        tier: 1
+      });
+    });
+    outerNodes.forEach((n, j) => {
+      const angle = anchorAngle + innerStep * 0.5 + outerStep * j;
+      const rx = r1Outer * aspectX;
+      const ry = r1Outer * aspectY;
+      targets.set(n.id, {
+        x: Math.cos(angle) * rx,
+        y: Math.sin(angle) * ry,
+        angle,
+        radius: r1Outer,
+        rx,
+        ry,
+        tier: 1
+      });
+    });
+  }
+
+  // If user filtered a busy hub, park the other direct neighbors cleanly on a soft outer ring
+  let prevOuter = r1Outer * Math.max(aspectX, aspectY);
+  if (parkedRing1.length) {
+    const parkedR = prevOuter + 185;
+    parkedRing1.sort((a, b) => groupRank(a) - groupRank(b) || a.label.localeCompare(b.label));
+    parkedRing1.forEach((n, i) => {
+      const angle = -Math.PI / 2 + (Math.PI * 2 * i) / parkedRing1.length;
+      targets.set(n.id, {
+        x: Math.cos(angle) * parkedR,
+        y: Math.sin(angle) * parkedR,
+        angle,
+        radius: parkedR,
+        rx: parkedR,
+        ry: parkedR,
+        tier: 1.5
+      });
+    });
+    prevOuter = parkedR;
+  }
+
+  // Ring 2+ dynamically sized & staggered when dense so zoomed-out rings stay clean too
   const maxHop = Math.max(...nodes.map(n => n.hop));
+  let r2Display = prevOuter + 210;
   for (let d = 2; d <= maxHop; d++) {
     const layer = nodes.filter(n => n.hop === d);
-    const r = ringRadius(d);
+    if (!layer.length) continue;
+    const dualLayer = layer.length >= 16;
+    const perSub = dualLayer ? Math.ceil(layer.length / 2) : layer.length;
+    const baseR = Math.max(prevOuter + 205, Math.round((perSub * 145) / (Math.PI * 2)));
+    const outerR = dualLayer ? baseR + 145 : baseR;
+    if (d === 2) r2Display = baseR;
+
     const proposals = layer.map(n => {
       let vx = 0, vy = 0, count = 0;
       for (const { neighborId } of adj.get(n.id)) {
@@ -1178,8 +1368,8 @@ function computeLocalLayout(rootId, prevId) {
     });
 
     proposals.sort((a, b) => a.angle - b.angle);
-    const minAngularGap = Math.min(0.42, (Math.PI * 1.85) / Math.max(proposals.length, 1));
-    for (let pass = 0; pass < 6; pass++) {
+    const minAngularGap = (Math.PI * 1.92) / Math.max(proposals.length, 1);
+    for (let pass = 0; pass < 8; pass++) {
       for (let i = 0; i < proposals.length; i++) {
         const a = proposals[i];
         const b = proposals[(i + 1) % proposals.length];
@@ -1192,40 +1382,60 @@ function computeLocalLayout(rootId, prevId) {
       }
     }
 
-    for (const { n, angle } of proposals) {
+    proposals.forEach(({ n, angle }, idx) => {
+      const r = dualLayer ? (idx % 2 === 0 ? baseR : outerR) : baseR;
       targets.set(n.id, {
         x: Math.cos(angle) * r,
         y: Math.sin(angle) * r,
         angle,
-        radius: r
+        radius: r,
+        rx: r,
+        ry: r,
+        tier: d
       });
-    }
+    });
+    prevOuter = outerR;
   }
 
-  // Deterministic anti-overlap relaxation while keeping ring structure crisp
+  activeRings = {
+    r1Inner,
+    r1Outer,
+    aspectX,
+    aspectY,
+    r2: r2Display,
+    dualR1,
+    activeCount: k,
+    totalDirect: allRing1.length
+  };
+
+  // Deterministic anti-overlap relaxation with elliptical horizontal clearance for wide labels
   const pos = nodes.map(n => {
     const t = targets.get(n.id);
-    return { id: n.id, hop: n.hop, x: t.x, y: t.y, r: t.radius, ax: t.x, ay: t.y };
+    return {
+      id: n.id, hop: n.hop, tier: t.tier,
+      x: t.x, y: t.y, rx: t.rx, ry: t.ry, ax: t.x, ay: t.y
+    };
   });
 
-  for (let iter = 0; iter < 40; iter++) {
+  for (let iter = 0; iter < 36; iter++) {
     for (let i = 0; i < pos.length; i++) {
       for (let j = i + 1; j < pos.length; j++) {
         const a = pos[i], b = pos[j];
+        // Penalize horizontal proximity slightly more since labels are wider than tall
         const dx = b.x - a.x;
-        const dy = b.y - a.y;
+        const dy = (b.y - a.y) * 1.25;
         const dist = Math.hypot(dx, dy) || 0.01;
-        const minDist = (a.hop <= 1 || b.hop <= 1) ? 168 : 138;
+        const minDist = (a.tier <= 1 || b.tier <= 1) ? 168 : 138;
         if (dist < minDist) {
-          const overlap = (minDist - dist) * 0.45;
-          const ux = dx / dist, uy = dy / dist;
+          const overlap = (minDist - dist) * 0.42;
+          const ux = dx / dist, uy = (dy / dist) / 1.25;
           if (a.hop > 0) {
-            const w = a.hop === 1 ? 0.25 : 0.65;
+            const w = a.tier === 1 ? 0.28 : 0.65;
             a.x -= ux * overlap * w;
             a.y -= uy * overlap * w;
           }
           if (b.hop > 0) {
-            const w = b.hop === 1 ? 0.25 : 0.65;
+            const w = b.tier === 1 ? 0.28 : 0.65;
             b.x += ux * overlap * w;
             b.y += uy * overlap * w;
           }
@@ -1234,14 +1444,15 @@ function computeLocalLayout(rootId, prevId) {
     }
     for (const p of pos) {
       if (p.hop === 0) { p.x = 0; p.y = 0; continue; }
-      const d = Math.hypot(p.x, p.y) || 1;
-      const pull = p.hop === 1 ? 0.5 : 0.35;
-      const nr = d + (p.r - d) * pull;
-      p.x = (p.x / d) * nr;
-      p.y = (p.y / d) * nr;
-      if (p.hop === 1) {
-        p.x = p.x * 0.86 + p.ax * 0.14;
-        p.y = p.y * 0.86 + p.ay * 0.14;
+      const ex = p.rx || 1, ey = p.ry || 1;
+      const norm = Math.hypot(p.x / ex, p.y / ey) || 1;
+      const pull = p.tier === 1 ? 0.52 : 0.36;
+      const targetScale = 1 + (1 / norm - 1) * pull;
+      p.x *= targetScale;
+      p.y *= targetScale;
+      if (p.tier === 1) {
+        p.x = p.x * 0.84 + p.ax * 0.16;
+        p.y = p.y * 0.84 + p.ay * 0.16;
       }
     }
   }
@@ -1251,26 +1462,62 @@ function computeLocalLayout(rootId, prevId) {
   return out;
 }
 
+let cachedCorridorPositions = null;
 function computeCorridorLayout() {
   computeHops(focusId);
-  const out = new Map();
-  for (const n of nodes) {
+  if (cachedCorridorPositions) return cachedCorridorPositions;
+
+  // Deterministic anti-overlap relaxation on the 79-node stylized map, keeping places firmly anchored
+  const pos = nodes.map(n => {
     const p = CORRIDOR_POS[n.id] || { x: 0, y: 0 };
-    out.set(n.id, { x: p.x, y: p.y });
+    return { id: n.id, isPlace: n.type === "place", x: p.x, y: p.y, ax: p.x, ay: p.y };
+  });
+
+  for (let iter = 0; iter < 30; iter++) {
+    for (let i = 0; i < pos.length; i++) {
+      for (let j = i + 1; j < pos.length; j++) {
+        const a = pos[i], b = pos[j];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy) || 0.01;
+        const minDist = 178;
+        if (dist < minDist) {
+          const overlap = (minDist - dist) * 0.45;
+          const ux = dx / dist, uy = dy / dist;
+          const wa = a.isPlace ? 0.12 : 0.58;
+          const wb = b.isPlace ? 0.12 : 0.58;
+          a.x -= ux * overlap * wa;
+          a.y -= uy * overlap * wa;
+          b.x += ux * overlap * wb;
+          b.y += uy * overlap * wb;
+        }
+      }
+    }
+    for (const p of pos) {
+      const pull = p.isPlace ? 0.45 : 0.06;
+      p.x += (p.ax - p.x) * pull;
+      p.y += (p.ay - p.y) * pull;
+    }
   }
-  return out;
+
+  cachedCorridorPositions = new Map();
+  for (const p of pos) cachedCorridorPositions.set(p.id, { x: p.x, y: p.y });
+  return cachedCorridorPositions;
 }
 
 // --- Camera Helpers ---
 function getLocalZoom() {
   const w = viewport.clientWidth || 720;
   const h = viewport.clientHeight || 560;
-  if (w < 560) {
-    const fitX = (w / 2 - 58) / ringRadius(1);
-    const fitY = (h / 2 - 52) / ringRadius(1);
-    return clamp(Math.min(fitX, fitY), 0.40, 0.72);
-  }
-  return Math.max(0.64, Math.min(0.98, Math.min(w / 750, h / 650)));
+  const rx = (activeRings.r1Outer || 245) * (activeRings.aspectX || 1);
+  const ry = (activeRings.r1Outer || 245) * (activeRings.aspectY || 1);
+  const padX = w < 560 ? 64 : 112;
+  const padY = w < 560 ? 64 : 92;
+  const fitX = Math.max(80, w / 2 - padX) / Math.max(rx, 180);
+  const fitY = Math.max(80, h / 2 - padY) / Math.max(ry, 180);
+  const maxScale = w < 560 ? 0.72 : 0.98;
+  const minScale = w < 560 ? 0.28 : 0.44;
+  return clamp(Math.min(fitX, fitY), minScale, maxScale);
 }
 
 function getOverviewCamera(targetPositions) {
@@ -1327,6 +1574,7 @@ function pivotTo(nextId, options = {}) {
   const changed = nextId !== focusId;
   prevFocusId = changed ? focusId : prevFocusId;
   focusId = nextId;
+  if (changed) hubGroupFilter = "All";
 
   if (changed && recordHistory) {
     pivotHistory = pivotHistory.slice(0, trailIndex + 1);
@@ -1362,7 +1610,8 @@ function pivotTo(nextId, options = {}) {
 
   if (viewMode === "local") {
     const baseZoom = getLocalZoom();
-    const desiredScale = (!initialized || forceFocusZoom || cam.scale < baseZoom * 0.72)
+    // Always breathe cleanly to frame the new node's ring size (unless user zoomed closer manually)
+    const desiredScale = (!initialized || forceFocusZoom || changed || cam.scale < baseZoom * 0.72)
       ? baseZoom
       : Math.min(1.45, cam.scale);
     animateCameraTo(getLocalFocusCamera(desiredScale), dur);
@@ -1372,6 +1621,7 @@ function pivotTo(nextId, options = {}) {
 
   initialized = true;
   syncNodeContent();
+  renderHubFilters();
   updateToolbarAndMetrics();
   renderIndex();
   renderDossier();
@@ -1411,6 +1661,7 @@ function setViewMode(mode) {
   }
 
   syncNodeContent();
+  renderHubFilters();
   updateToolbarAndMetrics();
   syncUrl(true);
   requestFrame();
@@ -1535,9 +1786,15 @@ function syncNodeContent() {
     const relEl = el.querySelector(".node-rel");
     if (isHop1 && directEdgeMap.has(n.id)) {
       const edge = directEdgeMap.get(n.id);
-      relEl.textContent = edge.kind === "place"
-        ? (focusNode.type === "lore" ? "Place" : "Lore here")
-        : edge.label;
+      const isGenericPlaceLink = edge.kind === "place";
+      // On crowded hubs (>=10 links), omit repetitive "Lore here" / "Place" pills so distinct cross-links stand out
+      if (activeRings.activeCount >= 10 && isGenericPlaceLink) {
+        relEl.textContent = "";
+      } else {
+        relEl.textContent = isGenericPlaceLink
+          ? (focusNode.type === "lore" ? "Place" : "Lore here")
+          : edge.label;
+      }
     } else {
       relEl.textContent = "";
     }
@@ -1645,26 +1902,39 @@ function drawCanvas(now) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
-  // 2. Concentric local rings (fade cleanly as you zoom out or switch to corridor map)
+  // 2. Concentric local rings (matching live adaptive ring radii & elliptical aspect)
   const ringAlpha = localFactor * (1 - corridorBlend);
   if (ringAlpha > 0.02) {
     const origin = worldToScreen(0, 0);
+    const ax = activeRings.aspectX || 1;
+    const ay = activeRings.aspectY || 1;
+    const guides = activeRings.dualR1
+      ? [
+          [activeRings.r1Inner * ax, activeRings.r1Inner * ay, ""],
+          [activeRings.r1Outer * ax, activeRings.r1Outer * ay, "DIRECT LINKS"],
+          [activeRings.r2, activeRings.r2, "2 HOPS"]
+        ]
+      : [
+          [activeRings.r1Outer * ax, activeRings.r1Outer * ay, "DIRECT LINKS"],
+          [activeRings.r2, activeRings.r2, "2 HOPS"]
+        ];
     ctx.save();
-    for (const [r, tag] of [[ringRadius(1), "DIRECT LINKS"], [ringRadius(2), "2 HOPS"]]) {
-      const sr = r * cam.scale;
+    for (const [rx, ry, tag] of guides) {
+      const srx = rx * cam.scale;
+      const sry = ry * cam.scale;
       ctx.strokeStyle = `rgba(214,193,144,${0.16 * ringAlpha})`;
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 7]);
       ctx.beginPath();
-      ctx.arc(origin.x, origin.y, sr, 0, Math.PI * 2);
+      ctx.ellipse(origin.x, origin.y, srx, sry, 0, 0, Math.PI * 2);
       ctx.stroke();
 
-      if (sr > 110) {
+      if (tag && sry > 105) {
         ctx.setLineDash([]);
         ctx.font = "600 10px 'Courier New', monospace";
         ctx.fillStyle = `rgba(205,192,150,${0.44 * ringAlpha})`;
         ctx.textAlign = "center";
-        ctx.fillText(tag, origin.x, origin.y - sr - 8);
+        ctx.fillText(tag, origin.x, origin.y - sry - 8);
       }
     }
     ctx.restore();
@@ -1771,20 +2041,21 @@ function drawCanvas(now) {
 
     const touchesFocus = edge.a === focusId || edge.b === focusId;
     const touchesHover = hoverId && (edge.a === hoverId || edge.b === hoverId);
+    const touchesParked = na.isParkedDirect || nb.isParkedDirect;
 
     let alpha;
     if (touchesHover) {
       alpha = 0.96;
     } else if (touchesFocus) {
-      alpha = 0.9;
+      alpha = touchesParked ? 0.22 : (activeRings.activeCount >= 12 ? 0.68 : 0.88);
     } else if (viewMode === "corridor") {
       if (edge.kind === "corridor") alpha = 0.78;
       else if (edge.kind === "place" || edge.kind === "detour") alpha = 0.45;
-      else alpha = 0.22;
+      else alpha = 0.20;
     } else {
       const maxHop = Math.max(na.hop, nb.hop);
-      const localAlpha = maxHop <= 2 ? 0.18 : 0.07;
-      const wideAlpha = edge.kind === "corridor" ? 0.72 : (edge.kind === "place" ? 0.42 : 0.26);
+      const localAlpha = maxHop <= 2 ? 0.14 : 0.06;
+      const wideAlpha = edge.kind === "corridor" ? 0.70 : (edge.kind === "place" ? 0.40 : 0.22);
       alpha = wideAlpha * (1 - localFactor) + localAlpha * localFactor;
     }
 
@@ -1837,8 +2108,8 @@ function drawCanvas(now) {
     }
     ctx.restore();
 
-    const showFocalPills = w >= 560 && touchesFocus && localFactor > 0.35;
-    if (touchesHover || showFocalPills) {
+    // Show midpoint pills on hover (avoiding a cluttered inner pile of duplicate pills on busy hubs)
+    if (touchesHover) {
       const t = 0.52;
       const mt = 1 - t;
       const px = mt * mt * sa.x + 2 * mt * t * cx + t * t * sb.x;
@@ -1847,8 +2118,8 @@ function drawCanvas(now) {
       pendingLabels.push({
         x: px, y: py,
         text: pillText,
-        alpha: touchesHover ? 0.96 : clamp((localFactor - 0.35) / 0.4, 0, 0.92),
-        accent: Boolean(touchesHover)
+        alpha: 0.96,
+        accent: true
       });
     }
   }
@@ -1921,19 +2192,27 @@ function updateNodeDOM() {
     let compact = false;
     if (viewMode === "local") {
       if (n.hop === 0) {
-        depthScale = 1;
+        depthScale = 1.04;
         opacity = 1;
       } else if (n.hop === 1) {
-        depthScale = 0.98;
-        opacity = 1;
+        if (n.isParkedDirect) {
+          depthScale = 0.84;
+          opacity = 0.94 - 0.62 * localFactor;
+        } else {
+          depthScale = activeRings.activeCount >= 12 ? 0.90 : 0.98;
+          opacity = 1;
+        }
       } else if (n.hop === 2) {
-        depthScale = 0.94 - 0.12 * localFactor;
-        opacity = 0.96 - 0.36 * localFactor;
+        depthScale = 0.92 - 0.14 * localFactor;
+        opacity = 0.95 - 0.42 * localFactor;
       } else {
-        depthScale = 0.88 - 0.22 * localFactor;
-        opacity = 0.92 - 0.68 * localFactor;
+        depthScale = 0.86 - 0.22 * localFactor;
+        opacity = 0.90 - 0.70 * localFactor;
       }
-      if (n.id === hoverId) opacity = 1;
+      if (n.id === hoverId) {
+        opacity = 1;
+        depthScale = Math.max(depthScale, 1);
+      }
     } else {
       const isHighlight = n.id === focusId || n.id === hoverId;
       compact = isCompactCorridor && n.type === "lore" && !isHighlight;
@@ -1948,7 +2227,8 @@ function updateNodeDOM() {
     el.style.opacity = opacity.toFixed(3);
 
     el.classList.toggle("is-compact", compact);
-    el.classList.toggle("show-rel", n.hop === 1 && showRelBadges);
+    const hasRelText = Boolean(el.querySelector(".node-rel")?.textContent);
+    el.classList.toggle("show-rel", n.hop === 1 && !n.isParkedDirect && hasRelText && showRelBadges);
   }
 
   $("zoomLabel").textContent = `${Math.round((cam.scale / baseZoom) * 100)}%`;
@@ -2056,7 +2336,7 @@ function beginPinch() {
 }
 
 viewport.addEventListener("pointerdown", event => {
-  if (event.target.closest(".zoom-controls,.pivot-trail-inner,.dossier-jump")) return;
+  if (event.target.closest(".zoom-controls,.pivot-trail-inner,.hub-filters,.dossier-jump")) return;
   if (event.pointerType === "mouse" && event.button !== 0) return;
   activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
 

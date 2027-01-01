@@ -187,11 +187,15 @@ a{color:var(--green)}
 .node.show-pivot-pill .pivot-pill{display:inline-block}
 .pivot-pill:hover{background:#f0dfb3}
 
-/* Trail breadcrumb bar inside graph window */
-.pivot-trail{
+/* Trail breadcrumb + hub cluster filter bar inside graph window */
+.graph-top-ui{
   position:absolute;left:14px;top:12px;right:14px;
-  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  display:flex;flex-direction:column;align-items:flex-start;gap:7px;
   pointer-events:none;z-index:20;
+}
+.pivot-trail{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%;
+  pointer-events:none;
 }
 .pivot-trail-inner{
   display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%;
@@ -201,6 +205,32 @@ a{color:var(--green)}
   font:11.5px var(--mono);color:#b9cab8;
 }
 .pivot-trail-inner.empty{display:none}
+.hub-filters{
+  display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;max-width:100%;
+  background:rgba(21,36,31,.86);border:1px solid rgba(188,175,134,.26);
+  backdrop-filter:blur(4px);
+  padding:4px 7px;border-radius:4px;pointer-events:auto;
+}
+.hub-filters.empty{display:none}
+.hub-pill{
+  display:inline-flex;align-items:center;gap:5px;flex:none;
+  background:transparent;border:1px solid rgba(164,180,162,.28);
+  color:#d3dfd0;border-radius:12px;padding:3px 9px;
+  font:11px var(--mono);white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.hub-pill:hover{background:rgba(255,255,255,.1);border-color:rgba(219,195,147,.55);color:#f7ecc9}
+.hub-pill.active{background:#dbc393;border-color:#dbc393;color:#233025;font-weight:700}
+.hub-pill i{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--dot,#b8ab79)}
+.hub-pill i.is-place{border-radius:2px;background:#37574c;border:1.5px solid #e5d29a;width:8px;height:8px}
+.hub-pill.active i.is-place{border-color:#233025}
+.hub-pill .pill-count{opacity:.72}
+@media(max-width:680px){
+  .graph-top-ui{left:10px;right:10px;top:10px;gap:5px}
+  .hub-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 6px}
+  .hub-filters::-webkit-scrollbar{display:none}
+  .hub-pill{min-height:30px;padding:4px 9px;font-size:11px}
+}
 .trail-back{
   background:rgba(219,195,147,.14);border:1px solid rgba(219,195,147,.38);
   color:#f0dcab;border-radius:3px;padding:2px 7px;font:inherit;margin-right:4px;flex:none;
@@ -550,7 +580,10 @@ a{color:var(--green)}
   <div class="graph-window" id="graphWindow" aria-label="Draggable and zoomable network">
     <canvas class="edges" id="edges"></canvas>
     <div class="nodes-layer" id="nodes"></div>
-    <div class="pivot-trail" aria-label="Pivot trail"><div class="pivot-trail-inner empty" id="pivotTrail"></div></div>
+    <div class="graph-top-ui">
+      <div class="pivot-trail" aria-label="Pivot trail"><div class="pivot-trail-inner empty" id="pivotTrail"></div></div>
+      <div class="hub-filters empty" id="hubFilters" aria-label="Filter direct connections"></div>
+    </div>
     <div class="graph-hint" id="graphHint">Click any node to pivot · Scroll to zoom out · Drag to pan</div>
     <div class="zoom-controls">
       <button id="minus" aria-label="Zoom out">−</button>
