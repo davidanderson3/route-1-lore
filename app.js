@@ -11,6 +11,96 @@ const themes = {
   "Civic & Arts": "#2f7a72"
 };
 const categories = ["All", ...Object.keys(themes)];
+const ERA_OPTIONS = [
+  ["All", "All eras"],
+  ["early", "Pre-1865"],
+  ["rail", "1865–1919"],
+  ["mid", "1920–1969"],
+  ["late", "1970–1999"],
+  ["modern", "2000–Today"]
+];
+const ERA_LABELS = Object.fromEntries(ERA_OPTIONS);
+const SORT_VALUES = ["corridor", "oldest", "newest", "connected", "alpha"];
+const TOPIC_COLLECTIONS = {
+  "Food & Drink": new Set([
+    "colonel-brooks", "glut-coop", "siss-tavern", "franklins", "streetcar-82",
+    "whole-foods-lawsuit", "rossborough", "thirsty-turtle", "food-forests",
+    "eco-city-farms", "new-deal-cafe", "right-proper-monroe", "subbs-by-carl",
+    "vigilante-meadworks", "manifest-bread", "town-hall-demolition", "rfm-marc",
+    "pennyroyal-station", "potomac-fish-house", "bass-liquors-feud",
+    "edmonston-taco-row", "taco-triangle-habanero", "gateway-farmers-market",
+    "mixt-food-hall"
+  ]),
+  "Arts & Craft": new Set([
+    "chuck-brown", "driskell-park", "henson", "boondocks-dbk", "greenbelt-theatre",
+    "dance-place", "joes-movement", "clay-and-glass", "pyramid-atlantic",
+    "new-deal-cafe", "bunker-hill-murals", "windom-monument", "up-porchfest",
+    "sterling-brown", "cameo-theater", "mother-and-child", "washington-glass-school",
+    "district-clay", "backyard-wood-kiln", "greenbelt-pottery", "pgaamcc",
+    "hispanic-festival", "lois-mailou-jones", "vanadu-house", "brentwood-arts-exchange"
+  ]),
+  "Black History": new Set([
+    "bunche-house", "chuck-brown", "randalls", "siss-tavern", "windom-barrier",
+    "bartlett-usct", "driskell-park", "plummer-diary", "mount-rose", "lakeland-lake",
+    "windom-monument", "lakeland-reparations", "greenbelt-reparations",
+    "sterling-brown", "rosenwald-school", "pgaamcc", "lois-mailou-jones",
+    "howard-divinity", "nb-historic-churches", "lakeland-high-school",
+    "umd-pioneers-nyumburu", "greenbelt-integration", "boondocks-dbk"
+  ]),
+  "Latino Heritage": new Set([
+    "edmonston-taco-row", "casa-mansion", "hispanic-festival",
+    "festival-del-rio", "latina-mayors", "taco-triangle-habanero"
+  ]),
+  "Trails & Parks": new Set([
+    "mbt", "chuck-brown", "silted-port", "anacostia-trails", "driskell-park",
+    "crossing", "trolley-trail", "green-street", "lakeland-lake", "bike-coop",
+    "food-forests", "eco-city-farms", "mussel-power", "underpasses",
+    "trolley-trail-day", "indian-creek-trail", "festival-del-rio"
+  ]),
+  "Cemeteries & Forts": new Set([
+    "fort-bunker-hill", "catacombs", "fort-lincoln", "boundary-stone",
+    "dueling-grounds", "peace-cross", "bladensburg-1814", "battlefield-landmark",
+    "fort-lincoln-spring-house", "evergreen-cemetery-1725",
+    "calvert-family-cemetery", "greenbelt-hidden-cemeteries", "bloomfield"
+  ]),
+  "Co-ops & Commons": new Set([
+    "glut-coop", "bike-coop", "food-forests", "community-forklift",
+    "eco-city-farms", "new-deal-cafe", "tool-library", "greenbelt-pottery",
+    "greenbelt-integration", "new-deal-town", "greenbelt-theatre",
+    "gateway-farmers-market", "rfm-marc", "up-porchfest"
+  ]),
+  "Local Drama": new Set([
+    "windom-barrier", "vote-16", "whole-foods-lawsuit", "purple-line-walkout",
+    "queens-chapel-barricade", "thirsty-turtle", "route-1-beating", "fbi-hq-war",
+    "town-hall-demolition", "lakeland-reparations", "greenbelt-reparations",
+    "north-central-freeway", "single-tax", "may-1970-route1", "news-review-scotus",
+    "hospital-hill-annexation", "calvo-swat-raid", "jimmys-place",
+    "bass-liquors-feud", "mr-censure-drama", "leaf-blower-chicken-wars",
+    "knox-boxes-riots", "chasanow-red-scare", "beltway-plaza-saga"
+  ])
+};
+const TOPIC_NAMES = Object.keys(TOPIC_COLLECTIONS);
+const HUB_DEGREE_MIN = 7;
+
+function parseEntryYear(yearStr) {
+  const s = String(yearStr || "");
+  if (/present day/i.test(s)) return 2026;
+  const m = s.match(/\d{4}/);
+  return m ? parseInt(m[0], 10) : 2026;
+}
+
+function getEntryEra(item) {
+  const y = parseEntryYear(item.year);
+  if (y < 1865) return "early";
+  if (y < 1920) return "rail";
+  if (y < 1970) return "mid";
+  if (y < 2000) return "late";
+  return "modern";
+}
+
+function getNodeDegree(id) {
+  return adj.get(id)?.length || 0;
+}
 const pages = {
   graph: "Route 1 Lore Atlas",
   archive: "All lore — Route 1 Lore Atlas",
@@ -458,6 +548,12 @@ let viewMode = "corridor";
 let hubGroupFilter = "All";
 let activeRings = { r1Inner: 245, r1Outer: 245, r2: 435, dualR1: false, activeCount: 0, totalDirect: 0 };
 let category = "All";
+let placeFilter = "All";
+let eraFilter = "All";
+let topicFilter = "All";
+let sortOrder = "corridor";
+let pinnedOnly = false;
+let hubsOnly = false;
 let visibleLore = loreEntries;
 let matchingNodeIds = new Set(nodes.map(n => n.id));
 let hoverId = null;
@@ -485,12 +581,26 @@ function buildStateUrl() {
     if (activePage === "archive") {
       const aq = $("archiveSearch").value.trim();
       const af = $("archiveFilter").value;
+      const ap = $("archivePlace")?.value;
+      const ae = $("archiveEra")?.value;
+      const at = $("archiveTopic")?.value;
+      const as = $("archiveSort")?.value;
       if (aq) params.set("q", aq);
       if (af && af !== "All") params.set("theme", af);
+      if (ap && ap !== "All") params.set("place", ap);
+      if (ae && ae !== "All") params.set("era", ae);
+      if (at && at !== "All") params.set("topic", at);
+      if (as && as !== "corridor") params.set("sort", as);
     }
   } else {
     if (focusId) params.set("node", focusId);
     if (category !== "All") params.set("theme", category);
+    if (placeFilter !== "All") params.set("place", placeFilter);
+    if (eraFilter !== "All") params.set("era", eraFilter);
+    if (topicFilter !== "All") params.set("topic", topicFilter);
+    if (sortOrder !== "corridor") params.set("sort", sortOrder);
+    if (pinnedOnly) params.set("pinned", "1");
+    if (hubsOnly) params.set("hubs", "1");
     const q = $("search").value.trim();
     if (q) params.set("q", q);
     if (initialized) {
@@ -529,6 +639,17 @@ function applyUrlState(isInitial = false) {
   const nextPage = pages[params.get("page")] ? params.get("page") : "graph";
   const rawTheme = params.get("theme");
   const nextTheme = categories.includes(rawTheme) ? rawTheme : "All";
+  const rawPlace = params.get("place");
+  const validPlaces = corridorPlaces.map(p => p.name);
+  const nextPlace = validPlaces.includes(rawPlace) ? rawPlace : "All";
+  const rawEra = params.get("era");
+  const nextEra = ERA_LABELS[rawEra] ? rawEra : "All";
+  const rawTopic = params.get("topic");
+  const nextTopic = TOPIC_COLLECTIONS[rawTopic] ? rawTopic : "All";
+  const rawSort = params.get("sort");
+  const nextSort = SORT_VALUES.includes(rawSort) ? rawSort : "corridor";
+  const nextPinned = params.get("pinned") === "1";
+  const nextHubs = params.get("hubs") === "1";
   const nextQuery = params.get("q") || "";
   const hasExplicitNode = Boolean(params.get("node"));
   const nextNode = resolveUrlNodeId(params.get("node")) || "terminal";
@@ -539,13 +660,24 @@ function applyUrlState(isInitial = false) {
   if (nextPage === "archive") {
     $("archiveSearch").value = nextQuery;
     $("archiveFilter").value = nextTheme;
+    if ($("archivePlace")) $("archivePlace").value = nextPlace;
+    if ($("archiveEra")) $("archiveEra").value = nextEra;
+    if ($("archiveTopic")) $("archiveTopic").value = nextTopic;
+    if ($("archiveSort")) $("archiveSort").value = nextSort;
     renderArchive();
   } else {
     category = nextTheme;
+    placeFilter = nextPlace;
+    eraFilter = nextEra;
+    topicFilter = nextTopic;
+    sortOrder = nextSort;
+    pinnedOnly = nextPinned;
+    hubsOnly = nextHubs;
     $("search").value = nextQuery;
     updateFilterMatches();
-    for (const button of $("filters").children) {
-      button.classList.toggle("active", button.textContent === category);
+    syncFilterControlsUI();
+    if (topicFilter !== "All" || pinnedOnly || hubsOnly) {
+      setMoreFiltersOpen(true);
     }
   }
 
@@ -637,21 +769,85 @@ for (const button of document.querySelectorAll("[data-page]")) {
 }
 
 // --- Search & Filtering ---
-function searchLore(query, theme) {
-  const term = query.trim().toLowerCase();
-  const exactPlace = loreEntries.some(item => item.place.toLowerCase() === term);
-  return loreEntries.filter(item =>
+function searchLore(query, optsOrTheme = "All") {
+  const opts = typeof optsOrTheme === "string"
+    ? { theme: optsOrTheme }
+    : (optsOrTheme || {});
+  const theme = opts.theme || "All";
+  const place = opts.place || "All";
+  const era = opts.era || "All";
+  const topic = opts.topic || "All";
+  const onlyPinned = Boolean(opts.pinnedOnly);
+  const onlyHubs = Boolean(opts.hubsOnly);
+  const sort = opts.sort || "corridor";
+
+  const term = String(query || "").trim().toLowerCase();
+  const exactPlace = term && loreEntries.some(item => item.place.toLowerCase() === term);
+  const topicSet = topic !== "All" ? TOPIC_COLLECTIONS[topic] : null;
+
+  const filtered = loreEntries.filter(item =>
     (theme === "All" || theme === item.theme) &&
+    (place === "All" || place === item.place) &&
+    (era === "All" || getEntryEra(item) === era) &&
+    (!topicSet || topicSet.has(item.id)) &&
+    (!onlyPinned || pinned.has(item.id)) &&
+    (!onlyHubs || getNodeDegree(item.id) >= HUB_DEGREE_MIN) &&
     (!term || (exactPlace ? item.place.toLowerCase() === term :
       [item.place, item.title, item.label, item.theme, item.year, item.intro, item.story]
         .join(" ").toLowerCase().includes(term)))
   );
+
+  if (sort === "oldest") {
+    return [...filtered].sort((a, b) => parseEntryYear(a.year) - parseEntryYear(b.year) || a.title.localeCompare(b.title));
+  }
+  if (sort === "newest") {
+    return [...filtered].sort((a, b) => parseEntryYear(b.year) - parseEntryYear(a.year) || a.title.localeCompare(b.title));
+  }
+  if (sort === "connected") {
+    return [...filtered].sort((a, b) => getNodeDegree(b.id) - getNodeDegree(a.id) || a.title.localeCompare(b.title));
+  }
+  if (sort === "alpha") {
+    return [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+  }
+  return filtered;
+}
+
+function hasActiveSidebarFilters() {
+  return Boolean(
+    $("search").value.trim() ||
+    category !== "All" ||
+    placeFilter !== "All" ||
+    eraFilter !== "All" ||
+    topicFilter !== "All" ||
+    pinnedOnly ||
+    hubsOnly
+  );
+}
+
+function resetSidebarFilters() {
+  $("search").value = "";
+  category = "All";
+  placeFilter = "All";
+  eraFilter = "All";
+  topicFilter = "All";
+  sortOrder = "corridor";
+  pinnedOnly = false;
+  hubsOnly = false;
+  handleFilterChange();
 }
 
 function updateFilterMatches() {
   const q = $("search").value;
-  visibleLore = searchLore(q, category);
-  const filtering = q.trim() !== "" || category !== "All";
+  visibleLore = searchLore(q, {
+    theme: category,
+    place: placeFilter,
+    era: eraFilter,
+    topic: topicFilter,
+    pinnedOnly,
+    hubsOnly,
+    sort: sortOrder
+  });
+  const filtering = hasActiveSidebarFilters();
   if (!filtering) {
     matchingNodeIds = new Set(nodes.map(n => n.id));
     return;
@@ -662,7 +858,8 @@ function updateFilterMatches() {
     set.add(item.id);
     set.add(`place:${item.place}`);
   }
-  if (term && category === "All") {
+  if (placeFilter !== "All") set.add(`place:${placeFilter}`);
+  if (term && category === "All" && placeFilter === "All" && eraFilter === "All" && topicFilter === "All" && !pinnedOnly && !hubsOnly) {
     for (const p of corridorPlaces) {
       if (p.name.toLowerCase().includes(term) || p.summary.toLowerCase().includes(term)) {
         set.add(`place:${p.name}`);
@@ -734,8 +931,7 @@ function renderCards(grid, items, message) {
     </button>`).join("") || empty(message);
   grid.querySelectorAll("button").forEach((button, i) => {
     button.onclick = () => {
-      category = "All";
-      $("search").value = "";
+      resetSidebarFilters();
       showPage("graph");
       pivotTo(items[i].id, { focusCamera: true });
     };
@@ -744,10 +940,19 @@ function renderCards(grid, items, message) {
 }
 
 function renderArchive() {
+  const results = searchLore($("archiveSearch").value, {
+    theme: $("archiveFilter").value,
+    place: $("archivePlace")?.value || "All",
+    era: $("archiveEra")?.value || "All",
+    topic: $("archiveTopic")?.value || "All",
+    sort: $("archiveSort")?.value || "corridor"
+  });
+  const countEl = $("archiveCount");
+  if (countEl) countEl.textContent = `${results.length} / ${loreEntries.length}`;
   renderCards(
     $("archiveGrid"),
-    searchLore($("archiveSearch").value, $("archiveFilter").value),
-    "No matching lore. Try another place or theme."
+    results,
+    "No matching lore. Try broadening your place, era, theme, or topic filter."
   );
 }
 
@@ -770,14 +975,17 @@ function renderIndex() {
   $("caseList").innerHTML = visibleLore.map(item => {
     const isSelected = item.id === focusId;
     const isPlaceMatch = focusedPlace && item.place === focusedPlace;
+    const linkInfo = sortOrder === "connected" ? ` · ${getNodeDegree(item.id)} links` : "";
     return `
       <button class="case-item ${isSelected ? "selected" : ""} ${isPlaceMatch ? "place-match" : ""}">
         <span class="mini" style="--node:${themes[item.theme]}">${item.theme[0]}</span>
-        <span><strong>${item.title}</strong><small>${item.place} · ${item.year}</small></span>
+        <span><strong>${item.title}</strong><small>${item.place} · ${item.year}${linkInfo}</small></span>
         ${pinned.has(item.id) ? '<span class="saved-dot" aria-label="Pinned">★</span>' : ""}
       </button>`;
-  }).join("") || empty("No matching lore.");
-  $("caseList").querySelectorAll("button").forEach((button, i) => {
+  }).join("") || `<p class="empty">No matching lore with these filters.${hasActiveSidebarFilters() ? '<br><button type="button" class="empty-reset" id="emptyResetBtn">Reset filters</button>' : ""}</p>`;
+  const emptyReset = $("emptyResetBtn");
+  if (emptyReset) emptyReset.onclick = () => resetSidebarFilters();
+  $("caseList").querySelectorAll(".case-item").forEach((button, i) => {
     button.onclick = () => {
       if (isMobileView()) setMobileIndexOpen(false);
       pivotTo(visibleLore[i].id, { focusCamera: true });
@@ -926,6 +1134,10 @@ function renderDossier() {
       if (isSaved) pinned.delete(item.id);
       else pinned.add(item.id);
       renderNotebook();
+      if (pinnedOnly) {
+        updateFilterMatches();
+        syncFilterControlsUI();
+      }
       renderIndex();
       event.currentTarget.classList.toggle("is-saved", !isSaved);
       event.currentTarget.setAttribute("aria-pressed", String(!isSaved));
@@ -2552,25 +2764,195 @@ $("shareLink").onclick = () => {
   }
 };
 
+function setMoreFiltersOpen(open) {
+  const btn = $("moreFiltersBtn");
+  const panel = $("moreFiltersPanel");
+  if (!btn || !panel) return;
+  btn.setAttribute("aria-expanded", String(open));
+  panel.hidden = !open;
+}
+
+function renderActiveFilterChips() {
+  const host = $("activeFilters");
+  if (!host) return;
+  const chips = [];
+  if (placeFilter !== "All") chips.push({ label: placeFilter, clear: () => { placeFilter = "All"; } });
+  if (eraFilter !== "All") chips.push({ label: ERA_LABELS[eraFilter], clear: () => { eraFilter = "All"; } });
+  if (category !== "All") chips.push({ label: category, clear: () => { category = "All"; } });
+  if (topicFilter !== "All") chips.push({ label: topicFilter, clear: () => { topicFilter = "All"; } });
+  if (pinnedOnly) chips.push({ label: "★ Pinned", clear: () => { pinnedOnly = false; } });
+  if (hubsOnly) chips.push({ label: "◎ Major hubs", clear: () => { hubsOnly = false; } });
+  const q = $("search").value.trim();
+  if (q) chips.push({ label: `“${q}”`, clear: () => { $("search").value = ""; } });
+
+  if (!chips.length) {
+    host.classList.add("hidden");
+    host.innerHTML = "";
+    return;
+  }
+  host.classList.remove("hidden");
+  host.innerHTML = "";
+  for (const c of chips) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "active-chip";
+    btn.innerHTML = `<span>${c.label}</span><span class="x" aria-hidden="true">×</span>`;
+    btn.title = `Remove ${c.label} filter`;
+    btn.onclick = () => {
+      c.clear();
+      handleFilterChange();
+    };
+    host.append(btn);
+  }
+  const clearBtn = document.createElement("button");
+  clearBtn.type = "button";
+  clearBtn.className = "clear-filters";
+  clearBtn.textContent = "Clear all";
+  clearBtn.onclick = () => resetSidebarFilters();
+  host.append(clearBtn);
+}
+
+function syncFilterControlsUI() {
+  for (const button of $("filters").children) {
+    button.classList.toggle("active", button.dataset.theme === category);
+  }
+  const pf = $("placeFilter");
+  if (pf) {
+    pf.value = placeFilter;
+    pf.classList.toggle("is-active", placeFilter !== "All");
+  }
+  const ef = $("eraFilter");
+  if (ef) {
+    ef.value = eraFilter;
+    ef.classList.toggle("is-active", eraFilter !== "All");
+  }
+  const sf = $("sortFilter");
+  if (sf) {
+    sf.value = sortOrder;
+    sf.classList.toggle("is-active", sortOrder !== "corridor");
+  }
+  const tf = $("topicFilters");
+  if (tf) {
+    for (const btn of tf.children) {
+      btn.classList.toggle("active", btn.dataset.topic === topicFilter);
+    }
+  }
+  const pb = $("pinnedOnlyBtn");
+  if (pb) {
+    pb.classList.toggle("active", pinnedOnly);
+    pb.setAttribute("aria-pressed", String(pinnedOnly));
+  }
+  const hb = $("hubsOnlyBtn");
+  if (hb) {
+    hb.classList.toggle("active", hubsOnly);
+    hb.setAttribute("aria-pressed", String(hubsOnly));
+  }
+  const moreCount = (topicFilter !== "All" ? 1 : 0) + (pinnedOnly ? 1 : 0) + (hubsOnly ? 1 : 0);
+  const badge = $("moreFiltersBadge");
+  if (badge) {
+    badge.textContent = String(moreCount);
+    badge.classList.toggle("hidden", moreCount === 0);
+  }
+  renderActiveFilterChips();
+}
+
 function handleFilterChange() {
   updateFilterMatches();
-  for (const button of $("filters").children) {
-    button.classList.toggle("active", button.textContent === category);
-  }
+  syncFilterControlsUI();
   renderIndex();
   syncUrl(false);
 }
 
+// Populate Place & Era dropdowns (sidebar + All lore archive)
+const placeCounts = new Map();
+for (const item of loreEntries) {
+  placeCounts.set(item.place, (placeCounts.get(item.place) || 0) + 1);
+}
+if ($("placeFilter")) {
+  $("placeFilter").add(new Option("All places", "All"));
+  if ($("archivePlace")) $("archivePlace").add(new Option("All places", "All"));
+  for (const p of corridorPlaces) {
+    const n = placeCounts.get(p.name) || 0;
+    $("placeFilter").add(new Option(`${p.name} (${n})`, p.name));
+    if ($("archivePlace")) $("archivePlace").add(new Option(`${p.name} (${n})`, p.name));
+  }
+  $("placeFilter").onchange = () => {
+    placeFilter = $("placeFilter").value;
+    handleFilterChange();
+  };
+}
+if ($("eraFilter")) {
+  for (const [val, label] of ERA_OPTIONS) {
+    $("eraFilter").add(new Option(label, val));
+    if ($("archiveEra")) $("archiveEra").add(new Option(label, val));
+  }
+  $("eraFilter").onchange = () => {
+    eraFilter = $("eraFilter").value;
+    handleFilterChange();
+  };
+}
+if ($("sortFilter")) {
+  $("sortFilter").onchange = () => {
+    sortOrder = $("sortFilter").value;
+    handleFilterChange();
+  };
+}
+
+// Populate Theme filter pills with color dots
 for (const name of categories) {
   const button = document.createElement("button");
+  button.type = "button";
   button.className = "filter";
-  button.textContent = name;
+  button.dataset.theme = name;
+  if (name === "All") {
+    button.textContent = "All";
+  } else {
+    button.innerHTML = `<i class="dot" style="--node:${themes[name]}" aria-hidden="true"></i><span>${name}</span>`;
+  }
   button.onclick = () => {
     category = name;
     handleFilterChange();
   };
   $("filters").append(button);
-  $("archiveFilter").add(new Option(name, name));
+  $("archiveFilter").add(new Option(name === "All" ? "All themes" : name, name));
+}
+
+// Populate expandable Topic pills + Archive topic dropdown
+if ($("archiveTopic")) $("archiveTopic").add(new Option("All topics", "All"));
+if ($("topicFilters")) {
+  for (const tName of TOPIC_NAMES) {
+    const count = TOPIC_COLLECTIONS[tName].size;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "topic-pill";
+    btn.dataset.topic = tName;
+    btn.innerHTML = `<span>${tName}</span><span class="pill-n">${count}</span>`;
+    btn.onclick = () => {
+      topicFilter = topicFilter === tName ? "All" : tName;
+      handleFilterChange();
+    };
+    $("topicFilters").append(btn);
+    if ($("archiveTopic")) $("archiveTopic").add(new Option(`${tName} (${count})`, tName));
+  }
+}
+
+if ($("moreFiltersBtn")) {
+  $("moreFiltersBtn").onclick = () => {
+    const open = $("moreFiltersBtn").getAttribute("aria-expanded") !== "true";
+    setMoreFiltersOpen(open);
+  };
+}
+if ($("pinnedOnlyBtn")) {
+  $("pinnedOnlyBtn").onclick = () => {
+    pinnedOnly = !pinnedOnly;
+    handleFilterChange();
+  };
+}
+if ($("hubsOnlyBtn")) {
+  $("hubsOnlyBtn").onclick = () => {
+    hubsOnly = !hubsOnly;
+    handleFilterChange();
+  };
 }
 
 $("legend").innerHTML =
@@ -2594,6 +2976,10 @@ $("search").addEventListener("keydown", event => {
 });
 $("archiveSearch").oninput = () => { renderArchive(); syncUrl(false); };
 $("archiveFilter").onchange = () => { renderArchive(); syncUrl(false); };
+if ($("archivePlace")) $("archivePlace").onchange = () => { renderArchive(); syncUrl(false); };
+if ($("archiveEra")) $("archiveEra").onchange = () => { renderArchive(); syncUrl(false); };
+if ($("archiveTopic")) $("archiveTopic").onchange = () => { renderArchive(); syncUrl(false); };
+if ($("archiveSort")) $("archiveSort").onchange = () => { renderArchive(); syncUrl(false); };
 
 document.addEventListener("keydown", event => {
   if (event.target.matches("input,textarea,select")) return;
@@ -2603,10 +2989,8 @@ document.addEventListener("keydown", event => {
     $("fit").click();
   } else if (event.key === "Escape") {
     if ($("sidePanel")?.classList.contains("is-open")) setMobileIndexOpen(false);
-    if ($("search").value || category !== "All") {
-      $("search").value = "";
-      category = "All";
-      handleFilterChange();
+    if (hasActiveSidebarFilters() || sortOrder !== "corridor") {
+      resetSidebarFilters();
     }
   }
 });
@@ -2630,9 +3014,7 @@ new ResizeObserver(() => {
 createNodeElements();
 updateFilterMatches();
 resizeCanvas();
-for (const button of $("filters").children) {
-  button.classList.toggle("active", button.textContent === category);
-}
+syncFilterControlsUI();
 renderArchive();
 renderNotebook();
 applyUrlState(true);
