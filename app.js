@@ -33,12 +33,12 @@ function addNode(n) {
   adj.set(n.id, []);
 }
 
-function addEdge(a, b, kind, label, color = null) {
+function addEdge(a, b, kind, label, color = null, why = "") {
   if (!nodeMap.has(a) || !nodeMap.has(b) || a === b) return;
   const key = a < b ? `${a}|${b}` : `${b}|${a}`;
   if (edgePairSet.has(key)) return;
   edgePairSet.add(key);
-  const edge = { id: key, a, b, kind, label, color };
+  const edge = { id: key, a, b, kind, label, color, why };
   edges.push(edge);
   adj.get(a).push({ neighborId: b, edge });
   adj.get(b).push({ neighborId: a, edge });
@@ -84,7 +84,7 @@ for (const link of corridorLinks) {
 
 // Explicit curated historical threads between places and lore
 for (const conn of loreConnections) {
-  addEdge(conn.from, conn.to, conn.kind, conn.label);
+  addEdge(conn.from, conn.to, conn.kind, conn.label, null, conn.why || "");
 }
 
 // --- Live Wikimedia / Wikipedia Archival Photo Resolver ---
@@ -831,7 +831,11 @@ function renderDossier() {
       <h3>Lore connected here (${loreLinks.length})</h3>
       ${loreLinks.map(({ node: n, edge }) => `
         <button class="connection" data-pivot="${n.id}">
-          <span><strong>${n.title}</strong><small>${edge.kind === "place" ? `${n.data.theme} · ${n.data.year}` : `${edge.label} · ${n.data.place}`}</small></span>
+          <span>
+            <strong>${n.title}</strong>
+            <small>${edge.kind === "place" ? `${n.data.theme} · ${n.data.year}` : `${n.data.place} · ${edge.label}`}</small>
+            ${edge.why ? `<span class="conn-why">${edge.why}</span>` : ""}
+          </span>
           <span class="conn-arrow">Pivot →</span>
         </button>`).join("") || empty("No lore linked yet.")}
       <h3>Neighboring stops</h3>
@@ -861,13 +865,21 @@ function renderDossier() {
       <h3>Places</h3>
       ${placeLinks.map(({ node: n, edge }) => `
         <button class="connection" data-pivot="${n.id}">
-          <span><strong>${n.title}</strong><small>${edge.kind === "place" ? n.data.region : edge.label}</small></span>
+          <span>
+            <strong>${n.title}</strong>
+            <small>${edge.kind === "place" ? n.data.region : edge.label}</small>
+            ${edge.why ? `<span class="conn-why">${edge.why}</span>` : ""}
+          </span>
           <span class="conn-arrow">Pivot →</span>
         </button>`).join("")}
       ${loreLinks.length ? `<h3>Connected lore</h3>
       ${loreLinks.map(({ node: n, edge }) => `
         <button class="connection" data-pivot="${n.id}">
-          <span><strong>${n.title}</strong><small>${n.data.place} · ${relationSummary(focused, n, edge)}</small></span>
+          <span>
+            <strong>${n.title}</strong>
+            <small>${n.data.place} · ${relationSummary(focused, n, edge)}</small>
+            ${edge.why ? `<span class="conn-why">${edge.why}</span>` : ""}
+          </span>
           <span class="conn-arrow">Pivot →</span>
         </button>`).join("")}` : ""}
       <h3>Sources</h3>
@@ -1808,8 +1820,10 @@ function syncNodeContent() {
           ? (focusNode.type === "lore" ? "Place" : "Lore here")
           : edge.label;
       }
+      el.title = edge.why ? `${n.title}: ${edge.why}` : `${n.title} — ${edge.label}`;
     } else {
       relEl.textContent = "";
+      el.title = n.title;
     }
   }
   syncHoverClasses();
