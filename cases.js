@@ -1451,6 +1451,217 @@ const loreEntries = [
       ["City of Greenbelt — Reparations Commission", "https://www.greenbeltmd.gov/"],
       ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
     ]
+  },
+
+  // Deeper historical & civic cuts across the corridor
+  {
+    id: "north-central-freeway", place: "Brookland", year: "1960s–1977", theme: "Transit",
+    title: "How Brookland stopped a 10-lane interstate", label: "Freeway Revolt",
+    intro: "Planned to slice straight through Brookland, Michigan Park, and Takoma, the 10-lane North Central Freeway was defeated by neighborhood activists—funneling federal funds into Metro instead.",
+    story: "During Washington’s 1960s Freeway Revolts, highway planners mapped out a 10-lane expressway connecting Union Station to the Beltway right through residential Northeast D.C. Organizers including Sammie Abbott and Reginald Booker rallied neighbors and hung banners reading “White Man’s Roads Through Black Man’s Homes” across already-condemned houses. After years of marches and court fights, the North Central Freeway was officially canceled in 1977, redirecting federal highway dollars into the Washington Metro.",
+    media: {
+      wiki: "Freeway_revolts_in_Washington,_D.C.",
+      fallbackWiki: "Brookland_(Washington,_D.C.)",
+      commonsQuery: "Brookland Washington DC street",
+      caption: "Brookland’s residential blocks survived after activists defeated the proposed 10-lane North Central Freeway."
+    },
+    sources: [
+      ["Freeway revolts in Washington, D.C.", "https://en.wikipedia.org/wiki/Freeway_revolts_in_Washington,_D.C."],
+      ["WETA Boundary Stones", "https://boundarystones.weta.org/"]
+    ]
+  },
+  {
+    id: "sterling-brown", place: "Brookland", year: "1935–1989", theme: "People",
+    title: "Sterling Brown’s Kearny Street literary salon", label: "Sterling Brown House",
+    intro: "From 1935 onward, Howard professor and D.C.’s first Poet Laureate hosted Toni Morrison, Amiri Baraka, and Kwame Ture for late-night poetry and blues at 1222 Kearny Street NE.",
+    story: "Poet, folklorist, and longtime Howard University professor Sterling A. Brown (1901–1989) and his wife Daisy Turnbull moved into the Brookland house they built at 1222 Kearny Street NE in 1935. Over five decades—especially through the 1960s and 1970s Black Arts Movement—their living room became an unofficial university of blues records, whiskey, and literary debate visited by Toni Morrison, Stokely Carmichael (Kwame Ture), Amiri Baraka, and E. Ethelbert Miller. Named D.C.’s first Poet Laureate in 1984, Brown’s home now carries an African American Heritage Trail marker.",
+    media: {
+      wiki: "Sterling_Allen_Brown",
+      fallbackWiki: "Brookland_(Washington,_D.C.)",
+      commonsQuery: "Sterling Brown Washington DC",
+      caption: "Sterling A. Brown lived and hosted literary salons at 1222 Kearny Street NE in Brookland from 1935 until 1989."
+    },
+    sources: [
+      ["Sterling Allen Brown", "https://en.wikipedia.org/wiki/Sterling_Allen_Brown"],
+      ["Historical Marker Database", "https://www.hmdb.org/"]
+    ]
+  },
+  {
+    id: "boys-reformatory", place: "Woodridge", year: "1872–1970s", theme: "Buildings",
+    title: "From federal boys’ reformatory to Fort Lincoln New Town", label: "Boys’ Training School",
+    intro: "For nearly a century, a 300-acre federal juvenile prison stood off Bladensburg Road and South Dakota Avenue NE—before closing in 1968 to become Fort Lincoln New Town.",
+    story: "Established in the late 1860s and occupying roughly 300 acres in Northeast D.C. from 1872 onward, the National Training School for Boys operated under the Federal Bureau of Prisons housing male offenders under 17—including a teenage Charles Manson in the 1950s. When the federal government closed the reformatory on May 15, 1968 and moved operations to West Virginia, the cleared hilltop tract became the showcase site for Fort Lincoln New Town, an ambitious Johnson- and Nixon-era planned residential community.",
+    media: {
+      wiki: "National_Training_School_for_Boys",
+      fallbackWiki: "Fort_Lincoln_(Washington,_D.C.)",
+      commonsQuery: "Fort Lincoln Washington DC",
+      caption: "The 300-acre National Training School for Boys site near Woodridge was redeveloped as Fort Lincoln New Town after 1968."
+    },
+    sources: [
+      ["National Training School for Boys", "https://en.wikipedia.org/wiki/National_Training_School_for_Boys"],
+      ["Fort Lincoln, Washington, D.C.", "https://en.wikipedia.org/wiki/Fort_Lincoln_(Washington,_D.C.)"]
+    ]
+  },
+  {
+    id: "cameo-theater", place: "Mount Rainier", year: "1930s–present", theme: "Buildings",
+    title: "Sidney Lust’s Cameo Theatre on 34th Street", label: "Cameo Theatre",
+    intro: "Part of regional movie impresario Sidney Lust’s theater circuit, the Cameo Theatre at 3820 34th Street anchored Mount Rainier’s streetcar-era nightlife before becoming a church.",
+    story: "Long before Mount Rainier’s commercial strip filled with arts studios and food co-ops, residents walked a few doors from the 34th Street streetcar terminal to catch double features at the Cameo Theatre. Operated by prominent D.C.-area exhibitor Sidney Lust at 3820 34th Street, the neighborhood movie house survived the decline of single-screen cinemas by adapting into a church—its marquee-era building still standing along the town’s main commercial street.",
+    media: {
+      commonsCategory: "Category:Mount_Rainier,_Maryland",
+      wiki: "Mount_Rainier,_Maryland",
+      commonsQuery: "Mount Rainier Maryland 34th Street",
+      caption: "Mount Rainier’s 34th Street commercial strip, where Sidney Lust’s Cameo Theatre operated at 3820 34th Street."
+    },
+    sources: [
+      ["Cinema Treasures — Cameo Theatre", "https://cinematreasures.org/"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
+    ]
+  },
+  {
+    id: "rosenwald-school", place: "North Brentwood", year: "1924", theme: "Buildings",
+    title: "North Brentwood’s 1924 Rosenwald School", label: "Rosenwald School",
+    intro: "Built the same year North Brentwood incorporated, the town’s segregated school was funded through Booker T. Washington and Sears executive Julius Rosenwald’s nationwide program.",
+    story: "In 1924—the very year North Brentwood incorporated as Prince George’s County’s first Black municipality—the community opened the North Brentwood Colored School with support from the Rosenwald Fund, the landmark partnership between Booker T. Washington and Sears, Roebuck co-owner Julius Rosenwald that helped build thousands of rural Black schools across the Jim Crow South. Though the schoolhouse was later demolished, its grounds live on as a North Brentwood community park.",
+    media: {
+      wiki: "Rosenwald_School",
+      fallbackWiki: "North_Brentwood,_Maryland",
+      commonsQuery: "Rosenwald School Maryland",
+      caption: "North Brentwood opened its Rosenwald-funded school in 1924; the former school site is now a town park."
+    },
+    sources: [
+      ["Rosenwald Schools", "https://en.wikipedia.org/wiki/Rosenwald_School"],
+      ["Town of North Brentwood", "https://www.northbrentwood.com/"]
+    ]
+  },
+  {
+    id: "carnes-balloon", place: "Bladensburg", year: "1784", theme: "Air & Mail",
+    title: "America’s first hot-air balloon ascension in Bladensburg", label: "1784 Balloon Flight",
+    intro: "On June 17, 1784—125 years before the Wright brothers flew in College Park—former Indian Queen Tavern innkeeper Peter Carnes launched a 35-foot hot-air balloon from a Bladensburg field.",
+    story: "Inspired by the Montgolfier brothers’ flights in France, lawyer and former Indian Queen Tavern innkeeper Peter Carnes built his 35-foot “American Aerostatic Balloon” in Bladensburg—where he had run the landmark stagecoach tavern (popularly known as the George Washington House) from 1774 to 1783. On June 17, 1784, wind damaged the passenger basket en route, forcing Carnes to launch an unmanned tethered flight—still the first documented balloon ascension in America. A week later in Baltimore, Carnes sent up 13-year-old Edward Warren as the nation’s first aviation passenger.",
+    media: {
+      wiki: "George_Washington_House_(Bladensburg,_Maryland)",
+      fallbackWiki: "Peter_Carnes",
+      commonsQuery: "George Washington House Bladensburg Maryland",
+      caption: "The historic Indian Queen Tavern (George Washington House) in Bladensburg, run by balloon pioneer Peter Carnes."
+    },
+    sources: [
+      ["George Washington House (Bladensburg)", "https://en.wikipedia.org/wiki/George_Washington_House_(Bladensburg,_Maryland)"],
+      ["Historical Marker Database — Peter Carnes", "https://www.hmdb.org/"]
+    ]
+  },
+  {
+    id: "single-tax", place: "Hyattsville", year: "1892–1893", theme: "Names",
+    title: "Hyattsville’s 1892 single-tax rebellion", label: "1892 Single Tax",
+    intro: "Inspired by Henry George, Hyattsville abolished taxes on houses and taxed only land in 1892—becoming the first U.S. municipal single-tax experiment before Maryland’s high court struck it down.",
+    story: "In the summer of 1892, Hyattsville commissioners led by Georgist attorney Jackson H. Ralston used a state local act to exempt every building and piece of personal property in town from local taxes, shifting the entire levy onto land value alone (raising the rate from 15 to 25 cents per $100). Opponents sued all the way to the Maryland Court of Appeals, which voided the experiment in Wells v. Commissioners of Hyattsville in January 1893 under Article 15 of the Maryland Declaration of Rights—a ruling that eventually spurred Maryland’s 1915 constitutional amendment allowing property classification.",
+    media: {
+      wiki: "Hyattsville,_Maryland",
+      fallbackWiki: "Henry_George",
+      commonsQuery: "Hyattsville Maryland historic",
+      caption: "Hyattsville tested America’s first municipal Georgist land-value tax in 1892 before the Maryland Court of Appeals voided it."
+    },
+    sources: [
+      ["Hyattsville, Maryland", "https://en.wikipedia.org/wiki/Hyattsville,_Maryland"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
+    ]
+  },
+  {
+    id: "morgan-wootten", place: "Hyattsville", year: "1956–2002", theme: "People",
+    title: "Morgan Wootten’s 1,274-win dynasty at DeMatha", label: "Morgan Wootten",
+    intro: "Coaching Hyattsville’s DeMatha Catholic High School for 46 seasons, Morgan Wootten won 1,274 games and became the first coach elected to the Basketball Hall of Fame solely for high school coaching.",
+    story: "Taking over DeMatha Catholic High School’s basketball program on Madison Street in Hyattsville in 1956, Morgan Wootten turned a small local Catholic school into a national powerhouse—compiling a 1,274–192 career record, five national high school titles, and a pipeline of future NBA stars including Adrian Dantley and Danny Ferry. In 2000, two years before his retirement, Wootten became the first coach ever inducted into the Naismith Memorial Basketball Hall of Fame strictly on his high school resume.",
+    media: {
+      wiki: "DeMatha_Catholic_High_School",
+      fallbackWiki: "Morgan_Wootten",
+      commonsQuery: "DeMatha Catholic High School Hyattsville",
+      caption: "DeMatha Catholic High School in Hyattsville, where Morgan Wootten coached for 46 seasons (1956–2002)."
+    },
+    sources: [
+      ["Morgan Wootten", "https://en.wikipedia.org/wiki/Morgan_Wootten"],
+      ["Naismith Memorial Basketball Hall of Fame", "https://www.hoophall.com/"]
+    ]
+  },
+  {
+    id: "rfm-marc", place: "Riverdale Park", year: "2000s–present", theme: "Civic & Arts",
+    title: "Thursday nights at the Riverdale Park MARC market", label: "Riverdale Farmers Mkt",
+    intro: "Every Thursday evening year-round at 4650 Queensbury Road, the Riverdale Park Farmers Market turns the commuter-rail station plaza into a bustling town square.",
+    story: "Unlike seasonal weekend-only markets, the Riverdale Park Farmers Market sets up rain or shine every Thursday evening right beside the Riverdale MARC commuter rail tracks at 4650 Queensbury Road. Commuters stepping off trains, cyclists rolling in off the Trolley Trail, and neighbors from both sides of Route 1 mingle around Maryland produce stalls, bakers, hot-food tents, and live acoustic sets—anchoring historic Riverdale Park Town Center.",
+    media: {
+      commonsCategory: "Category:Riverdale_Park,_Maryland",
+      wiki: "Riverdale_station_(MARC)",
+      fallbackWiki: "Riverdale_Park,_Maryland",
+      commonsQuery: "Riverdale MARC station Maryland",
+      caption: "Riverdale MARC station plaza at 4650 Queensbury Road, host of the year-round Thursday Riverdale Park Farmers Market."
+    },
+    sources: [
+      ["Town of Riverdale Park", "https://www.riverdaleparkmd.gov/"],
+      ["LocalHarvest — Riverdale Park Farmers Market", "https://www.localharvest.org/"]
+    ]
+  },
+  {
+    id: "may-1970-route1", place: "College Park", year: "1970", theme: "Transit",
+    title: "When the National Guard occupied Route 1 at UMD", label: "May 1970 Protests",
+    intro: "Following the Cambodia invasion and Kent State shootings in May 1970, University of Maryland anti-war demonstrators repeatedly shut down Route 1—drawing hundreds of National Guard troops to campus.",
+    story: "In early May 1970, outrage over the U.S. invasion of Cambodia and the killings at Kent State erupted across College Park. Students occupied campus buildings, set fires, and marched straight onto Baltimore Avenue to block commuter traffic along Route 1. Governor Marvin Mandel declared a state of emergency and sent hundreds of Maryland National Guard troops with fixed bayonets and tear gas onto the campus and highway corridor, turning Route 1 into an armed standoff for days.",
+    media: {
+      wiki: "University_of_Maryland,_College_Park",
+      fallbackWiki: "U.S._Route_1_in_Maryland",
+      commonsQuery: "University of Maryland College Park Route 1",
+      caption: "Route 1 outside the University of Maryland, where anti-war protests brought National Guard troops in May 1970."
+    },
+    sources: [
+      ["WETA Boundary Stones", "https://boundarystones.weta.org/"],
+      ["University of Maryland, College Park", "https://en.wikipedia.org/wiki/University_of_Maryland,_College_Park"]
+    ]
+  },
+  {
+    id: "tornado-2001", place: "College Park", year: "2001", theme: "Buildings",
+    title: "The F3 tornado that tore across College Park", label: "2001 UMD Tornado",
+    intro: "On September 24, 2001, a rare F3 tornado cut directly across College Park and the University of Maryland—causing roughly $100 million in damage and killing two student sisters.",
+    story: "Less than two weeks after September 11, an unusually violent F3 tornado touched down near the D.C.–Maryland line and carved straight through College Park and the University of Maryland campus on September 24, 2001. Winds shredded roofs, snapped century-old campus oaks, damaged research buildings and trailers to the tune of roughly $100 million, and tragically killed UMD student sisters Colleen and Erin Marlatt when the vortex hurled their vehicle.",
+    media: {
+      wiki: "2001_College_Park,_Maryland_tornado",
+      fallbackWiki: "University_of_Maryland,_College_Park",
+      commonsQuery: "University of Maryland College Park campus",
+      caption: "The September 24, 2001 F3 tornado cut straight across the University of Maryland campus in College Park."
+    },
+    sources: [
+      ["2001 College Park, Maryland tornado", "https://en.wikipedia.org/wiki/2001_College_Park,_Maryland_tornado"],
+      ["WUSA9", "https://www.wusa9.com/"]
+    ]
+  },
+  {
+    id: "news-review-scotus", place: "Greenbelt", year: "1970", theme: "Civic & Arts",
+    title: "Greenbelt’s volunteer newspaper wins at the Supreme Court", label: "News Review v. Bresler",
+    intro: "When a developer and state lawmaker sued the volunteer-run Greenbelt News Review for reporting that residents called his council tactics “blackmail,” the paper won unanimously at the U.S. Supreme Court.",
+    story: "Publishing weekly since Greenbelt’s 1937 founding without missing an issue, the volunteer-staffed Greenbelt News Review faced an existential libel lawsuit from real estate developer and Maryland delegate Charles Bresler after quoting citizens who called his heated zoning negotiations “blackmail.” In Greenbelt Cooperative Publishing Ass’n v. Bresler (1970), the U.S. Supreme Court ruled unanimously for the town paper—establishing that “rhetorical hyperbole” in heated public debate is protected by the First Amendment.",
+    media: {
+      wiki: "Greenbelt_Cooperative_Publishing_Ass'n,_Inc._v._Bresler",
+      fallbackWiki: "Greenbelt_News_Review",
+      commonsQuery: "Greenbelt Maryland Roosevelt Center",
+      caption: "The volunteer-run Greenbelt News Review won a unanimous 1970 U.S. Supreme Court First Amendment ruling."
+    },
+    sources: [
+      ["Greenbelt Cooperative Publishing Ass'n v. Bresler", "https://en.wikipedia.org/wiki/Greenbelt_Cooperative_Publishing_Ass%27n,_Inc._v._Bresler"],
+      ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
+    ]
+  },
+  {
+    id: "mother-and-child", place: "Greenbelt", year: "1939", theme: "Civic & Arts",
+    title: "Lenore Thomas Straus’s 1939 Mother and Child", label: "Mother & Child Statue",
+    intro: "Carved in limestone in 1939 by Resettlement Administration sculptor Lenore Thomas Straus, Mother and Child anchors the north end of Greenbelt’s Roosevelt Center mall.",
+    story: "Hired by the federal Resettlement Administration to give Greenbelt’s Streamline Moderne town square a human centerpiece, sculptor Lenore Thomas Straus carved her monumental limestone Mother and Child in 1939—depicting a mother offering her child a drink of water. Standing at the north end of Roosevelt Center mall alongside her bas-reliefs on the Community Center, the statue remains the enduring visual emblem of FDR’s planned cooperative town.",
+    media: {
+      wiki: "Lenore_Thomas_Straus",
+      fallbackWiki: "Greenbelt_Historic_District",
+      commonsQuery: "Mother and Child Greenbelt Maryland",
+      caption: "Lenore Thomas Straus’s 1939 limestone sculpture Mother and Child at the north end of Roosevelt Center in Greenbelt."
+    },
+    sources: [
+      ["Lenore Thomas Straus", "https://en.wikipedia.org/wiki/Lenore_Thomas_Straus"],
+      ["Greenbelt Museum", "https://www.greenbeltmuseum.org/"]
+    ]
   }
 ];
 
@@ -1779,5 +1990,45 @@ const loreConnections = [
   { from: "lakeland-reparations", to: "greenbelt-reparations", kind: "thread", label: "Parallel redress commissions", why: "Neighboring Prince George’s County cities launched parallel 2020s reparations and restorative justice commissions—College Park for Lakeland and Greenbelt by ballot." },
   { from: "lakeland-reparations", to: "driskell-park", kind: "thread", label: "2020s racial reckonings", why: "Both reflect Prince George’s County municipalities confronting documented 20th-century racial exclusion in the 2020s." },
   { from: "greenbelt-reparations", to: "new-deal-town", kind: "thread", label: "Reckoning with 1937", why: "Referendum No. 2094 created the commission specifically to examine and address harms tied to Greenbelt’s whites-only 1937 New Deal founding." },
-  { from: "greenbelt-reparations", to: "vote-16", kind: "thread", label: "Corridor ballot reforms", why: "Both show Prince George’s County towns using local elections and referendums to pioneer bold municipal policies." }
+  { from: "greenbelt-reparations", to: "vote-16", kind: "thread", label: "Corridor ballot reforms", why: "Both show Prince George’s County towns using local elections and referendums to pioneer bold municipal policies." },
+
+  // Deeper historical & civic threads
+  { from: "north-central-freeway", to: "mbt", kind: "thread", label: "Metro instead of I-95", why: "Canceling the North Central Freeway in 1977 redirected billions in federal highway money into building the Metro Red Line beside the B&O tracks." },
+  { from: "north-central-freeway", to: "place:Woodridge", kind: "place-link", label: "Northeast D.C. fight", why: "The proposed 10-lane expressway threatened Northeast D.C. residential neighborhoods bordering Brookland and Woodridge." },
+  { from: "north-central-freeway", to: "queens-chapel-barricade", kind: "thread", label: "Anti-highway revolts", why: "Two generations of local pushback against commuter car traffic—Brookland defeating a 10-lane freeway and University Park barricading cut-through streets." },
+  { from: "sterling-brown", to: "bunche-house", kind: "thread", label: "Brookland Howard scholars", why: "Both Sterling Brown and Ralph Bunche were towering Howard University professors who built mid-century homes blocks apart in Brookland." },
+  { from: "sterling-brown", to: "siss-tavern", kind: "thread", label: "Blues & Howard circles", why: "Sterling Brown hosted legendary blues-listening salons at his Brookland home during the same mid-century era Howard crowds jammed at Sis’s Tavern." },
+  { from: "sterling-brown", to: "driskell-park", kind: "thread", label: "Black arts & scholarship", why: "Both honor pioneering 20th-century Black scholars and cultural elders rooted along this stretch—poet Sterling Brown and art historian David C. Driskell." },
+  { from: "boys-reformatory", to: "fort-lincoln", kind: "thread", label: "Same Fort Lincoln hill", why: "The 300-acre National Training School for Boys sat on the Fort Lincoln ridge right beside Fort Lincoln Cemetery." },
+  { from: "boys-reformatory", to: "new-deal-town", kind: "thread", label: "Federal planned towns", why: "Three decades after FDR built Greenbelt as a federal planned town, the Johnson and Nixon administrations turned the closed boys’ school into Fort Lincoln New Town." },
+  { from: "cameo-theater", to: "terminal", kind: "thread", label: "Same 34th St strip", why: "Sidney Lust’s Cameo Theatre stood at 3820 34th Street, a short walk from Mount Rainier’s 1939 streetcar terminal." },
+  { from: "cameo-theater", to: "greenbelt-theatre", kind: "thread", label: "1930s suburban cinemas", why: "Two 1930s neighborhood movie houses built along the corridor—Greenbelt’s revived Art Deco cinema and Mount Rainier’s converted Cameo Theatre." },
+  { from: "cameo-theater", to: "bunker-hill-murals", kind: "thread", label: "34th Street landmarks", why: "Both sit along Mount Rainier’s 34th Street main drag—the former Cameo Theatre at 3820 and the 2026 Muhammad Ali mural at 4000." },
+  { from: "rosenwald-school", to: "randalls", kind: "thread", label: "Same 1924 milestone", why: "North Brentwood opened its Rosenwald-funded school in 1924—the exact year the town incorporated as Prince George’s County’s first Black municipality." },
+  { from: "rosenwald-school", to: "sears-houses", kind: "thread", label: "Julius Rosenwald & Sears", why: "Sears, Roebuck co-owner Julius Rosenwald funded thousands of Black schools like North Brentwood’s while Sears mail-order catalog homes filled neighboring Mount Rainier." },
+  { from: "rosenwald-school", to: "bartlett-usct", kind: "thread", label: "Black civic foundations", why: "The 1924 Rosenwald school educated children in the pioneering Black town Captain Wallace Bartlett platted for Civil War veterans." },
+  { from: "carnes-balloon", to: "silted-port", kind: "thread", label: "1780s colonial port", why: "Peter Carnes ran Bladensburg’s busy Indian Queen Tavern and launched his 1784 balloon while the town was still a thriving tobacco port." },
+  { from: "carnes-balloon", to: "bostwick", kind: "thread", label: "18th-century Bladensburg", why: "Both date to Bladensburg’s 18th-century heyday—Christopher Lowndes’s 1746 manor on the ridge and Peter Carnes’s 1784 tavern and balloon launch below." },
+  { from: "carnes-balloon", to: "van-deman", kind: "thread", label: "Early Maryland aviation", why: "Two regional aviation firsts five miles apart—America’s first hot-air balloon ascension in Bladensburg (1784) and the Wright brothers’ field in College Park (1909)." },
+  { from: "carnes-balloon", to: "airmail", kind: "thread", label: "PG County flight firsts", why: "Bladensburg’s 1784 hot-air balloon ascension foreshadowed Prince George’s County’s 20th-century aviation milestones up Route 1 in College Park." },
+  { from: "single-tax", to: "postmaster", kind: "thread", label: "Early Hyattsville politics", why: "Just six years after Hyattsville incorporated in 1886, town commissioners launched the nation’s boldest municipal land-tax experiment." },
+  { from: "single-tax", to: "vote-16", kind: "thread", label: "Hyattsville policy firsts", why: "More than a century apart, Hyattsville made national headlines for municipal policy experiments—the 1892 single tax and 2015 voting at age 16." },
+  { from: "single-tax", to: "peace-cross", kind: "thread", label: "Landmark court fights", why: "Both Prince George’s County controversies turned into precedent-setting constitutional rulings—Article 15 tax uniformity in 1893 and First Amendment monuments in 2019." },
+  { from: "morgan-wootten", to: "henson", kind: "thread", label: "1950s Hyattsville schools", why: "Morgan Wootten arrived at Hyattsville’s DeMatha in 1956, just two years after Jim Henson graduated across town from Northwestern High School." },
+  { from: "morgan-wootten", to: "leland-hospital", kind: "thread", label: "PG County basketball lore", why: "Two defining chapters of local basketball history miles apart—Morgan Wootten’s DeMatha dynasty and the tragic 1986 night doctors tried to save Len Bias at Leland Hospital." },
+  { from: "morgan-wootten", to: "armory", kind: "thread", label: "Downtown Hyattsville", why: "DeMatha’s historic campus sits right off Route 1 in Hyattsville, a short walk from the 1918 granite Armory." },
+  { from: "rfm-marc", to: "manifest-bread", kind: "thread", label: "Riverdale Town Center", why: "Both anchor Riverdale Park Town Center’s weekly food culture—Thursday night farmers at the MARC station and Manifest Bread a block away." },
+  { from: "rfm-marc", to: "trolley-trail", kind: "thread", label: "Trail & MARC junction", why: "Cyclists roll right off the Rhode Island Avenue Trolley Trail into the Thursday Riverdale Park Farmers Market at the MARC station." },
+  { from: "rfm-marc", to: "trolley-trail-day", kind: "thread", label: "Town Center gatherings", why: "Both turn Riverdale Park’s Queensbury Road and Rhode Island Avenue rail hub into an open-air street gathering." },
+  { from: "may-1970-route1", to: "route-1-beating", kind: "thread", label: "Route 1 campus clashes", why: "Forty years apart on the same College Park stretch of Baltimore Avenue—the 1970 National Guard anti-war standoff and the 2010 post-game police beating." },
+  { from: "may-1970-route1", to: "town-hall-demolition", kind: "thread", label: "Baltimore Ave campus strip", why: "The 1970 Route 1 blockades unfolded along the same College Park Baltimore Avenue strip where Town Hall Liquors stood from 1949 to 2024." },
+  { from: "may-1970-route1", to: "great-fire", kind: "thread", label: "UMD turning points", why: "Two dramatic moments that reshaped campus life at Maryland—the 1912 barracks fire and the 1970 anti-war shutdown." },
+  { from: "tornado-2001", to: "great-fire", kind: "thread", label: "UMD campus disasters", why: "Two catastrophic events in University of Maryland history—the 1912 barracks fire and the $100 million F3 tornado of September 2001." },
+  { from: "tornado-2001", to: "rossborough", kind: "thread", label: "Historic UMD campus", why: "The September 2001 F3 tornado tore straight across the historic University of Maryland grounds surrounding Rossborough Inn." },
+  { from: "news-review-scotus", to: "new-deal-town", kind: "thread", label: "1937 co-op newspaper", why: "Founded by resident volunteers in 1937, the Greenbelt News Review has covered the New Deal town every week without missing an issue." },
+  { from: "news-review-scotus", to: "peace-cross", kind: "thread", label: "Local SCOTUS First Amend.", why: "Two Prince George’s County disputes that reached the U.S. Supreme Court on First Amendment grounds—the 1970 News Review libel case and the 2019 Peace Cross ruling." },
+  { from: "news-review-scotus", to: "greenbelt-reparations", kind: "thread", label: "Covering civic reckonings", why: "The volunteer-run Greenbelt News Review has chronicled Greenbelt’s civic debates from the 1970 Supreme Court case through the 2020s Reparations Commission." },
+  { from: "mother-and-child", to: "new-deal-town", kind: "thread", label: "1939 New Deal sculpture", why: "Carved in 1939 for the Resettlement Administration, Mother and Child is the defining New Deal public sculpture of Greenbelt’s original town plan." },
+  { from: "mother-and-child", to: "greenbelt-theatre", kind: "thread", label: "Roosevelt Center mall", why: "Both anchor Greenbelt’s 1937–1939 Streamline Moderne Roosevelt Center plaza just steps apart." },
+  { from: "mother-and-child", to: "new-deal-cafe", kind: "thread", label: "Roosevelt Center mall", why: "Lenore Thomas Straus’s limestone statue stands directly on the plaza outside the New Deal Café." }
 ];
