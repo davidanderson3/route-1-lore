@@ -1792,6 +1792,121 @@ const loreEntries = [
       ["Town of Berwyn Heights — Parks", "https://www.berwynheightsmd.gov/"],
       ["Anacostia Trails Heritage Area", "https://www.anacostiatrails.org/"]
     ]
+  },
+
+  // Local gossip, feuds, turf wars & scandals
+  {
+    id: "jimmys-place", place: "Bladensburg", year: "1917–1949", theme: "People",
+    title: "Jimmy LaFontaine’s border-straddling illegal casino", label: "Jimmy’s Place Casino",
+    intro: "Straddling Eastern Avenue and Bladensburg Road so its driveway sat in D.C. and its roulette tables sat in Maryland, the “Gentleman Gambler’s” illegal mansion casino ran free limos for Washington’s elite.",
+    story: "Formally called the Maryland Athletic Club—and known to everyone as Jimmy’s Place—James “Jimmy” LaFontaine’s plush casino beside the Bladensburg Road line grew into the biggest illegal gambling house between Saratoga and Palm Beach during the 1930s and 1940s. LaFontaine sent free limousines to pick up politicians and lobbyists downtown, shut down whenever grand juries sat, donated to local firehouses, and even refunded locals who gambled away rent money. Lawsuits like Ugast v. LaFontaine (1947) finally closed the doors, and his 1949 death fueled decades of border rumors over hidden cash millions.",
+    media: {
+      wiki: "Bladensburg,_Maryland",
+      fallbackWiki: "Colmar_Manor,_Maryland",
+      commonsQuery: "Bladensburg Road Maryland",
+      caption: "Bladensburg Road at the D.C.–Maryland border, where Jimmy LaFontaine ran his notorious casino until 1947."
+    },
+    sources: [
+      ["WETA Boundary Stones", "https://boundarystones.weta.org/"],
+      ["The Washington Post", "https://www.washingtonpost.com/"]
+    ]
+  },
+  {
+    id: "bass-liquors-feud", place: "Mount Rainier", year: "1990s–2010s", theme: "Civic & Arts",
+    title: "The decades-long border battle over Bass’ Liquors", label: "Bass’ Liquors Fight",
+    intro: "Sitting right on Rhode Island Avenue at the D.C. line, Bass’ Liquors divided Mount Rainier for years—blamed for late-night blight by city leaders while defenders called it a neighborhood bank.",
+    story: "For decades, few topics sparked sharper arguments in Mount Rainier than Bass’ Liquors right at the Maryland gateway. City mayors, councils, and nearby homeowners waged a drawn-out campaign before the county liquor board, arguing the late-night corner attracted loitering, public urination, and crime. Longtime patrons pushed back just as fiercely, noting the shop doubled as an informal check-cashing counter and convenience hub in an area short on traditional banks—before regulatory and licensing battles finally forced it to close.",
+    media: {
+      commonsCategory: "Category:Mount_Rainier,_Maryland",
+      wiki: "Mount_Rainier,_Maryland",
+      commonsQuery: "Mount Rainier Maryland Rhode Island Avenue",
+      caption: "Rhode Island Avenue at the Mount Rainier gateway, scene of the multi-year battle over Bass’ Liquors."
+    },
+    sources: [
+      ["The Washington Post", "https://www.washingtonpost.com/"],
+      ["City of Mount Rainier", "https://www.mountrainiermd.org/"]
+    ]
+  },
+  {
+    id: "mr-censure-drama", place: "Mount Rainier", year: "2026", theme: "People",
+    title: "The Mount Rainier City Hall censure showdown", label: "2026 Censure Drama",
+    intro: "Small-town politics boiled over in June 2026 when Mount Rainier’s council floated a censure resolution against Mayor Celina Benitez—only to yank it off the agenda under public pressure.",
+    story: "Following 16 years under longtime Mayor Malinda Miles (2005–2021), Mount Rainier elected its first Latina mayor, Celina Benitez, in 2021—and municipal governance soon became gripping local theater. Alongside a police-union no-confidence vote aimed at city management, council tensions peaked with Resolution No. 09-2026 seeking to formally censure Benitez over council rules and presiding authority. At a closely watched June 2026 legislative session, the resolution was pulled from the agenda as fed-up residents urged officials to stop feuding and focus on city business.",
+    media: {
+      commonsCategory: "Category:Mount_Rainier,_Maryland",
+      wiki: "Mount_Rainier,_Maryland",
+      commonsQuery: "Mount Rainier City Hall Maryland",
+      caption: "Mount Rainier City Hall, focal point of the June 2026 council censure showdown."
+    },
+    sources: [
+      ["The Baltimore Banner", "https://www.thebaltimorebanner.com/"],
+      ["City of Mount Rainier", "https://www.mountrainiermd.org/"]
+    ]
+  },
+  {
+    id: "leaf-blower-chicken-wars", place: "Hyattsville", year: "2010s–present", theme: "Civic & Arts",
+    title: "H.O.P.E. listserv battles, leaf-blower bans, and backyard chickens", label: "Leaf Blower & Chicken Wars",
+    intro: "Along Hyattsville’s famously passionate H.O.P.E. listserv and neighboring University Park, hyper-local backyard feuds turned into gas leaf-blower bans and zoning fights over urban hens.",
+    story: "Few suburbs debate lawn equipment and livestock with the fervor of Hyattsville’s long-running H.O.P.E. (Hyattsville Organization for a Positive Environment) email listserv and neighboring University Park forums. Heated threads over yard noise led both Hyattsville and University Park to outlaw gas-powered leaf blowers for residents and commercial landscapers alike, complete with code-enforcement warnings. Meanwhile, urban-homesteading advocates pushing to legalize backyard hens repeatedly collided with Prince George’s County zoning rules barring livestock on lots under half an acre.",
+    media: {
+      wiki: "Hyattsville,_Maryland",
+      fallbackWiki: "University_Park,_Maryland",
+      commonsQuery: "Hyattsville Maryland residential street",
+      caption: "Quiet residential blocks in Hyattsville and University Park became battlegrounds over gas leaf blowers and backyard hens."
+    },
+    sources: [
+      ["City of Hyattsville", "https://www.hyattsville.org/"],
+      ["Town of University Park", "https://www.upmd.org/"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
+    ]
+  },
+  {
+    id: "knox-boxes-riots", place: "College Park", year: "2002–2016", theme: "Buildings",
+    title: "Couch bonfires, the 2002 Route 1 riots, and the end of the Knox Boxes", label: "2002 Riots & Knox Boxes",
+    intro: "After UMD’s 2002 NCAA basketball title turned Route 1 into a sea of burning couches and riot police, officials imposed expulsion rules and bulldozed the infamous Knox Boxes apartments.",
+    story: "When Juan Dixon and Coach Gary Williams won Maryland’s first NCAA men’s basketball title on April 1, 2002, thousands of students poured onto Route 1—dragging couches off porches to feed bonfires while mounted police fired pepper spray through flying bottles. Determined to kill UMD’s “riot school” reputation, university leaders rolled out strict zero-tolerance expulsion rules and targeted the legendary low-rent student apartments known as the Knox Boxes off Knox Road—bulldozing the open-air party enclave for keycard-secured high-rises like Terrapin Row (2016).",
+    media: {
+      wiki: "University_of_Maryland,_College_Park",
+      fallbackWiki: "U.S._Route_1_in_Maryland",
+      commonsQuery: "College Park Maryland Route 1",
+      caption: "Route 1 and Knox Road in College Park, transformed after the 2002 NCAA championship riots."
+    },
+    sources: [
+      ["The Diamondback", "https://dbknews.com/"],
+      ["CBS News", "https://www.cbsnews.com/"]
+    ]
+  },
+  {
+    id: "chasanow-red-scare", place: "Greenbelt", year: "1953–1957", theme: "People",
+    title: "Neighbor whispers, the FBI, and Greenbelt’s Red Scare movie", label: "Chasanow Red Scare",
+    intro: "In 1953, secret FBI informants whispered that Greenbelt civic leader Abraham Chasanow belonged to a “radical group”—getting him suspended from the Navy until 97 affidavits cleared him and inspired a Hollywood film.",
+    story: "Because Greenbelt was built in 1937 around government-planned cooperatives, McCarthy-era rumor mills loved casting it as a hotbed of radicals. In July 1953, longtime Navy Hydrographic Office civilian and Greenbelt leader Abraham Chasanow was abruptly suspended without pay as a “security risk” based on anonymous whispers to the FBI. Rallying 97 character affidavits from neighbors, colleagues, and admirals, Chasanow won full exoneration in May 1954—and Pulitzer-winning journalist Anthony Lewis’s reporting turned his Greenbelt ordeal into the 1956–57 20th Century Fox film Three Brave Men starring Ernest Borgnine.",
+    media: {
+      wiki: "Three_Brave_Men",
+      fallbackWiki: "Greenbelt_Historic_District",
+      commonsQuery: "Greenbelt Maryland historic",
+      caption: "Greenbelt resident Abraham Chasanow’s 1953–1954 Red Scare exoneration inspired the film Three Brave Men."
+    },
+    sources: [
+      ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"],
+      ["Three Brave Men (Wikipedia)", "https://en.wikipedia.org/wiki/Three_Brave_Men"]
+    ]
+  },
+  {
+    id: "beltway-plaza-saga", place: "Greenbelt", year: "2018–2025", theme: "Buildings",
+    title: "The never-ending Beltway Plaza Mall makeover saga", label: "Beltway Plaza Saga",
+    intro: "Dismissed by outsiders as a 1963 “dead mall” yet bustling with immigrant-owned shops, Greenbelt’s Beltway Plaza won approval for a 2,500-home overhaul—then spent years stuck in limbo.",
+    story: "Since 2018, few Greenbelt topics have sparked more council wrangling and neighborhood gossip than Quantum Companies’ grand plan to wrap 54-acre Beltway Plaza Mall in up to 2,500 apartments, a hotel, and pedestrian plazas. Residents split over Greenbelt Road traffic, school crowding, and the fate of independent immigrant shops keeping the retro mall lively even as national anchors like TJ Maxx and Joann departed. After intense hearings won Phase 1 approval (750 apartments, a 92-room hotel, and a 27,000-square-foot city rec hall) in September 2021, years of delays left the vintage 1963 footprint largely unchanged into 2025.",
+    media: {
+      wiki: "Beltway_Plaza_Mall",
+      fallbackWiki: "Greenbelt,_Maryland",
+      commonsQuery: "Beltway Plaza Mall Greenbelt Maryland",
+      caption: "1963-era Beltway Plaza Mall in Greenbelt, centerpiece of a years-long mixed-use redevelopment saga."
+    },
+    sources: [
+      ["UrbanTurf", "https://dc.urbanturf.com/"],
+      ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
+    ]
   }
 ];
 
@@ -2206,5 +2321,31 @@ const loreConnections = [
   { from: "indian-creek-trail", to: "anacostia-trails", kind: "thread", label: "Anacostia trail network", why: "Indian Creek Trail feeds directly into the Northeast Branch Trail and the broader 30-plus-mile Anacostia Tributary Trail System." },
   { from: "indian-creek-trail", to: "new-deal-town", kind: "thread", label: "Borders Greenbelt woods", why: "Greenbelt Road and the greenbelt of woods link Berwyn Heights’ Indian Creek valley directly into neighboring Greenbelt." },
   { from: "indian-creek-trail", to: "place:College Park", kind: "place-link", label: "Shared Lake Artemesia", why: "Indian Creek and Lake Artemesia form the shared greenway border between Berwyn Heights and College Park." },
-  { from: "indian-creek-trail", to: "place:Greenbelt", kind: "place-link", label: "Trail north to Greenbelt", why: "The Indian Creek Trail heads north from Berwyn Heights straight along the edge of Greenbelt." }
+  { from: "indian-creek-trail", to: "place:Greenbelt", kind: "place-link", label: "Trail north to Greenbelt", why: "The Indian Creek Trail heads north from Berwyn Heights straight along the edge of Greenbelt." },
+
+  // Local gossip, feuds & scandals threads
+  { from: "jimmys-place", to: "boundary-stone", kind: "thread", label: "Straddled 1791 border", why: "Jimmy LaFontaine deliberately placed his casino on Eastern Avenue so its driveway sat in D.C. and its gaming tables sat across the 1791 line in Maryland." },
+  { from: "jimmys-place", to: "dueling-grounds", kind: "thread", label: "Border-line loopholes", why: "A century after duelists stepped across the D.C. line into Bladensburg to dodge District law, Washington gamblers used the exact same jurisdictional loophole at Jimmy’s Place." },
+  { from: "jimmys-place", to: "siss-tavern", kind: "thread", label: "Mid-century border nightlife", why: "Both drew D.C. night-owls just over the Maryland line in the mid-20th century—gamblers to Jimmy’s Place on Bladensburg Road and jazz crowds to Sis’s Tavern in North Brentwood." },
+  { from: "jimmys-place", to: "fort-lincoln", kind: "thread", label: "Eastern & Bladensburg Rd", why: "Jimmy’s Place stood right at the Eastern Avenue and Bladensburg Road border just down the slope from Fort Lincoln." },
+  { from: "bass-liquors-feud", to: "boundary-stone", kind: "thread", label: "Right at the D.C. line", why: "Bass’ Liquors sat right on Rhode Island Avenue at the Eastern Avenue border, making it a lightning rod over Mount Rainier’s gateway image." },
+  { from: "bass-liquors-feud", to: "glut-coop", kind: "thread", label: "Mount Rainier identity fights", why: "Both sat at the heart of debates over Mount Rainier’s changing character—blue-collar corner institutions versus newer Arts District revitalization." },
+  { from: "bass-liquors-feud", to: "potomac-fish-house", kind: "thread", label: "Same Rhode Island Ave strip", why: "Both were longtime Rhode Island Avenue fixtures near the Mount Rainier–D.C. line." },
+  { from: "mr-censure-drama", to: "bass-liquors-feud", kind: "thread", label: "Mount Rainier City Hall", why: "Both episodes spotlight Mount Rainier’s famously intense small-town municipal politics—from decades of liquor-board fights to the June 2026 council censure drama." },
+  { from: "mr-censure-drama", to: "hospital-hill-annexation", kind: "thread", label: "2020s town-hall drama", why: "Two unforgettable mid-2020s municipal flare-ups just down the road from each other—Bladensburg’s annexation lawsuits and Mount Rainier’s censure showdown." },
+  { from: "leaf-blower-chicken-wars", to: "place:University Park", kind: "place-link", label: "Matched leaf-blower ban", why: "University Park joined neighboring Hyattsville in banning gas-powered leaf blowers for both residents and commercial crews." },
+  { from: "leaf-blower-chicken-wars", to: "vote-16", kind: "thread", label: "Hyper-engaged Hyattsville", why: "The same intensely active civic culture that made Hyattsville a pioneer in teen voting turned listserv debates into binding leaf-blower ordinances." },
+  { from: "leaf-blower-chicken-wars", to: "food-forests", kind: "thread", label: "Backyard urban farming", why: "Hyattsville’s urban-homesteading wave pushed public food forests forward while running backyard chicken advocates into county half-acre zoning rules." },
+  { from: "leaf-blower-chicken-wars", to: "queens-chapel-barricade", kind: "thread", label: "Suburban peace-and-quiet", why: "From University Park’s 1980s traffic barricades to 2020s gas leaf-blower bans, neighboring suburbs fiercely guard residential quiet." },
+  { from: "knox-boxes-riots", to: "route-1-beating", kind: "thread", label: "Route 1 post-game chaos", why: "Maryland’s 2002 NCAA championship riots set the template for heavy police deployments on Route 1—leading directly to the 2010 post-Duke beating scandal." },
+  { from: "knox-boxes-riots", to: "town-hall-demolition", kind: "thread", label: "Old College Park cleared", why: "Both mark the physical erasure of gritty, low-rise “Old College Park”—first bulldozing the Knox Boxes apartments, later demolishing Town Hall Liquors for student high-rises." },
+  { from: "knox-boxes-riots", to: "testudo-fire", kind: "thread", label: "UMD campus bonfire lore", why: "College Park’s notorious 2002 couch bonfires gave way a decade later to the bizarre 2013 finals-week blaze at the Testudo shrine." },
+  { from: "knox-boxes-riots", to: "may-1970-route1", kind: "thread", label: "Riot police on Route 1", why: "Decades after National Guard troops cleared anti-war protesters from Route 1 in 1970, riot police returned to the same highway after the 2002 basketball title." },
+  { from: "chasanow-red-scare", to: "new-deal-town", kind: "thread", label: "1937 co-op under suspicion", why: "Greenbelt’s New Deal cooperative model made the town an irresistible target for McCarthy-era FBI rumor mills in 1953." },
+  { from: "chasanow-red-scare", to: "news-review-scotus", kind: "thread", label: "Greenbelt civil liberties", why: "Both put tiny Greenbelt in the national spotlight over civil liberties—Abraham Chasanow’s 1954 Red Scare exoneration and the town paper’s 1970 Supreme Court win." },
+  { from: "chasanow-red-scare", to: "calvo-swat-raid", kind: "thread", label: "Wrongly targeted locals", why: "Half a century apart in neighboring towns—Greenbelt’s Abraham Chasanow cleared of secret FBI accusations and Berwyn Heights’ mayor cleared after a botched SWAT raid." },
+  { from: "beltway-plaza-saga", to: "new-deal-town", kind: "thread", label: "Old vs. new Greenbelt", why: "Greenbelt’s 1963 Beltway Plaza sits right on Greenbelt Road outside the 1937 historic district, sparking years of debate over adding 2,500 new apartments." },
+  { from: "beltway-plaza-saga", to: "fbi-hq-war", kind: "thread", label: "Greenbelt mega-project limbo", why: "Both huge Greenbelt real estate plans—redeveloping Beltway Plaza and building a federal FBI headquarters—spent years tangled in approvals and delays." },
+  { from: "beltway-plaza-saga", to: "whole-foods-lawsuit", kind: "thread", label: "Mall & retail flashpoints", why: "Like Riverdale Park’s Whole Foods Station battle, Greenbelt’s Beltway Plaza overhaul pitted dense mixed-use growth against traffic and neighborhood worries." },
+  { from: "beltway-plaza-saga", to: "place:Berwyn Heights", kind: "place-link", label: "Right on Greenbelt Rd", why: "Beltway Plaza sits directly across Greenbelt Road from Berwyn Heights, making it a daily shopping hub and traffic concern for both towns." }
 ];

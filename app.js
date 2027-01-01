@@ -1024,6 +1024,8 @@ const CORRIDOR_POS = {
   "pennyroyal-station":      { x:  -275, y:  255 },
   "washington-glass-school": { x:  -785, y: -405 },
   "potomac-fish-house":      { x:  -425, y:  340 },
+  "bass-liquors-feud":       { x:  -285, y:   70 },
+  "mr-censure-drama":        { x:  -595, y:  -10 },
 
   // North Brentwood lore
   "windom-barrier":        { x:  -165, y: -110 },
@@ -1044,6 +1046,7 @@ const CORRIDOR_POS = {
   "mussel-power":             { x:   970, y:  315 },
   "carnes-balloon":           { x:   565, y:  710 },
   "hospital-hill-annexation": { x:   835, y:  695 },
+  "jimmys-place":             { x:   315, y:  675 },
 
   // Hyattsville lore
   "crossing":              { x:   340, y:   25 },
@@ -1061,6 +1064,7 @@ const CORRIDOR_POS = {
   "trolley-trail-day":     { x:   495, y: -290 },
   "single-tax":            { x:  -545, y: -510 },
   "morgan-wootten":        { x:   185, y: -560 },
+  "leaf-blower-chicken-wars": { x: -455, y: -775 },
 
   // Edmonston lore
   "matsudaira":         { x:   875, y:   80 },
@@ -1108,6 +1112,7 @@ const CORRIDOR_POS = {
   "lakeland-reparations":  { x:   535, y: -1330 },
   "may-1970-route1":       { x:   160, y: -1205 },
   "tornado-2001":          { x:   340, y: -1325 },
+  "knox-boxes-riots":      { x:   725, y: -1355 },
 
   // Greenbelt lore
   "new-deal-town":         { x:  855, y: -1135 },
@@ -1121,6 +1126,8 @@ const CORRIDOR_POS = {
   "greenbelt-reparations": { x: 1385, y: -1295 },
   "news-review-scotus":    { x: 1090, y: -1495 },
   "mother-and-child":      { x: 1315, y: -1480 },
+  "chasanow-red-scare":    { x:  925, y: -1495 },
+  "beltway-plaza-saga":    { x: 1485, y: -1145 },
 
   // Berwyn Heights lore
   "charlton-heights":      { x: 1045, y: -670 },
