@@ -1009,6 +1009,7 @@ const CORRIDOR_POS = {
   "fort-lincoln":          { x:   -45, y:  535 },
   "subbs-by-carl":         { x:  -475, y:  785 },
   "boys-reformatory":      { x:  -185, y:  775 },
+  "district-clay":         { x:  -700, y:  745 },
 
   // Mount Rainier lore
   "boundary-stone":        { x:  -415, y:  -65 },
@@ -1026,6 +1027,7 @@ const CORRIDOR_POS = {
   "potomac-fish-house":      { x:  -425, y:  340 },
   "bass-liquors-feud":       { x:  -285, y:   70 },
   "mr-censure-drama":        { x:  -595, y:  -10 },
+  "backyard-wood-kiln":      { x:  -770, y:  -65 },
 
   // North Brentwood lore
   "windom-barrier":        { x:  -165, y: -110 },
@@ -1129,6 +1131,7 @@ const CORRIDOR_POS = {
   "mother-and-child":      { x: 1315, y: -1480 },
   "chasanow-red-scare":    { x:  925, y: -1495 },
   "beltway-plaza-saga":    { x: 1485, y: -1145 },
+  "greenbelt-pottery":     { x: 1525, y: -1355 },
 
   // Berwyn Heights lore
   "charlton-heights":      { x: 1045, y: -670 },

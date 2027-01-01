@@ -1105,7 +1105,7 @@ const loreEntries = [
     id: "clay-and-glass", place: "Mount Rainier", year: "2000s–present", theme: "Civic & Arts",
     title: "Sculptures from dug-up Maryland dirt on Otis Street", label: "Red Dirt & Otis St Arts",
     intro: "Inside Mount Rainier’s studio warehouses, artists fire sculptures from raw excavated Maryland clay right down the street from open-studio workshops.",
-    story: "Ceramist Margaret Boozer founded Red Dirt Studio in Mount Rainier as a working warehouse and artist incubator centered on regional geology—digging up raw local Maryland clay and construction-site soils to turn them into terra cotta earthworks and sculptures. Nearby at 3706–3708 Otis Street, sculptors Sean Hennessey and David Mordini launched the Otis Street Arts Project, packing the industrial block beside the Washington Glass School with installation workshops, exhibition nights, and neighborhood open studios.",
+    story: "Ceramist Margaret Boozer founded Red Dirt Studio at 4051 34th Street in Mount Rainier as a working warehouse and artist incubator centered on regional geology—digging up raw local Maryland clay and construction-site soils to turn them into terra cotta earthworks and sculptures. Nearby at 3706–3708 Otis Street, sculptors Sean Hennessey and David Mordini launched the Otis Street Arts Project, packing the industrial block beside the Washington Glass School with installation workshops, exhibition nights, and neighborhood open studios.",
     media: {
       wiki: "Margaret_Boozer",
       fallbackWiki: "Mount_Rainier,_Maryland",
@@ -1924,6 +1924,56 @@ const loreEntries = [
       ["Prince George’s Planning — West Hyattsville–Queens Chapel Sector Plan", "https://www.pgplanning.org/"],
       ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
     ]
+  },
+
+  // Pottery & ceramics corridor
+  {
+    id: "district-clay", place: "Woodridge", year: "2014 / 2016–present", theme: "Civic & Arts",
+    title: "District Clay Center’s Northeast D.C. pottery warehouse", label: "District Clay Center",
+    intro: "Starting in 2,000 square feet off Rhode Island Avenue NE in 2014, Cass Johnson’s District Clay Center quadrupled in 2016 into one of D.C.’s largest community pottery and kiln hubs.",
+    story: "Founded by Cass Johnson in February 2014 inside a renovated industrial building at 2414 Douglas Street NE near the Woodridge–Langdon border, District Clay Center grew so quickly that in August 2016 it took over an extra 6,400 square feet downstairs via community support. Packed with wheels, glazing stations, communal kilns, and resident ceramicists, it anchors the D.C. end of an active cross-border pottery community stretching straight up into Mount Rainier and Greenbelt.",
+    media: {
+      wiki: "Pottery",
+      fallbackWiki: "Woodridge,_Washington,_D.C.",
+      commonsQuery: "pottery wheel studio ceramics",
+      caption: "District Clay Center at 2414 Douglas Street NE anchors Northeast D.C.’s community pottery scene."
+    },
+    sources: [
+      ["District Clay Center", "https://www.districtclaycenter.com/"],
+      ["East City Art", "https://www.eastcityart.com/"]
+    ]
+  },
+  {
+    id: "backyard-wood-kiln", place: "Mount Rainier", year: "2017–present", theme: "Civic & Arts",
+    title: "A 2,000-degree backyard wood kiln on 37th Street", label: "37th St Wood Kiln",
+    intro: "Behind a residential Mount Rainier house at 3709 37th Street, ceramicist Joe Hicks built a custom brick wood-fired kiln capable of blazing past 2,000 degrees for Shino-glazed pottery.",
+    story: "In 2017, potter and Marymount University art professor Joe Hicks erected a hand-built brick-and-wood kiln on a concrete pad in his Mount Rainier yard at 3709 37th Street. Firing functional vessels above 2,000 degrees with American interpretations of Japanese Shino glazes, the atmospheric wood-burning process leaves every bowl and mug with unpredictable ash and flame patterns—making his studio a favorite stop during the Gateway Open Studios Tour alongside Mount Rainier’s wider cluster of ceramicists.",
+    media: {
+      wiki: "Kiln",
+      fallbackWiki: "Mount_Rainier,_Maryland",
+      commonsQuery: "wood fired pottery kiln brick",
+      caption: "Mount Rainier’s residential studios include Joe Hicks’s custom brick wood-fired pottery kiln on 37th Street."
+    },
+    sources: [
+      ["Joe Hicks Ceramics", "https://www.joehicksceramics.com/"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
+    ]
+  },
+  {
+    id: "greenbelt-pottery", place: "Greenbelt", year: "Present day", theme: "Civic & Arts",
+    title: "Upstairs kilns inside Greenbelt’s 1937 Community Center", label: "Greenbelt Pottery Studio",
+    intro: "On the second floor of Greenbelt’s Art Deco Community Center at 15 Crescent Road, municipal pottery rooms run wheels, multiple kilns, outdoor Raku firings, and Artists-in-Residence.",
+    story: "Tucked into Rooms 304 and 305 of Greenbelt’s historic 1937 Community Center—the same landmark building adorned with Lenore Thomas Straus’s New Deal bas-reliefs—the City of Greenbelt’s recreation department runs a full community ceramics studio. Separate hand-building, wheel-throwing, and kiln rooms host beginner-to-advanced classes, open studio hours, outdoor Raku firings, and resident ceramic artists continuing the city’s 1937 cooperative craft tradition.",
+    media: {
+      wiki: "Greenbelt_Historic_District",
+      fallbackWiki: "Pottery",
+      commonsQuery: "Greenbelt Community Center Maryland",
+      caption: "Greenbelt’s 1937 Art Deco Community Center at 15 Crescent Road houses an active municipal pottery studio upstairs."
+    },
+    sources: [
+      ["City of Greenbelt — Community Center", "https://www.greenbeltmd.gov/"],
+      ["Greenbelt Online", "https://www.greenbeltonline.org/"]
+    ]
   }
 ];
 
@@ -2370,5 +2420,19 @@ const loreConnections = [
   { from: "west-hyattsville-metro", to: "anacostia-trails", kind: "thread", label: "NW Branch Trail access", why: "The paved Northwest Branch Trail runs directly beside West Hyattsville Metro and its Riverfront redevelopment." },
   { from: "west-hyattsville-metro", to: "queens-chapel-barricade", kind: "thread", label: "Queens Chapel Road", why: "Both sit along the Queens Chapel Road corridor—and the 2024–2025 West Hyattsville–Queens Chapel Sector Plan tackles the same commuter-traffic friction that sparked University Park’s 1988 barricades." },
   { from: "west-hyattsville-metro", to: "driskell-park", kind: "thread", label: "Down Hamilton Street", why: "Hamilton Street links West Hyattsville Metro directly east to David C. Driskell Community Park along the Northwest Branch corridor." },
-  { from: "west-hyattsville-metro", to: "crossing", kind: "thread", label: "Northwest Branch flood", why: "West Hyattsville Metro’s 25-year redevelopment delay hinged on the same Northwest Branch floodplain that flows under the Route 1 bridge downstream." }
+  { from: "west-hyattsville-metro", to: "crossing", kind: "thread", label: "Northwest Branch flood", why: "West Hyattsville Metro’s 25-year redevelopment delay hinged on the same Northwest Branch floodplain that flows under the Route 1 bridge downstream." },
+
+  // Pottery & ceramics threads
+  { from: "district-clay", to: "clay-and-glass", kind: "thread", label: "D.C.–MD clay studios", why: "Just across the D.C.–Maryland line from each other—District Clay Center’s communal wheels on Douglas St NE and Margaret Boozer’s Red Dirt Studio on 34th Street." },
+  { from: "district-clay", to: "chuck-brown", kind: "thread", label: "Langdon / Woodridge", why: "District Clay Center’s 2414 Douglas Street NE warehouse sits right in the same Langdon–Woodridge corner of Northeast D.C. as Chuck Brown Memorial Park." },
+  { from: "district-clay", to: "dance-place", kind: "thread", label: "Ward 5 warehouse arts", why: "Both turned Northeast D.C. industrial buildings into thriving community arts centers—Dance Place in an old Brookland welding shop and District Clay in a Douglas Street warehouse." },
+  { from: "backyard-wood-kiln", to: "clay-and-glass", kind: "thread", label: "Mount Rainier clay scene", why: "Blocks apart in Mount Rainier, Joe Hicks’s 37th Street wood kiln and Margaret Boozer’s Red Dirt Studio anchor the city’s ceramics community." },
+  { from: "backyard-wood-kiln", to: "washington-glass-school", kind: "thread", label: "Kilns of Mount Rainier", why: "Two neighboring Mount Rainier kiln-craft studios—2,000-degree wood-fired pottery on 37th Street and kiln-cast recycled glass on Otis Street." },
+  { from: "backyard-wood-kiln", to: "food-forests", kind: "thread", label: "Same 37th Street", why: "Joe Hicks’s backyard pottery kiln sits along 37th Street in Mount Rainier, right near the city’s 37th Street public food forest." },
+  { from: "backyard-wood-kiln", to: "sears-houses", kind: "thread", label: "Bungalow-lot craft", why: "A custom 2,000-degree brick wood kiln tucked right into Mount Rainier’s streetcar-era residential neighborhood." },
+  { from: "backyard-wood-kiln", to: "district-clay", kind: "thread", label: "Regional clay community", why: "Together with District Clay Center just over the D.C. line, Mount Rainier’s ceramicists anchor the DMV’s studio-pottery scene." },
+  { from: "greenbelt-pottery", to: "mother-and-child", kind: "thread", label: "Same 1937 arts building", why: "Greenbelt’s municipal pottery studio operates upstairs inside the 1937 Community Center adorned with Lenore Thomas Straus’s New Deal bas-reliefs." },
+  { from: "greenbelt-pottery", to: "new-deal-town", kind: "thread", label: "1937 civic crafts", why: "Housed in Greenbelt’s original 1937 school-turned-Community Center, the pottery studio carries forward FDR’s planned-city emphasis on shared recreation and crafts." },
+  { from: "greenbelt-pottery", to: "tool-library", kind: "thread", label: "Greenbelt maker spaces", why: "Greenbelt pairs its municipal pottery kilns at 15 Crescent Road with the volunteer Makerspace & Tool Library down the walk in Roosevelt Center." },
+  { from: "greenbelt-pottery", to: "clay-and-glass", kind: "thread", label: "PG County ceramics", why: "Two standout Prince George’s County clay hubs—Greenbelt’s municipal pottery studio and Mount Rainier’s Red Dirt Studio." }
 ];
