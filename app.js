@@ -765,20 +765,44 @@ function relationSummary(fromNode, neighborNode, edge) {
   return edge.label;
 }
 
+let lastCueNodeId = null;
+function updateMobileStoryCue(focused) {
+  const cue = $("mobileStoryCue");
+  if (!cue || !focused) return;
+  const dot = $("cueDot");
+  const kicker = $("cueKicker");
+  const title = $("cueTitle");
+  if (focused.type === "place") {
+    const place = focused.data;
+    dot.className = "cue-dot is-place";
+    dot.style.removeProperty("--cue-accent");
+    kicker.textContent = `${place.detour ? "Detour" : "Route 1 stop"} · Place`;
+    title.textContent = place.name;
+  } else {
+    const item = focused.data;
+    dot.className = "cue-dot";
+    dot.style.setProperty("--cue-accent", focused.color);
+    kicker.textContent = `${item.theme} · ${item.place} · ${item.year}`;
+    title.textContent = item.title;
+  }
+  cue.setAttribute("aria-label", `Read more about ${focused.title}`);
+  if (lastCueNodeId && lastCueNodeId !== focused.id && !reducedMotion.matches) {
+    cue.classList.remove("is-updated");
+    void cue.offsetWidth;
+    cue.classList.add("is-updated");
+  }
+  lastCueNodeId = focused.id;
+}
+
 function renderDossier() {
   const panel = $("dossier");
   const focused = nodeMap.get(focusId);
-  const jumpBtn = $("dossierJump");
   if (!focused) {
     panel.innerHTML = empty("Select any place or lore node on the graph.");
-    if (jumpBtn) jumpBtn.textContent = "Details ↓";
     return;
   }
 
-  if (jumpBtn) {
-    jumpBtn.textContent = `${focused.label} ↓`;
-    jumpBtn.setAttribute("aria-label", `Scroll to details for ${focused.title}`);
-  }
+  updateMobileStoryCue(focused);
 
   const neighbors = (adj.get(focusId) || []).map(({ neighborId, edge }) => ({
     node: nodeMap.get(neighborId),
@@ -2129,9 +2153,9 @@ if (indexToggleBtn) {
   };
 }
 
-const dossierJumpBtn = $("dossierJump");
-if (dossierJumpBtn) {
-  dossierJumpBtn.onclick = () => {
+const mobileStoryCue = $("mobileStoryCue");
+if (mobileStoryCue) {
+  mobileStoryCue.onclick = () => {
     $("dossier").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
   };
 }
