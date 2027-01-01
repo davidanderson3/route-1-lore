@@ -2219,6 +2219,72 @@ const loreEntries = [
       ["City of Mount Rainier", "https://www.mountrainiermd.org/"],
       ["ECO City Farms", "https://www.ecoffshoots.org/"]
     ]
+  },
+
+  // Historic cemeteries & hidden burial grounds
+  {
+    id: "fort-lincoln-spring-house", place: "Woodridge", year: "1683 / 1912–present", theme: "Buildings",
+    title: "A 1683 spring house, a floral clock, and Fort Lincoln Cemetery", label: "Fort Lincoln Cemetery",
+    intro: "Chartered in 1912 at 3401 Bladensburg Road, Fort Lincoln Cemetery hides a 1683 fieldstone spring house, a 1929 Shakespeare-window chapel, a 32-foot floral clock, and the grave of Dick Gregory.",
+    story: "Long before the Maryland General Assembly chartered 176-acre Fort Lincoln Cemetery in 1912, its grounds held the 1683 Old Spring House—an 11-foot-square fieldstone dairy cooler ranked among Maryland’s oldest standing buildings—beside the spring where President Abraham Lincoln rested beneath the centuries-old Lincoln Oak while inspecting Civil War troops. Later landmarks include architect Horace Peaslee’s 1929 “Little Church” (with stained glass depicting Shakespeare’s Seven Ages of Man) and a 32-foot outdoor floral clock built in 1938; notable burials range from Edmonston Mayor Taro Matsudaira to comedian and civil rights activist Dick Gregory.",
+    media: {
+      wiki: "Fort_Lincoln_Cemetery",
+      fallbackWiki: "Spring_house",
+      commonsQuery: "Fort Lincoln Cemetery Bladensburg Road",
+      caption: "Fort Lincoln Cemetery on Bladensburg Road, home to the 1683 Old Spring House and Horace Peaslee’s 1929 Little Church."
+    },
+    sources: [
+      ["Atlas Obscura — Fort Lincoln Cemetery", "https://www.atlasobscura.com/"],
+      ["Historical Marker Database — Old Spring House", "https://www.hmdb.org/"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
+    ]
+  },
+  {
+    id: "evergreen-cemetery-1725", place: "Bladensburg", year: "1725–present", theme: "Buildings",
+    title: "Archibald Edmonston’s 1725 burying ground in Bladensburg", label: "Evergreen Cemetery (1725)",
+    intro: "Predating Bladensburg’s 1742 town charter by 17 years, Evergreen Cemetery near Newton and 52nd Streets traces its origins to an August 25, 1725 deed from colonist Archibald Edmonston.",
+    story: "Tucked into a quiet residential block near Newton and 52nd Streets in Bladensburg, Evergreen Cemetery began as a colonial Presbyterian burying ground established by a deed granted by Scottish colonist Archibald Edmonston on August 25, 1725—the same pioneering family whose name lives on in neighboring Edmonston just across the river. Older than both Bladensburg’s 1742 port charter and Washington, D.C. itself, the hillside graveyard preserves nearly three centuries of local burials.",
+    media: {
+      wiki: "Cemetery",
+      fallbackWiki: "Bladensburg,_Maryland",
+      commonsQuery: "historic colonial graveyard headstones Maryland",
+      caption: "Colonial burying ground heritage—Bladensburg’s Evergreen Cemetery dates to a 1725 deed from Archibald Edmonston."
+    },
+    sources: [
+      ["Town of Bladensburg", "https://www.bladensburgmd.gov/"]
+    ]
+  },
+  {
+    id: "calvert-family-cemetery", place: "Riverdale Park", year: "1809–1864 / 2025", theme: "Buildings",
+    title: "The Calvert Family Cemetery across from the Riverdale MARC lot", label: "Calvert Family Cemetery",
+    intro: "Steps across from the Riverdale MARC station parking lot near 6220 Rhode Island Avenue, a quiet one-acre cemetery holds George, Rosalie, and UMD co-founder Charles Benedict Calvert.",
+    story: "Bounded by East-West Highway and Queensbury Road right across from the Riverdale MARC train lot, the fenced one-acre Calvert Family Cemetery holds burials dating exclusively from 1809 to 1864—including Riversdale plantation builders George Calvert (1768–1838), diarist-letter-writer Rosalie Stier Calvert (1778–1821), and their son Charles Benedict Calvert (1808–1864), co-founder of what became the University of Maryland. Maintained by the Riversdale Historical Society from 1968 onward, the cemetery and memorial park were formally transferred in 2025 to the University of Maryland College Park Foundation for perpetual care.",
+    media: {
+      wiki: "Riversdale_(Riverdale_Park,_Maryland)",
+      fallbackWiki: "Riverdale_Park,_Maryland",
+      commonsQuery: "Calvert Family Cemetery Riverdale Park",
+      caption: "Riversdale’s Calvert family estate—the family’s 1809–1864 burial ground sits across from the Riverdale MARC lot."
+    },
+    sources: [
+      ["Riversdale Historical Society", "https://www.riversdale.org/"],
+      ["Historical Marker Database — Calvert Cemetery", "https://www.hmdb.org/"]
+    ]
+  },
+  {
+    id: "greenbelt-hidden-cemeteries", place: "Greenbelt", year: "1768–1850s / Present", theme: "Buildings",
+    title: "The 1700s farm cemeteries swallowed by Old Greenbelt’s woods", label: "Greenbelt Wooded Graves",
+    intro: "When the New Deal bought 2,623 acres of farmland in 1935 to build Greenbelt, it absorbed secluded 18th-century Hamilton, Walker, and Turner family burying grounds still tucked into the city’s woods.",
+    story: "Follow the walking path past the Greenbelt Homes, Inc. offices and community gardens at 1 Hamilton Place, and the 1937 planned city gives way to the Hamilton Cemetery—holding pre–Civil War graves on 1768’s “Hamilton’s Purchase,” with weathered marble stones sheltered inside a locked display case. Nearby, the Walker family burying ground recalls Scottish Jacobite settlers who built Toaping Castle around 1750, while the wrought-iron-fenced Turner Cemetery survives near Ivy Lane—all now documented under Greenbelt’s Cemetery Preservation Master Plan.",
+    media: {
+      wiki: "Gravestone",
+      fallbackWiki: "Greenbelt_Historic_District",
+      commonsQuery: "historic woodland family cemetery iron fence Maryland",
+      caption: "Hidden 18th- and 19th-century Hamilton, Walker, and Turner family graves survive inside Greenbelt’s wooded greenbelt."
+    },
+    sources: [
+      ["City of Greenbelt — Cemetery Preservation", "https://www.greenbeltmd.gov/"],
+      ["Greenbelt Museum", "https://www.greenbeltmuseum.org/"]
+    ]
   }
 ];
 
@@ -2733,5 +2799,21 @@ const loreConnections = [
   { from: "gateway-farmers-market", to: "glut-coop", kind: "thread", label: "Mount Rainier local food", why: "Both anchor Mount Rainier’s local-food culture—the 1969 worker-run Glut Food Co-op on 34th Street and the 2024-founded Saturday farmers market down Rhode Island Avenue." },
   { from: "gateway-farmers-market", to: "pennyroyal-station", kind: "thread", label: "Rhode Island Ave food scene", why: "Just up Rhode Island Avenue from Pennyroyal Station, adding Saturday farm stands and bakers to Mount Rainier’s food strip." },
   { from: "gateway-farmers-market", to: "fort-bunker-hill", kind: "thread", label: "Bunker Hill Fire Station", why: "Held in the Bunker Hill Fire Station parking lot, carrying the name of Brookland’s Civil War fort into Mount Rainier and Brentwood." },
-  { from: "gateway-farmers-market", to: "washington-glass-school", kind: "thread", label: "Gateway Arts neighbors", why: "Minutes from 3700 Otis Street, turning Saturday mornings in the Gateway Arts District into a market-and-studios stroll." }
+  { from: "gateway-farmers-market", to: "washington-glass-school", kind: "thread", label: "Gateway Arts neighbors", why: "Minutes from 3700 Otis Street, turning Saturday mornings in the Gateway Arts District into a market-and-studios stroll." },
+
+  // Historic cemeteries threads
+  { from: "fort-lincoln-spring-house", to: "fort-lincoln", kind: "thread", label: "Same 1912 cemetery grounds", why: "The 1683 Old Spring House, Lincoln Oak site, and 1929 Little Church all sit inside Fort Lincoln Cemetery alongside the Civil War earthworks." },
+  { from: "fort-lincoln-spring-house", to: "boundary-stone", kind: "thread", label: "NE #7 inside cemetery", why: "Original 1792 D.C.–Maryland Boundary Stone NE #7 stands right inside the grounds of Fort Lincoln Cemetery." },
+  { from: "fort-lincoln-spring-house", to: "matsudaira", kind: "thread", label: "Mayor Matsudaira’s grave", why: "Edmonston’s Japanese-born mayor Taro Matsudaira is buried at Fort Lincoln Cemetery alongside figures like civil rights comic Dick Gregory." },
+  { from: "fort-lincoln-spring-house", to: "bladensburg-1814", kind: "thread", label: "1814 Marines’ last stand", why: "Fort Lincoln Cemetery’s rolling hills cover ground where Commodore Joshua Barney’s Marines and sailors made their fierce 1814 rearguard stand." },
+  { from: "evergreen-cemetery-1725", to: "place:Edmonston", kind: "place-link", label: "Archibald Edmonston (1725)", why: "Evergreen Cemetery began with an August 25, 1725 deed from Scottish colonist Archibald Edmonston, whose family gave neighboring Edmonston its name." },
+  { from: "evergreen-cemetery-1725", to: "silted-port", kind: "thread", label: "Predates 1742 port town", why: "Bladensburg’s 1725 Presbyterian burying ground predated the colonial port’s official 1742 founding by 17 years." },
+  { from: "evergreen-cemetery-1725", to: "bostwick", kind: "thread", label: "Colonial Bladensburg", why: "Two surviving 18th-century Bladensburg landmarks blocks apart—the 1725 Evergreen burying ground and Bostwick’s 1746 hilltop manor." },
+  { from: "calvert-family-cemetery", to: "rosalie-letters", kind: "thread", label: "Rosalie Calvert’s grave", why: "Rosalie Stier Calvert (1778–1821) and her husband George Calvert are buried in the fenced one-acre Calvert Family Cemetery less than a mile from Riversdale." },
+  { from: "calvert-family-cemetery", to: "missing-s", kind: "thread", label: "Same Riversdale family", why: "The 1809–1864 cemetery holds the Calvert family who owned the Riversdale estate that gave Riverdale Park its name." },
+  { from: "calvert-family-cemetery", to: "rfm-marc", kind: "thread", label: "Across from MARC lot", why: "The Calvert Family Cemetery sits directly opposite the Riverdale MARC station parking lot where the Thursday farmers market gathers." },
+  { from: "calvert-family-cemetery", to: "rossborough", kind: "thread", label: "UMD Foundation (2025)", why: "In 2025, Riversdale Historical Society transferred the cemetery—resting place of UMD co-founder Charles Benedict Calvert—to the University of Maryland Foundation." },
+  { from: "greenbelt-hidden-cemeteries", to: "new-deal-town", kind: "thread", label: "Pre-1937 farm graves", why: "When the federal government assembled 2,623 acres of farmland in 1935 to build New Deal Greenbelt, it preserved the secluded Hamilton, Walker, and Turner family plots inside the woods." },
+  { from: "greenbelt-hidden-cemeteries", to: "underpasses", kind: "thread", label: "Off the wooded footpaths", why: "Old Greenbelt’s famous pedestrian footpaths lead right past GHI’s community gardens to the hidden 1768 Hamilton family graves." },
+  { from: "greenbelt-hidden-cemeteries", to: "evergreen-cemetery-1725", kind: "thread", label: "1700s PG County graves", why: "Both preserve 18th-century Scottish-settler and colonial-era Prince George’s County burying grounds surrounded by modern suburbs." }
 ];

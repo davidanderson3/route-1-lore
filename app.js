@@ -1024,8 +1024,9 @@ const CORRIDOR_GEO = {
   "library":               [38.9281, -76.9791], // 1801 Hamlin St NE
   "subbs-by-carl":         [38.9284, -76.9739], // 2208 Rhode Island Ave NE
   "line-82":               [38.9324, -76.9698], // Rhode Island Ave NE streetcar run
-  "boys-reformatory":      [38.9225, -76.9555], // Fort Lincoln New Town / South Dakota & Bladensburg
-  "fort-lincoln":          [38.9287, -76.9532], // 3401 Bladensburg Rd (Fort Lincoln Cemetery)
+  "boys-reformatory":          [38.9225, -76.9555], // Fort Lincoln New Town / South Dakota & Bladensburg
+  "fort-lincoln":              [38.9287, -76.9532], // 3401 Bladensburg Rd (Fort Lincoln Cemetery)
+  "fort-lincoln-spring-house": [38.9278, -76.9508], // 1683 Old Spring House inside Fort Lincoln Cemetery
 
   // Mount Rainier lore
   "boundary-stone":        [38.9384, -76.9649], // NE Boundary Stone #6 (34th & Eastern Ave)
@@ -1069,6 +1070,7 @@ const CORRIDOR_GEO = {
   "bostwick":                 [38.9389, -76.9329], // 3901 48th St (Bostwick ridge)
   "bladensburg-1814":         [38.9408, -76.9346], // 1814 Battle of Bladensburg crossing
   "battlefield-landmark":     [38.9415, -76.9310], // Annapolis Rd battlefield district
+  "evergreen-cemetery-1725":  [38.9418, -76.9278], // Newton & 52nd St (1725 Evergreen Cemetery)
   "hospital-hill-annexation": [38.9312, -76.9228], // 3001 Hospital Dr (Cheverly / Bladensburg border)
 
   // Hyattsville lore
@@ -1112,8 +1114,9 @@ const CORRIDOR_GEO = {
   "plummer-diary":       [38.9602, -76.9322], // Riversdale estate grounds
   "missing-s":           [38.9606, -76.9318], // 4811 Riverdale Rd (Riversdale House)
   "rosalie-letters":     [38.9610, -76.9312], // Riversdale House Museum
-  "rfm-marc":            [38.9633, -76.9340], // 4650 Queensbury Rd (MARC station)
-  "manifest-bread":      [38.9636, -76.9344], // 6208 Rhode Island Ave
+  "rfm-marc":                [38.9633, -76.9340], // 4650 Queensbury Rd (MARC station)
+  "calvert-family-cemetery": [38.9642, -76.9348], // 6220 Rhode Island Ave (across from MARC lot)
+  "manifest-bread":          [38.9636, -76.9344], // 6208 Rhode Island Ave
   "leland-hospital":     [38.9647, -76.9396], // 4408 Queensbury Rd (West Riverdale)
   "whole-foods-lawsuit": [38.9693, -76.9371], // 6621 Baltimore Ave (Riverdale Park Station)
   "ercoupe":             [38.9695, -76.9245], // ERCO plant near Kenilworth & Paint Branch
@@ -1165,8 +1168,9 @@ const CORRIDOR_GEO = {
   "tool-library":          [39.0011, -76.8748], // Granite Building, Roosevelt Center
   "news-review-scotus":    [39.0032, -76.8756], // Greenbelt News Review office
   "chasanow-red-scare":    [39.0048, -76.8778], // Old Greenbelt co-op courts
-  "greenbelt-reparations": [39.0052, -76.8732], // 25 Crescent Rd (Greenbelt Municipal Bldg)
-  "goddard-space":         [38.9955, -76.8525]  // 8800 Greenbelt Rd (NASA Goddard)
+  "greenbelt-reparations":       [39.0052, -76.8732], // 25 Crescent Rd (Greenbelt Municipal Bldg)
+  "greenbelt-hidden-cemeteries": [39.0044, -76.8818], // 1 Hamilton Pl (Hamilton, Walker & Turner graves)
+  "goddard-space":               [38.9955, -76.8525]  // 8800 Greenbelt Rd (NASA Goddard)
 };
 
 const CORRIDOR_POS = Object.fromEntries(
