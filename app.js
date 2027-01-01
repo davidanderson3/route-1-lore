@@ -957,7 +957,7 @@ function stepBack() {
   pivotTo(pivotHistory[trailIndex], { recordHistory: false, forceFocusZoom: viewMode === "local" });
 }
 
-// --- Graph Layouts (65 nodes: 12 Places + 53 Lore Entries) ---
+// --- Graph Layouts (79 nodes: 12 Places + 67 Lore Entries) ---
 // Stylized real-world geography (North = up, East = right) with generous spacing
 const CORRIDOR_POS = {
   // 12 Places
@@ -980,6 +980,7 @@ const CORRIDOR_POS = {
   "bunche-house":     { x:  -930, y:  575 },
   "catacombs":        { x:  -895, y:   70 },
   "fort-bunker-hill": { x:  -650, y:   85 },
+  "colonel-brooks":   { x:  -715, y:  250 },
 
   // Woodridge lore
   "chuck-brown":      { x:  -715, y:  570 },
@@ -992,6 +993,7 @@ const CORRIDOR_POS = {
   "sears-houses":     { x:  -415, y:  165 },
   "terminal":         { x:  -195, y:  385 },
   "exorcist-lore":    { x:    85, y:  315 },
+  "glut-coop":        { x:   -45, y:  205 },
 
   // North Brentwood lore
   "windom-barrier":   { x:  -165, y: -110 },
@@ -1008,12 +1010,15 @@ const CORRIDOR_POS = {
   "anacostia-trails": { x:   920, y:  525 },
 
   // Hyattsville lore
-  "crossing":         { x:   340, y:   25 },
-  "armory":           { x:    55, y: -385 },
-  "franklins":        { x:   245, y: -425 },
-  "postmaster":       { x:   405, y: -365 },
-  "lustine-glass":    { x:  -125, y: -440 },
-  "driskell-park":    { x:  -240, y: -565 },
+  "crossing":             { x:   340, y:   25 },
+  "armory":               { x:    55, y: -385 },
+  "franklins":            { x:   245, y: -425 },
+  "postmaster":           { x:   405, y: -365 },
+  "lustine-glass":        { x:  -125, y: -440 },
+  "driskell-park":        { x:  -240, y: -565 },
+  "streetcar-82":         { x:   185, y: -115 },
+  "hyattsville-crossing": { x:   -10, y: -540 },
+  "vote-16":              { x:  -355, y: -445 },
 
   // Edmonston lore
   "matsudaira":       { x:   875, y:   80 },
@@ -1021,21 +1026,24 @@ const CORRIDOR_POS = {
   "mount-rose":       { x:  1050, y:   15 },
 
   // University Park lore
-  "bloomfield":       { x:   -85, y: -670 },
-  "no-storefronts":   { x:   -10, y: -810 },
+  "bloomfield":              { x:   -85, y: -670 },
+  "no-storefronts":          { x:   -10, y: -810 },
+  "queens-chapel-barricade": { x:  -245, y: -745 },
 
   // Riverdale Park lore
-  "trolley-trail":    { x:   450, y: -165 },
-  "leland-hospital":  { x:   375, y: -505 },
-  "missing-s":        { x:   765, y: -350 },
-  "plummer-diary":    { x:   775, y: -200 },
-  "rosalie-letters":  { x:   965, y: -235 },
-  "ercoupe":          { x:   735, y: -545 },
+  "trolley-trail":       { x:   450, y: -165 },
+  "leland-hospital":     { x:   375, y: -505 },
+  "missing-s":           { x:   765, y: -350 },
+  "plummer-diary":       { x:   775, y: -200 },
+  "rosalie-letters":     { x:   965, y: -235 },
+  "ercoupe":             { x:   735, y: -545 },
+  "whole-foods-lawsuit": { x:   545, y: -575 },
 
   // Riverdale (East Riverdale) lore
   "two-riverdales":        { x: 1125, y: -265 },
   "riverdale-purple-line": { x: 1275, y: -385 },
   "browning-baines":       { x: 1255, y: -555 },
+  "purple-line-walkout":   { x: 1455, y: -445 },
 
   // College Park lore
   "rossborough":      { x:   335, y: -695 },
@@ -1045,11 +1053,17 @@ const CORRIDOR_POS = {
   "van-deman":        { x:   730, y: -860 },
   "airmail":          { x:   750, y: -705 },
   "berliner":         { x:   955, y: -695 },
+  "boondocks-dbk":    { x:   155, y: -1025 },
+  "testudo-fire":     { x:   350, y: -1135 },
+  "route-1-beating":  { x:   565, y: -1175 },
+  "thirsty-turtle":   { x:   755, y: -1010 },
 
   // Greenbelt lore
   "new-deal-town":     { x:  855, y: -1135 },
   "greenbelt-theatre": { x: 1085, y: -1150 },
-  "goddard-space":     { x: 1235, y:  -945 }
+  "goddard-space":     { x: 1235, y:  -945 },
+  "fbi-hq-war":        { x: 1125, y:  -805 },
+  "sergey-brin":       { x: 1295, y: -1125 }
 };
 
 function computeHops(rootId) {

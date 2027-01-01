@@ -77,6 +77,23 @@ const loreEntries = [
     ]
   },
 
+  {
+    id: "colonel-brooks", place: "Brookland", year: "1980–2012", theme: "Buildings",
+    title: "The teardown that split “Little Rome”", label: "Colonel Brooks’",
+    intro: "For 32 years, Colonel Brooks’ Tavern was Brookland’s gritty living room—until a quiet developer sale and a $200 million boom next door ignited a neighborhood tug-of-war.",
+    story: "Opened in 1980 at 901 Monroe Street NE (named for Brookland founder Col. Jehiel Brooks), the brick corner bar hosted regulars, Catholic University students, and weekend jazz bands for three decades. Business never fully recovered after a tragic 2003 robbery and double murder, and in 2012 longtime owner Jim Stiegman sold the corner to developers right as the massive Monroe Street Market rose next door. Its September 2012 closing and demolition set off fierce Brookland debates over whether big apartment blocks were erasing the quiet small-town feel of “Little Rome.”",
+    media: {
+      wiki: "Brookland_(Washington,_D.C.)",
+      fallbackWiki: "Brooks_Mansion",
+      commonsQuery: "Monroe Street Market Brookland",
+      caption: "Brookland’s Monroe Street corridor, transformed after Colonel Brooks’ Tavern closed in 2012."
+    },
+    sources: [
+      ["Washington Post: Colonel Brooks’ Tavern was the heart of Brookland", "https://www.washingtonpost.com/opinions/colonel-brooks-tavern-was-the-heart-of-brookland/2017/06/28/969d1ede-5aa4-11e7-aa69-3964a7d55207_story.html"],
+      ["PoPville: Colonel Brooks’ Tavern closing after 32 years", "https://www.popville.com/2012/09/colonel-brooks-tavern-closing-tonight-after-32-years-in-brookland/"]
+    ]
+  },
+
   // --- WOODRIDGE ---
   {
     id: "line-82", place: "Woodridge", year: "1908–1958", theme: "Transit",
@@ -201,6 +218,23 @@ const loreEntries = [
     },
     sources: [
       ["Sears Modern Homes", "https://en.wikipedia.org/wiki/Sears_Modern_Homes"]
+    ]
+  },
+
+  {
+    id: "glut-coop", place: "Mount Rainier", year: "1969 / 2019–2021", theme: "People",
+    title: "How a pandemic saved “Still Cheap, Still Funky” Glut", label: "Glut Food Co-op",
+    intro: "Run with no bosses by a consensus workers’ collective since 1969, Mount Rainier’s famously eccentric food co-op nearly went under—until COVID-19 unexpectedly rescued it.",
+    story: "Founded in 1969 by Vietnam War conscientious objectors, Glut Food Co-op at 4005 34th Street has spent more than half a century famous for bulk bins, handwritten signs, and open Monday-night meetings where every worker is a manager. By 2019, competition from newer organic chains—including Prince George’s County’s first Whole Foods up Route 1—pushed the tiny cooperative to the brink of closure. Then March 2020 hit: anxious neighbors flooded its narrow aisles and rallied behind fundraisers, pulling Mount Rainier’s fiercely independent institution back from the edge.",
+    media: {
+      wiki: "Mount_Rainier,_Maryland",
+      commonsCategory: "Category:Mount_Rainier,_Maryland",
+      commonsQuery: "Mount Rainier 34th Street",
+      caption: "Mount Rainier’s 34th Street circle, home to Glut Food Co-op since 1969."
+    },
+    sources: [
+      ["Washington Post Magazine: Glut’s fight to survive (2021)", "https://www.washingtonpost.com/lifestyle/magazine/the-food-co-op-glut-has-long-declared-itself-still-cheap-still-funky-but-can-it-still-survive/2021/06/11/3e63a4a4-b3f1-11eb-a980-a60af976ed44_story.html"],
+      ["Glut Food Co-op: Mission & History", "https://glut.org/mission/"]
     ]
   },
 
@@ -458,6 +492,54 @@ const loreEntries = [
     ]
   },
 
+  {
+    id: "vote-16", place: "Hyattsville", year: "2015–present", theme: "People",
+    title: "When Route 1 let 16-year-olds into the voting booth", label: "Route 1 Vote16",
+    intro: "Using a quirk in Maryland municipal charter law, Hyattsville became the second city in America to give 16- and 17-year-olds the ballot—sparking a corridor-wide debate.",
+    story: "Following nearby Takoma Park’s 2013 experiment, the Hyattsville City Council voted in January 2015 to lower its municipal voting age to 16, drawing national headlines and spirited local arguments over whether high schoolers belonged in city elections. Rather than fizzling out, the idea hopped straight up and down Route 1: Greenbelt, Riverdale Park, Mount Rainier, and College Park all went on to adopt youth voting in local races, turning Prince George’s County into America’s unlikely test lab for teen ballots.",
+    media: {
+      wiki: "Hyattsville,_Maryland",
+      commonsQuery: "Hyattsville City Building",
+      caption: "Hyattsville became the second U.S. municipality to let 16- and 17-year-olds vote in 2015."
+    },
+    sources: [
+      ["Youth vote in the United States", "https://en.wikipedia.org/wiki/Youth_vote_in_the_United_States"],
+      ["DC Action: Vote 16 in Maryland", "https://wearedcaction.org/publications/vote-16-the-case-for-expanding-the-vote-to-younger-voters/"]
+    ]
+  },
+  {
+    id: "streetcar-82", place: "Hyattsville", year: "2018–present", theme: "Buildings",
+    title: "A Deaf-owned brewery named for a ghost streetcar", label: "Streetcar 82",
+    intro: "Three Gallaudet alumni turned a $250 campus pitch prize and an old Hyattsville auto shop into the first Deaf-owned brewery east of the Mississippi.",
+    story: "Opened in 2018 at 4824 Rhode Island Avenue inside a converted mechanics’ garage, Streetcar 82 Brewing Co. was founded by three Deaf Gallaudet University graduates—Sam Costello, Mark Burke, and Jon Cetrano—who first floated the idea at a campus business competition. Staffed entirely by Deaf brewers and bartenders, the taproom flips the usual bar dynamic by having hearing customers point to menus or try basic ASL signs, all under a name honoring the Route 82 streetcar that once rolled past its front door.",
+    media: {
+      wiki: "Gallaudet_University",
+      fallbackWiki: "Hyattsville,_Maryland",
+      commonsQuery: "Hyattsville Rhode Island Avenue",
+      caption: "Founded by Gallaudet alumni on Rhode Island Avenue in Hyattsville, named for the old Line 82 streetcar."
+    },
+    sources: [
+      ["Gallaudet University: Deaf-owned Streetcar 82 Brewery", "https://gallaudet.edu/innovation-entrepreneurship-institute/deaf-owned-streetcar-82-brewery-now-open/"],
+      ["The Local Palate: A Good Sign — Deaf-Owned Brewery (2023)", "https://thelocalpalate.com/articles/a-good-sign-deaf-owned-brewery/"]
+    ]
+  },
+  {
+    id: "hyattsville-crossing", place: "Hyattsville", year: "2020–2022", theme: "Names",
+    title: "The Metro rename riders voted against", label: "Hyattsville Crossing",
+    intro: "Metro renamed Prince George’s Plaza station to Hyattsville Crossing in 2022—even after its own survey showed riders preferred keeping the county’s name.",
+    story: "Opened on the Green Line in 1993 as Prince George’s Plaza, the station next to The Mall at Prince George’s became the center of a heated local identity fight in November 2020 when WMATA approved Prince George’s County’s request to rebrand it Hyattsville Crossing. Critics pointed out that Metro’s own public survey favored keeping the original name and accused officials of trying to gentrify away the county’s label to court developers. The new signs went up on September 11, 2022—though plenty of longtime riders still refuse to call it anything but PG Plaza.",
+    media: {
+      wiki: "Hyattsville_Crossing_station",
+      fallbackWiki: "Hyattsville,_Maryland",
+      commonsQuery: "Hyattsville Crossing Metro station",
+      caption: "Hyattsville Crossing station (formerly Prince George’s Plaza, 1993–2022) on the Metro Green Line."
+    },
+    sources: [
+      ["Hyattsville Crossing station", "https://en.wikipedia.org/wiki/Hyattsville_Crossing_station"],
+      ["DCist: Metro station renamings spark pushback (2020)", "https://dcist.com/story/20/12/10/public-will-soon-be-able-to-weigh-in-on-drastic-metro-budget-cuts/"]
+    ]
+  },
+
   // --- RIVERDALE PARK ---
   {
     id: "plummer-diary", place: "Riverdale Park", year: "1841–1905", theme: "People",
@@ -552,6 +634,23 @@ const loreEntries = [
     ]
   },
 
+  {
+    id: "whole-foods-lawsuit", place: "Riverdale Park", year: "2011–2017", theme: "Buildings",
+    title: "The secret Whole Foods lease that hit Maryland’s highest court", label: "Whole Foods fight",
+    intro: "Bringing Prince George’s County’s first Whole Foods to the wooded Cafritz tract triggered six years of neighborhood battles and a high-court fight to unseal the lease.",
+    story: "When developers proposed clearing 37 acres of mature woods along Route 1 for Riverdale Park Station—anchored by the county’s first Whole Foods Market—neighbors across Riverdale Park, University Park, and Hyattsville split fiercely over deforestation, zoning tweaks, and cut-through traffic. The drama escalated into a Maryland Public Information Act lawsuit, Amster v. Baker, after a resident sued County Executive Rushern Baker and the developer to inspect the redacted Whole Foods lease. Maryland’s Court of Appeals ruled in May 2017 that officials had to justify keeping those terms secret—just weeks after the long-awaited grocery finally opened its doors.",
+    media: {
+      wiki: "Riverdale_Park,_Maryland",
+      fallbackWiki: "Whole_Foods_Market",
+      commonsQuery: "Whole Foods Riverdale Park",
+      caption: "Riverdale Park’s Route 1 corridor, site of the six-year Cafritz tract and Whole Foods Station battle."
+    },
+    sources: [
+      ["Washington Post: Whole Foods project stalls in Prince George’s (2011)", "https://www.washingtonpost.com/local/commuting/whole-foods-project-stalls-in-prince-georges/2011/12/13/gIQAnW0fuO_story.html"],
+      ["Amster v. Baker (Maryland Court of Appeals, 2017)", "https://law.justia.com/cases/maryland/court-of-appeals/2017/63-16.html"]
+    ]
+  },
+
   // --- RIVERDALE (EAST RIVERDALE) ---
   {
     id: "two-riverdales", place: "Riverdale", year: "1920 / 1998", theme: "Names",
@@ -599,6 +698,22 @@ const loreEntries = [
     sources: [
       ["East Riverdale, Maryland", "https://en.wikipedia.org/wiki/East_Riverdale,_Maryland"],
       ["M-NCPPC: East Riverdale–Beacon Heights Sector Plan", "https://www.pgplanning.org/resource_library/the-approved-east-riverdale-beacon-heights-sector-plan/"]
+    ]
+  },
+
+  {
+    id: "purple-line-walkout", place: "Riverdale", year: "2020–2026", theme: "Transit",
+    title: "The $250 million Purple Line walkout", label: "Purple Line walkout",
+    intro: "Halfway through tearing up roads across College Park and East Riverdale, the Purple Line’s builders literally quit—forcing Maryland into a $250 million divorce.",
+    story: "Plagued by lawsuits, utility snags, and spiraling cost disputes, the private construction consortium building Maryland’s Purple Line light rail stunned the region in May 2020 by announcing it was walking off the job. After a Baltimore judge ruled in September 2020 that the builders could exit, Maryland approved a $250 million settlement that December and spent more than a year recruiting replacement contractors while half-built bridges, fenced trenches, and torn-up stretches of Riverdale Road and Campus Drive sat frozen in limbo.",
+    media: {
+      wiki: "Purple_Line_(Maryland)",
+      commonsQuery: "Purple Line Maryland construction",
+      caption: "Purple Line light-rail construction along the East Riverdale and College Park corridor."
+    },
+    sources: [
+      ["DCist: Maryland approves $250 million Purple Line settlement (2020)", "https://dcist.com/story/20/12/16/maryland-approves-250-million-settlement-deal-to-keep-purple-line-on-track/"],
+      ["Purple Line (Maryland)", "https://en.wikipedia.org/wiki/Purple_Line_(Maryland)"]
     ]
   },
 
@@ -681,6 +796,23 @@ const loreEntries = [
     sources: [
       ["University Park, Maryland", "https://en.wikipedia.org/wiki/University_Park,_Maryland"],
       ["University Park Historic District", "https://en.wikipedia.org/wiki/University_Park_Historic_District_(University_Park,_Maryland)"]
+    ]
+  },
+
+  {
+    id: "queens-chapel-barricade", place: "University Park", year: "1988–1993", theme: "Transit",
+    title: "The town that permanently dead-ended a state highway", label: "Queens Chapel cul-de-sac",
+    intro: "When Metro construction closed Queens Chapel Road in 1988, University Park liked the peace and quiet so much that voters barricaded the shortcut for good.",
+    story: "Before the Green Line was tunneled beneath town, commuters routinely blasted down Queens Chapel Road (MD 500) through University Park as a bypass between East-West Highway and Route 1. After the state handed maintenance of that stretch to the town in 1988 and closed it for subway work, a 1991 traffic study confirmed most cars had simply been cutting through. When construction wrapped in 1992, the Town Council refused to reopen the road—and residents locked in a permanent cul-de-sac by referendum in January 1993, forcing neighboring drivers onto Route 1 ever since.",
+    media: {
+      wiki: "Maryland_Route_500",
+      fallbackWiki: "University_Park,_Maryland",
+      commonsQuery: "University Park Maryland",
+      caption: "University Park permanently closed its stretch of Queens Chapel Road (MD 500) to through traffic in 1993."
+    },
+    sources: [
+      ["Maryland Route 500: University Park closure", "https://en.wikipedia.org/wiki/Maryland_Route_500"],
+      ["Town of University Park: Official Newsletter Archive", "https://www.upmd.org/Archive.aspx?ADID=123"]
     ]
   },
 
@@ -789,6 +921,72 @@ const loreEntries = [
     ]
   },
 
+  {
+    id: "thirsty-turtle", place: "College Park", year: "1995–2019", theme: "Buildings",
+    title: "The “cursed” bar building at 7416 Baltimore Ave", label: "7416 Baltimore Ave",
+    intro: "Locals joked that 7416 Baltimore Avenue was cursed after one megabar after another—Terrapin Station, Lupo’s, the Thirsty Turtle, Barking Dog, and MilkBoy ArtHouse—crashed out.",
+    story: "Too cavernous to survive without huge crowds, the landmark College Park venue at 7416 Baltimore Avenue chewed through decades of Route 1 nightlife drama. Heavy-metal hangout the Paragon morphed into Terrapin Station—which lost its liquor license in 1999 over fire-code and food-ratio violations—before Lupo’s and the wildly popular Thirsty Turtle moved in. Turtle’s era ended abruptly in 2010 when the county liquor board permanently revoked its license after a bouncer waved in two underage police aides, followed by short-lived runs as the Barking Dog and MilkBoy ArtHouse (closed in 2019).",
+    media: {
+      wiki: "College_Park,_Maryland",
+      fallbackWiki: "University_of_Maryland,_College_Park",
+      commonsQuery: "Baltimore Avenue College Park",
+      caption: "Baltimore Avenue in downtown College Park, where 7416 earned a reputation as a “cursed” bar address."
+    },
+    sources: [
+      ["The Diamondback: If those walls could talk (2010)", "https://dbknews.com/2010/11/26/article_103c2e74-f124-55c5-b45c-bfd7073511e2-html/"],
+      ["Live! From Prince George’s County: 7416 Baltimore Ave", "https://storymaps.arcgis.com/stories/87a7f34b18544846a2bbcebb21f8c315"]
+    ]
+  },
+  {
+    id: "route-1-beating", place: "College Park", year: "2010–2012", theme: "People",
+    title: "The leaked window video after the 2010 Duke game", label: "2010 Route 1 video",
+    intro: "Police swore a horse kicked a UMD student during a wild Route 1 celebration—until a bystander’s leaked video showed riot officers beating him on the sidewalk.",
+    story: "After Maryland upset rival Duke on March 3, 2010, chaotic celebrations poured onto Baltimore Avenue and led to 28 arrests. In sworn charging papers, Prince George’s County officers claimed 21-year-old student John McKenna had struck officers and their horses and been injured by a horse kick. A month later, grainy bystander footage filmed from an apartment window went viral nationwide, showing McKenna skipping down the sidewalk before three riot-gear officers slammed him against a wall and struck him with batons. Charges against McKenna were dropped, federal authorities investigated, and a jury convicted one officer in 2012 while acquitting another.",
+    media: {
+      wiki: "University_of_Maryland,_College_Park",
+      fallbackWiki: "College_Park,_Maryland",
+      commonsQuery: "Baltimore Avenue College Park",
+      caption: "Baltimore Avenue outside the University of Maryland, scene of the 2010 post-Duke game controversy."
+    },
+    sources: [
+      ["CBS News: Video of student beating leads to suspension (2010)", "https://www.cbsnews.com/news/video-of-student-beating-leads-to-cop-suspension/"],
+      ["WUSA9: Jury verdict in College Park police beating trial (2012)", "https://www.wusa9.com/article/news/local/maryland/jury-deliberating-in-college-park-police-beating-case/65-368607133"]
+    ]
+  },
+  {
+    id: "testudo-fire", place: "College Park", year: "1990s–2023", theme: "People",
+    title: "When Testudo’s finals-week shrine caught fire", label: "Testudo’s offerings",
+    intro: "Superstitious Terps pile couches, TVs, and croissants around Testudo for exam luck—until a 2013 candle blaze forced remorseful students to bring Band-Aids.",
+    story: "Since the 1990s, UMD students rubbing the nose of the 1,000-pound bronze Testudo outside McKeldin Library for finals luck have escalated from pocket change to dorm fridges, washing machines, 75-inch televisions, and even a small car. At 1 a.m. on December 18, 2013, a lampshade resting over a lit candle ignited the shrine (which included a candle-stuffed croissant); library staff doused the flames, the unharmed turtle became a viral headline, and contrite students left Neosporin, aloe, and Band-Aids the next morning. By May 2023, the trash-mountain grew so chaotic that UMD issued an official plea and stepped up police patrols around the statue.",
+    media: {
+      wiki: "Testudo_(mascot)",
+      fallbackWiki: "University_of_Maryland,_College_Park",
+      commonsQuery: "Testudo McKeldin Library",
+      caption: "The bronze Testudo statue outside McKeldin Library, epicenter of UMD’s out-of-control finals offerings."
+    },
+    sources: [
+      ["The Diamondback: Testudo catches on fire (2013)", "https://dbknews.com/2013/12/18/article_5adc644c-67f3-11e3-acd0-0019bb30f31a-html/"],
+      ["FOX 5 DC: UMD begs students to stop leaving weird offerings (2023)", "https://www.fox5dc.com/news/university-of-maryland-begs-students-to-stop-leaving-weird-offerings-near-mascot-for-good-luck"]
+    ]
+  },
+  {
+    id: "boondocks-dbk", place: "College Park", year: "1996–1997", theme: "People",
+    title: "The Boondocks, Jayson Blair, and the 1990s Diamondback", label: "The Boondocks debut",
+    intro: "Aaron McGruder first unleashed The Boondocks inside UMD’s student newspaper—published under student editor-in-chief Jayson Blair, years before his New York Times scandal.",
+    story: "Before Huey and Riley Freeman became syndicated icons and an Adult Swim cult classic, Maryland student and WMUC campus DJ Aaron McGruder debuted The Boondocks in The Diamondback in late 1996, stirring instant campus buzz with sharp political satire. Adding to the bizarre 1990s newsroom lore, the student editor-in-chief running The Diamondback during the strip’s rise was Jayson Blair—who would ignite one of modern journalism’s biggest scandals at The New York Times six years later—while future Diary of a Wimpy Kid creator Jeff Kinney had just launched his own comics in the exact same pages.",
+    media: {
+      wiki: "Aaron_McGruder",
+      fallbackWiki: "The_Diamondback",
+      commonsQuery: "Aaron McGruder",
+      caption: "Cartoonist Aaron McGruder, who launched The Boondocks in UMD’s Diamondback in 1996."
+    },
+    sources: [
+      ["The Boondocks (comic strip)", "https://en.wikipedia.org/wiki/The_Boondocks_(comic_strip)"],
+      ["The Diamondback: Remembering iconic UMD student comics (2020)", "https://dbknews.com/2020/03/09/umd-diamondback-comics-last-print-edition-jeff-kinney-frank-cho-aaron-mcgruder/"],
+      ["Washington Post: Strip Tease (1997)", "https://www.washingtonpost.com/archive/lifestyle/1997/08/20/strip-tease/e5e66f6c-cd01-4116-8e5f-1c3fb8069e7f/"]
+    ]
+  },
+
   // --- GREENBELT ---
   {
     id: "new-deal-town", place: "Greenbelt", year: "1937", theme: "Buildings",
@@ -836,6 +1034,39 @@ const loreEntries = [
     sources: [
       ["Goddard Space Flight Center", "https://en.wikipedia.org/wiki/Goddard_Space_Flight_Center"],
       ["History of the Goddard Space Flight Center", "https://en.wikipedia.org/wiki/History_of_the_Goddard_Space_Flight_Center"]
+    ]
+  },
+  {
+    id: "fbi-hq-war", place: "Greenbelt", year: "2023–2026", theme: "Buildings",
+    title: "The FBI headquarters pick that sparked a D.C.-area civil war", label: "FBI HQ turf war",
+    intro: "After a 15-year Maryland-vs.-Virginia brawl, a federal appointee overruled her own panel to pick Greenbelt—setting off conflict-of-interest uproar and a 2026 court showdown.",
+    story: "In July 2023, a three-person federal site panel unanimously recommended Springfield, Virginia, for the new FBI headquarters—only for a top GSA official (a former Metro real-estate executive, while Metro owns the 61-acre Greenbelt station site) to override them and choose Greenbelt that November. FBI Director Christopher Wray publicly protested an alleged “potential conflict of interest,” lawmakers cried scandal, and a February 2025 GSA Inspector General report faulted the process while finding no ethics violation. When federal officials tried in 2025 to scrap Greenbelt and move the FBI to D.C.’s Ronald Reagan Building instead, Maryland and Prince George’s County sued—and in August 2026 a federal judge blocked the D.C. move, putting Greenbelt right back in play.",
+    media: {
+      wiki: "J._Edgar_Hoover_Building",
+      fallbackWiki: "Greenbelt_station",
+      commonsQuery: "Greenbelt Metro station",
+      caption: "Replacing D.C.’s J. Edgar Hoover Building set off a years-long tug-of-war centered on Greenbelt’s Metro site."
+    },
+    sources: [
+      ["Washington Post: Md. FBI site pick had flaws but no conflict of interest (2025)", "https://www.washingtonpost.com/dc-md-va/2025/02/03/fbi-headquarters-greenbelt-gsa-report/"],
+      ["AP News: Judge stops FBI headquarters move to D.C. office building (2026)", "https://apnews.com/article/fbi-headquarters-maryland-reagan-building-f5a77411bf54f3e17beb9cd41fd046a8"],
+      ["Maryland Attorney General: Greenbelt FBI HQ lawsuit victory", "https://oag.maryland.gov/News/pages/STATEMENT-Attorney-General-Brown-on-Victory-in-Lawsuit-to-Restore-FBI-Headquarters-Project-to-Greenbelt.aspx"]
+    ]
+  },
+  {
+    id: "sergey-brin", place: "Greenbelt", year: "1987–1993", theme: "People",
+    title: "Google’s co-founder raced through Prince George’s County", label: "Sergey Brin’s PG years",
+    intro: "Before co-founding Google at Stanford, Sergey Brin finished Greenbelt’s Eleanor Roosevelt High School in three years and graduated from UMD at age 19.",
+    story: "After his family immigrated from the Soviet Union and settled in Adelphi while his father Michael Brin taught math at the University of Maryland, young Sergey Brin sped through Eleanor Roosevelt High School in Greenbelt—finishing in 1990 after just three years while already taking college math classes. He enrolled straight into UMD College Park, where he earned honors degrees in mathematics and computer science in May 1993 at just 19 before heading to Stanford and launching Google five years later.",
+    media: {
+      wiki: "Sergey_Brin",
+      fallbackWiki: "Eleanor_Roosevelt_High_School_(Maryland)",
+      commonsQuery: "Eleanor Roosevelt High School Greenbelt",
+      caption: "Google co-founder Sergey Brin graduated from Greenbelt’s Eleanor Roosevelt High School (1990) and UMD (1993)."
+    },
+    sources: [
+      ["Sergey Brin", "https://en.wikipedia.org/wiki/Sergey_Brin"],
+      ["Moment Magazine: The Story of Sergey Brin", "https://momentmag.com/the-story-of-sergey-brin/"]
     ]
   }
 ];
@@ -1060,5 +1291,48 @@ const loreConnections = [
   { from: "franklins", to: "armory", kind: "thread", label: "Baltimore Ave" },
   { from: "franklins", to: "lustine-glass", kind: "thread", label: "Baltimore Ave" },
   { from: "franklins", to: "trolley-trail", kind: "thread", label: "Beside the trail" },
-  { from: "lustine-glass", to: "terminal", kind: "thread", label: "Cars replace streetcars" }
+  { from: "lustine-glass", to: "terminal", kind: "thread", label: "Cars replace streetcars" },
+
+  // Modern drama, turf wars & pop-culture threads
+  { from: "colonel-brooks", to: "bellair", kind: "thread", label: "Named for Col. Jehiel Brooks" },
+  { from: "colonel-brooks", to: "mbt", kind: "thread", label: "Monroe St & Metro boom" },
+  { from: "colonel-brooks", to: "whole-foods-lawsuit", kind: "thread", label: "2010s redevelopment fights" },
+  { from: "glut-coop", to: "terminal", kind: "thread", label: "Same 34th St circle" },
+  { from: "glut-coop", to: "whole-foods-lawsuit", kind: "thread", label: "Co-op vs. Whole Foods era" },
+  { from: "glut-coop", to: "new-deal-town", kind: "thread", label: "Maryland co-op traditions" },
+  { from: "vote-16", to: "place:Greenbelt", kind: "place-link", label: "Adopted teen voting" },
+  { from: "vote-16", to: "place:Riverdale Park", kind: "place-link", label: "Adopted teen voting" },
+  { from: "vote-16", to: "place:Mount Rainier", kind: "place-link", label: "Adopted teen voting" },
+  { from: "vote-16", to: "driskell-park", kind: "thread", label: "Modern Hyattsville politics" },
+  { from: "streetcar-82", to: "line-82", kind: "thread", label: "Named for Line 82" },
+  { from: "streetcar-82", to: "franklins", kind: "thread", label: "Hyattsville craft beer strip" },
+  { from: "streetcar-82", to: "trolley-trail", kind: "thread", label: "Steps from the old tracks" },
+  { from: "hyattsville-crossing", to: "driskell-park", kind: "thread", label: "2020s renaming debates" },
+  { from: "hyattsville-crossing", to: "lakeland-lake", kind: "thread", label: "Metro Green Line" },
+  { from: "hyattsville-crossing", to: "whole-foods-lawsuit", kind: "thread", label: "Gentrification debates" },
+  { from: "queens-chapel-barricade", to: "no-storefronts", kind: "thread", label: "Fiercely residential town" },
+  { from: "queens-chapel-barricade", to: "hyattsville-crossing", kind: "thread", label: "Green Line construction" },
+  { from: "queens-chapel-barricade", to: "whole-foods-lawsuit", kind: "thread", label: "Cut-through traffic wars" },
+  { from: "whole-foods-lawsuit", to: "place:University Park", kind: "place-link", label: "Neighbors fought traffic" },
+  { from: "whole-foods-lawsuit", to: "missing-s", kind: "thread", label: "Calvert / Cafritz land" },
+  { from: "whole-foods-lawsuit", to: "no-storefronts", kind: "thread", label: "Commercial edge on Route 1" },
+  { from: "purple-line-walkout", to: "riverdale-purple-line", kind: "thread", label: "East Riverdale stations" },
+  { from: "purple-line-walkout", to: "trolley-trail", kind: "thread", label: "Transit reborn on Route 1" },
+  { from: "purple-line-walkout", to: "place:College Park", kind: "place-link", label: "Campus Drive & UMD tracks" },
+  { from: "thirsty-turtle", to: "route-1-beating", kind: "thread", label: "2010 Route 1 nightlife era" },
+  { from: "thirsty-turtle", to: "colonel-brooks", kind: "thread", label: "Vanished neighborhood bars" },
+  { from: "thirsty-turtle", to: "siss-tavern", kind: "thread", label: "PG County nightlife lore" },
+  { from: "route-1-beating", to: "testudo-fire", kind: "thread", label: "UMD campus chaos" },
+  { from: "route-1-beating", to: "great-fire", kind: "thread", label: "College Park & Route 1" },
+  { from: "testudo-fire", to: "great-fire", kind: "thread", label: "Campus fire lore" },
+  { from: "testudo-fire", to: "henson", kind: "thread", label: "UMD bronze statues" },
+  { from: "boondocks-dbk", to: "henson", kind: "thread", label: "UMD student creators" },
+  { from: "boondocks-dbk", to: "sergey-brin", kind: "thread", label: "1990s UMD standouts" },
+  { from: "boondocks-dbk", to: "driskell-park", kind: "thread", label: "PG County Black arts" },
+  { from: "fbi-hq-war", to: "new-deal-town", kind: "thread", label: "Federal mega-projects" },
+  { from: "fbi-hq-war", to: "goddard-space", kind: "thread", label: "Federal agencies in Greenbelt" },
+  { from: "fbi-hq-war", to: "lakeland-lake", kind: "thread", label: "Green Line terminus" },
+  { from: "sergey-brin", to: "place:College Park", kind: "place-link", label: "UMD class of 1993" },
+  { from: "sergey-brin", to: "goddard-space", kind: "thread", label: "Greenbelt STEM corridor" },
+  { from: "sergey-brin", to: "henson", kind: "thread", label: "Famous UMD alumni" }
 ];
