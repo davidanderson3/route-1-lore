@@ -1068,6 +1068,196 @@ const loreEntries = [
       ["Sergey Brin", "https://en.wikipedia.org/wiki/Sergey_Brin"],
       ["Moment Magazine: The Story of Sergey Brin", "https://momentmag.com/the-story-of-sergey-brin/"]
     ]
+  },
+
+  // --- ART STUDIOS, PERFORMANCES, FOOD FORESTS & NEIGHBORHOOD INITIATIVES ---
+  {
+    id: "dance-place", place: "Brookland", year: "1980 / 1986", theme: "Civic & Arts",
+    title: "The welding warehouse that refused to get priced out", label: "Dance Place",
+    intro: "Priced out of Adams Morgan in 1986, founder Carla Perlo bought an abandoned Brookland welding shop and built a permanent dance theater—and later an entire arts campus.",
+    story: "Opened in Adams Morgan in 1980 alongside Carla Perlo’s long-running Saturday morning modern dance classes, Dance Place relocated to an old welding warehouse at 3225 8th Street NE when rents surged six years later. When transit-oriented redevelopment arrived around Brookland–CUA decades later, Dance Place partnered with Artspace and developers to embed affordable artist housing (Brookland Artspace Lofts), the 8th Street Arts Park, and outdoor community performances right beside the Monroe Street Market artist studios.",
+    media: {
+      wiki: "Dance_Place",
+      fallbackWiki: "Brookland_(Washington,_D.C.)",
+      commonsQuery: "Dance Place Brookland Washington DC",
+      caption: "Dance Place at 3225 8th Street NE, anchoring Brookland’s dance theater and artist studios."
+    },
+    sources: [
+      ["Dance Place", "https://en.wikipedia.org/wiki/Dance_Place"],
+      ["Dance Place: History", "https://www.danceplace.org/"]
+    ]
+  },
+  {
+    id: "joes-movement", place: "Mount Rainier", year: "1995–present", theme: "Civic & Arts",
+    title: "A dance and theater anchor in the Gateway Arts District", label: "Joe’s Movement Emporium",
+    intro: "Since 1995, a Mount Rainier performing arts center has anchored dance, theater, and youth arts across the two-mile Gateway Arts District.",
+    story: "Founded in Mount Rainier in 1995, Joe’s Movement Emporium grew into the performing-arts flagship of Prince George’s County’s Gateway Arts District—a multi-town arts zone linking Mount Rainier, Brentwood, North Brentwood, and Hyattsville. Beyond staging contemporary dance, theater, and neighborhood performances, it runs after-school arts education and the CreativeWorks workforce program training local youth in technical production and creative trades.",
+    media: {
+      commonsCategory: "Category:Mount_Rainier,_Maryland",
+      wiki: "Mount_Rainier,_Maryland",
+      commonsQuery: "Mount Rainier Maryland arts",
+      caption: "Mount Rainier, home to Joe’s Movement Emporium in the Gateway Arts District."
+    },
+    sources: [
+      ["Joe’s Movement Emporium", "https://www.joesmovement.org/"]
+    ]
+  },
+  {
+    id: "clay-and-glass", place: "Mount Rainier", year: "2000s–present", theme: "Civic & Arts",
+    title: "Sculptures from dug-up Maryland dirt and kiln-cast glass", label: "Red Dirt & Glass studios",
+    intro: "Inside Mount Rainier’s studio warehouses, artists fire sculptures from raw excavated Maryland clay right down the street from glass kilns and open-studio nights.",
+    story: "Ceramist Margaret Boozer founded Red Dirt Studio in Mount Rainier as a working warehouse and artist incubator centered on regional geology—digging up raw local Maryland clay and construction-site soils to turn them into terra cotta earthworks and sculptures. Nearby along Otis Street, the Washington Glass School and the Otis Street Arts Project (founded by sculptors Sean Hennessey and David Mordini at 3706–3708 Otis Street) pack the block with kiln-cast glass, installation workshops, and neighborhood open studios.",
+    media: {
+      wiki: "Margaret_Boozer",
+      fallbackWiki: "Mount_Rainier,_Maryland",
+      commonsQuery: "kiln cast glass studio pottery",
+      caption: "Mount Rainier’s studio cluster spans Margaret Boozer’s Red Dirt Studio, Washington Glass School, and Otis Street Arts Project."
+    },
+    sources: [
+      ["Margaret Boozer", "https://en.wikipedia.org/wiki/Margaret_Boozer"],
+      ["Red Dirt Studio", "https://www.reddirtstudio.net/"],
+      ["Washington Glass School", "https://www.washingtonglassschool.com/"]
+    ]
+  },
+  {
+    id: "bike-coop", place: "Mount Rainier", year: "Present day", theme: "Civic & Arts",
+    title: "The volunteer-run DIY bike shop", label: "Mount Rainier Bike Co-op",
+    intro: "Instead of dropping a broken bicycle at a counter, neighbors bring it to a volunteer-run Mount Rainier shop that teaches them how to fix it themselves.",
+    story: "Operating as a grassroots community bike collective in Mount Rainier, the Mount Rainier Bike Co-op opens its stands, specialty tools, and spare parts to local riders alongside volunteer mechanics. It sits inside a dense local do-it-yourself culture alongside Glut Food Co-op, keeping commuter bicycles rolling between D.C. and the Maryland trails without shop labor costs.",
+    media: {
+      wiki: "Bicycle_cooperative",
+      fallbackWiki: "Mount_Rainier,_Maryland",
+      commonsQuery: "community bicycle repair workshop",
+      caption: "Community bike cooperative workshops put stands, tools, and repair skills directly in riders’ hands."
+    },
+    sources: [
+      ["Mount Rainier Bike Co-op (Bike Collectives)", "https://www.bikecollectives.org/"]
+    ]
+  },
+  {
+    id: "food-forests", place: "Hyattsville", year: "2014–present", theme: "Civic & Arts",
+    title: "Free pecans, figs, and greens on a former vacant lot", label: "Emerson Food Forest",
+    intro: "Bring a basket and kitchen scissors: an empty residential lot in Hyattsville became an 8,600-square-foot pesticide-free public food forest—part of a whole chain of free foraging parks.",
+    story: "Planted around 2014 on a former vacant lot at 4515 Emerson Street from a design by permaculturist Lincoln Smith, Hyattsville’s Emerson Street Food Forest layers pecan and pomegranate trees over perennial berries, herbs, and greens—free for anyone to harvest. The idea spread quickly across neighboring towns: Hyattsville added the McClanahan Food Forest near Oliver Street, Mount Rainier planted community food forests with mushroom-inoculated logs at 31st and 37th Street parks, College Park planted a food forest right beside the Trolley Trail, and Greenbelt added one at Springhill Lake.",
+    media: {
+      wiki: "Forest_gardening",
+      fallbackWiki: "Hyattsville,_Maryland",
+      commonsQuery: "urban food forest community garden",
+      caption: "Layered perennial food forests in Hyattsville, Mount Rainier, College Park, and Greenbelt are open for free public foraging."
+    },
+    sources: [
+      ["City of Hyattsville: Food Forests", "https://www.hyattsville.org/"],
+      ["Forest gardening", "https://en.wikipedia.org/wiki/Forest_gardening"]
+    ]
+  },
+  {
+    id: "pyramid-atlantic", place: "Hyattsville", year: "1890 / 2016", theme: "Civic & Arts",
+    title: "A church, silent cinema, and bowling alley turned print shop", label: "Pyramid Atlantic",
+    intro: "One 1890 brick building on Gallatin Street has been a church, a silent movie theater, and a duckpin bowling alley—and now houses giant printmaking presses and papermaking vats.",
+    story: "Built around 1890 at 4318 Gallatin Street as Pinckney Memorial Church, downtown Hyattsville’s Arcade Building later cycled through stints as a silent movie house, a duckpin bowling alley, and a commercial arcade before sitting empty. After a city-and-county restoration, nonprofit Pyramid Atlantic Art Center (founded by Helen C. Frederick in 1981) moved in during August 2016—filling 13,000 square feet with letterpress shops, papermaking beaters, a darkroom, artist studios, and galleries, sharing the roof with the Neighborhood Design Center and Anacostia Trails Heritage Area.",
+    media: {
+      wiki: "Pyramid_Atlantic_Art_Center",
+      fallbackWiki: "Hyattsville_Historic_District",
+      commonsQuery: "letterpress printmaking studio",
+      caption: "Pyramid Atlantic Art Center moved into Hyattsville’s restored 1890 Arcade Building in 2016."
+    },
+    sources: [
+      ["Pyramid Atlantic Art Center", "https://en.wikipedia.org/wiki/Pyramid_Atlantic_Art_Center"],
+      ["Pyramid Atlantic Art Center (Official)", "https://www.pyramidatlanticartcenter.org/"]
+    ]
+  },
+  {
+    id: "community-forklift", place: "Edmonston", year: "2005–present", theme: "Civic & Arts",
+    title: "A thrift store for clawfoot tubs and salvaged doors", label: "Community Forklift",
+    intro: "An Edmonston warehouse rescues stained glass, vintage radiators, and building materials from D.C.-area demolitions—and gives essentials away to neighbors in need.",
+    story: "Founded in late 2005 by architect Jim Schulman to stop reusable lumber, cabinets, and historic hardware from heading straight to landfills, Community Forklift runs a sprawling nonprofit architectural salvage warehouse off Tanglewood Drive in Edmonston. Part museum of vanished D.C. rowhouses and part discount hardware store, its sales fund green-collar jobs and a Home Essentials Program supplying free appliances and building materials to low-income households and local nonprofits.",
+    media: {
+      wiki: "Architectural_salvage",
+      fallbackWiki: "Edmonston,_Maryland",
+      commonsQuery: "architectural salvage warehouse vintage doors",
+      caption: "Community Forklift in Edmonston salvages historic doors, fixtures, and building materials from local renovations."
+    },
+    sources: [
+      ["Community Forklift", "https://communityforklift.org/"]
+    ]
+  },
+  {
+    id: "eco-city-farms", place: "Edmonston", year: "2010–present", theme: "Civic & Arts",
+    title: "Urban farms growing food on former industrial soil", label: "ECO City Farms",
+    intro: "Tucked into Edmonston and Bladensburg, nonprofit urban farms turn small town plots into year-round hoop houses and training grounds for new farmers.",
+    story: "Operating educational urban farms in Edmonston and neighboring Bladensburg, ECO City Farms builds rich composted growing beds, solar-heated hoop houses, and native edible plantings on compact municipal parcels. Alongside selling fresh produce locally, the farms train aspiring urban growers in soil restoration, beekeeping, and sustainable small-plot agriculture.",
+    media: {
+      wiki: "Urban_agriculture",
+      fallbackWiki: "Edmonston,_Maryland",
+      commonsQuery: "urban farm hoop house greenhouse",
+      caption: "ECO City Farms operates year-round educational urban farms in Edmonston and Bladensburg."
+    },
+    sources: [
+      ["ECO City Farms", "https://www.ecoffshoots.org/"]
+    ]
+  },
+  {
+    id: "mussel-power", place: "Bladensburg", year: "Present day", theme: "Civic & Arts",
+    title: "Breeding thousands of river mussels from a 1760s tavern", label: "Anacostia Mussel Power",
+    intro: "Headquartered inside Bladensburg’s historic George Washington House, river advocates enlist thousands of native freshwater mussels to filter the Anacostia clean.",
+    story: "Working out of the colonial-era George Washington House at 4302 Baltimore Avenue in Bladensburg, the Anacostia Watershed Society runs its “Mussel Power” restoration project—raising and releasing thousands of native freshwater mussels, including Eastern Elliptio, back into the river. Each mussel filters gallons of murky water a day, turning local students and volunteers near Bladensburg Waterfront Park into caretakers of a living water-treatment system.",
+    media: {
+      wiki: "George_Washington_House_(Bladensburg,_Maryland)",
+      fallbackWiki: "Anacostia_River",
+      commonsQuery: "George Washington House Bladensburg",
+      caption: "The historic George Washington House in Bladensburg serves as headquarters for the Anacostia Watershed Society."
+    },
+    sources: [
+      ["Anacostia Watershed Society", "https://www.anacostiaws.org/"],
+      ["George Washington House (Bladensburg)", "https://en.wikipedia.org/wiki/George_Washington_House_(Bladensburg,_Maryland)"]
+    ]
+  },
+  {
+    id: "new-deal-cafe", place: "Greenbelt", year: "1937 / 1995", theme: "Civic & Arts",
+    title: "A 1937 co-op supermarket and the live-music café next door", label: "Greenbelt Co-op & Café",
+    intro: "Greenbelt’s 1937 Roosevelt Center grocery pioneered self-service shopping under member ownership—and in 2021 stepped in to co-run the cooperative music café right beside it.",
+    story: "When Greenbelt opened in October 1937, its cooperative food store ditched clerk-service counters so shoppers could browse aisles themselves—documented by Farm Security Administration photographers—and residents bought the enterprise outright in 1940. Decades later, in 1995, neighbors founded the member-owned New Deal Café next door as “Greenbelt’s living room” for nightly live folk, jazz, and local art. In 2021 the two Roosevelt Center co-ops teamed up directly, pairing the 1937 supermarket’s kitchen management with the café’s community performance stage.",
+    media: {
+      wiki: "New_Deal_Cafe",
+      fallbackWiki: "Greenbelt_Historic_District",
+      commonsQuery: "Roosevelt Center Greenbelt Maryland",
+      caption: "Roosevelt Center in Old Greenbelt, home to both the 1937 Co-op Supermarket and the member-owned New Deal Café."
+    },
+    sources: [
+      ["New Deal Café", "https://en.wikipedia.org/wiki/New_Deal_Cafe"],
+      ["Greenbelt Co-op Supermarket & Pharmacy", "https://www.greenbelt.coop/"]
+    ]
+  },
+  {
+    id: "underpasses", place: "Greenbelt", year: "1937", theme: "Civic & Arts",
+    title: "Tunnels built so kids never had to cross a street", label: "1937 Underpasses",
+    intro: "Old Greenbelt’s original 1937 super-blocks include concrete pedestrian tunnels diving right beneath Crescent Road so walkers and cars never meet.",
+    story: "Designed by New Deal planners to separate foot traffic completely from automobiles, historic Greenbelt arranged its townhouses facing inward toward leafy interior walkways rather than streets. Where footpaths met main roadways like Crescent Road on the way to school or Roosevelt Center, builders sank grade-separated concrete pedestrian underpasses—an architectural oddity residents still walk and bike through every day.",
+    media: {
+      wiki: "Greenbelt_Historic_District",
+      fallbackWiki: "Greenbelt,_Maryland",
+      commonsQuery: "Greenbelt Maryland underpass walkway",
+      caption: "Old Greenbelt’s 1937 super-block paths duck under main roads via concrete pedestrian underpasses."
+    },
+    sources: [
+      ["Greenbelt Historic District", "https://en.wikipedia.org/wiki/Greenbelt_Historic_District"],
+      ["Greenbelt Museum", "https://www.greenbeltmuseum.org/"]
+    ]
+  },
+  {
+    id: "tool-library", place: "Greenbelt", year: "Present day", theme: "Civic & Arts",
+    title: "Checking out a circular saw like a library book", label: "Greenbelt Tool Library",
+    intro: "Inside Roosevelt Center’s Granite Building, a volunteer cooperative lends hundreds of saws, garden tools, and kitchen gadgets—and runs Repair Cafés to fix broken gear.",
+    story: "Carrying Greenbelt’s cooperative streak into the modern maker movement, the nonprofit Greenbelt Makerspace and Tool Library lets members borrow hundreds of home-repair, gardening, crafting, and kitchen tools for a sliding-scale annual fee. Alongside tool lending, volunteer tinkerers host regular Repair Cafés where neighbors bring broken lamps, small appliances, and bicycles to be fixed instead of trashed.",
+    media: {
+      wiki: "Tool_library",
+      fallbackWiki: "Greenbelt_Historic_District",
+      commonsQuery: "tool library workshop",
+      caption: "Greenbelt Makerspace’s volunteer-run Tool Library and Repair Cafés operate out of Roosevelt Center."
+    },
+    sources: [
+      ["Greenbelt Makerspace & Tool Library", "https://www.greenbeltmakers.org/"]
+    ]
   }
 ];
 
@@ -1334,5 +1524,44 @@ const loreConnections = [
   { from: "fbi-hq-war", to: "lakeland-lake", kind: "thread", label: "Green Line terminus" },
   { from: "sergey-brin", to: "place:College Park", kind: "place-link", label: "UMD class of 1993" },
   { from: "sergey-brin", to: "goddard-space", kind: "thread", label: "Greenbelt STEM corridor" },
-  { from: "sergey-brin", to: "henson", kind: "thread", label: "Famous UMD alumni" }
+  { from: "sergey-brin", to: "henson", kind: "thread", label: "Famous UMD alumni" },
+
+  // Art studios, performances, food forests & grassroots initiatives
+  { from: "dance-place", to: "mbt", kind: "thread", label: "8th St beside the trail" },
+  { from: "dance-place", to: "colonel-brooks", kind: "thread", label: "Brookland–CUA redevelopment" },
+  { from: "dance-place", to: "bunche-house", kind: "thread", label: "Brookland arts & culture" },
+  { from: "dance-place", to: "joes-movement", kind: "thread", label: "Community dance stages" },
+  { from: "joes-movement", to: "clay-and-glass", kind: "thread", label: "Gateway Arts District" },
+  { from: "joes-movement", to: "glut-coop", kind: "thread", label: "Mount Rainier staples" },
+  { from: "joes-movement", to: "pyramid-atlantic", kind: "thread", label: "Gateway Arts District" },
+  { from: "clay-and-glass", to: "sears-houses", kind: "thread", label: "Otis Street studios" },
+  { from: "clay-and-glass", to: "community-forklift", kind: "thread", label: "Material reuse & craft" },
+  { from: "bike-coop", to: "glut-coop", kind: "thread", label: "Mount Rainier co-ops" },
+  { from: "bike-coop", to: "trolley-trail", kind: "thread", label: "Local cyclists" },
+  { from: "bike-coop", to: "anacostia-trails", kind: "thread", label: "Local cyclists" },
+  { from: "bike-coop", to: "tool-library", kind: "thread", label: "DIY repair co-ops" },
+  { from: "food-forests", to: "place:Mount Rainier", kind: "place-link", label: "31st & 37th St food forests" },
+  { from: "food-forests", to: "trolley-trail", kind: "thread", label: "Trolley Trail Food Forest" },
+  { from: "food-forests", to: "place:Greenbelt", kind: "place-link", label: "Springhill Lake Food Forest" },
+  { from: "food-forests", to: "eco-city-farms", kind: "thread", label: "Urban permaculture" },
+  { from: "pyramid-atlantic", to: "franklins", kind: "thread", label: "Downtown Hyattsville" },
+  { from: "pyramid-atlantic", to: "community-forklift", kind: "thread", label: "Salvage & printmaking" },
+  { from: "pyramid-atlantic", to: "anacostia-trails", kind: "thread", label: "Shares Arcade Bldg" },
+  { from: "community-forklift", to: "green-street", kind: "thread", label: "Edmonston green hub" },
+  { from: "community-forklift", to: "eco-city-farms", kind: "thread", label: "Edmonston initiatives" },
+  { from: "community-forklift", to: "tool-library", kind: "thread", label: "Reuse & repair" },
+  { from: "eco-city-farms", to: "green-street", kind: "thread", label: "Edmonston sustainability" },
+  { from: "eco-city-farms", to: "place:Bladensburg", kind: "place-link", label: "Bladensburg farm site" },
+  { from: "eco-city-farms", to: "mussel-power", kind: "thread", label: "Watershed ecology" },
+  { from: "mussel-power", to: "silted-port", kind: "thread", label: "Healing the Anacostia" },
+  { from: "mussel-power", to: "anacostia-trails", kind: "thread", label: "Bladensburg Waterfront" },
+  { from: "mussel-power", to: "crossing", kind: "thread", label: "Anacostia watershed" },
+  { from: "new-deal-cafe", to: "new-deal-town", kind: "thread", label: "1937 co-op roots" },
+  { from: "new-deal-cafe", to: "greenbelt-theatre", kind: "thread", label: "Roosevelt Center" },
+  { from: "new-deal-cafe", to: "glut-coop", kind: "thread", label: "Maryland food co-ops" },
+  { from: "underpasses", to: "new-deal-town", kind: "thread", label: "1937 super-blocks" },
+  { from: "underpasses", to: "queens-chapel-barricade", kind: "thread", label: "Separating cars & walkers" },
+  { from: "underpasses", to: "trolley-trail", kind: "thread", label: "Car-free walking" },
+  { from: "tool-library", to: "new-deal-cafe", kind: "thread", label: "Roosevelt Center co-ops" },
+  { from: "tool-library", to: "new-deal-town", kind: "thread", label: "Cooperative culture" }
 ];

@@ -7,7 +7,8 @@ const themes = {
   "Air & Mail": "#436b91",
   Names: "#a24e43",
   Buildings: "#527659",
-  People: "#7d5379"
+  People: "#7d5379",
+  "Civic & Arts": "#2f7a72"
 };
 const categories = ["All", ...Object.keys(themes)];
 const pages = {
@@ -983,6 +984,7 @@ const CORRIDOR_POS = {
   "catacombs":        { x:  -895, y:   70 },
   "fort-bunker-hill": { x:  -650, y:   85 },
   "colonel-brooks":   { x:  -715, y:  250 },
+  "dance-place":      { x: -1150, y:   10 },
 
   // Woodridge lore
   "chuck-brown":      { x:  -715, y:  570 },
@@ -996,6 +998,9 @@ const CORRIDOR_POS = {
   "terminal":         { x:  -195, y:  385 },
   "exorcist-lore":    { x:    85, y:  315 },
   "glut-coop":        { x:   -45, y:  205 },
+  "joes-movement":    { x:  -590, y: -155 },
+  "clay-and-glass":   { x:  -615, y: -335 },
+  "bike-coop":        { x:  -385, y: -460 },
 
   // North Brentwood lore
   "windom-barrier":   { x:  -165, y: -110 },
@@ -1010,6 +1015,7 @@ const CORRIDOR_POS = {
   "bladensburg-1814": { x:   790, y:  385 },
   "silted-port":      { x:   685, y:  555 },
   "anacostia-trails": { x:   920, y:  525 },
+  "mussel-power":     { x:   970, y:  315 },
 
   // Hyattsville lore
   "crossing":             { x:   340, y:   25 },
@@ -1021,11 +1027,15 @@ const CORRIDOR_POS = {
   "streetcar-82":         { x:   185, y: -115 },
   "hyattsville-crossing": { x:   -10, y: -540 },
   "vote-16":              { x:  -355, y: -445 },
+  "food-forests":         { x:  -420, y: -625 },
+  "pyramid-atlantic":     { x:   160, y: -285 },
 
   // Edmonston lore
-  "matsudaira":       { x:   875, y:   80 },
-  "green-street":     { x:   880, y:  -80 },
-  "mount-rose":       { x:  1050, y:   15 },
+  "matsudaira":         { x:   875, y:   80 },
+  "green-street":       { x:   880, y:  -80 },
+  "mount-rose":         { x:  1050, y:   15 },
+  "community-forklift": { x:  1100, y:  195 },
+  "eco-city-farms":     { x:  1245, y:   30 },
 
   // University Park lore
   "bloomfield":              { x:   -85, y: -670 },
@@ -1065,7 +1075,10 @@ const CORRIDOR_POS = {
   "greenbelt-theatre": { x: 1085, y: -1150 },
   "goddard-space":     { x: 1235, y:  -945 },
   "fbi-hq-war":        { x: 1125, y:  -805 },
-  "sergey-brin":       { x: 1295, y: -1125 }
+  "sergey-brin":       { x: 1295, y: -1125 },
+  "new-deal-cafe":     { x:  975, y: -1330 },
+  "underpasses":       { x: 1195, y: -1335 },
+  "tool-library":      { x: 1445, y:  -975 }
 };
 
 function nodeGroupName(n) {
