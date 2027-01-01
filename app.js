@@ -361,32 +361,6 @@ function resolveNodeMedia(nodeId, allowPlaceFallback = true) {
   return promise;
 }
 
-function applyFocalPhoto(nodeId, photo) {
-  const n = nodeMap.get(nodeId);
-  if (!n?.el) return;
-  const wrap = n.el.querySelector(".focal-photo");
-  const img = n.el.querySelector(".focal-photo img");
-  if (!wrap || !img) return;
-  if (photo && photo.url && !photo.isPlate) {
-    img.referrerPolicy = "no-referrer";
-    img.onload = () => {
-      if (img.naturalWidth > 40) wrap.classList.add("has-img");
-    };
-    img.onerror = () => {
-      wrap.classList.remove("has-img");
-    };
-    if (img.src !== photo.url) {
-      wrap.classList.remove("has-img");
-      img.src = photo.url;
-    } else if (img.complete && img.naturalWidth > 40) {
-      wrap.classList.add("has-img");
-    }
-    img.alt = n.data.media?.caption || n.title;
-  } else {
-    wrap.classList.remove("has-img");
-  }
-}
-
 function hydrateDossierPhoto(nodeId) {
   const fig = $("dossierFigure");
   if (!fig) return;
@@ -414,9 +388,7 @@ function hydrateDossierPhoto(nodeId) {
       imgEl.src = plate.url;
       const creditEl = currentFig.querySelector(".photo-credit");
       if (creditEl) creditEl.textContent = plate.credit;
-      applyFocalPhoto(nodeId, null);
     };
-    applyFocalPhoto(nodeId, finalPhoto);
   };
 
   const cached = loadCachedMedia(nodeId);
@@ -1005,10 +977,10 @@ function computeHops(rootId) {
 
 function ringRadius(hop) {
   if (hop === 0) return 0;
-  if (hop === 1) return 285;
-  if (hop === 2) return 485;
-  if (hop === 3) return 670;
-  return 845 + Math.min(hop - 4, 2) * 80;
+  if (hop === 1) return 245;
+  if (hop === 2) return 435;
+  if (hop === 3) return 615;
+  return 785 + Math.min(hop - 4, 2) * 75;
 }
 
 function normalizeAngle(a) {
@@ -1208,7 +1180,7 @@ function getOverviewCamera(targetPositions) {
 function getLocalFocusCamera(scale = getLocalZoom()) {
   const w = viewport.clientWidth || 720;
   const h = viewport.clientHeight || 560;
-  return { x: w / 2, y: h * 0.43, scale };
+  return { x: w / 2, y: h * 0.5, scale };
 }
 
 function animateCameraTo(target, duration = 600) {
@@ -1361,16 +1333,7 @@ function createNodeElements() {
         <span class="node-label">${n.label}</span>
         <span class="node-rel"></span>
         <span class="pivot-pill" role="button" tabindex="-1">Pivot here ↻</span>
-      </span>
-      <div class="focal-card" aria-hidden="true">
-        <div class="focal-photo"><img alt=""></div>
-        <div class="focal-body">
-          <div class="focal-eyebrow"><span class="fc-left"></span><span class="fc-right"></span></div>
-          <h4 class="focal-title"></h4>
-          <p class="focal-intro"></p>
-          <div class="focal-foot"><span class="fc-links"></span><span class="focal-action">Full file</span></div>
-        </div>
-      </div>`;
+      </span>`;
 
     btn.addEventListener("pointerenter", () => {
       hoverId = n.id;
@@ -1390,14 +1353,6 @@ function createNodeElements() {
         event.stopPropagation();
         viewMode = "local";
         pivotTo(n.id, { forceFocusZoom: true });
-        return;
-      }
-      if (event.target.closest(".focal-action")) {
-        event.stopPropagation();
-        $("dossier").focus({ preventScroll: false });
-        if (matchMedia("(max-width:680px)").matches) {
-          $("dossier").scrollIntoView({ behavior: "smooth" });
-        }
         return;
       }
 
@@ -1453,31 +1408,6 @@ function syncNodeContent() {
         : edge.label;
     } else {
       relEl.textContent = "";
-    }
-
-    if (isFocal) {
-      const left = el.querySelector(".fc-left");
-      const right = el.querySelector(".fc-right");
-      const title = el.querySelector(".focal-title");
-      const intro = el.querySelector(".focal-intro");
-      const links = el.querySelector(".fc-links");
-      const count = (adj.get(n.id) || []).length;
-
-      if (n.type === "lore") {
-        left.textContent = `${n.data.theme} · ${n.data.place}`;
-        right.textContent = n.data.year;
-        title.textContent = n.data.title;
-        intro.textContent = n.data.intro;
-      } else {
-        left.textContent = n.data.detour ? "Detour" : "Route 1";
-        right.textContent = "Place";
-        title.textContent = n.data.name;
-        intro.textContent = n.data.summary;
-      }
-      links.textContent = `${count} direct ${count === 1 ? "link" : "links"}`;
-
-      const cached = loadCachedMedia(n.id);
-      applyFocalPhoto(n.id, cached);
     }
   }
   syncHoverClasses();
@@ -1841,7 +1771,6 @@ function updateNodeDOM() {
     : 0;
 
   const zoomVisualScale = clamp(Math.pow(cam.scale / baseZoom, 0.48), 0.58, 1.12);
-  const showFocalCard = viewMode === "local" && localFactor > 0.58;
   const showRelBadges = viewMode === "local" && localFactor > 0.48;
 
   for (const n of nodes) {
@@ -1875,7 +1804,6 @@ function updateNodeDOM() {
     el.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,0) scale(${finalScale.toFixed(3)})`;
     el.style.opacity = opacity.toFixed(3);
 
-    el.classList.toggle("show-card", n.id === focusId && showFocalCard);
     el.classList.toggle("show-rel", n.hop === 1 && showRelBadges);
   }
 
@@ -1968,7 +1896,7 @@ let dragState = null;
 let pinchState = null;
 
 viewport.addEventListener("pointerdown", event => {
-  if (event.target.closest("button,.zoom-controls,.pivot-trail-inner,.focal-card")) return;
+  if (event.target.closest("button,.zoom-controls,.pivot-trail-inner")) return;
   viewport.setPointerCapture(event.pointerId);
   activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
 
@@ -2109,7 +2037,7 @@ new ResizeObserver(() => {
   if (initialized) {
     if (viewMode === "local" && localFactor > 0.5) {
       cam.x = viewport.clientWidth / 2;
-      cam.y = viewport.clientHeight * 0.43;
+      cam.y = viewport.clientHeight * 0.5;
     }
     requestFrame();
   }

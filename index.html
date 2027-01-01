@@ -133,59 +133,6 @@ a{color:var(--green)}
 }
 .node.show-rel .node-rel{opacity:1;transform:translateY(0)}
 
-/* Localized focal card (expands cleanly beneath the focused emblem when zoomed in) */
-.focal-card{
-  position:absolute;top:36px;left:0;
-  transform:translate(-50%,0) scale(.94);
-  width:248px;overflow:hidden;
-  background:rgba(24,42,36,.96);
-  border:1px solid rgba(220,196,139,.62);
-  border-top:2px solid #e2c88c;
-  border-radius:6px;
-  box-shadow:0 12px 30px rgba(7,16,13,.68),0 0 0 1px rgba(20,35,30,.9);
-  text-align:left;color:#f3efe0;
-  opacity:0;pointer-events:none;
-  transition:opacity .24s ease,transform .28s cubic-bezier(.22,1,.36,1);
-}
-.focal-photo{
-  display:none;width:100%;height:74px;
-  background:#172924;border-bottom:1px solid rgba(220,196,139,.3);
-  overflow:hidden;position:relative;
-}
-.focal-photo.has-img{display:block}
-.focal-photo img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  filter:saturate(.86) contrast(1.04);
-}
-.focal-body{padding:10px 12px 9px}
-.node.is-focal.show-card .focal-card{
-  opacity:1;transform:translate(-50%,0) scale(1);
-  pointer-events:auto;
-}
-.node.is-focal.show-card .node-meta{opacity:0;pointer-events:none}
-.focal-eyebrow{
-  display:flex;justify-content:space-between;align-items:center;gap:6px;
-  font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;
-  color:#d9c088;margin-bottom:4px;
-}
-.focal-title{
-  font-family:var(--serif);font-size:15.5px;line-height:1.18;font-weight:normal;
-  color:#fbf4df;margin:0 0 5px;
-}
-.focal-intro{
-  font-size:12px;line-height:1.38;color:#d2ddcf;margin:0 0 7px;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-}
-.focal-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding-top:6px;border-top:1px solid rgba(200,191,152,.22);
-  font:10px var(--mono);color:#a9beac;
-}
-.focal-action{
-  color:#f0d79c;text-decoration:underline;text-underline-offset:2px;
-  background:none;border:0;padding:0;font:inherit;cursor:pointer;
-}
-
 /* Focal & hover styling */
 .node.is-focal .symbol{
   width:56px;height:56px;font-size:24px;
@@ -194,8 +141,8 @@ a{color:var(--green)}
 .node.place.is-focal .symbol{
   width:58px;height:58px;font-size:15px;background:#37574c;border-color:#f0d79c;
 }
-.node.is-focal:not(.show-card) .node-label{
-  background:#f0dfb3;color:#1f3329;border-color:#f0dfb3;
+.node.is-focal .node-label{
+  background:#f0dfb3;color:#1f3329;border-color:#f0dfb3;font-size:14.5px;
 }
 .node:hover .symbol,.node.is-hover .symbol{
   transform:translate(-50%,-50%) scale(1.1);
@@ -405,9 +352,6 @@ a{color:var(--green)}
   .board-tools{padding:8px 10px}
   .board-tools button{font-size:12px;padding:7px 8px}
   .mode-text{display:none}
-  .focal-card{width:214px;padding:10px 11px}
-  .focal-title{font-size:15px}
-  .focal-intro{font-size:12px;-webkit-line-clamp:2}
   .graph-hint{bottom:10px;left:8px;font-size:10px;padding:5px 7px}
   .zoom-controls{right:8px;bottom:8px}
   .zoom-controls button{min-width:30px;height:30px;font-size:14px}
