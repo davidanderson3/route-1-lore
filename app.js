@@ -975,187 +975,202 @@ function stepBack() {
   pivotTo(pivotHistory[trailIndex], { recordHistory: false, focusCamera: true });
 }
 
-// --- Graph Layouts (79 nodes: 12 Places + 67 Lore Entries) ---
-// Stylized real-world geography (North = up, East = right) with generous spacing
-const CORRIDOR_POS = {
-  // 12 Places
-  "place:Brookland":       { x: -860, y:  330 },
-  "place:Woodridge":       { x: -450, y:  380 },
-  "place:Mount Rainier":   { x: -180, y:  155 },
-  "place:North Brentwood": { x:   95, y:    5 },
-  "place:Bladensburg":     { x:  520, y:  280 },
-  "place:Hyattsville":     { x:  255, y: -260 },
-  "place:Edmonston":       { x:  670, y:   15 },
-  "place:University Park": { x:  135, y: -615 },
-  "place:Riverdale Park":  { x:  565, y: -395 },
-  "place:Riverdale":       { x: 1085, y: -425 },
-  "place:College Park":    { x:  525, y: -770 },
-  "place:Berwyn Heights":  { x:  920, y: -795 },
-  "place:Greenbelt":       { x: 1060, y: -1025 },
+// --- Geographic Corridor Layout (real WGS84 lat/lng projected North-up, 1:1 km aspect) ---
+const GEO_LAT0 = 38.9640;
+const GEO_LNG0 = -76.9350;
+const GEO_LAT_SCALE = 44000;
+const GEO_LNG_SCALE = GEO_LAT_SCALE * Math.cos(GEO_LAT0 * Math.PI / 180);
 
-  // Brookland lore
-  "mbt":              { x: -1130, y:  205 },
-  "bellair":          { x: -1120, y:  440 },
-  "bunche-house":     { x:  -930, y:  575 },
-  "catacombs":        { x:  -895, y:   70 },
-  "fort-bunker-hill": { x:  -650, y:   85 },
-  "colonel-brooks":        { x:  -715, y:  250 },
-  "dance-place":           { x: -1150, y:   10 },
-  "right-proper-monroe":   { x:  -945, y:  345 },
-  "north-central-freeway": { x: -1135, y:  210 },
-  "sterling-brown":        { x: -1125, y:  445 },
-  "lois-mailou-jones":     { x: -1295, y:  325 },
-  "howard-divinity":       { x: -1085, y:  -125 },
+function geoToWorld(lat, lng) {
+  return {
+    x: (lng - GEO_LNG0) * GEO_LNG_SCALE,
+    y: (GEO_LAT0 - lat) * GEO_LAT_SCALE
+  };
+}
+
+const CORRIDOR_GEO = {
+  // 13 Places (real town/neighborhood centers)
+  "place:Brookland":       [38.9333, -76.9936],
+  "place:Woodridge":       [38.9285, -76.9735],
+  "place:Mount Rainier":   [38.9415, -76.9649],
+  "place:North Brentwood": [38.9467, -76.9532],
+  "place:Bladensburg":     [38.9393, -76.9338],
+  "place:Hyattsville":     [38.9559, -76.9455],
+  "place:Edmonston":       [38.9534, -76.9317],
+  "place:University Park": [38.9690, -76.9415],
+  "place:Riverdale Park":  [38.9636, -76.9310],
+  "place:Riverdale":       [38.9640, -76.9155],
+  "place:College Park":    [38.9897, -76.9378],
+  "place:Berwyn Heights":  [38.9942, -76.9114],
+  "place:Greenbelt":       [39.0046, -76.8755],
+
+  // Brookland lore (real street-level locations)
+  "dance-place":           [38.9301, -76.9949], // 3225 8th St NE
+  "mbt":                   [38.9316, -76.9956], // Metropolitan Branch Trail along 8th St NE
+  "right-proper-monroe":   [38.9327, -76.9942], // 716 Monroe St NE
+  "colonel-brooks":        [38.9327, -76.9926], // 901 Monroe St NE
+  "bellair":               [38.9338, -76.9933], // 901 Newton St NE (Brooks Mansion)
+  "north-central-freeway": [38.9362, -76.9960], // B&O / planned I-95 corridor west Brookland
+  "sterling-brown":        [38.9355, -76.9895], // 1222 Kearny St NE
+  "lois-mailou-jones":     [38.9378, -76.9897], // 1220 Quincy St NE
+  "bunche-house":          [38.9347, -76.9841], // 1510 Jackson St NE
+  "fort-bunker-hill":      [38.9366, -76.9854], // 14th & Otis St NE
+  "catacombs":             [38.9369, -76.9849], // 1400 Quincy St NE (Franciscan Monastery)
+  "howard-divinity":       [38.9403, -76.9856], // 1400 Shepherd St NE
 
   // Woodridge lore
-  "chuck-brown":           { x:  -715, y:  570 },
-  "library":               { x:  -480, y:  615 },
-  "line-82":               { x:  -255, y:  605 },
-  "fort-lincoln":          { x:   -45, y:  535 },
-  "subbs-by-carl":         { x:  -475, y:  785 },
-  "boys-reformatory":      { x:  -185, y:  775 },
-  "district-clay":         { x:  -700, y:  745 },
+  "district-clay":         [38.9188, -76.9718], // 2414 Douglas St NE (Langdon)
+  "chuck-brown":           [38.9255, -76.9756], // 2901 20th St NE (Langdon Park)
+  "library":               [38.9281, -76.9791], // 1801 Hamlin St NE
+  "subbs-by-carl":         [38.9284, -76.9739], // 2208 Rhode Island Ave NE
+  "line-82":               [38.9324, -76.9698], // Rhode Island Ave NE streetcar run
+  "boys-reformatory":      [38.9225, -76.9555], // Fort Lincoln New Town / South Dakota & Bladensburg
+  "fort-lincoln":          [38.9287, -76.9532], // 3401 Bladensburg Rd (Fort Lincoln Cemetery)
 
   // Mount Rainier lore
-  "boundary-stone":        { x:  -415, y:  -65 },
-  "sears-houses":          { x:  -415, y:  165 },
-  "terminal":              { x:  -195, y:  385 },
-  "exorcist-lore":         { x:    85, y:  315 },
-  "glut-coop":             { x:   -45, y:  205 },
-  "joes-movement":         { x:  -590, y: -155 },
-  "clay-and-glass":        { x:  -615, y: -335 },
-  "bike-coop":             { x:  -385, y: -460 },
-  "bunker-hill-murals":      { x:  -760, y: -235 },
-  "cameo-theater":           { x:  -605, y:  390 },
-  "pennyroyal-station":      { x:  -275, y:  255 },
-  "washington-glass-school": { x:  -785, y: -405 },
-  "potomac-fish-house":      { x:  -425, y:  340 },
-  "bass-liquors-feud":       { x:  -285, y:   70 },
-  "mr-censure-drama":        { x:  -595, y:  -10 },
-  "backyard-wood-kiln":      { x:  -770, y:  -65 },
-  "latina-mayors":           { x:  -385, y: -230 },
+  "boundary-stone":        [38.9384, -76.9649], // NE Boundary Stone #6 (34th & Eastern Ave)
+  "bass-liquors-feud":     [38.9396, -76.9665], // Rhode Island Ave at D.C. line
+  "potomac-fish-house":    [38.9405, -76.9655], // 3221 Rhode Island Ave
+  "pennyroyal-station":    [38.9412, -76.9647], // 3310 Rhode Island Ave
+  "terminal":              [38.9414, -76.9641], // 34th St & Rhode Island Ave circle
+  "cameo-theater":         [38.9416, -76.9639], // 3820 34th St
+  "joes-movement":         [38.9420, -76.9642], // 3309 Bunker Hill Rd
+  "bunker-hill-murals":    [38.9422, -76.9646], // Bunker Hill Rd & 4000 34th St
+  "mr-censure-drama":      [38.9418, -76.9652], // 1 Municipal Pl (Mount Rainier City Hall)
+  "glut-coop":             [38.9425, -76.9635], // 4005 34th St
+  "sears-houses":          [38.9438, -76.9672], // Mount Rainier residential bungalow streets
+  "bike-coop":             [38.9442, -76.9628], // Mount Rainier Bike Co-op
+  "clay-and-glass":        [38.9454, -76.9603], // 4051 34th St & 3706 Otis St
+  "washington-glass-school":[38.9459, -76.9598], // 3700 Otis St
+  "backyard-wood-kiln":    [38.9445, -76.9585], // 3709 37th St
+  "latina-mayors":         [38.9433, -76.9563], // Brentwood / Mount Rainier border
+  "exorcist-lore":         [38.9372, -76.9498], // Town of Cottage City / Bunker Hill Rd
 
   // North Brentwood lore
-  "windom-barrier":        { x:  -165, y: -110 },
-  "windom-monument":       { x:  -295, y: -175 },
-  "randalls":              { x:  -190, y: -325 },
-  "bartlett-usct":         { x:  -390, y: -285 },
-  "siss-tavern":           { x:    25, y: -225 },
-  "rosenwald-school":      { x:  -150, y:   45 },
-  "pgaamcc":               { x:   145, y:  145 },
-  "nb-historic-churches":  { x:   -45, y: -155 },
+  "windom-barrier":        [38.9454, -76.9535], // Windom Rd dividing line
+  "windom-monument":       [38.9456, -76.9530], // Windom Rd Historic Barrier Park
+  "siss-tavern":           [38.9462, -76.9511], // 4516 41st Ave
+  "pgaamcc":               [38.9466, -76.9502], // 4519 Rhode Island Ave
+  "nb-historic-churches":  [38.9472, -76.9518], // 4037 Webster St (AME Zion & First Baptist)
+  "rosenwald-school":      [38.9476, -76.9536], // Former North Brentwood Colored School site
+  "randalls":              [38.9481, -76.9522], // North Brentwood core
+  "bartlett-usct":         [38.9487, -76.9542], // Capt. Bartlett’s 1887 subdivision
 
   // Bladensburg lore
-  "peace-cross":           { x:   245, y:  485 },
-  "dueling-grounds":       { x:   455, y:  545 },
-  "bostwick":              { x:   735, y:  215 },
-  "bladensburg-1814":      { x:   790, y:  385 },
-  "battlefield-landmark":  { x:   970, y:  445 },
-  "silted-port":           { x:   685, y:  555 },
-  "anacostia-trails":      { x:   920, y:  525 },
-  "mussel-power":             { x:   970, y:  315 },
-  "carnes-balloon":           { x:   565, y:  710 },
-  "hospital-hill-annexation": { x:   835, y:  695 },
-  "jimmys-place":             { x:   315, y:  675 },
-  "festival-del-rio":         { x:  1115, y:  575 },
+  "jimmys-place":             [38.9286, -76.9519], // Eastern Ave & Bladensburg Rd
+  "dueling-grounds":          [38.9333, -76.9477], // 38th Ave & Bladensburg Rd (Colmar Manor)
+  "anacostia-trails":         [38.9344, -76.9408], // 4601 Annapolis Rd (Waterfront Park)
+  "festival-del-rio":         [38.9340, -76.9400], // Bladensburg Waterfront Park
+  "mussel-power":             [38.9351, -76.9416], // Anacostia River mussel beds at Waterfront Park
+  "silted-port":              [38.9368, -76.9389], // Historic colonial harbor / confluence
+  "peace-cross":              [38.9393, -76.9391], // Baltimore Ave & Bladensburg Rd fork
+  "carnes-balloon":           [38.9396, -76.9362], // George Washington House / Indian Queen Tavern
+  "bostwick":                 [38.9389, -76.9329], // 3901 48th St (Bostwick ridge)
+  "bladensburg-1814":         [38.9408, -76.9346], // 1814 Battle of Bladensburg crossing
+  "battlefield-landmark":     [38.9415, -76.9310], // Annapolis Rd battlefield district
+  "hospital-hill-annexation": [38.9312, -76.9228], // 3001 Hospital Dr (Cheverly / Bladensburg border)
 
   // Hyattsville lore
-  "crossing":              { x:   340, y:   25 },
-  "armory":                { x:    55, y: -385 },
-  "franklins":             { x:   245, y: -425 },
-  "postmaster":            { x:   405, y: -365 },
-  "lustine-glass":         { x:  -125, y: -440 },
-  "driskell-park":         { x:  -240, y: -565 },
-  "streetcar-82":          { x:   185, y: -115 },
-  "hyattsville-crossing":  { x:   -10, y: -540 },
-  "vote-16":               { x:  -355, y: -445 },
-  "food-forests":          { x:  -420, y: -625 },
-  "pyramid-atlantic":      { x:   160, y: -285 },
-  "vigilante-meadworks":   { x:   310, y: -255 },
-  "trolley-trail-day":     { x:   495, y: -290 },
-  "single-tax":               { x:  -545, y: -510 },
-  "morgan-wootten":           { x:   185, y: -560 },
-  "leaf-blower-chicken-wars": { x:  -455, y: -775 },
-  "west-hyattsville-metro":   { x:  -315, y: -620 },
-  "casa-mansion":             { x:  -575, y: -675 },
-  "hispanic-festival":        { x:  -455, y: -925 },
-  "vanadu-house":             { x:  -110, y: -335 },
+  "crossing":                 [38.9462, -76.9422], // US 1 bridge over Northwest Branch
+  "streetcar-82":             [38.9485, -76.9408], // 4824 Rhode Island Ave
+  "franklins":                [38.9519, -76.9403], // 5123 Baltimore Ave
+  "food-forests":             [38.9537, -76.9410], // 4515 Emerson St
+  "vigilante-meadworks":      [38.9541, -76.9432], // 4327 Gallatin St
+  "pyramid-atlantic":         [38.9545, -76.9437], // 4318 Gallatin St (Arcade Building)
+  "armory":                   [38.9546, -76.9401], // 5340 Baltimore Ave
+  "postmaster":               [38.9532, -76.9385], // Original B&O station & post office
+  "trolley-trail-day":        [38.9527, -76.9422], // Hyattsville Arts District trail hub
+  "single-tax":               [38.9554, -76.9445], // Historic downtown Hyattsville
+  "vote-16":                  [38.9559, -76.9438], // 4310 Gallatin St (Hyattsville City Bldg)
+  "lustine-glass":            [38.9566, -76.9403], // 5710 Baltimore Ave (former Lustine showroom)
+  "morgan-wootten":           [38.9574, -76.9439], // 4313 Madison St (DeMatha)
+  "driskell-park":            [38.9522, -76.9488], // 3911 Hamilton St
+  "west-hyattsville-metro":   [38.9551, -76.9562], // 2700 Hamilton St
+  "vanadu-house":             [38.9574, -76.9547], // 3810 Nicholson St
+  "leaf-blower-chicken-wars": [38.9585, -76.9495], // Hyattsville residential blocks
+  "hyattsville-crossing":     [38.9653, -76.9561], // 3575 East-West Hwy (Metro)
+  "hispanic-festival":        [38.9746, -76.9748], // Lane Manor Park
+  "casa-mansion":             [38.9905, -76.9825], // 8151 15th Ave (McCormick-Goodhart Mansion)
 
   // Edmonston lore
-  "matsudaira":         { x:   875, y:   80 },
-  "green-street":       { x:   880, y:  -80 },
-  "mount-rose":         { x:  1050, y:   15 },
-  "community-forklift": { x:  1100, y:  195 },
-  "eco-city-farms":     { x:  1245, y:   30 },
-  "edmonston-taco-row": { x:  1255, y:  255 },
+  "community-forklift": [38.9482, -76.9293], // 4671 Tanglewood Dr
+  "edmonston-taco-row": [38.9513, -76.9328], // 4911–5020 Edmonston Rd
+  "green-street":       [38.9531, -76.9317], // Decatur St Green Street
+  "matsudaira":         [38.9542, -76.9306], // Historic Edmonston Town Hall
+  "eco-city-farms":     [38.9548, -76.9288], // Edmonston urban farm plots
+  "mount-rose":         [38.9562, -76.9294], // Plummer’s Mount Rose homestead
 
   // University Park lore
-  "bloomfield":              { x:   -85, y: -670 },
-  "no-storefronts":          { x:   -10, y: -810 },
-  "queens-chapel-barricade": { x:  -245, y: -745 },
-  "up-porchfest":            { x:  -225, y: -905 },
+  "queens-chapel-barricade": [38.9681, -76.9502], // Queens Chapel Rd cul-de-sac
+  "bloomfield":              [38.9692, -76.9412], // 4407 Van Buren St
+  "no-storefronts":          [38.9708, -76.9390], // 6724 Baltimore Ave (Town Hall)
+  "up-porchfest":            [38.9722, -76.9445], // University Park residential streets
 
   // Riverdale Park lore
-  "trolley-trail":       { x:   450, y: -165 },
-  "leland-hospital":     { x:   375, y: -505 },
-  "missing-s":           { x:   765, y: -350 },
-  "plummer-diary":       { x:   775, y: -200 },
-  "rosalie-letters":     { x:   965, y: -235 },
-  "ercoupe":             { x:   735, y: -545 },
-  "whole-foods-lawsuit": { x:   545, y: -575 },
-  "manifest-bread":      { x:   610, y: -445 },
-  "rfm-marc":            { x:   625, y: -275 },
+  "trolley-trail":       [38.9585, -76.9370], // Rhode Island Ave Trolley Trail
+  "plummer-diary":       [38.9602, -76.9322], // Riversdale estate grounds
+  "missing-s":           [38.9606, -76.9318], // 4811 Riverdale Rd (Riversdale House)
+  "rosalie-letters":     [38.9610, -76.9312], // Riversdale House Museum
+  "rfm-marc":            [38.9633, -76.9340], // 4650 Queensbury Rd (MARC station)
+  "manifest-bread":      [38.9636, -76.9344], // 6208 Rhode Island Ave
+  "leland-hospital":     [38.9647, -76.9396], // 4408 Queensbury Rd (West Riverdale)
+  "whole-foods-lawsuit": [38.9693, -76.9371], // 6621 Baltimore Ave (Riverdale Park Station)
+  "ercoupe":             [38.9695, -76.9245], // ERCO plant near Kenilworth & Paint Branch
 
   // Riverdale (East Riverdale) lore
-  "two-riverdales":        { x: 1125, y: -265 },
-  "riverdale-purple-line": { x: 1275, y: -385 },
-  "browning-baines":       { x: 1255, y: -555 },
-  "purple-line-walkout":   { x: 1455, y: -445 },
-  "taco-triangle-habanero":{ x: 1445, y: -275 },
+  "two-riverdales":        [38.9625, -76.9185], // East of Kenilworth Ave
+  "riverdale-purple-line": [38.9648, -76.9165], // Riverdale Road Purple Line station
+  "taco-triangle-habanero":[38.9632, -76.9125], // Riverdale Road / Kenilworth culinary strip
+  "browning-baines":       [38.9668, -76.9192], // Historic East Riverdale
+  "purple-line-walkout":   [38.9685, -76.9105], // East Riverdale / Beacon Heights Purple Line
 
   // College Park lore
-  "rossborough":      { x:   335, y: -695 },
-  "henson":           { x:   205, y: -865 },
-  "great-fire":       { x:   345, y: -965 },
-  "lakeland-lake":    { x:   555, y: -1005 },
-  "van-deman":        { x:   730, y: -860 },
-  "airmail":          { x:   750, y: -705 },
-  "berliner":         { x:   955, y: -695 },
-  "boondocks-dbk":    { x:   155, y: -1025 },
-  "testudo-fire":     { x:   350, y: -1135 },
-  "route-1-beating":       { x:   565, y: -1175 },
-  "thirsty-turtle":        { x:   755, y: -1010 },
-  "town-hall-demolition":  { x:   745, y: -1195 },
-  "lakeland-reparations":  { x:   535, y: -1330 },
-  "may-1970-route1":       { x:   160, y: -1205 },
-  "tornado-2001":          { x:   340, y: -1325 },
-  "knox-boxes-riots":      { x:   725, y: -1355 },
-  "lakeland-high-school":  { x:   560, y: -1495 },
-  "umd-pioneers-nyumburu": { x:   155, y: -1385 },
-
-  // Greenbelt lore
-  "new-deal-town":         { x:  855, y: -1135 },
-  "greenbelt-theatre":     { x: 1085, y: -1150 },
-  "goddard-space":         { x: 1235, y:  -945 },
-  "fbi-hq-war":            { x: 1125, y:  -805 },
-  "sergey-brin":           { x: 1295, y: -1125 },
-  "new-deal-cafe":         { x:  975, y: -1330 },
-  "underpasses":           { x: 1195, y: -1335 },
-  "tool-library":          { x: 1445, y:  -975 },
-  "greenbelt-reparations": { x: 1385, y: -1295 },
-  "news-review-scotus":    { x: 1090, y: -1495 },
-  "mother-and-child":      { x: 1315, y: -1480 },
-  "chasanow-red-scare":    { x:  925, y: -1495 },
-  "beltway-plaza-saga":    { x: 1485, y: -1145 },
-  "greenbelt-pottery":     { x: 1525, y: -1355 },
-  "greenbelt-integration": { x: 1495, y: -1515 },
+  "van-deman":             [38.9798, -76.9235], // College Park Airport (1909 Wright field)
+  "airmail":               [38.9806, -76.9223], // 1909 Corporal Frank Scott Dr (Airport)
+  "berliner":              [38.9815, -76.9212], // College Park Airport hangars
+  "knox-boxes-riots":      [38.9810, -76.9385], // Knox Rd & Route 1
+  "thirsty-turtle":        [38.9815, -76.9375], // 7416 Baltimore Ave
+  "route-1-beating":       [38.9822, -76.9372], // Route 1 College Park strip
+  "may-1970-route1":       [38.9840, -76.9368], // Baltimore Ave at UMD main gate
+  "rossborough":           [38.9852, -76.9382], // Rossborough Inn
+  "great-fire":            [38.9858, -76.9408], // Morrill Quad / 1912 barracks site
+  "testudo-fire":          [38.9860, -76.9445], // McKeldin Library Testudo statue
+  "umd-pioneers-nyumburu": [38.9874, -76.9455], // Nyumburu Cultural Center & Johnson-Whittle Hall
+  "henson":                [38.9881, -76.9444], // Stamp Student Union Henson statue
+  "boondocks-dbk":         [38.9890, -76.9432], // South Campus / Diamondback newsroom
+  "tornado-2001":          [38.9905, -76.9412], // North UMD campus tornado track
+  "town-hall-demolition":  [38.9912, -76.9333], // 8135 Baltimore Ave
+  "lakeland-high-school":  [38.9888, -76.9292], // Historic Lakeland school site
+  "lakeland-reparations":  [38.9902, -76.9278], // Historic Lakeland community
+  "lakeland-lake":         [38.9915, -76.9235], // Lake Artemesia
 
   // Berwyn Heights lore
-  "charlton-heights":      { x: 1045, y: -670 },
-  "odea-tower":            { x: 1215, y: -715 },
-  "calvo-swat-raid":       { x:  915, y: -945 },
-  "indian-creek-trail":    { x:  745, y: -885 }
+  "indian-creek-trail":    [38.9922, -76.9182], // Indian Creek Trail & Sports Park
+  "odea-tower":            [38.9936, -76.9135], // 5804 Ruatan St
+  "charlton-heights":      [38.9945, -76.9102], // Berwyn Heights ridge
+  "calvo-swat-raid":       [38.9958, -76.9125], // Berwyn Heights residential streets
+
+  // Greenbelt lore
+  "fbi-hq-war":            [39.0110, -76.9111], // Greenbelt Metro Station site
+  "beltway-plaza-saga":    [38.9985, -76.9045], // 6000 Greenbelt Rd
+  "sergey-brin":           [39.0002, -76.8920], // West Greenbelt / Eleanor Roosevelt HS area
+  "greenbelt-integration": [38.9998, -76.8808], // 7-H Southway (Old Greenbelt)
+  "new-deal-town":         [39.0014, -76.8772], // Old Greenbelt Historic District
+  "underpasses":           [39.0028, -76.8792], // Crescent Rd pedestrian underpasses
+  "greenbelt-pottery":     [39.0026, -76.8768], // 15 Crescent Rd (Community Center)
+  "mother-and-child":      [39.0020, -76.8762], // North end of Roosevelt Center mall
+  "greenbelt-theatre":     [39.0018, -76.8757], // 129 Centerway (Roosevelt Center)
+  "new-deal-cafe":         [39.0014, -76.8753], // 113 Centerway (Roosevelt Center)
+  "tool-library":          [39.0011, -76.8748], // Granite Building, Roosevelt Center
+  "news-review-scotus":    [39.0032, -76.8756], // Greenbelt News Review office
+  "chasanow-red-scare":    [39.0048, -76.8778], // Old Greenbelt co-op courts
+  "greenbelt-reparations": [39.0052, -76.8732], // 25 Crescent Rd (Greenbelt Municipal Bldg)
+  "goddard-space":         [38.9955, -76.8525]  // 8800 Greenbelt Rd (NASA Goddard)
 };
+
+const CORRIDOR_POS = Object.fromEntries(
+  Object.entries(CORRIDOR_GEO).map(([id, [lat, lng]]) => [id, geoToWorld(lat, lng)])
+);
 
 function nodeGroupName(n) {
   return n.type === "place" ? "Places" : n.data.theme;
@@ -1556,25 +1571,26 @@ function computeCorridorLayout() {
   computeHops(focusId);
   if (cachedCorridorPositions) return cachedCorridorPositions;
 
-  // Deterministic anti-overlap relaxation on the 79-node stylized map, keeping places firmly anchored
+  // Deterministic 2-stage anti-overlap relaxation around true projected lat/lng coordinates
   const pos = nodes.map(n => {
     const p = CORRIDOR_POS[n.id] || { x: 0, y: 0 };
     return { id: n.id, isPlace: n.type === "place", x: p.x, y: p.y, ax: p.x, ay: p.y };
   });
 
-  for (let iter = 0; iter < 30; iter++) {
+  for (let iter = 0; iter < 65; iter++) {
+    const settling = iter >= 45;
     for (let i = 0; i < pos.length; i++) {
       for (let j = i + 1; j < pos.length; j++) {
         const a = pos[i], b = pos[j];
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const dist = Math.hypot(dx, dy) || 0.01;
-        const minDist = 178;
+        const minDist = (a.isPlace || b.isPlace) ? 156 : 138;
         if (dist < minDist) {
-          const overlap = (minDist - dist) * 0.45;
+          const overlap = (minDist - dist) * 0.48;
           const ux = dx / dist, uy = dy / dist;
-          const wa = a.isPlace ? 0.12 : 0.58;
-          const wb = b.isPlace ? 0.12 : 0.58;
+          const wa = a.isPlace ? 0.08 : 0.56;
+          const wb = b.isPlace ? 0.08 : 0.56;
           a.x -= ux * overlap * wa;
           a.y -= uy * overlap * wa;
           b.x += ux * overlap * wb;
@@ -1583,9 +1599,11 @@ function computeCorridorLayout() {
       }
     }
     for (const p of pos) {
-      const pull = p.isPlace ? 0.45 : 0.06;
-      p.x += (p.ax - p.x) * pull;
-      p.y += (p.ay - p.y) * pull;
+      const pull = p.isPlace ? (settling ? 0.30 : 0.50) : (settling ? 0 : 0.045);
+      if (pull > 0) {
+        p.x += (p.ax - p.x) * pull;
+        p.y += (p.ay - p.y) * pull;
+      }
     }
   }
 
@@ -1625,7 +1643,7 @@ function getOverviewCamera(targetPositions) {
   const bottomInset = w < 560 ? 52 : 36;
   const bw = (maxX - minX) + padX * 2;
   const bh = (maxY - minY) + padY * 2;
-  const s = Math.max(0.11, Math.min(0.92, Math.min(w / bw, (h - bottomInset) / bh)));
+  const s = Math.max(0.075, Math.min(0.92, Math.min(w / bw, (h - bottomInset) / bh)));
   const cx = (minX + maxX) / 2;
   const cy = (minY + maxY) / 2;
   return { x: w / 2 - cx * s, y: (h - bottomInset * 0.4) / 2 - cy * s, scale: s };
@@ -1964,9 +1982,12 @@ function drawCanvas(now) {
     ctx.save();
     ctx.globalAlpha = corridorBlend;
 
-    // Stylized Anacostia River + NW & NE Branches meeting at Bladensburg
-    const drawWater = pts => {
-      const sp = pts.map(([wx, wy]) => worldToScreen(wx, wy));
+    // Real-geography Anacostia River + NW & NE Branches + Indian Creek projected via geoToWorld
+    const drawGeoWater = latLngs => {
+      const sp = latLngs.map(([lat, lng]) => {
+        const wpt = geoToWorld(lat, lng);
+        return worldToScreen(wpt.x, wpt.y);
+      });
       ctx.beginPath();
       ctx.moveTo(sp[0].x, sp[0].y);
       for (let i = 1; i < sp.length - 1; i++) {
@@ -1981,31 +2002,49 @@ function drawCanvas(now) {
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.setLineDash([]);
-    ctx.strokeStyle = "rgba(102,175,172,0.22)";
-    ctx.lineWidth = Math.max(5, 18 * cam.scale);
-    // Northwest Branch (NW -> between North Brentwood & Hyattsville -> Bladensburg)
-    drawWater([[-420, -730], [-160, -455], [110, -165], [270, -55], [385, 115], [490, 305]]);
-    // Northeast Branch (NNE -> east of College Park & Riverdale Park -> Bladensburg)
-    drawWater([[745, -1010], [720, -660], [735, -280], [675, 35], [490, 305]]);
+    ctx.strokeStyle = "rgba(102,175,172,0.24)";
+    ctx.lineWidth = Math.max(4, 18 * cam.scale);
+    // Northwest Branch (Adelphi/Lane Manor -> West Hyattsville -> Driskell Park -> US 1 Bridge -> Bladensburg)
+    drawGeoWater([
+      [38.982, -76.976], [38.972, -76.968], [38.955, -76.956],
+      [38.950, -76.947], [38.946, -76.942], [38.939, -76.938]
+    ]);
+    // Northeast Branch (Paint Branch/Lake Artemesia -> College Park Airport -> Riverdale -> Edmonston -> Bladensburg)
+    drawGeoWater([
+      [39.000, -76.929], [38.989, -76.924], [38.977, -76.922],
+      [38.964, -76.925], [38.953, -76.930], [38.939, -76.938]
+    ]);
+    // Indian Creek (Berwyn Heights western valley -> Lake Artemesia)
+    ctx.lineWidth = Math.max(3, 12 * cam.scale);
+    drawGeoWater([
+      [39.012, -76.915], [39.000, -76.918], [38.992, -76.921], [38.989, -76.924]
+    ]);
     // Main Anacostia River flowing southwest out of Bladensburg
-    ctx.lineWidth = Math.max(7, 24 * cam.scale);
-    drawWater([[490, 305], [310, 495], [85, 725]]);
+    ctx.lineWidth = Math.max(6, 24 * cam.scale);
+    drawGeoWater([
+      [38.939, -76.938], [38.934, -76.941], [38.926, -76.946], [38.916, -76.954]
+    ]);
 
-    // River labels
+    // River labels at true geographic midpoints
     ctx.font = "600 10px 'Courier New', monospace";
-    ctx.fillStyle = "rgba(136,204,198,0.52)";
+    ctx.fillStyle = "rgba(136,204,198,0.55)";
     ctx.textAlign = "center";
-    const nwLbl = worldToScreen(190, -90);
-    const neLbl = worldToScreen(745, -430);
-    const anaLbl = worldToScreen(205, 620);
-    ctx.fillText("NW BRANCH", nwLbl.x, nwLbl.y);
-    ctx.fillText("NE BRANCH", neLbl.x, neLbl.y);
-    ctx.fillText("ANACOSTIA RIVER", anaLbl.x, anaLbl.y);
+    const placeGeoLbl = (lat, lng, text) => {
+      const wpt = geoToWorld(lat, lng);
+      const spt = worldToScreen(wpt.x, wpt.y);
+      ctx.fillText(text, spt.x, spt.y);
+    };
+    placeGeoLbl(38.963, -76.963, "NW BRANCH");
+    placeGeoLbl(38.971, -76.922, "NE BRANCH");
+    placeGeoLbl(39.004, -76.917, "INDIAN CREEK");
+    placeGeoLbl(38.923, -76.948, "ANACOSTIA RIVER");
 
-    // D.C. – Maryland diagonal border (Eastern Avenue, 1791)
-    const b1 = worldToScreen(-720, -180);
-    const b2 = worldToScreen(-10, 680);
-    ctx.strokeStyle = "rgba(222,199,148,0.38)";
+    // True 1791 D.C. – Maryland diagonal border (Eastern Avenue, NE #1 -> NE #6 -> NE #7 -> Eastern Corner)
+    const bp1 = geoToWorld(38.9665, -76.9999);
+    const bp2 = geoToWorld(38.9120, -76.9325);
+    const b1 = worldToScreen(bp1.x, bp1.y);
+    const b2 = worldToScreen(bp2.x, bp2.y);
+    ctx.strokeStyle = "rgba(222,199,148,0.42)";
     ctx.lineWidth = 1.6;
     ctx.setLineDash([8, 6]);
     ctx.beginPath();
@@ -2013,15 +2052,16 @@ function drawCanvas(now) {
     ctx.lineTo(b2.x, b2.y);
     ctx.stroke();
 
-    // Angled D.C. / Maryland border labels
-    const bm = worldToScreen(-365, 245);
+    // Angled D.C. / Maryland border labels along Eastern Ave
+    const bmp = geoToWorld(38.9430, -76.9706);
+    const bm = worldToScreen(bmp.x, bmp.y);
     const angle = Math.atan2(b2.y - b1.y, b2.x - b1.x);
     ctx.save();
     ctx.translate(bm.x, bm.y);
     ctx.rotate(angle);
     ctx.setLineDash([]);
     ctx.font = "700 10px 'Courier New', monospace";
-    ctx.fillStyle = "rgba(224,205,158,0.52)";
+    ctx.fillStyle = "rgba(224,205,158,0.56)";
     ctx.textAlign = "center";
     ctx.fillText("MARYLAND", 0, -9);
     ctx.fillText("WASHINGTON, D.C.", 0, 16);
@@ -2275,7 +2315,7 @@ function requestFrame() {
 // --- Pan, Wheel Zoom, & Touch Pinch ---
 function zoomAt(factor, cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2) {
   camAnim = null;
-  const next = clamp(cam.scale * factor, 0.11, 2.2);
+  const next = clamp(cam.scale * factor, 0.075, 2.2);
   cam.x = cx - (cx - cam.x) * (next / cam.scale);
   cam.y = cy - (cy - cam.y) * (next / cam.scale);
   cam.scale = next;
@@ -2286,7 +2326,7 @@ function zoomAt(factor, cx = viewport.clientWidth / 2, cy = viewport.clientHeigh
 function smoothZoom(factor) {
   const cx = viewport.clientWidth / 2;
   const cy = viewport.clientHeight / 2;
-  const next = clamp(cam.scale * factor, 0.11, 2.2);
+  const next = clamp(cam.scale * factor, 0.075, 2.2);
   animateCameraTo({
     x: cx - (cx - cam.x) * (next / cam.scale),
     y: cy - (cy - cam.y) * (next / cam.scale),
