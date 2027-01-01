@@ -81,7 +81,7 @@ const loreEntries = [
     id: "colonel-brooks", place: "Brookland", year: "1980–2012", theme: "Buildings",
     title: "The teardown that split “Little Rome”", label: "Colonel Brooks’",
     intro: "For 32 years, Colonel Brooks’ Tavern was Brookland’s gritty living room—until a quiet developer sale and a $200 million boom next door ignited a neighborhood tug-of-war.",
-    story: "Opened in 1980 at 901 Monroe Street NE (named for Brookland founder Col. Jehiel Brooks), the brick corner bar hosted regulars, Catholic University students, and weekend jazz bands for three decades. Business never fully recovered after a tragic 2003 robbery and double murder, and in 2012 longtime owner Jim Stiegman sold the corner to developers right as the massive Monroe Street Market rose next door. Its September 2012 closing and demolition set off fierce Brookland debates over whether big apartment blocks were erasing the quiet small-town feel of “Little Rome.”",
+    story: "Opened in 1980 at 901 Monroe Street NE (named for Brookland founder Col. Jehiel Brooks), the brick corner bar hosted regulars, Catholic University students, and weekend jazz bands for three decades. Business never fully recovered after a tragic April 2003 robbery and triple murder of three staff members, and in 2012 longtime owner Jim Stiegman sold the corner to developers right as the massive Monroe Street Market rose next door. Its September 2012 closing and demolition set off fierce Brookland debates over whether big apartment blocks were erasing the quiet small-town feel of “Little Rome.”",
     media: {
       wiki: "Brookland_(Washington,_D.C.)",
       fallbackWiki: "Brooks_Mansion",
@@ -129,8 +129,8 @@ const loreEntries = [
   {
     id: "chuck-brown", place: "Woodridge", year: "2014", theme: "People",
     title: "The Godfather of Go-Go’s neighborhood park", label: "Chuck Brown Park",
-    intro: "Born and raised in Northeast D.C., go-go pioneer Chuck Brown is honored beside Langdon Park off 20th Street NE.",
-    story: "Guitarist and bandleader Charles Louis “Chuck” Brown invented Washington’s percussion-driven go-go sound in the 1970s, keeping crowds dancing between songs with nonstop conga and cowbell breakdowns. Following his death in 2012, the city opened Chuck Brown Memorial Park next to Langdon Park along 20th Street NE, complete with an amphitheater and a mosaic timeline of his career.",
+    intro: "Raised in Washington after moving from North Carolina as a boy, go-go pioneer Chuck Brown is honored beside Langdon Park off 20th Street NE.",
+    story: "Born in Gaston, North Carolina in 1936 and raised in Washington, D.C., guitarist and bandleader Charles Louis “Chuck” Brown invented the city’s percussion-driven go-go sound in the 1970s, keeping crowds dancing between songs with nonstop conga and cowbell breakdowns. Following his death in 2012, the city opened Chuck Brown Memorial Park next to Langdon Park along 20th Street NE, complete with an amphitheater and a mosaic timeline of his career.",
     media: {
       wiki: "Chuck_Brown",
       commonsQuery: "Chuck Brown Memorial Park Washington DC",
@@ -511,7 +511,7 @@ const loreEntries = [
     id: "streetcar-82", place: "Hyattsville", year: "2018–present", theme: "Buildings",
     title: "A Deaf-owned brewery named for a ghost streetcar", label: "Streetcar 82",
     intro: "Three Gallaudet alumni turned a $250 campus pitch prize and an old Hyattsville auto shop into the first Deaf-owned brewery east of the Mississippi.",
-    story: "Opened in 2018 at 4824 Rhode Island Avenue inside a converted mechanics’ garage, Streetcar 82 Brewing Co. was founded by three Deaf Gallaudet University graduates—Sam Costello, Mark Burke, and Jon Cetrano—who first floated the idea at a campus business competition. Staffed entirely by Deaf brewers and bartenders, the taproom flips the usual bar dynamic by having hearing customers point to menus or try basic ASL signs, all under a name honoring the Route 82 streetcar that once rolled past its front door.",
+    story: "Opened in 2018 at 4824 Rhode Island Avenue inside a converted mechanics’ garage, Streetcar 82 Brewing Co. was founded by three Deaf Gallaudet University graduates—Sam Costner, Mark Burke, and Jon Cetrano—who first floated the idea at a campus business competition. Staffed entirely by Deaf brewers and bartenders, the taproom flips the usual bar dynamic by having hearing customers point to menus or try basic ASL signs, all under a name honoring the Route 82 streetcar that once rolled past its front door.",
     media: {
       wiki: "Gallaudet_University",
       fallbackWiki: "Hyattsville,_Maryland",
@@ -535,8 +535,7 @@ const loreEntries = [
       caption: "Hyattsville Crossing station (formerly Prince George’s Plaza, 1993–2022) on the Metro Green Line."
     },
     sources: [
-      ["Hyattsville Crossing station", "https://en.wikipedia.org/wiki/Hyattsville_Crossing_station"],
-      ["DCist: Metro station renamings spark pushback (2020)", "https://dcist.com/story/20/12/10/public-will-soon-be-able-to-weigh-in-on-drastic-metro-budget-cuts/"]
+      ["Hyattsville Crossing station", "https://en.wikipedia.org/wiki/Hyattsville_Crossing_station"]
     ]
   },
 
@@ -753,7 +752,7 @@ const loreEntries = [
     id: "mount-rose", place: "Edmonston", year: "1868–1905", theme: "Names",
     title: "Mount Rose, the homestead bought after emancipation", label: "Mount Rose",
     intro: "After emancipation, enslaved diarist Adam Francis Plummer bought land carved from his former plantation—on ground that is now part of Edmonston.",
-    story: "After keeping his secret journal at Riversdale for more than two decades, Adam Francis Plummer purchased roughly a dozen acres east of the Calvert estate following emancipation and named the homestead Mount Rose for his love of cultivating roses. The tract—now inside Edmonston—became the gathering place where Plummer finally reunited surviving members of his separated family, remembered today in an Edmonston town mural.",
+    story: "After keeping his secret journal at Riversdale for more than two decades, Adam Francis Plummer purchased a 10-acre tract east of the Calvert estate following emancipation and named the homestead Mount Rose for his love of cultivating roses. The property—now inside Edmonston—became the gathering place where Plummer finally reunited surviving members of his separated family, remembered today in an Edmonston town mural.",
     media: {
       wiki: "Adam_Francis_Plummer",
       fallbackWiki: "Edmonston,_Maryland",
@@ -768,10 +767,10 @@ const loreEntries = [
 
   // --- UNIVERSITY PARK ---
   {
-    id: "bloomfield", place: "University Park", year: "c. 1800 / 1920s", theme: "Buildings",
-    title: "The plantation house hidden inside a 1920s suburb", label: "Bloomfield House",
-    intro: "Long before winding suburban lanes covered the hill west of Route 1, the Deakins family’s circa-1800 plantation house and cemetery anchored the tract.",
-    story: "When developers laid out University Park in the 1920s as an early automobile suburb of Tudor, Craftsman, and Colonial Revival homes, they built right around the estate’s original residence—Bloomfield (the Deakins House), dating to around 1800 and later remodeled with a grand Classical Revival portico—along with the nearby Deakins family cemetery. Today more than 1,100 houses surrounding it form the National Register–listed University Park Historic District.",
+    id: "bloomfield", place: "University Park", year: "c. 1830 / 1923", theme: "Buildings",
+    title: "The farmhouse hidden inside a 1920s suburb", label: "Bloomfield House",
+    intro: "Long before winding suburban lanes covered the hill west of Route 1, the Deakins family’s circa-1830 farmhouse and cemetery anchored the tract.",
+    story: "When developer J. Frank Rushe laid out University Park in the 1920s as an automobile suburb of Tudor, Craftsman, and Colonial Revival homes, he built around the estate’s original residence—Bloomfield (the Deakins House) at 6404 Queens Chapel Road, built around 1830 by William F. Deakins and given a monumental Classical Revival portico in 1923—along with the nearby Deakins family cemetery. Today more than 1,100 houses surrounding it form the National Register–listed University Park Historic District.",
     media: {
       wiki: "University_Park_Historic_District_(University_Park,_Maryland)",
       fallbackWiki: "University_Park,_Maryland",
@@ -938,10 +937,10 @@ const loreEntries = [
     ]
   },
   {
-    id: "route-1-beating", place: "College Park", year: "2010–2012", theme: "People",
+    id: "route-1-beating", place: "College Park", year: "2010–2014", theme: "People",
     title: "The leaked window video after the 2010 Duke game", label: "2010 Route 1 video",
     intro: "Police swore a horse kicked a UMD student during a wild Route 1 celebration—until a bystander’s leaked video showed riot officers beating him on the sidewalk.",
-    story: "After Maryland upset rival Duke on March 3, 2010, chaotic celebrations poured onto Baltimore Avenue and led to 28 arrests. In sworn charging papers, Prince George’s County officers claimed 21-year-old student John McKenna had struck officers and their horses and been injured by a horse kick. A month later, grainy bystander footage filmed from an apartment window went viral nationwide, showing McKenna skipping down the sidewalk before three riot-gear officers slammed him against a wall and struck him with batons. Charges against McKenna were dropped, federal authorities investigated, and a jury convicted one officer in 2012 while acquitting another.",
+    story: "After Maryland upset rival Duke on March 3, 2010, chaotic celebrations poured onto Baltimore Avenue and led to 28 arrests. In sworn charging papers, Prince George’s County officers claimed 19-year-old student John “Jack” McKenna had struck officers and their horses and been injured by a horse kick. A month later, grainy bystander footage filmed from an apartment window went viral nationwide, showing McKenna skipping down the sidewalk before riot-gear officers slammed him against a wall and struck him with batons. Charges against McKenna were dropped; a jury convicted one officer of second-degree assault in 2012 while acquitting another, though a judge controversially granted probation before judgment in 2014.",
     media: {
       wiki: "University_of_Maryland,_College_Park",
       fallbackWiki: "College_Park,_Maryland",
@@ -973,7 +972,7 @@ const loreEntries = [
     id: "boondocks-dbk", place: "College Park", year: "1996–1997", theme: "People",
     title: "The Boondocks, Jayson Blair, and the 1990s Diamondback", label: "The Boondocks debut",
     intro: "Aaron McGruder first unleashed The Boondocks inside UMD’s student newspaper—published under student editor-in-chief Jayson Blair, years before his New York Times scandal.",
-    story: "Before Huey and Riley Freeman became syndicated icons and an Adult Swim cult classic, Maryland student and WMUC campus DJ Aaron McGruder debuted The Boondocks in The Diamondback in late 1996, stirring instant campus buzz with sharp political satire. Adding to the bizarre 1990s newsroom lore, the student editor-in-chief running The Diamondback during the strip’s rise was Jayson Blair—who would ignite one of modern journalism’s biggest scandals at The New York Times six years later—while future Diary of a Wimpy Kid creator Jeff Kinney had just launched his own comics in the exact same pages.",
+    story: "Before Huey and Riley Freeman became syndicated icons and an Adult Swim cult classic, Maryland student and WMUC campus DJ Aaron McGruder debuted The Boondocks in The Diamondback in late 1996, stirring instant campus buzz with sharp political satire. Adding to the bizarre 1990s newsroom lore, the student editor-in-chief running The Diamondback during the strip’s rise was Jayson Blair—who would ignite one of modern journalism’s biggest scandals at The New York Times six years later—just a few years after future Diary of a Wimpy Kid creator Jeff Kinney drew his comic strip Igdoof in the exact same pages.",
     media: {
       wiki: "Aaron_McGruder",
       fallbackWiki: "The_Diamondback",
@@ -1154,7 +1153,7 @@ const loreEntries = [
     id: "pyramid-atlantic", place: "Hyattsville", year: "1890 / 2016", theme: "Civic & Arts",
     title: "A church, silent cinema, and bowling alley turned print shop", label: "Pyramid Atlantic",
     intro: "One 1890 brick building on Gallatin Street has been a church, a silent movie theater, and a duckpin bowling alley—and now houses giant printmaking presses and papermaking vats.",
-    story: "Built around 1890 at 4318 Gallatin Street as Pinckney Memorial Church, downtown Hyattsville’s Arcade Building later cycled through stints as a silent movie house, a duckpin bowling alley, and a commercial arcade before sitting empty. After a city-and-county restoration, nonprofit Pyramid Atlantic Art Center (founded by Helen C. Frederick in 1981) moved in during August 2016—filling 13,000 square feet with letterpress shops, papermaking beaters, a darkroom, artist studios, and galleries, sharing the roof with the Neighborhood Design Center and Anacostia Trails Heritage Area.",
+    story: "Built around 1890 at 4318 Gallatin Street as Pinkney Memorial Protestant Episcopal Church, downtown Hyattsville’s Arcade Building later cycled through stints as a silent movie house, a duckpin bowling alley, and a commercial arcade before sitting empty. After a city-and-county restoration, nonprofit Pyramid Atlantic Art Center (founded by Helen C. Frederick in 1981) moved in during August 2016—filling 13,000 square feet with letterpress shops, papermaking beaters, a darkroom, artist studios, and galleries, sharing the roof with the Neighborhood Design Center and Anacostia Trails Heritage Area.",
     media: {
       wiki: "Pyramid_Atlantic_Art_Center",
       fallbackWiki: "Hyattsville_Historic_District",
