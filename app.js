@@ -88,7 +88,7 @@ for (const conn of loreConnections) {
 }
 
 // --- Live Wikimedia / Wikipedia Archival Photo Resolver ---
-const MEDIA_CACHE_PREFIX = "atlas.media.v4.";
+const MEDIA_CACHE_PREFIX = "atlas.media.v5.";
 const mediaCache = new Map();
 const mediaInFlight = new Map();
 const mediaQueue = [];
@@ -264,6 +264,19 @@ async function fetchWikiEmbeddedCandidates(title) {
   }
 }
 
+async function fetchCommonsFileCandidates(fileTitle) {
+  try {
+    const normalized = /^File:/i.test(fileTitle) ? fileTitle : `File:${fileTitle}`;
+    const url = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(normalized)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=500&format=json&origin=*`;
+    const res = await fetch(url);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return rankMediaPages(data.query?.pages).slice(0, 2);
+  } catch {
+    return [];
+  }
+}
+
 async function fetchCommonsCategoryCandidates(categoryTitle) {
   try {
     const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=${encodeURIComponent(categoryTitle)}&gcmtype=file&gcmlimit=15&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=500&format=json&origin=*`;
@@ -310,6 +323,14 @@ function resolveNodeMedia(nodeId, allowPlaceFallback = true) {
     const seen = new Set();
     let found = null;
 
+    // Tier 0: Exact verified Wikimedia Commons file (literal local landmark or archival photo)
+    if (!found && spec.commonsFile) {
+      found = await pickFirstWorkingCandidate(await fetchCommonsFileCandidates(spec.commonsFile), seen);
+    }
+    // Tier 0.5: Preferred Wikimedia Commons category (when dedicated Commons gallery exists for the landmark)
+    if (!found && spec.preferCommons && spec.commonsCategory) {
+      found = await pickFirstWorkingCandidate(await fetchCommonsCategoryCandidates(spec.commonsCategory), seen);
+    }
     // Tier 1: Primary Wikipedia article summary thumbnail (verbatim URL)
     if (!found && spec.wiki) {
       found = await pickFirstWorkingCandidate(await fetchWikiSummaryCandidates(spec.wiki), seen);
@@ -318,16 +339,16 @@ function resolveNodeMedia(nodeId, allowPlaceFallback = true) {
     if (!found && spec.wiki) {
       found = await pickFirstWorkingCandidate(await fetchWikiEmbeddedCandidates(spec.wiki), seen);
     }
-    // Tier 3: Fallback Wikipedia article (summary + embedded)
+    // Tier 3: Wikimedia Commons category (landmark-specific before generic fallback)
+    if (!found && !spec.preferCommons && spec.commonsCategory) {
+      found = await pickFirstWorkingCandidate(await fetchCommonsCategoryCandidates(spec.commonsCategory), seen);
+    }
+    // Tier 4: Fallback Wikipedia article (summary + embedded)
     if (!found && spec.fallbackWiki) {
       found = await pickFirstWorkingCandidate(await fetchWikiSummaryCandidates(spec.fallbackWiki), seen);
       if (!found) {
         found = await pickFirstWorkingCandidate(await fetchWikiEmbeddedCandidates(spec.fallbackWiki), seen);
       }
-    }
-    // Tier 4: Wikimedia Commons category
-    if (!found && spec.commonsCategory) {
-      found = await pickFirstWorkingCandidate(await fetchCommonsCategoryCandidates(spec.commonsCategory), seen);
     }
     // Tier 5: Wikimedia Commons search
     if (!found && spec.commonsQuery) {

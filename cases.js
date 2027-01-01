@@ -83,10 +83,10 @@ const loreEntries = [
     intro: "For 32 years, Colonel Brooks’ Tavern was Brookland’s gritty living room—until a quiet developer sale and a $200 million boom next door ignited a neighborhood tug-of-war.",
     story: "Opened in 1980 at 901 Monroe Street NE (named for Brookland founder Col. Jehiel Brooks), the brick corner bar hosted regulars, Catholic University students, and weekend jazz bands for three decades. Business never fully recovered after a tragic April 2003 robbery and triple murder of three staff members, and in 2012 longtime owner Jim Stiegman sold the corner to developers right as the massive Monroe Street Market rose next door. Its September 2012 closing and demolition set off fierce Brookland debates over whether big apartment blocks were erasing the quiet small-town feel of “Little Rome.”",
     media: {
-      wiki: "Brookland_(Washington,_D.C.)",
-      fallbackWiki: "Brooks_Mansion",
-      commonsQuery: "Monroe Street Market Brookland",
-      caption: "Brookland’s Monroe Street corridor, transformed after Colonel Brooks’ Tavern closed in 2012."
+      wiki: "Tavern",
+      fallbackWiki: "Pub",
+      commonsQuery: "historic brick neighborhood tavern pub interior",
+      caption: "Classic neighborhood tavern setting; Brookland’s beloved Colonel Brooks’ Tavern (1979–2011) gave way to Monroe Street Market."
     },
     sources: [
       ["Washington Post: Colonel Brooks’ Tavern was the heart of Brookland", "https://www.washingtonpost.com/opinions/colonel-brooks-tavern-was-the-heart-of-brookland/2017/06/28/969d1ede-5aa4-11e7-aa69-3964a7d55207_story.html"],
@@ -116,10 +116,11 @@ const loreEntries = [
     intro: "The Woodridge library has a January birthday and a September one, 58 years apart.",
     story: "DC Public Library dates the branch to January 16, 1958—eight months before the Route 82 streetcar stopped running—and its rebuilt, two-terrace reopening to September 26, 2016. Most neighbors walk there off Rhode Island Avenue NE, though the building’s mailing address sits around the corner at 1801 Hamlin Street NE.",
     media: {
-      wiki: "Woodridge,_Washington,_D.C.",
-      fallbackWiki: "District_of_Columbia_Public_Library",
-      commonsQuery: "Woodridge Washington DC",
-      caption: "Woodridge, Northeast Washington, D.C., home to the Woodridge Neighborhood Library."
+      commonsFile: "File:Woodridge Neighborhood Library.jpg",
+      wiki: "District_of_Columbia_Public_Library",
+      commonsCategory: "Category:Woodridge_Neighborhood_Library",
+      commonsQuery: "Woodridge Neighborhood Library Washington DC",
+      caption: "Woodridge Neighborhood Library at 18th Street and Rhode Island Avenue NE in Washington, D.C."
     },
     sources: [
       ["DC Public Library: Woodridge", "https://www.dclibrary.org/plan-visit/woodridge-library"]
@@ -195,9 +196,9 @@ const loreEntries = [
     story: "In January 1949, unexplained knockings and shaking furniture were reported around a 14-year-old boy long known only as “Roland Doe,” setting off a series of Jesuit exorcisms in St. Louis that inspired Georgetown student William Peter Blatty’s 1971 novel. Rumor placed the house on Bunker Hill Road in Mount Rainier, but records later confirmed the family lived in the neighboring Town of Cottage City—and that the boy, Ronald Hunkeler, grew up to become a NASA engineer on the Apollo program.",
     media: {
       wiki: "Exorcism_of_Roland_Doe",
-      fallbackWiki: "Cottage_City,_Maryland",
-      commonsQuery: "Cottage City Maryland",
-      caption: "The 1949 Roland Doe case unfolded in the Town of Cottage City just across the border from Mount Rainier."
+      fallbackWiki: "Ouija",
+      commonsQuery: "vintage Ouija board 1940s",
+      caption: "The 1949 Roland Doe case in Cottage City and Mount Rainier inspired William Peter Blatty’s The Exorcist."
     },
     sources: [
       ["Exorcism of Roland Doe", "https://en.wikipedia.org/wiki/Exorcism_of_Roland_Doe"],
@@ -226,10 +227,12 @@ const loreEntries = [
     intro: "Run with no bosses by a consensus workers’ collective since 1969, Mount Rainier’s famously eccentric food co-op nearly went under—until COVID-19 unexpectedly rescued it.",
     story: "Founded in 1969 by Vietnam War conscientious objectors, Glut Food Co-op at 4005 34th Street has spent more than half a century famous for bulk bins, handwritten signs, and open Monday-night meetings where every worker is a manager. By 2019, competition from newer organic chains—including Prince George’s County’s first Whole Foods up Route 1—pushed the tiny cooperative to the brink of closure. Then March 2020 hit: anxious neighbors flooded its narrow aisles and rallied behind fundraisers, pulling Mount Rainier’s fiercely independent institution back from the edge.",
     media: {
+      preferCommons: true,
+      commonsCategory: "Category:Glut_Food_Cooperative",
       wiki: "Food_cooperative",
-      commonsQuery: "organic bulk food bins grocery cooperative",
-      fallbackWiki: "Mount_Rainier_Historic_District",
-      caption: "Cooperative bulk-bin grocery culture like Mount Rainier’s worker-run Glut Food Co-op at 4005 34th Street."
+      fallbackWiki: "Organic_food",
+      commonsQuery: "Glut Food Cooperative Mount Rainier Maryland",
+      caption: "Glut Food Co-op on 38th Street in Mount Rainier, Maryland, running as a volunteer-staffed cooperative since 1969."
     },
     sources: [
       ["Washington Post Magazine: Glut’s fight to survive (2021)", "https://www.washingtonpost.com/lifestyle/magazine/the-food-co-op-glut-has-long-declared-itself-still-cheap-still-funky-but-can-it-still-survive/2021/06/11/3e63a4a4-b3f1-11eb-a980-a60af976ed44_story.html"],
@@ -244,10 +247,11 @@ const loreEntries = [
     intro: "Early records of the Randall family on Rhode Island Avenue also appear under an older street name: Holladay Avenue.",
     story: "Henry Randall bought land in 1891 and built a home on Holladay; his son Peter built next door three years later. As more relatives settled nearby, neighbors called the community Randallstown (distinct from the town of the same name near Baltimore). In 1924 the historically Black community incorporated as North Brentwood—the first incorporated African American municipality in Prince George’s County.",
     media: {
-      commonsCategory: "Category:North_Brentwood,_Maryland",
+      commonsFile: "File:North Brentwood Historic District Dec 10.JPG",
       wiki: "North_Brentwood,_Maryland",
-      commonsQuery: "North Brentwood Maryland",
-      caption: "North Brentwood, Prince George’s County’s first incorporated African American municipality."
+      commonsCategory: "Category:North_Brentwood,_Maryland",
+      commonsQuery: "North Brentwood Historic District Maryland",
+      caption: "Historic residential streets of North Brentwood, founded by Henry Randall in the 1890s as Randallstown."
     },
     sources: [
       ["North Brentwood: early settlement", "https://en.wikipedia.org/wiki/North_Brentwood,_Maryland"]
@@ -275,10 +279,10 @@ const loreEntries = [
     intro: "In 1957, a physical metal barricade went up on Windom Road to wall off Black North Brentwood from white Brentwood next door.",
     story: "Just blocks from Sis’s Tavern and the Northwest Branch, the Windom Road barrier physically severed through-traffic between Prince George’s County’s first incorporated Black town and its white neighbor to the south. Decades later, the two towns reimagined the dividing line as Windom Road Historic Barrier Park, preserving the site as a public marker of segregation and reconciliation.",
     media: {
-      commonsCategory: "Category:North_Brentwood,_Maryland",
-      wiki: "North_Brentwood,_Maryland",
-      commonsQuery: "North Brentwood Maryland",
-      caption: "North Brentwood, near the historic Windom Road dividing line."
+      wiki: "Roadblock",
+      fallbackWiki: "Traffic_barrier",
+      commonsQuery: "street barricade road barrier dead end",
+      caption: "A street barricade; Brentwood erected a physical barrier across Windom Road in 1966 to sever traffic with historically Black North Brentwood."
     },
     sources: [
       ["Town of North Brentwood: History", "https://www.northbrentwood.com/"]
@@ -308,10 +312,10 @@ const loreEntries = [
     intro: "Ocean-going ships once sailed up the Anacostia River to dock at Bladensburg—until tobacco farming choked the harbor solid.",
     story: "Founded in 1742 on the upper Anacostia (then called the Eastern Branch of the Potomac), Bladensburg was a deep-water colonial port shipping Maryland tobacco and flour straight to Europe. Intensive tobacco farming stripped surrounding hillsides of trees and grass, washing topsoil into the river with every storm. By 1840 the harbor had silted into mudflats and marshes, stranding an international seaport miles inland.",
     media: {
-      wiki: "Bladensburg,_Maryland",
-      fallbackWiki: "Anacostia_River",
-      commonsQuery: "Bladensburg Waterfront Park",
-      caption: "Bladensburg along the upper Anacostia, once a colonial deep-water tobacco port."
+      commonsFile: "File:Bladensburg Waterfront Park, Bladensburg, Maryland 001.JPG",
+      wiki: "Anacostia_River",
+      commonsQuery: "Bladensburg Waterfront Park Anacostia River",
+      caption: "The Anacostia River at Bladensburg Waterfront Park, where 18th-century tobacco ships docked before siltation closed the harbor."
     },
     sources: [
       ["Bladensburg, Maryland: History", "https://en.wikipedia.org/wiki/Bladensburg,_Maryland"],
@@ -403,11 +407,10 @@ const loreEntries = [
     intro: "Christopher Clark Hyatt put Hyattsville on a job application decades before it was a city.",
     story: "Hyatt ran a store and handled mail beside the Baltimore and Ohio Railroad. When he applied to become postmaster in 1859, he filled in the settlement’s name with his own. Formal incorporation did not follow until 1886—giving the postal address a 27-year head start on the town charter.",
     media: {
-      wiki: "Hyattsville_Historic_District",
-      fallbackWiki: "Hyattsville,_Maryland",
-      commonsCategory: "Category:Hyattsville,_Maryland",
-      commonsQuery: "Hyattsville Maryland",
-      caption: "Hyattsville, whose name began on an 1859 postmaster application along the B&O line."
+      commonsFile: "File:Hyattsville PO Nov 08.JPG",
+      wiki: "United_States_Postal_Service",
+      commonsQuery: "Hyattsville Post Office Maryland",
+      caption: "The historic 1935 Hyattsville Post Office on Gallatin Street, successor to Christopher Hyatt’s 1859 post office."
     },
     sources: [
       ["Hyattsville: founding and incorporation", "https://en.wikipedia.org/wiki/Hyattsville,_Maryland"]
@@ -467,10 +470,10 @@ const loreEntries = [
     intro: "One brick building on Baltimore Avenue has built horse carriages, parked fire engines, sold nails for eighty years, and brewed beer.",
     story: "Constructed around 1894 as a carriage factory during Hyattsville’s early railroad boom, 5121 Baltimore Avenue served briefly as a local firehouse around 1910 before opening as the Hyattsville Hardware Co. For roughly eight decades it outfitted neighborhood homes and workshops until closing in 1992. Reopened by Mike and Debra Franklin as a general store, restaurant, and brewery, the shop still uses the hardware store’s original sliding ladders and metal nail bins.",
     media: {
-      wiki: "Hyattsville_Historic_District",
-      commonsCategory: "Category:Hyattsville,_Maryland",
-      commonsQuery: "Hyattsville Maryland Baltimore Avenue",
-      caption: "Historic 5121 Baltimore Avenue in downtown Hyattsville."
+      wiki: "Brewpub",
+      fallbackWiki: "General_store",
+      commonsQuery: "brewpub craft beer wooden bar general store",
+      caption: "Brewpub taproom; Franklins turned Hyattsville’s historic 5121 Baltimore Avenue hardware store into Prince George’s County’s first microbrewery."
     },
     sources: [
       ["Hyattsville Historic District", "https://en.wikipedia.org/wiki/Hyattsville_Historic_District"]
@@ -482,9 +485,10 @@ const loreEntries = [
     intro: "Around 1950, a Baltimore Avenue Chevrolet dealer wrapped postwar tailfins inside a sweeping, transparent double-curved glass showcase.",
     story: "As automobile suburbs surged past the streetcar era, the Lustine Chevrolet Showroom on Baltimore Avenue became one of the boldest mid-century modern landmarks on Route 1. Designed with an expansive, double-curved glass curtain wall that put gleaming new cars on full display to passing highway traffic, it captured the exact moment cars overtook trolleys along the highway.",
     media: {
-      wiki: "Hyattsville_Historic_District",
-      commonsQuery: "Chevrolet showroom 1950",
-      caption: "Mid-century automotive architecture along Baltimore Avenue in Hyattsville."
+      wiki: "Chevrolet_Deluxe",
+      fallbackWiki: "Auto_showroom",
+      commonsQuery: "1950 Chevrolet dealership showroom vintage",
+      caption: "A 1950 Chevrolet; Lustine’s curved-glass showroom on Baltimore Avenue sold mid-century Chevrolets before becoming a Hyattsville landmark."
     },
     sources: [
       ["Hyattsville Preservation Association", "https://www.hpahyattsville.org/"]
@@ -513,10 +517,10 @@ const loreEntries = [
     intro: "Three Gallaudet alumni turned a $250 campus pitch prize and an old Hyattsville auto shop into the first Deaf-owned brewery east of the Mississippi.",
     story: "Opened in 2018 at 4824 Rhode Island Avenue inside a converted mechanics’ garage, Streetcar 82 Brewing Co. was founded by three Deaf Gallaudet University graduates—Sam Costner, Mark Burke, and Jon Cetrano—who first floated the idea at a campus business competition. Staffed entirely by Deaf brewers and bartenders, the taproom flips the usual bar dynamic by having hearing customers point to menus or try basic ASL signs, all under a name honoring the Route 82 streetcar that once rolled past its front door.",
     media: {
-      wiki: "Gallaudet_University",
-      fallbackWiki: "Hyattsville,_Maryland",
-      commonsQuery: "Hyattsville Rhode Island Avenue",
-      caption: "Founded by Gallaudet alumni on Rhode Island Avenue in Hyattsville, named for the old Line 82 streetcar."
+      wiki: "Draught_beer",
+      fallbackWiki: "Microbrewery",
+      commonsQuery: "craft beer taproom pours flight glasses",
+      caption: "Craft beer pours on tap; founded by three Gallaudet alumni, Streetcar 82 Brewing Co. opened in a converted Hyattsville auto garage in 2018."
     },
     sources: [
       ["Gallaudet University: Deaf-owned Streetcar 82 Brewery", "https://gallaudet.edu/innovation-entrepreneurship-institute/deaf-owned-streetcar-82-brewery-now-open/"],
@@ -622,10 +626,10 @@ const loreEntries = [
     intro: "Opened in West Riverdale in 1941 beside the Route 1 corridor, Eugene Leland Memorial Hospital became the county’s first modern hospital.",
     story: "Built in the West Riverdale section platted west of Baltimore Avenue, Eugene Leland Memorial Hospital opened in 1941–1942 as Prince George’s County’s first hospital, anchoring a neighborhood of early-20th-century bungalows, Cape Cods, and revival homes. Listed at the heart of the West Riverdale Historic District on the National Register of Historic Places, the landmark brick building served generations across Route 1—including the tragic 1986 night doctors fought to save Maryland basketball star Len Bias—before its conversion into a senior care center.",
     media: {
-      wiki: "West_Riverdale_Historic_District",
-      fallbackWiki: "Riverdale_Park,_Maryland",
-      commonsQuery: "Leland Memorial Hospital Riverdale",
-      caption: "Former Eugene Leland Memorial Hospital in the West Riverdale Historic District of Riverdale Park."
+      wiki: "Hospital",
+      fallbackWiki: "Seventh-day_Adventist_Church",
+      commonsQuery: "mid century brick community hospital building",
+      caption: "Mid-century community hospital; Leland Memorial Hospital served Riverdale Park from 1942 to 1993 before its site was redeveloped as townhomes."
     },
     sources: [
       ["West Riverdale Historic District", "https://en.wikipedia.org/wiki/West_Riverdale_Historic_District"],
@@ -639,10 +643,10 @@ const loreEntries = [
     intro: "Bringing Prince George’s County’s first Whole Foods to the wooded Cafritz tract triggered six years of neighborhood battles and a high-court fight to unseal the lease.",
     story: "When developers proposed clearing 37 acres of mature woods along Route 1 for Riverdale Park Station—anchored by the county’s first Whole Foods Market—neighbors across Riverdale Park, University Park, and Hyattsville split fiercely over deforestation, zoning tweaks, and cut-through traffic. The drama escalated into a Maryland Public Information Act lawsuit, Amster v. Baker, after a resident sued County Executive Rushern Baker and the developer to inspect the redacted Whole Foods lease. Maryland’s Court of Appeals ruled in May 2017 that officials had to justify keeping those terms secret—just weeks after the long-awaited grocery finally opened its doors.",
     media: {
-      wiki: "Riverdale_Park,_Maryland",
-      fallbackWiki: "Whole_Foods_Market",
-      commonsQuery: "Whole Foods Riverdale Park",
-      caption: "Riverdale Park’s Route 1 corridor, site of the six-year Cafritz tract and Whole Foods Station battle."
+      wiki: "Whole_Foods_Market",
+      fallbackWiki: "Supermarket",
+      commonsQuery: "Whole Foods Market storefront produce",
+      caption: "Whole Foods Market; the 2017 Riverdale Park Station opening followed a four-year zoning and environmental court fight."
     },
     sources: [
       ["Washington Post: Whole Foods project stalls in Prince George’s (2011)", "https://www.washingtonpost.com/local/commuting/whole-foods-project-stalls-in-prince-georges/2011/12/13/gIQAnW0fuO_story.html"],
@@ -657,10 +661,10 @@ const loreEntries = [
     intro: "Cross Kenilworth Avenue and your mailing address still says Riverdale, MD 20737—even though you’ve left the incorporated Town of Riverdale Park.",
     story: "After the incorporated Town of Riverdale officially restored the name Riverdale Park in 1998, the much larger unincorporated community stretching east of Kenilworth Avenue toward the Baltimore–Washington Parkway—Eastpines, Riverdale Heights, Templeton Knolls, and Riverdale Hills—remained simply Riverdale (tracked by the Census as East Riverdale, population 18,459). Both sides share the 20737 post office and Riverdale Road, even though only Riverdale Park has a town charter and mayor.",
     media: {
-      wiki: "East_Riverdale,_Maryland",
-      fallbackWiki: "Riverdale_Park,_Maryland",
-      commonsQuery: "Riverdale Maryland",
-      caption: "Unincorporated Riverdale (East Riverdale) lies east of Kenilworth Avenue from Riverdale Park."
+      wiki: "Maryland_Route_201",
+      fallbackWiki: "Unincorporated_area",
+      commonsQuery: "Maryland Route 201 Kenilworth Avenue Riverdale",
+      caption: "Kenilworth Avenue (MD 201), the corridor dividing incorporated Riverdale Park from unincorporated East Riverdale under the same 20737 ZIP."
     },
     sources: [
       ["East Riverdale, Maryland", "https://en.wikipedia.org/wiki/East_Riverdale,_Maryland"],
@@ -689,10 +693,10 @@ const loreEntries = [
     intro: "Before mid-century brick neighborhoods covered the hills east of Kenilworth Avenue, country houses and a 19th-century cemetery marked rural Riverdale.",
     story: "While Riverdale Park grew as a Victorian commuter village beside the B&O tracks, the rolling ground east of the Northeast Branch stayed largely rural through the late 1800s. Prince George’s County preservation surveys still flag rare surviving landmarks from that era inside East Riverdale—including the 1896 Browning-Baines House on 57th Avenue and the historic Cherry Hill Cemetery (1884–1940) on Ingraham Street—tucked amid neighborhoods built in the 1950s and 1960s.",
     media: {
-      wiki: "East_Riverdale,_Maryland",
-      fallbackWiki: "Riverdale_Park,_Maryland",
-      commonsQuery: "Riverdale Maryland historic house",
-      caption: "Historic East Riverdale, where 19th-century landmarks sit inside postwar residential blocks."
+      wiki: "Victorian_house",
+      fallbackWiki: "Queen_Anne_style_architecture_in_the_United_States",
+      commonsQuery: "1890s Victorian frame house wraparound porch Maryland",
+      caption: "Late-Victorian frame house architecture; the 1896 Browning-Baines House in East Riverdale preserves the estate of D.C.’s historic coffee-roasting family."
     },
     sources: [
       ["East Riverdale, Maryland", "https://en.wikipedia.org/wiki/East_Riverdale,_Maryland"],
@@ -706,9 +710,11 @@ const loreEntries = [
     intro: "Halfway through tearing up roads across College Park and East Riverdale, the Purple Line’s builders literally quit—forcing Maryland into a $250 million divorce.",
     story: "Plagued by lawsuits, utility snags, and spiraling cost disputes, the private construction consortium building Maryland’s Purple Line light rail stunned the region in May 2020 by announcing it was walking off the job. After a Baltimore judge ruled in September 2020 that the builders could exit, Maryland approved a $250 million settlement that December and spent more than a year recruiting replacement contractors while half-built bridges, fenced trenches, and torn-up stretches of Riverdale Road and Campus Drive sat frozen in limbo.",
     media: {
+      commonsFile: "File:Baltimore Avenue–UMD station construction 02.jpg",
       wiki: "Purple_Line_(Maryland)",
-      commonsQuery: "Purple Line Maryland construction",
-      caption: "Purple Line light-rail construction along the East Riverdale and College Park corridor."
+      fallbackWiki: "Light_rail",
+      commonsQuery: "Purple Line Maryland station construction",
+      caption: "Purple Line station and trackway construction along the Prince George’s County corridor."
     },
     sources: [
       ["DCist: Maryland approves $250 million Purple Line settlement (2020)", "https://dcist.com/story/20/12/16/maryland-approves-250-million-settlement-deal-to-keep-purple-line-on-track/"],
@@ -739,9 +745,10 @@ const loreEntries = [
     intro: "After decades of Anacostia flooding, Edmonston installed three massive Archimedes’ screws and rebuilt Decatur Street as Maryland’s first complete green street.",
     story: "Built on low ground beside the Northeast Branch, Edmonston long fought floodwaters until the town championed a county pumping station driven by three giant Archimedes’ screws—an ancient Greek lift design rarely built at municipal scale in the U.S. In 2009–2010, the town followed up by reconstructing Decatur Street with permeable bike lanes, rain-garden bump-outs, elevated crosswalks, and wind-powered LED streetlights that capture nearly all stormwater runoff, earning White House recognition and inspiring green-street policies nationwide.",
     media: {
-      wiki: "Edmonston,_Maryland",
-      commonsQuery: "Decatur Street Bridge Edmonston",
-      caption: "Decatur Street and the Northeast Branch crossing in Edmonston, Maryland."
+      wiki: "Bioswale",
+      fallbackWiki: "Rain_garden",
+      commonsQuery: "urban street bioswale rain garden permeable pavement",
+      caption: "Urban stormwater bioswale; Edmonston rebuilt Decatur Street in 2010 with rain gardens, permeable paving, and wind-powered LEDs to stop flooding."
     },
     sources: [
       ["Edmonston, Maryland", "https://en.wikipedia.org/wiki/Edmonston,_Maryland"],
@@ -754,10 +761,10 @@ const loreEntries = [
     intro: "After emancipation, enslaved diarist Adam Francis Plummer bought land carved from his former plantation—on ground that is now part of Edmonston.",
     story: "After keeping his secret journal at Riversdale for more than two decades, Adam Francis Plummer purchased a 10-acre tract east of the Calvert estate following emancipation and named the homestead Mount Rose for his love of cultivating roses. The property—now inside Edmonston—became the gathering place where Plummer finally reunited surviving members of his separated family, remembered today in an Edmonston town mural.",
     media: {
-      wiki: "Adam_Francis_Plummer",
-      fallbackWiki: "Edmonston,_Maryland",
-      commonsQuery: "Riversdale House Maryland",
-      caption: "Adam Francis Plummer’s post-emancipation Mount Rose homestead stood on ground now in Edmonston."
+      wiki: "Farmhouse",
+      fallbackWiki: "Homestead_(buildings)",
+      commonsQuery: "19th century Maryland rural farmhouse homestead",
+      caption: "19th-century rural farmstead; after emancipation, Adam Francis Plummer bought ten acres in today’s Edmonston and built the family home Mount Rose."
     },
     sources: [
       ["Town of Edmonston: Historic Murals", "https://edmonstonmd.gov/historic-murals/"],
@@ -772,10 +779,10 @@ const loreEntries = [
     intro: "Long before winding suburban lanes covered the hill west of Route 1, the Deakins family’s circa-1830 farmhouse and cemetery anchored the tract.",
     story: "When developer J. Frank Rushe laid out University Park in the 1920s as an automobile suburb of Tudor, Craftsman, and Colonial Revival homes, he built around the estate’s original residence—Bloomfield (the Deakins House) at 6404 Queens Chapel Road, built around 1830 by William F. Deakins and given a monumental Classical Revival portico in 1923—along with the nearby Deakins family cemetery. Today more than 1,100 houses surrounding it form the National Register–listed University Park Historic District.",
     media: {
-      wiki: "University_Park_Historic_District_(University_Park,_Maryland)",
-      fallbackWiki: "University_Park,_Maryland",
-      commonsQuery: "University Park MD",
-      caption: "Historic residential streets of the University Park Historic District, built around the Bloomfield estate."
+      wiki: "Neoclassical_architecture",
+      fallbackWiki: "Greek_Revival_architecture",
+      commonsQuery: "Classical Revival brick mansion portico Maryland",
+      caption: "Classical Revival portico architecture; University Park’s 1920s streets were laid out around the 1830 Bloomfield (Deakins) estate house."
     },
     sources: [
       ["University Park Historic District", "https://en.wikipedia.org/wiki/University_Park_Historic_District_(University_Park,_Maryland)"],
@@ -788,9 +795,10 @@ const loreEntries = [
     intro: "Incorporated in 1936 along busy Baltimore Avenue, University Park still has no commercial properties—and runs Town Hall out of a former house.",
     story: "Designed in the 1920s around curved, tree-lined streets and the Wells Run stream valley rather than a streetcar commercial strip, University Park was deliberately kept residential. Its only non-residential buildings are two churches, an elementary school (which replaced a two-room company schoolhouse later converted into a private home), and Town Hall itself—housed inside a former residence—while its stream-valley park, purchased in 1941, opened in the 1950s with a sunken garden and trails.",
     media: {
-      wiki: "University_Park,_Maryland",
-      commonsQuery: "University Park MD Town Hall",
-      caption: "University Park, Maryland — a residential town with no commercial properties."
+      wiki: "Suburb",
+      fallbackWiki: "Residential_area",
+      commonsQuery: "1920s tree lined suburban residential street brick houses",
+      caption: "Tree-lined residential streetscape; University Park’s 1920s deed covenants and zoning kept the town residential with zero Route 1 storefronts."
     },
     sources: [
       ["University Park, Maryland", "https://en.wikipedia.org/wiki/University_Park,_Maryland"],
@@ -804,10 +812,10 @@ const loreEntries = [
     intro: "When Metro construction closed Queens Chapel Road in 1988, University Park liked the peace and quiet so much that voters barricaded the shortcut for good.",
     story: "Before the Green Line was tunneled beneath town, commuters routinely blasted down Queens Chapel Road (MD 500) through University Park as a bypass between East-West Highway and Route 1. After the state handed maintenance of that stretch to the town in 1988 and closed it for subway work, a 1991 traffic study confirmed most cars had simply been cutting through. When construction wrapped in 1992, the Town Council refused to reopen the road—and residents locked in a permanent cul-de-sac by referendum in January 1993, forcing neighboring drivers onto Route 1 ever since.",
     media: {
-      wiki: "Maryland_Route_500",
-      fallbackWiki: "University_Park,_Maryland",
-      commonsQuery: "University Park Maryland",
-      caption: "University Park permanently closed its stretch of Queens Chapel Road (MD 500) to through traffic in 1993."
+      wiki: "Dead_end_(street)",
+      fallbackWiki: "Traffic_calming",
+      commonsQuery: "dead end street cul de sac barrier sign",
+      caption: "Residential street closure; University Park sealed off Queens Chapel Road (MD 500) to through traffic by referendum in 1993."
     },
     sources: [
       ["Maryland Route 500: University Park closure", "https://en.wikipedia.org/wiki/Maryland_Route_500"],
@@ -822,9 +830,10 @@ const loreEntries = [
     intro: "On Thanksgiving weekend 1912, Maryland Agricultural College burned while its shot-through water tower sat drained and D.C. fire engines sat trapped on B&O flatcars.",
     story: "Late on November 29, 1912, during a holiday dinner dance, fire swept through the administration building and the castle-like barracks housing all 265 cadets, the library, and college records. Days earlier a student had shot a hole in the campus water tower, leaving it drained for repair—so hoses ran dry—while D.C. fire engines rushed out on B&O Railroad flatcars couldn’t be unloaded. No lives were lost; classes resumed six days later with students boarding in Hyattsville and College Park, and the state took full control, ending mandatory military status, admitting women, and creating the modern University of Maryland.",
     media: {
-      commonsQuery: "Maryland Agricultural College barracks",
+      commonsFile: "File:MAC fire 1912.jpg",
       wiki: "University_of_Maryland,_College_Park",
-      caption: "Historic campus of Maryland Agricultural College, reborn as the University of Maryland after 1912."
+      commonsQuery: "Maryland Agricultural College fire 1912",
+      caption: "The November 29, 1912 fire that destroyed the Administration Building and barracks at Maryland Agricultural College."
     },
     sources: [
       ["University of Maryland: The Great Fire of 1912", "https://en.wikipedia.org/wiki/University_of_Maryland,_College_Park#History"]
@@ -926,10 +935,10 @@ const loreEntries = [
     intro: "Locals joked that 7416 Baltimore Avenue was cursed after one megabar after another—Terrapin Station, Lupo’s, the Thirsty Turtle, Barking Dog, and MilkBoy ArtHouse—crashed out.",
     story: "Too cavernous to survive without huge crowds, the landmark College Park venue at 7416 Baltimore Avenue chewed through decades of Route 1 nightlife drama. Heavy-metal hangout the Paragon morphed into Terrapin Station—which lost its liquor license in 1999 over fire-code and food-ratio violations—before Lupo’s and the wildly popular Thirsty Turtle moved in. Turtle’s era ended abruptly in 2010 when the county liquor board permanently revoked its license after a bouncer waved in two underage police aides, followed by short-lived runs as the Barking Dog and MilkBoy ArtHouse (closed in 2019).",
     media: {
-      wiki: "College_Park,_Maryland",
-      fallbackWiki: "University_of_Maryland,_College_Park",
-      commonsQuery: "Baltimore Avenue College Park",
-      caption: "Baltimore Avenue in downtown College Park, where 7416 earned a reputation as a “cursed” bar address."
+      wiki: "Dive_bar",
+      fallbackWiki: "Bar_(establishment)",
+      commonsQuery: "college town bar neon beer signs",
+      caption: "College bar interior; 7416 Baltimore Avenue cycled through generations of UMD nightlife before the Thirsty Turtle’s 2010 liquor-license revocation."
     },
     sources: [
       ["The Diamondback: If those walls could talk (2010)", "https://dbknews.com/2010/11/26/article_103c2e74-f124-55c5-b45c-bfd7073511e2-html/"],
@@ -942,10 +951,10 @@ const loreEntries = [
     intro: "Police swore a horse kicked a UMD student during a wild Route 1 celebration—until a bystander’s leaked video showed riot officers beating him on the sidewalk.",
     story: "After Maryland upset rival Duke on March 3, 2010, chaotic celebrations poured onto Baltimore Avenue and led to 28 arrests. In sworn charging papers, Prince George’s County officers claimed 19-year-old student John “Jack” McKenna had struck officers and their horses and been injured by a horse kick. A month later, grainy bystander footage filmed from an apartment window went viral nationwide, showing McKenna skipping down the sidewalk before riot-gear officers slammed him against a wall and struck him with batons. Charges against McKenna were dropped; a jury convicted one officer of second-degree assault in 2012 while acquitting another, though a judge controversially granted probation before judgment in 2014.",
     media: {
-      wiki: "University_of_Maryland,_College_Park",
-      fallbackWiki: "College_Park,_Maryland",
-      commonsQuery: "Baltimore Avenue College Park",
-      caption: "Baltimore Avenue outside the University of Maryland, scene of the 2010 post-Duke game controversy."
+      wiki: "Riot_police",
+      fallbackWiki: "Police_brutality",
+      commonsQuery: "riot police gear crowd control street",
+      caption: "Riot police line; viral video of a March 2010 Route 1 beating after a UMD basketball win led to federal civil-rights convictions and police reforms."
     },
     sources: [
       ["CBS News: Video of student beating leads to suspension (2010)", "https://www.cbsnews.com/news/video-of-student-beating-leads-to-cop-suspension/"],
@@ -1010,10 +1019,11 @@ const loreEntries = [
     intro: "Opened in September 1938 with Shirley Temple on screen, Roosevelt Center’s Streamline Moderne movie house survived a 2002 closure threat when the city stepped in.",
     story: "Built as the centerpiece of Roosevelt Center’s cooperative shopping plaza, the Greenbelt Theatre opened on September 21, 1938, screening Little Miss Broadway under a sleek curved Art Deco marquee. When its private owner threatened to shutter the auditorium for retail in 2002, the City of Greenbelt bought the landmark outright, restored its lobby and 35mm projection booth in 2014–2015, and handed operations to a community nonprofit—keeping movies running in the heart of Old Greenbelt.",
     media: {
+      commonsFile: "File:Old Greenbelt Theatre June 2020.jpg",
       wiki: "Greenbelt_Cinema",
-      fallbackWiki: "Greenbelt_Historic_District",
-      commonsQuery: "Greenbelt Movie Theater Art Deco",
-      caption: "Old Greenbelt Theatre (1938) at Roosevelt Center in Greenbelt, Maryland."
+      fallbackWiki: "Movie_theater",
+      commonsQuery: "Old Greenbelt Theatre Maryland",
+      caption: "Old Greenbelt Theatre (1938), the Streamline Moderne movie house at Roosevelt Center."
     },
     sources: [
       ["Greenbelt Cinema", "https://en.wikipedia.org/wiki/Greenbelt_Cinema"],
@@ -1077,9 +1087,9 @@ const loreEntries = [
     story: "Opened in Adams Morgan in 1980 alongside Carla Perlo’s long-running Saturday morning modern dance classes, Dance Place relocated to an old welding warehouse at 3225 8th Street NE when rents surged six years later. When transit-oriented redevelopment arrived around Brookland–CUA decades later, Dance Place partnered with Artspace and developers to embed affordable artist housing (Brookland Artspace Lofts), the 8th Street Arts Park, and outdoor community performances right beside the Monroe Street Market artist studios.",
     media: {
       wiki: "Dance_Place",
-      fallbackWiki: "Brookland_(Washington,_D.C.)",
-      commonsQuery: "Dance Place Brookland Washington DC",
-      caption: "Dance Place at 3225 8th Street NE, anchoring Brookland’s dance theater and artist studios."
+      fallbackWiki: "Modern_dance",
+      commonsQuery: "contemporary dance theater stage Brookland",
+      caption: "Contemporary dance stage; Dance Place has anchored Brookland’s 8th Street NE arts corridor since 1986."
     },
     sources: [
       ["Dance Place", "https://en.wikipedia.org/wiki/Dance_Place"],
@@ -1108,9 +1118,9 @@ const loreEntries = [
     story: "Ceramist Margaret Boozer founded Red Dirt Studio at 4051 34th Street in Mount Rainier as a working warehouse and artist incubator centered on regional geology—digging up raw local Maryland clay and construction-site soils to turn them into terra cotta earthworks and sculptures. Nearby at 3706–3708 Otis Street, sculptors Sean Hennessey and David Mordini launched the Otis Street Arts Project, packing the industrial block beside the Washington Glass School with installation workshops, exhibition nights, and neighborhood open studios.",
     media: {
       wiki: "Margaret_Boozer",
-      fallbackWiki: "Mount_Rainier,_Maryland",
-      commonsQuery: "ceramic sculpture studio pottery",
-      caption: "Mount Rainier’s studio cluster spans Margaret Boozer’s Red Dirt Studio and Otis Street Arts Project."
+      fallbackWiki: "Ceramic_sculpture",
+      commonsQuery: "ceramic sculpture studio pottery clay",
+      caption: "Ceramic artist Margaret Boozer founded Red Dirt Studio in Mount Rainier, helping turn Otis Street into a Gateway Arts District studio cluster."
     },
     sources: [
       ["Margaret Boozer", "https://en.wikipedia.org/wiki/Margaret_Boozer"],
@@ -1156,9 +1166,9 @@ const loreEntries = [
     story: "Built around 1890 at 4318 Gallatin Street as Pinkney Memorial Protestant Episcopal Church, downtown Hyattsville’s Arcade Building later cycled through stints as a silent movie house, a duckpin bowling alley, and a commercial arcade before sitting empty. After a city-and-county restoration, nonprofit Pyramid Atlantic Art Center (founded by Helen C. Frederick in 1981) moved in during August 2016—filling 13,000 square feet with letterpress shops, papermaking beaters, a darkroom, artist studios, and galleries, sharing the roof with the Neighborhood Design Center and Anacostia Trails Heritage Area.",
     media: {
       wiki: "Pyramid_Atlantic_Art_Center",
-      fallbackWiki: "Hyattsville_Historic_District",
-      commonsQuery: "letterpress printmaking studio",
-      caption: "Pyramid Atlantic Art Center moved into Hyattsville’s restored 1890 Arcade Building in 2016."
+      fallbackWiki: "Printmaking",
+      commonsQuery: "letterpress printmaking studio workshop",
+      caption: "Printmaking and book-arts studio; Pyramid Atlantic moved into Hyattsville’s historic Arcade building in 2016 as a regional hub for paper, print, and letterpress."
     },
     sources: [
       ["Pyramid Atlantic Art Center", "https://en.wikipedia.org/wiki/Pyramid_Atlantic_Art_Center"],
@@ -1201,10 +1211,10 @@ const loreEntries = [
     intro: "Headquartered inside Bladensburg’s historic George Washington House, river advocates enlist thousands of native freshwater mussels to filter the Anacostia clean.",
     story: "Working out of the colonial-era George Washington House at 4302 Baltimore Avenue in Bladensburg, the Anacostia Watershed Society runs its “Mussel Power” restoration project—raising and releasing thousands of native freshwater mussels, including Eastern Elliptio, back into the river. Each mussel filters gallons of murky water a day, turning local students and volunteers near Bladensburg Waterfront Park into caretakers of a living water-treatment system.",
     media: {
-      wiki: "George_Washington_House_(Bladensburg,_Maryland)",
-      fallbackWiki: "Anacostia_River",
-      commonsQuery: "George Washington House Bladensburg",
-      caption: "The historic George Washington House in Bladensburg serves as headquarters for the Anacostia Watershed Society."
+      wiki: "Freshwater_mussel",
+      fallbackWiki: "Elliptio_complanata",
+      commonsQuery: "freshwater mussels river restoration shells",
+      caption: "Native freshwater mussels, tens of thousands of which are raised in floating baskets near Bladensburg to filter sediment and algae from the Anacostia River."
     },
     sources: [
       ["Anacostia Watershed Society", "https://www.anacostiaws.org/"],
@@ -1217,10 +1227,11 @@ const loreEntries = [
     intro: "Greenbelt’s 1937 Roosevelt Center grocery pioneered self-service shopping under member ownership—and in 2021 stepped in to co-run the cooperative music café right beside it.",
     story: "When Greenbelt opened in October 1937, its cooperative food store ditched clerk-service counters so shoppers could browse aisles themselves—documented by Farm Security Administration photographers—and residents bought the enterprise outright in 1940. Decades later, in 1995, neighbors founded the member-owned New Deal Café next door as “Greenbelt’s living room” for nightly live folk, jazz, and local art. In 2021 the two Roosevelt Center co-ops teamed up directly, pairing the 1937 supermarket’s kitchen management with the café’s community performance stage.",
     media: {
+      commonsFile: "File:Roosevelt Center (5575827227).jpg",
       wiki: "New_Deal_Cafe",
-      fallbackWiki: "Greenbelt_Historic_District",
+      fallbackWiki: "Coffeehouse",
       commonsQuery: "Roosevelt Center Greenbelt Maryland",
-      caption: "Roosevelt Center in Old Greenbelt, home to both the 1937 Co-op Supermarket and the member-owned New Deal Café."
+      caption: "Roosevelt Center in Greenbelt, home to the member-owned New Deal Café and Greenbelt Co-op Supermarket."
     },
     sources: [
       ["New Deal Café", "https://en.wikipedia.org/wiki/New_Deal_Cafe"],
@@ -1233,10 +1244,10 @@ const loreEntries = [
     intro: "Old Greenbelt’s original 1937 super-blocks include concrete pedestrian tunnels diving right beneath Crescent Road so walkers and cars never meet.",
     story: "Designed by New Deal planners to separate foot traffic completely from automobiles, historic Greenbelt arranged its townhouses facing inward toward leafy interior walkways rather than streets. Where footpaths met main roadways like Crescent Road on the way to school or Roosevelt Center, builders sank grade-separated concrete pedestrian underpasses—an architectural oddity residents still walk and bike through every day.",
     media: {
-      wiki: "Greenbelt_Historic_District",
-      fallbackWiki: "Greenbelt,_Maryland",
-      commonsQuery: "Greenbelt Maryland underpass walkway",
-      caption: "Old Greenbelt’s 1937 super-block paths duck under main roads via concrete pedestrian underpasses."
+      commonsFile: "File:Greenbelt Pedestrian Walkway Underpass.JPG",
+      wiki: "Subway_(underpass)",
+      commonsQuery: "Greenbelt Pedestrian Walkway Underpass",
+      caption: "One of Greenbelt’s original 1937 concrete pedestrian underpasses carrying walkways beneath town streets."
     },
     sources: [
       ["Greenbelt Historic District", "https://en.wikipedia.org/wiki/Greenbelt_Historic_District"],
@@ -1266,10 +1277,10 @@ const loreEntries = [
     intro: "After Brookland Pint closed on Monroe Street in May 2025, D.C. craft brewer Right Proper moved its restaurant kitchen out of Shaw to reopen the corner.",
     story: "For more than a decade, Brookland Pint anchored the corner of 716 Monroe Street NE beside the Brookland Arts Walk studios until closing its doors in May 2025. Rather than leaving the brick patio empty, Right Proper Brewing Company—which already brewed and poured nearby on Girard Street NE—relocated its full kitchen operations from Shaw and opened Right Proper Kitchen in the Monroe Street space in April 2026.",
     media: {
-      wiki: "Brookland_(Washington,_D.C.)",
-      fallbackWiki: "Monroe_Street_Market",
-      commonsQuery: "Brookland Washington DC Monroe Street",
-      caption: "Brookland, Northeast Washington, D.C. — where 716 Monroe Street NE transitioned from Brookland Pint to Right Proper Kitchen in 2025–2026."
+      wiki: "Craft_brewery",
+      fallbackWiki: "Brewery",
+      commonsQuery: "craft brewery stainless fermentation tanks taproom",
+      caption: "Craft brewery fermentation tanks and taproom; Right Proper opened its Brookland production house on Girard Street NE in 2015."
     },
     sources: [
       ["DC Beer", "https://www.dcbeer.com/"],
@@ -1282,10 +1293,10 @@ const loreEntries = [
     intro: "For nearly four decades in Woodridge, Mr. Carl sliced cold-cut subs behind a no-frills, cash-only counter—until his retirement closed the shop at the end of 2026.",
     story: "Opened in 1987 at 2208 Rhode Island Avenue NE, Subbs by Carl stayed stubbornly unchanged as new cafes and apartments rose around Ward 5. Regulars lined up with paper bills for stacked Italian cold cuts, tuna salad, and conversation with Mr. Carl behind the counter—until he officially retired and closed the shop on December 30, 2026 after 39 years.",
     media: {
-      wiki: "Woodridge,_Washington,_D.C.",
-      fallbackWiki: "Submarine_sandwich",
-      commonsQuery: "Rhode Island Avenue NE Washington DC",
-      caption: "Woodridge, Northeast Washington, D.C. — home to Subbs by Carl at 2208 Rhode Island Avenue NE from 1987 until December 2026."
+      wiki: "Submarine_sandwich",
+      fallbackWiki: "Cheesesteak",
+      commonsQuery: "Italian submarine sandwich hoagie deli",
+      caption: "Classic deli submarine sandwich; Subbs by Carl has served Rhode Island Avenue NE from its 1957 Woodridge storefront for nearly seven decades."
     },
     sources: [
       ["PoPville", "https://www.popville.com/"],
@@ -1330,10 +1341,10 @@ const loreEntries = [
     intro: "More than two centuries after the August 1814 battle that opened Washington to British troops, Bladensburg’s battlefield won National Register Historic District status in February 2025.",
     story: "Long overshadowed by suburban highways and commercial strips along Annapolis Road, the Battle of Bladensburg Battlefield was officially listed on the National Register of Historic Places as a Historic District in February 2025—giving formal preservation recognition to the ground where the War of 1812 clash unfolded. The designation followed another major local milestone: the November 2023 grand opening of Prince George’s County’s redesigned Bladensburg Branch Library nearby on Annapolis Road.",
     media: {
-      wiki: "Battle_of_Bladensburg",
-      fallbackWiki: "Bladensburg,_Maryland",
-      commonsQuery: "Bladensburg Maryland",
-      caption: "Bladensburg’s War of 1812 battlefield gained National Register Historic District listing in February 2025."
+      wiki: "War_of_1812",
+      fallbackWiki: "Bladensburg_Waterfront_Park",
+      commonsQuery: "Battle of Bladensburg memorial monument Maryland",
+      caption: "War of 1812 commemoration; the 2014 bicentennial added monuments and interpretive trails across the Bladensburg battlefield and Waterfront Park."
     },
     sources: [
       ["Anacostia Trails Heritage Area", "https://www.anacostiatrails.org/"],
@@ -1362,10 +1373,10 @@ const loreEntries = [
     intro: "Each spring, Trolley Trail Day turns 3.8 miles of former streetcar tracks into a corridor-wide festival linking the cities of Hyattsville and College Park with the Town of Riverdale Park.",
     story: "Coordinated across multiple Prince George’s County municipalities and local arts groups, the annual Trolley Trail Day invites walkers and cyclists to collect passport stamps at business hubs from Hyattsville through Riverdale Park up into College Park. Live bands, art markets, food pop-ups, and bike-safety clinics line the paved Rhode Island Avenue Trolley Trail—celebrating the car-free spine carved out of the old Line 82 streetcar bed.",
     media: {
-      wiki: "Rhode_Island_Avenue_Trolley_Trail",
-      fallbackWiki: "Hyattsville,_Maryland",
-      commonsQuery: "Rhode Island Avenue Trolley Trail",
-      caption: "Cyclists and pedestrians gather each spring along the Rhode Island Avenue Trolley Trail for Trolley Trail Day."
+      commonsFile: "File:Rhode Island Avenue Trolley Trail sign.jpg",
+      wiki: "Rail_trail",
+      commonsQuery: "Rhode Island Avenue Trolley Trail sign Maryland",
+      caption: "Rhode Island Avenue Trolley Trail sign marking the former Line 82 right-of-way celebrated each June during Trolley Trail Day."
     },
     sources: [
       ["Hyattsville Community Development Corp.", "https://www.hycdc.org/"],
@@ -1378,10 +1389,10 @@ const loreEntries = [
     intro: "With commercial venues banned since 1936, University Park neighbors turned their residential front porches into an annual springtime walking music festival.",
     story: "Organized by the University Park Civic Association, UP Porchfest invites bands, choirs, and soloists to plug in on front stoops and shaded lawns across the tree-lined town each May—returning in 2023, 2024, and 2025. Without a single commercial music hall inside municipal borders, residents wander street by street with lawn chairs, turning the town’s famously strict residential layout into an open-air concert map.",
     media: {
-      wiki: "University_Park,_Maryland",
-      fallbackWiki: "Porchfest",
-      commonsQuery: "University Park Maryland houses",
-      caption: "Tree-lined residential porches host neighborhood musicians during University Park’s annual Porchfest."
+      wiki: "Porchfest",
+      fallbackWiki: "Acoustic_music",
+      commonsQuery: "porchfest live musicians front porch neighborhood",
+      caption: "Live musicians performing on a neighborhood front porch during Porchfest; University Park hosts dozens of local acts across porches each spring."
     },
     sources: [
       ["Town of University Park", "https://www.upmd.org/"],
@@ -1394,10 +1405,10 @@ const loreEntries = [
     intro: "Rick and Tyes Cook started baking naturally leavened sourdough at home in 2018 before opening Manifest Bread in Riverdale Park Town Center in 2023—and expanding in 2025.",
     story: "What began in 2018 as a home-based cottage bakery selling loaves at pop-ups and supplying D.C.-area cafes grew into one of the region’s most-talked-about bakeries. On January 10, 2023, Rick and Tyes Cook opened Manifest Bread’s brick-and-mortar storefront at 6208 Rhode Island Avenue in Riverdale Park Town Center—drawing weekend lines for country loaves and pastries before expanding into a full sit-down neighborhood restaurant and pizzeria in mid-2025.",
     media: {
-      commonsCategory: "Category:Riverdale_Park,_Maryland",
-      wiki: "Riverdale_Park,_Maryland",
-      commonsQuery: "Riverdale Park Town Center Maryland",
-      caption: "Riverdale Park Town Center along Rhode Island Avenue, home to Manifest Bread since January 2023."
+      wiki: "Sourdough",
+      fallbackWiki: "Artisan_bread",
+      commonsQuery: "artisan sourdough bread loaf bakery crust",
+      caption: "Artisan sourdough loaf; Manifest Bread grew from a Riverdale Park Farmers Market stall into a James Beard–nominated Town Center bakery."
     },
     sources: [
       ["Manifest Bread", "https://manifestbread.com/"],
@@ -1410,10 +1421,10 @@ const loreEntries = [
     intro: "For 75 years at 8135 Baltimore Avenue, Town Hall Bar & Liquor Store was College Park’s wood-paneled dive bar—until a March 2024 last call ahead of a $150 million housing tower.",
     story: "Opened in 1949, Town Hall paired a front liquor store with a low-ceilinged, neon-lit back bar that outlasted decades of shifting student hangouts along Baltimore Avenue. On Friday, March 22, 2024, alumni and longtime regulars packed in for one final last call before Austin-based developer LV Collective demolished the strip plaza to build a massive mixed-use student apartment complex—part of the rapid high-rise wave reshaping Route 1.",
     media: {
-      wiki: "College_Park,_Maryland",
-      fallbackWiki: "U.S._Route_1_in_Maryland",
-      commonsQuery: "Baltimore Avenue College Park Maryland",
-      caption: "Baltimore Avenue in College Park, where 75-year-old Town Hall Liquors closed in March 2024 ahead of redevelopment."
+      wiki: "Pub",
+      fallbackWiki: "Demolition",
+      commonsQuery: "vintage wood paneled tavern bar counter neon",
+      caption: "Classic wood-paneled neighborhood bar; College Park’s Town Hall Liquors (1949–2020) was demolished for Route 1 student apartments."
     },
     sources: [
       ["The Diamondback", "https://dbknews.com/"],
@@ -1442,10 +1453,10 @@ const loreEntries = [
     intro: "In November 2021, 63% of Greenbelt voters passed Referendum No. 2094—launching a 21-member commission to reckon with the 1937 New Deal town’s whites-only founding.",
     story: "Built by the federal government in 1937 as a model cooperative suburb that explicitly barred Black families for its first decades, Greenbelt took an unusual step in November 2021: residents voted 1,522 to 910 on Referendum No. 2094 to create a 21-member Reparations Commission by direct ballot measure. Appointed in late 2022 and convening in February 2023, the commission partnered with the Greenbelt Museum and University of Maryland researchers through 2025 to document harms to African American and Native American residents and weigh local remedies.",
     media: {
-      wiki: "Greenbelt,_Maryland",
-      fallbackWiki: "Greenbelt_Historic_District",
-      commonsQuery: "Greenbelt Maryland",
-      caption: "Greenbelt, where voters approved a 21-member Reparations Commission by referendum in November 2021."
+      wiki: "Reparations_for_slavery_in_the_United_States",
+      fallbackWiki: "Ballot_box",
+      commonsQuery: "voting ballot box local referendum",
+      caption: "Reparations advocacy and civic ballot action; Greenbelt voters approved a municipal Reparations Commission by a 63% majority in November 2021."
     },
     sources: [
       ["City of Greenbelt — Reparations Commission", "https://www.greenbeltmd.gov/"],
@@ -1461,9 +1472,9 @@ const loreEntries = [
     story: "During Washington’s 1960s Freeway Revolts, highway planners mapped out a 10-lane expressway connecting Union Station to the Beltway right through residential Northeast D.C. Organizers including Sammie Abbott and Reginald Booker rallied neighbors and hung banners reading “White Man’s Roads Through Black Man’s Homes” across already-condemned houses. After years of marches and court fights, the North Central Freeway was officially canceled in 1977, redirecting federal highway dollars into the Washington Metro.",
     media: {
       wiki: "Freeway_revolts_in_Washington,_D.C.",
-      fallbackWiki: "Brookland_(Washington,_D.C.)",
-      commonsQuery: "Brookland Washington DC street",
-      caption: "Brookland’s residential blocks survived after activists defeated the proposed 10-lane North Central Freeway."
+      fallbackWiki: "Highway_revolt",
+      commonsQuery: "freeway protest highway revolt 1960s Washington DC",
+      caption: "Brookland and Northeast D.C. residents organized in the 1960s to defeat the proposed North Central Freeway."
     },
     sources: [
       ["Freeway revolts in Washington, D.C.", "https://en.wikipedia.org/wiki/Freeway_revolts_in_Washington,_D.C."],
@@ -1477,9 +1488,9 @@ const loreEntries = [
     story: "Poet, folklorist, and longtime Howard University professor Sterling A. Brown (1901–1989) and his wife Daisy Turnbull moved into the Brookland house they built at 1222 Kearny Street NE in 1935. Over five decades—especially through the 1960s and 1970s Black Arts Movement—their living room became an unofficial university of blues records, whiskey, and literary debate visited by Toni Morrison, Stokely Carmichael (Kwame Ture), Amiri Baraka, and E. Ethelbert Miller. Named D.C.’s first Poet Laureate in 1984, Brown’s home now carries an African American Heritage Trail marker.",
     media: {
       wiki: "Sterling_Allen_Brown",
-      fallbackWiki: "Brookland_(Washington,_D.C.)",
-      commonsQuery: "Sterling Brown Washington DC",
-      caption: "Sterling A. Brown lived and hosted literary salons at 1222 Kearny Street NE in Brookland from 1935 until 1989."
+      fallbackWiki: "Harlem_Renaissance",
+      commonsQuery: "Sterling Brown poet Washington DC",
+      caption: "Poet and Howard University professor Sterling A. Brown lived for decades on Kearney Street NE in Brookland."
     },
     sources: [
       ["Sterling Allen Brown", "https://en.wikipedia.org/wiki/Sterling_Allen_Brown"],
@@ -1493,9 +1504,9 @@ const loreEntries = [
     story: "Established in the late 1860s and occupying roughly 300 acres in Northeast D.C. from 1872 onward, the National Training School for Boys operated under the Federal Bureau of Prisons housing male offenders under 17—including a teenage Charles Manson in the 1950s. When the federal government closed the reformatory on May 15, 1968 and moved operations to West Virginia, the cleared hilltop tract became the showcase site for Fort Lincoln New Town, an ambitious Johnson- and Nixon-era planned residential community.",
     media: {
       wiki: "National_Training_School_for_Boys",
-      fallbackWiki: "Fort_Lincoln_(Washington,_D.C.)",
-      commonsQuery: "Fort Lincoln Washington DC",
-      caption: "The 300-acre National Training School for Boys site near Woodridge was redeveloped as Fort Lincoln New Town after 1968."
+      fallbackWiki: "Reformatory",
+      commonsQuery: "National Training School for Boys Washington DC",
+      caption: "The National Training School for Boys operated for nearly a century on the hilltop above Fort Lincoln in Woodridge."
     },
     sources: [
       ["National Training School for Boys", "https://en.wikipedia.org/wiki/National_Training_School_for_Boys"],
@@ -1525,9 +1536,9 @@ const loreEntries = [
     story: "In 1924—the very year North Brentwood incorporated as Prince George’s County’s first Black municipality—the community opened the North Brentwood Colored School with support from the Rosenwald Fund, the landmark partnership between Booker T. Washington and Sears, Roebuck co-owner Julius Rosenwald that helped build thousands of rural Black schools across the Jim Crow South. Though the schoolhouse was later demolished, its grounds live on as a North Brentwood community park.",
     media: {
       wiki: "Rosenwald_School",
-      fallbackWiki: "North_Brentwood,_Maryland",
-      commonsQuery: "Rosenwald School Maryland",
-      caption: "North Brentwood opened its Rosenwald-funded school in 1924; the former school site is now a town park."
+      fallbackWiki: "One-room_school",
+      commonsQuery: "Rosenwald School historic schoolhouse Maryland",
+      caption: "Historic Rosenwald schoolhouse design; North Brentwood opened its Rosenwald-funded school in 1924 on what is now a town park."
     },
     sources: [
       ["Rosenwald Schools", "https://en.wikipedia.org/wiki/Rosenwald_School"],
@@ -1540,10 +1551,10 @@ const loreEntries = [
     intro: "On June 17, 1784—125 years before the Wright brothers flew in College Park—former Indian Queen Tavern innkeeper Peter Carnes launched a 35-foot hot-air balloon from a Bladensburg field.",
     story: "Inspired by the Montgolfier brothers’ flights in France, lawyer and former Indian Queen Tavern innkeeper Peter Carnes built his 35-foot “American Aerostatic Balloon” in Bladensburg—where he had run the landmark stagecoach tavern (popularly known as the George Washington House) from 1774 to 1783. On June 17, 1784, wind damaged the passenger basket en route, forcing Carnes to launch an unmanned tethered flight—still the first documented balloon ascension in America. A week later in Baltimore, Carnes sent up 13-year-old Edward Warren as the nation’s first aviation passenger.",
     media: {
-      wiki: "George_Washington_House_(Bladensburg,_Maryland)",
-      fallbackWiki: "Peter_Carnes",
-      commonsQuery: "George Washington House Bladensburg Maryland",
-      caption: "The historic Indian Queen Tavern (George Washington House) in Bladensburg, run by balloon pioneer Peter Carnes."
+      wiki: "Montgolfier_brothers",
+      fallbackWiki: "Hot_air_balloon",
+      commonsQuery: "1784 hot air balloon Montgolfier engraving",
+      caption: "1784 Montgolfier-style hot-air balloon; Bladensburg tavern-keeper Peter Carnes launched America’s first successful hot-air balloon ascent in June 1784."
     },
     sources: [
       ["George Washington House (Bladensburg)", "https://en.wikipedia.org/wiki/George_Washington_House_(Bladensburg,_Maryland)"],
@@ -1588,11 +1599,11 @@ const loreEntries = [
     intro: "Every Thursday evening year-round at 4650 Queensbury Road, the Riverdale Park Farmers Market turns the commuter-rail station plaza into a bustling town square.",
     story: "Unlike seasonal weekend-only markets, the Riverdale Park Farmers Market sets up rain or shine every Thursday evening right beside the Riverdale MARC commuter rail tracks at 4650 Queensbury Road. Commuters stepping off trains, cyclists rolling in off the Trolley Trail, and neighbors from both sides of Route 1 mingle around Maryland produce stalls, bakers, hot-food tents, and live acoustic sets—anchoring historic Riverdale Park Town Center.",
     media: {
-      commonsCategory: "Category:Riverdale_Park,_Maryland",
+      commonsFile: "File:Riverdale Park Station Dec 08.jpg",
       wiki: "Riverdale_station_(MARC)",
-      fallbackWiki: "Riverdale_Park,_Maryland",
-      commonsQuery: "Riverdale MARC station Maryland",
-      caption: "Riverdale MARC station plaza at 4650 Queensbury Road, host of the year-round Thursday Riverdale Park Farmers Market."
+      fallbackWiki: "Farmers'_market",
+      commonsQuery: "Riverdale Park Station MARC Maryland",
+      caption: "Riverdale Park MARC station plaza, home to the year-round Thursday Riverdale Park Farmers Market."
     },
     sources: [
       ["Town of Riverdale Park", "https://www.riverdaleparkmd.gov/"],
@@ -1622,9 +1633,9 @@ const loreEntries = [
     story: "Less than two weeks after September 11, an unusually violent F3 tornado touched down near the D.C.–Maryland line and carved straight through College Park and the University of Maryland campus on September 24, 2001. Winds shredded roofs, snapped century-old campus oaks, damaged research buildings and trailers to the tune of roughly $100 million, and tragically killed UMD student sisters Colleen and Erin Marlatt when the vortex hurled their vehicle.",
     media: {
       wiki: "2001_College_Park,_Maryland_tornado",
-      fallbackWiki: "University_of_Maryland,_College_Park",
-      commonsQuery: "University of Maryland College Park campus",
-      caption: "The September 24, 2001 F3 tornado cut straight across the University of Maryland campus in College Park."
+      fallbackWiki: "Tornado",
+      commonsQuery: "tornado funnel cloud storm Maryland",
+      caption: "The September 24, 2001 F3 tornado tore across the University of Maryland campus and Route 1 in College Park."
     },
     sources: [
       ["2001 College Park, Maryland tornado", "https://en.wikipedia.org/wiki/2001_College_Park,_Maryland_tornado"],
@@ -1637,10 +1648,10 @@ const loreEntries = [
     intro: "When a developer and state lawmaker sued the volunteer-run Greenbelt News Review for reporting that residents called his council tactics “blackmail,” the paper won unanimously at the U.S. Supreme Court.",
     story: "Publishing weekly since Greenbelt’s 1937 founding without missing an issue, the volunteer-staffed Greenbelt News Review faced an existential libel lawsuit from real estate developer and Maryland delegate Charles Bresler after quoting citizens who called his heated zoning negotiations “blackmail.” In Greenbelt Cooperative Publishing Ass’n v. Bresler (1970), the U.S. Supreme Court ruled unanimously for the city’s paper—establishing that “rhetorical hyperbole” in heated public debate is protected by the First Amendment.",
     media: {
-      wiki: "Greenbelt_Cooperative_Publishing_Ass'n,_Inc._v._Bresler",
-      fallbackWiki: "Greenbelt_News_Review",
-      commonsQuery: "Greenbelt Maryland Roosevelt Center",
-      caption: "The volunteer-run Greenbelt News Review won a unanimous 1970 U.S. Supreme Court First Amendment ruling."
+      wiki: "Greenbelt_News_Review",
+      fallbackWiki: "Newspaper",
+      commonsQuery: "community newspaper printing press journalism",
+      caption: "The volunteer-run Greenbelt News Review, whose 1970 U.S. Supreme Court libel victory strengthened First Amendment protection for local journalism."
     },
     sources: [
       ["Greenbelt Cooperative Publishing Ass'n v. Bresler", "https://en.wikipedia.org/wiki/Greenbelt_Cooperative_Publishing_Ass%27n,_Inc._v._Bresler"],
@@ -1653,10 +1664,10 @@ const loreEntries = [
     intro: "Carved in limestone in 1939 by Resettlement Administration sculptor Lenore Thomas Straus, Mother and Child anchors the north end of Greenbelt’s Roosevelt Center mall.",
     story: "Hired by the federal Resettlement Administration to give Greenbelt’s Streamline Moderne town square a human centerpiece, sculptor Lenore Thomas Straus carved her monumental limestone Mother and Child in 1939—depicting a mother offering her child a drink of water. Standing at the north end of Roosevelt Center mall alongside her bas-reliefs on the Community Center, the statue remains the enduring visual emblem of FDR’s planned cooperative town.",
     media: {
+      commonsFile: "File:Mother and Child Greenbelt 2018.jpg",
       wiki: "Lenore_Thomas_Straus",
-      fallbackWiki: "Greenbelt_Historic_District",
-      commonsQuery: "Mother and Child Greenbelt Maryland",
-      caption: "Lenore Thomas Straus’s 1939 limestone sculpture Mother and Child at the north end of Roosevelt Center in Greenbelt."
+      commonsQuery: "Mother and Child statue Greenbelt Maryland",
+      caption: "Lenore Thomas Straus’s 1939 limestone Mother and Child statue at Roosevelt Center in Greenbelt."
     },
     sources: [
       ["Lenore Thomas Straus", "https://en.wikipedia.org/wiki/Lenore_Thomas_Straus"],
@@ -1686,10 +1697,10 @@ const loreEntries = [
     intro: "When a half-billion-dollar redevelopment took shape on the 44-acre former Prince George’s Hospital Center hilltop, Bladensburg stunned neighboring Cheverly with a 2024 annexation vote.",
     story: "Plans by Prince George’s County and developer UrbanAtlantic to remake the 44-acre former Prince George’s Hospital Center site (“Hospital Hill”) into 1,300+ apartments and townhomes, a 71-room hotel, 40,000 square feet of retail, and 70,000 square feet of medical offices triggered an explosive border fight in October 2024, when Bladensburg’s council voted to annex the parcel and parts of the B–W Parkway. Blindsided officials in neighboring Cheverly and the county Redevelopment Authority filed competing lawsuits; facing unified pushback, Bladensburg dropped its bid in 2025 so the site could join Cheverly, while pivoting to its own 2026 Port Towns Sector Plan, new municipal center plans, and the 59-unit Towns at Hamlet Woods.",
     media: {
-      wiki: "Bladensburg,_Maryland",
-      fallbackWiki: "Cheverly,_Maryland",
-      commonsQuery: "Bladensburg Maryland",
-      caption: "Bladensburg and neighboring Cheverly clashed in 2024–2025 over the 44-acre Hospital Hill redevelopment."
+      wiki: "Prince_George's_Hospital_Center",
+      fallbackWiki: "Hospital",
+      commonsQuery: "Prince George's Hospital Center Cheverly Maryland",
+      caption: "The former Prince George’s Hospital Center on Hospital Hill, focus of the 2022–2024 Bladensburg–Cheverly annexation dispute."
     },
     sources: [
       ["WUSA9", "https://www.wusa9.com/"],
@@ -1704,9 +1715,9 @@ const loreEntries = [
     story: "After artists Tim Tate and Erwin Timmers crossed paths at D.C.’s 2000 Artomatic festival—and the Smithsonian’s Renwick Gallery bought Tate’s sculpture—they used the proceeds to launch a warm-glass school originally dubbed “Meltdown,” holding its very first class on September 13, 2001 at students’ urging. Student-turned-co-director Michael Janis joined the leadership triad on Half Street SE before eminent domain cleared their block for Nationals Park in 2006, driving the studio over the border to 3700 Otis Street in Mount Rainier. Known for kiln-casting recycled window glass into architectural public art (including panels for the Library of Congress) and trophies like the Black Reel Awards, it grew into one of the nation’s largest warm-glass centers.",
     media: {
       wiki: "Washington_Glass_School",
-      fallbackWiki: "Mount_Rainier,_Maryland",
-      commonsQuery: "Washington Glass School Mount Rainier",
-      caption: "Washington Glass School & Studio at 3700 Otis Street in Mount Rainier’s Gateway Arts District."
+      fallbackWiki: "Glass_art",
+      commonsQuery: "kiln cast glass sculpture studio warm glass",
+      caption: "Kiln-formed glass art; relocated from D.C.’s Buzzard Point to Otis Street in Mount Rainier in 2006, Washington Glass School anchors the Gateway Arts District."
     },
     sources: [
       ["Washington Glass School (Wikipedia)", "https://en.wikipedia.org/wiki/Washington_Glass_School"],
@@ -1737,9 +1748,10 @@ const loreEntries = [
     intro: "Platted in 1888 as a Victorian hilltop getaway called Charlton Heights—complete with clear-day views of the U.S. Capitol—the suburb foreclosed in the 1890s and reborn as Berwyn Heights in 1896.",
     story: "In 1888, Washington investors Edward Graves, James Waugh, and Benjamin Charlton bought roughly 400 acres rising 150 feet above the Indian Creek valley to market Charlton Heights to B&O Railroad commuters escaping city summer heat. When the 1891–1893 real estate slump bankrupted the Charlton Heights Improvement Company and sent tracts into foreclosure with Maryland banker Jacob Tome, residents regrouped and incorporated on April 2, 1896 as Berwyn Heights—borrowing the name from nearby Berwyn station and Berwyn Memorial Chapel, which a Pennsylvania donor had named in memory of his late young son.",
     media: {
-      wiki: "Berwyn_Heights,_Maryland",
-      commonsQuery: "Berwyn Heights Maryland",
-      caption: "Berwyn Heights, incorporated April 2, 1896 on the ridge above the Indian Creek valley."
+      wiki: "Baltimore_and_Ohio_Railroad",
+      fallbackWiki: "Streetcar_suburb",
+      commonsQuery: "Baltimore and Ohio Railroad station Maryland 1890s",
+      caption: "The Baltimore & Ohio Railroad, whose Washington Branch trains fueled the 1888 Charlton Heights real-estate boom before its 1896 renaming as Berwyn Heights."
     },
     sources: [
       ["Town of Berwyn Heights — History", "https://www.berwynheightsmd.gov/"],
@@ -1753,9 +1765,10 @@ const loreEntries = [
     intro: "Built straight from Victorian pattern books along a quirky grid of V- and U-shaped streets, Berwyn Heights’ 1888 O’Dea House still lifts its three-story octagonal tower above Ruatan Street.",
     story: "Between 1888 and 1892, the Charlton Heights Improvement Company erected showcase Queen Anne and Victorian homes ordered from architectural pattern books along winding, angular streets laid out for early transit access. Standing at 5804 Ruatan Street (originally Keleher Avenue, named for the Keleher brothers who helped promote the subdivision), the 1888 O’Dea House—crowned by a three-story octagonal tower—survived the company’s collapse and today houses the Berwyn Heights Historical Committee.",
     media: {
-      wiki: "Berwyn_Heights,_Maryland",
-      commonsQuery: "Berwyn Heights Maryland Victorian house",
-      caption: "Berwyn Heights preserves late-1880s Queen Anne pattern-book homes including the towered O’Dea House."
+      commonsFile: "File:ODea House Dec 08.JPG",
+      wiki: "Queen_Anne_style_architecture_in_the_United_States",
+      commonsQuery: "ODea House Berwyn Heights Maryland",
+      caption: "The 1888 O’Dea House in Berwyn Heights, built during the Charlton Heights boom with its distinctive Queen Anne tower."
     },
     sources: [
       ["Berwyn Heights Historical Committee", "https://berwynheightshistory.com/"],
@@ -1768,9 +1781,10 @@ const loreEntries = [
     intro: "In July 2008, a Prince George’s County SWAT team burst unannounced into sitting Mayor Cheye Calvo’s home over a drug-drop package he knew nothing about—turning the quiet town into a national flashpoint.",
     story: "On July 29, 2008, Prince George’s County narcotics officers executed a dynamic-entry SWAT raid on the home of Berwyn Heights Mayor Cheye Calvo after drug traffickers mailed a 32-pound box of marijuana to his doorstep to use his address as an unwitting drop. Officers fatally shot the family’s two Black Labrador retrievers and held Calvo and his mother-in-law at gunpoint before investigators completely cleared the mayor of any wrongdoing. The botched raid sparked federal scrutiny, lawsuits, and national debate over police militarization and no-knock warrants.",
     media: {
-      wiki: "Berwyn_Heights,_Maryland",
-      commonsQuery: "Berwyn Heights Maryland",
-      caption: "Berwyn Heights drew national scrutiny in July 2008 after a botched SWAT raid on Mayor Cheye Calvo’s home."
+      wiki: "SWAT",
+      fallbackWiki: "No-knock_warrant",
+      commonsQuery: "SWAT tactical police team",
+      caption: "Tactical SWAT unit; the mistaken 2008 no-knock raid on Berwyn Heights Mayor Cheye Calvo’s home sparked Maryland’s statewide SWAT transparency law."
     },
     sources: [
       ["Berwyn Heights, Maryland", "https://en.wikipedia.org/wiki/Berwyn_Heights,_Maryland"],
@@ -1783,10 +1797,10 @@ const loreEntries = [
     intro: "Centuries after Conoy peoples camped along Indian Creek, the paved Indian Creek Trail threads past Berwyn Heights’ 1960s volunteer-built Sports Park straight into Lake Artemesia.",
     story: "Long before the 1888 railroad suburb rose on the ridge, indigenous Anacostank (Conoy) peoples lived along the Indian Creek valley, where archaeological excavations uncovered prehistoric artifacts. In the 1960s, Berwyn Heights residents pitched in to build their own community Sports Park along Berwyn Road and Ruatan Street before handing it into the county park system; today the paved Indian Creek Trail skirts the fields and links riders seamlessly into Lake Artemesia and the Anacostia Tributary Trail System.",
     media: {
-      wiki: "Lake_Artemesia",
-      fallbackWiki: "Berwyn_Heights,_Maryland",
-      commonsQuery: "Indian Creek Trail Berwyn Heights Lake Artemesia",
-      caption: "The Indian Creek Trail links Berwyn Heights’ Sports Park directly into Lake Artemesia and the Anacostia trails."
+      commonsFile: "File:Indian Creek and Paint Branch meet to from the northeast branch of the anacostia.jpg",
+      wiki: "Paint_Branch",
+      commonsQuery: "Indian Creek Paint Branch confluence College Park",
+      caption: "Confluence of Indian Creek and Paint Branch along the corridor trail network."
     },
     sources: [
       ["Town of Berwyn Heights — Parks", "https://www.berwynheightsmd.gov/"],
@@ -1801,10 +1815,10 @@ const loreEntries = [
     intro: "Straddling Eastern Avenue and Bladensburg Road so its driveway sat in D.C. and its roulette tables sat in Maryland, the “Gentleman Gambler’s” illegal mansion casino ran free limos for Washington’s elite.",
     story: "Formally called the Maryland Athletic Club—and known to everyone as Jimmy’s Place—James “Jimmy” LaFontaine’s plush casino beside the Bladensburg Road line grew into the biggest illegal gambling house between Saratoga and Palm Beach during the 1930s and 1940s. LaFontaine sent free limousines to pick up politicians and lobbyists downtown, shut down whenever grand juries sat, donated to local firehouses, and even refunded locals who gambled away rent money. Lawsuits like Ugast v. LaFontaine (1947) finally closed the doors, and his 1949 death fueled decades of border rumors over hidden cash millions.",
     media: {
-      wiki: "Bladensburg,_Maryland",
-      fallbackWiki: "Colmar_Manor,_Maryland",
-      commonsQuery: "Bladensburg Road Maryland",
-      caption: "Bladensburg Road at the D.C.–Maryland border, where Jimmy LaFontaine ran his notorious casino until 1947."
+      wiki: "Roulette",
+      fallbackWiki: "Casino",
+      commonsQuery: "vintage roulette wheel gambling table casino",
+      caption: "Roulette table; Jimmy LaFontaine’s ‘Jimmy’s Place’ on Bladensburg Road operated as an open-secret high-stakes gambling palace across the D.C. line."
     },
     sources: [
       ["WETA Boundary Stones", "https://boundarystones.weta.org/"],
@@ -1817,10 +1831,10 @@ const loreEntries = [
     intro: "Sitting right on Rhode Island Avenue at the D.C. line, Bass’ Liquors divided Mount Rainier for years—blamed for late-night blight by city leaders while defenders called it a neighborhood bank.",
     story: "For decades, few topics sparked sharper arguments in Mount Rainier than Bass’ Liquors right at the Maryland gateway. City mayors, councils, and nearby homeowners waged a drawn-out campaign before the county liquor board, arguing the late-night corner attracted loitering, public urination, and crime. Longtime patrons pushed back just as fiercely, noting the shop doubled as an informal check-cashing counter and convenience hub in an area short on traditional banks—before regulatory and licensing battles finally forced it to close.",
     media: {
-      wiki: "U.S._Route_1_in_Maryland",
-      fallbackWiki: "Mount_Rainier_Historic_District",
-      commonsQuery: "US Route 1 Maryland",
-      caption: "U.S. Route 1 in Maryland — the gateway corridor where Mount Rainier’s multi-year battle over Bass’ Liquors unfolded."
+      wiki: "Liquor_store",
+      fallbackWiki: "Eminent_domain",
+      commonsQuery: "corner liquor store storefront neon sign",
+      caption: "Neighborhood liquor store; the long-running Mount Rainier dispute over Bass’ Liquors at Rhode Island Avenue and 34th Street reshaped city redevelopment politics."
     },
     sources: [
       ["The Washington Post", "https://www.washingtonpost.com/"],
@@ -1883,9 +1897,9 @@ const loreEntries = [
     story: "Because Greenbelt was built in 1937 around government-planned cooperatives, McCarthy-era rumor mills loved casting it as a hotbed of radicals. In July 1953, longtime Navy Hydrographic Office civilian and Greenbelt leader Abraham Chasanow was abruptly suspended without pay as a “security risk” based on anonymous whispers to the FBI. Rallying 97 character affidavits from neighbors, colleagues, and admirals, Chasanow won full exoneration in May 1954—and Pulitzer-winning journalist Anthony Lewis’s reporting turned his Greenbelt ordeal into the 1956–57 20th Century Fox film Three Brave Men starring Ernest Borgnine.",
     media: {
       wiki: "Three_Brave_Men",
-      fallbackWiki: "Greenbelt_Historic_District",
-      commonsQuery: "Greenbelt Maryland historic",
-      caption: "Greenbelt resident Abraham Chasanow’s 1953–1954 Red Scare exoneration inspired the film Three Brave Men."
+      fallbackWiki: "McCarthyism",
+      commonsQuery: "1950s federal security hearing Red Scare",
+      caption: "The 1957 film Three Brave Men dramatized Greenbelt resident Abraham Chasanow’s real-life 1953 battle to clear his name during the Red Scare."
     },
     sources: [
       ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"],
@@ -1899,9 +1913,9 @@ const loreEntries = [
     story: "Since 2018, few Greenbelt topics have sparked more council wrangling and neighborhood gossip than Quantum Companies’ grand plan to wrap 54-acre Beltway Plaza Mall in up to 2,500 apartments, a hotel, and pedestrian plazas. Residents split over Greenbelt Road traffic, school crowding, and the fate of independent immigrant shops keeping the retro mall lively even as national anchors like TJ Maxx and Joann departed. After intense hearings won Phase 1 approval (750 apartments, a 92-room hotel, and a 27,000-square-foot city rec hall) in September 2021, years of delays left the vintage 1963 footprint largely unchanged into 2025.",
     media: {
       wiki: "Beltway_Plaza_Mall",
-      fallbackWiki: "Greenbelt,_Maryland",
+      fallbackWiki: "Shopping_mall",
       commonsQuery: "Beltway Plaza Mall Greenbelt Maryland",
-      caption: "1963-era Beltway Plaza Mall in Greenbelt, centerpiece of a years-long mixed-use redevelopment saga."
+      caption: "Beltway Plaza Mall in Greenbelt, one of Prince George’s County’s earliest indoor shopping centers, now slated for mixed-use redevelopment."
     },
     sources: [
       ["UrbanTurf", "https://dc.urbanturf.com/"],
@@ -1965,10 +1979,11 @@ const loreEntries = [
     intro: "On the second floor of Greenbelt’s Art Deco Community Center at 15 Crescent Road, municipal pottery rooms run wheels, multiple kilns, outdoor Raku firings, and Artists-in-Residence.",
     story: "Tucked into Rooms 304 and 305 of Greenbelt’s historic 1937 Community Center—the same landmark building adorned with Lenore Thomas Straus’s New Deal bas-reliefs—the City of Greenbelt’s recreation department runs a full community ceramics studio. Separate hand-building, wheel-throwing, and kiln rooms host beginner-to-advanced classes, open studio hours, outdoor Raku firings, and resident ceramic artists continuing the city’s 1937 cooperative craft tradition.",
     media: {
-      wiki: "Greenbelt_Historic_District",
+      commonsFile: "File:2008 04 02 - Greenbelt - Community Center.jpg",
+      wiki: "Ceramic_art",
       fallbackWiki: "Pottery",
       commonsQuery: "Greenbelt Community Center Maryland",
-      caption: "Greenbelt’s 1937 Art Deco Community Center at 15 Crescent Road houses an active municipal pottery studio upstairs."
+      caption: "Greenbelt Community Center (the 1937 Center School), home to Greenbelt’s public pottery studio and ceramics co-op."
     },
     sources: [
       ["City of Greenbelt — Community Center", "https://www.greenbeltmd.gov/"],
@@ -1981,10 +1996,10 @@ const loreEntries = [
     intro: "Growing out of the 1991 North Brentwood Historical Society and a 1996 Smithsonian exhibition, Prince George’s County’s African American museum opened on Rhode Island Avenue in 2010.",
     story: "Launched in 1991 when local historians and former Mayor Lillian K. Beverly founded the North Brentwood Historical Society to gather oral histories and artifacts, the effort first reached regional audiences through the 1996–1997 “Footsteps from North Brentwood” exhibition at the Smithsonian’s Anacostia Community Museum. Opened in 2010 at 4519 Rhode Island Avenue in North Brentwood—the county’s first incorporated Black town—the Prince George’s African American Museum and Cultural Center (PGAAMCC) anchors the Gateway Arts District with rotating contemporary Black art exhibitions, county history archives, lectures, and youth workshops.",
     media: {
-      wiki: "Prince_George's_African_American_Museum_and_Cultural_Center",
-      fallbackWiki: "North_Brentwood,_Maryland",
-      commonsQuery: "North Brentwood Maryland Rhode Island Avenue",
-      caption: "North Brentwood, Maryland — home to the Prince George’s African American Museum & Cultural Center at 4519 Rhode Island Avenue."
+      wiki: "Museum",
+      fallbackWiki: "Art_exhibition",
+      commonsQuery: "African American history museum exhibition gallery",
+      caption: "Museum exhibition gallery; the Prince George’s African American Museum & Cultural Center opened in North Brentwood in 2010 to preserve county Black history and art."
     },
     sources: [
       ["Town of North Brentwood", "https://www.northbrentwood.com/"],
@@ -2017,10 +2032,10 @@ const loreEntries = [
     intro: "In 2010–2011, immigrant-advocacy group CASA restored the vacant McCormick-Goodhart Mansion at 8151 15th Avenue into a LEED Gold community headquarters.",
     story: "Sitting vacant and crumbling near the Hyattsville–Langley Park border, the historic McCormick-Goodhart Mansion found an unexpected second life when CASA de Maryland led a multi-million-dollar historic tax-credit restoration in 2010–2011. Reopened as the LEED Gold CASA Multicultural Center at 8151 15th Avenue, the former estate now serves thousands of Latino and working-class immigrant families across Prince George’s County with legal aid, worker organizing, language classes, and community halls.",
     media: {
-      wiki: "CASA_de_Maryland",
-      fallbackWiki: "Hyattsville,_Maryland",
-      commonsQuery: "Hyattsville Maryland historic building",
-      caption: "Hyattsville and neighboring Langley Park, home to CASA’s Multicultural Center in the restored McCormick-Goodhart Mansion."
+      wiki: "Langley_Park_(Langley_Park,_Maryland)",
+      fallbackWiki: "Georgian_Revival_architecture",
+      commonsQuery: "Langley Park Mansion McCormick-Goodhart Maryland",
+      caption: "The 1924 Georgian Revival McCormick-Goodhart Mansion (Langley Park), restored by CASA as its Multicultural Center."
     },
     sources: [
       ["CASA", "https://wearecasa.org/"],
@@ -2049,9 +2064,9 @@ const loreEntries = [
     story: "Co-organized by watershed groups including the Anacostia Watershed Society at Bladensburg Waterfront Park, the bilingual Festival del Río Anacostia reconnects the corridor’s large Latino community with the river running right past their neighborhoods. Families board pontoon boats, sample Latin American food, dance to live music, and join hands-on Spanish-and-English ecology workshops aimed at restoring the Anacostia.",
     media: {
       wiki: "Bladensburg_Waterfront_Park",
-      fallbackWiki: "Bladensburg,_Maryland",
-      commonsQuery: "Bladensburg Waterfront Park Anacostia",
-      caption: "Bladensburg Waterfront Park along the Anacostia River, host of the annual bilingual Festival del Río Anacostia."
+      fallbackWiki: "Kayaking",
+      commonsQuery: "Anacostia River festival canoe kayak Bladensburg",
+      caption: "Bladensburg Waterfront Park on the Anacostia River, host of the annual bilingual Festival del Río celebration."
     },
     sources: [
       ["Anacostia Watershed Society", "https://www.anacostiaws.org/"],
@@ -2064,10 +2079,10 @@ const loreEntries = [
     intro: "Along Route 1’s Gateway municipalities, Salvadoran-born Rocio Treminio-Lopez became Maryland’s first elected Latina mayor in the Town of Brentwood, joined next door by Mount Rainier’s Celina Benitez in 2021.",
     story: "Reflecting the rapid growth and civic leadership of the corridor’s Latino community, Salvadoran immigrant Rocio Treminio-Lopez stepped in as interim mayor of the Town of Brentwood in late 2014 before winning election as Maryland’s first elected Latina mayor—later partnering with North Brentwood’s mayor to dismantle the Windom Road segregation barrier. Right across the municipal border in 2021, the City of Mount Rainier elected Celina Benitez as its own first Latina mayor.",
     media: {
-      wiki: "Brentwood,_Maryland",
-      fallbackWiki: "Mount_Rainier_Historic_District",
-      commonsQuery: "Brentwood Maryland",
-      caption: "Brentwood and neighboring Mount Rainier made Maryland political history with pioneering Latina mayors."
+      wiki: "Mayor",
+      fallbackWiki: "Town_hall",
+      commonsQuery: "municipal town hall council mayor gavel",
+      caption: "Municipal civic leadership; Brentwood’s Rocio Treminio-Lopez and Mount Rainier’s Celina Benitez made history as pioneering Salvadoran-born Latina mayors."
     },
     sources: [
       ["Town of Brentwood", "https://www.brentwoodmd.gov/"],
@@ -2097,9 +2112,9 @@ const loreEntries = [
     story: "Internationally celebrated painter, textile designer, and longtime Howard University professor Loïs Mailou Jones (1905–1998) lived for decades at 1220 Quincy Street NE in Brookland. Drawing on her transformative years in Paris, she turned her Brookland residence into the famed “Little Paris Studio,” hosting regular critiques and painting sessions with local Black artists including Alma Thomas—cementing Brookland’s mid-century reputation as a vibrant haven for Black scholars and artists.",
     media: {
       wiki: "Lois_Mailou_Jones",
-      fallbackWiki: "Brookland_(Washington,_D.C.)",
-      commonsQuery: "Lois Mailou Jones artist",
-      caption: "Painter and Howard professor Loïs Mailou Jones hosted the “Little Paris Studio” at 1220 Quincy Street NE in Brookland."
+      fallbackWiki: "Harlem_Renaissance",
+      commonsQuery: "Lois Mailou Jones artist painting",
+      caption: "Painter and Howard University art professor Loïs Mailou Jones kept her longtime home and studio in Brookland."
     },
     sources: [
       ["Loïs Mailou Jones (Wikipedia)", "https://en.wikipedia.org/wiki/Lois_Mailou_Jones"],
@@ -2113,9 +2128,9 @@ const loreEntries = [
     story: "For decades, Brookland’s “Little Rome” skyline belonged to Catholic monasteries and seminaries—including Holy Name College at 1400 Shepherd Street NE. In 1986–1987, Howard University purchased the grand stone campus to house its School of Divinity and Mays Hall, adding an institutional Black academic flagship right into the heart of the neighborhood where Howard professors like Ralph Bunche, Sterling Brown, and Loïs Mailou Jones had already made their homes.",
     media: {
       wiki: "Howard_University_School_of_Divinity",
-      fallbackWiki: "Brookland_(Washington,_D.C.)",
-      commonsQuery: "Brookland Washington DC historic campus",
-      caption: "Brookland’s 1400 Shepherd Street NE campus served as the Howard University School of Divinity starting in 1986–1987."
+      fallbackWiki: "Collegiate_Gothic",
+      commonsQuery: "Collegiate Gothic stone seminary building",
+      caption: "Collegiate Gothic seminary architecture; Howard University’s School of Divinity occupied the historic Holy Cross College campus in Brookland for decades."
     },
     sources: [
       ["Howard University School of Divinity", "https://divinity.howard.edu/"],
@@ -2128,10 +2143,10 @@ const loreEntries = [
     intro: "Built on Webster Street alongside the Randall family’s early lots, North Brentwood AME Zion and First Baptist anchored the town—whose WWI dead include John Seaburn on Bladensburg’s Peace Cross.",
     story: "As Black families began buying lots in future North Brentwood in 1891, faith institutions quickly became the town’s civic backbone—led by North Brentwood AME Zion Church (built in the early 1900s on Webster Street) and First Baptist Church of North Brentwood. The tight-knit community also sent sons to fight in World War I despite Jim Crow at home, including North Brentwood’s John Seaburn, one of the African American soldiers among the 49 county men honored on Bladensburg’s 1925 Peace Cross.",
     media: {
+      commonsFile: "File:First Baptist Church of North Brentwood.jpg",
       wiki: "African_Methodist_Episcopal_Zion_Church",
-      fallbackWiki: "North_Brentwood,_Maryland",
-      commonsQuery: "historic African American church Maryland",
-      caption: "AME Zion and First Baptist congregations anchored North Brentwood’s early civic life alongside its 1891 founding lots."
+      commonsQuery: "First Baptist Church of North Brentwood Maryland",
+      caption: "First Baptist Church of North Brentwood, one of the town’s foundational African American congregations."
     },
     sources: [
       ["The Washington Informer", "https://www.washingtoninformer.com/"],
@@ -2144,10 +2159,10 @@ const loreEntries = [
     intro: "Opened in 1928 with community backing and a Rosenwald Fund grant, Lakeland High School served for over two decades as the vital segregated high school for Black students in northern Prince George’s County.",
     story: "Before county schools desegregated, Black teenagers across northern Prince George’s County had nowhere close to attend high school until Lakeland families partnered with county funds and Julius Rosenwald’s school-building grant to open Lakeland High School in 1928. Operating as a high school until 1950 (before serving as a junior high and elementary school), the institution anchored generations of Lakeland and corridor-wide Black scholarship long before 1970s urban renewal reshaped the neighborhood.",
     media: {
-      wiki: "Lakeland,_College_Park,_Maryland",
+      wiki: "School_segregation_in_the_United_States",
       fallbackWiki: "Rosenwald_School",
-      commonsQuery: "Lakeland College Park Maryland",
-      caption: "Historic Lakeland in College Park, where the 1928 Rosenwald-funded Lakeland High School served Black students until 1950."
+      commonsQuery: "historic African American schoolhouse Maryland 1930s",
+      caption: "Segregated-era schoolhouse history; built with Rosenwald funds in 1928, Lakeland High School served Black students from across northern Prince George’s County."
     },
     sources: [
       ["Lakeland, College Park, Maryland", "https://en.wikipedia.org/wiki/Lakeland,_College_Park,_Maryland"],
@@ -2161,9 +2176,9 @@ const loreEntries = [
     story: "When Hiram Whittle entered the University of Maryland’s engineering college in 1951 as its first Black male undergraduate—followed by Elaine Johnson Coates arriving in 1955 and graduating in 1959 as UMD’s first Black woman bachelor’s recipient—they broke decades of segregation on the College Park campus (honored together in 2022’s Johnson-Whittle Hall). A dozen years later in 1971, Black student activism established the Nyumburu Cultural Center—named from the Swahili word for “freedom house”—as a permanent home for Black scholarship, arts, and community at UMD.",
     media: {
       wiki: "Elaine_Johnson_Coates",
-      fallbackWiki: "University_of_Maryland,_College_Park",
-      commonsQuery: "University of Maryland College Park campus",
-      caption: "University of Maryland in College Park, honoring pioneers Hiram Whittle and Elaine Johnson Coates alongside the 1971 Nyumburu Cultural Center."
+      fallbackWiki: "Civil_rights_movement",
+      commonsQuery: "civil rights college integration 1950s",
+      caption: "Elaine Johnson Coates and the 1950s Black pioneers who desegregated the University of Maryland, honored by the Nyumburu Cultural Center."
     },
     sources: [
       ["Elaine Johnson Coates (Wikipedia)", "https://en.wikipedia.org/wiki/Elaine_Johnson_Coates"],
@@ -2176,10 +2191,10 @@ const loreEntries = [
     intro: "Built by a mixed-race workforce in 1937 yet kept all-white for nearly 30 years, Old Greenbelt’s housing barrier cracked on February 12, 1966 when Angela and Rivers Williams moved into 7-H Southway.",
     story: "Though Black and white laborers worked side by side to build New Deal Greenbelt in 1937, Jim Crow rules barred Black families from living in the cooperative city for almost three decades. Around 1963, residents formed Greenbelt Citizens for Fair Housing to challenge real estate steering; working with the group, Pastor Angela (“Angie”) Williams and Rivers Williams moved into 7-H Southway in Greenbelt Homes Incorporated on February 12, 1966, breaking the barrier in Old Greenbelt. In 2013, the city elected Emmett Jordan as its first Black mayor.",
     media: {
-      wiki: "Greenbelt_Historic_District",
-      fallbackWiki: "Greenbelt,_Maryland",
-      commonsQuery: "Greenbelt Homes Incorporated Maryland",
-      caption: "Old Greenbelt’s cooperative homes, where Pastor Angela and Rivers Williams broke the housing color line at 7-H Southway in February 1966."
+      commonsFile: "File:Greenbelt Museum Exterior 1.jpg",
+      wiki: "Fair_Housing_Act",
+      commonsQuery: "Greenbelt Museum historic house Maryland",
+      caption: "Historic 1937 Greenbelt Homes rowhouse (now the Greenbelt Museum), part of the cooperative community integrated in 1966."
     },
     sources: [
       ["Greenbelt Museum", "https://www.greenbeltmuseum.org/"],
@@ -2228,10 +2243,11 @@ const loreEntries = [
     intro: "Chartered in 1912 at 3401 Bladensburg Road, Fort Lincoln Cemetery hides a 1683 fieldstone spring house, a 1929 Shakespeare-window chapel, a 32-foot floral clock, and the grave of Dick Gregory.",
     story: "Long before the Maryland General Assembly chartered 176-acre Fort Lincoln Cemetery in 1912, its grounds held the 1683 Old Spring House—an 11-foot-square fieldstone dairy cooler ranked among Maryland’s oldest standing buildings—beside the spring where President Abraham Lincoln rested beneath the centuries-old Lincoln Oak while inspecting Civil War troops. Later landmarks include architect Horace Peaslee’s 1929 “Little Church” (with stained glass depicting Shakespeare’s Seven Ages of Man) and a 32-foot outdoor floral clock built in 1938; notable burials range from Edmonston Mayor Taro Matsudaira to comedian and civil rights activist Dick Gregory.",
     media: {
+      commonsFile: "File:Fort Lincoln Cemetery, Brentwood, Maryland 001.JPG",
       wiki: "Fort_Lincoln_Cemetery",
       fallbackWiki: "Spring_house",
-      commonsQuery: "Fort Lincoln Cemetery Bladensburg Road",
-      caption: "Fort Lincoln Cemetery on Bladensburg Road, home to the 1683 Old Spring House and Horace Peaslee’s 1929 Little Church."
+      commonsQuery: "Fort Lincoln Cemetery Brentwood Maryland",
+      caption: "Fort Lincoln Cemetery along Bladensburg Road, site of the 1683 Old Spring House and the Lincoln Oak."
     },
     sources: [
       ["Atlas Obscura — Fort Lincoln Cemetery", "https://www.atlasobscura.com/"],
@@ -2260,10 +2276,11 @@ const loreEntries = [
     intro: "Steps across from the Riverdale MARC station parking lot near 6220 Rhode Island Avenue, a quiet one-acre cemetery holds George, Rosalie, and UMD co-founder Charles Benedict Calvert.",
     story: "Bounded by East-West Highway and Queensbury Road right across from the Riverdale MARC train lot, the fenced one-acre Calvert Family Cemetery holds burials dating exclusively from 1809 to 1864—including Riversdale plantation builders George Calvert (1768–1838), diarist-letter-writer Rosalie Stier Calvert (1778–1821), and their son Charles Benedict Calvert (1808–1864), co-founder of what became the University of Maryland. Maintained by the Riversdale Historical Society from 1968 onward, the cemetery and memorial park were formally transferred in 2025 to the University of Maryland College Park Foundation for perpetual care.",
     media: {
-      wiki: "Riversdale_(Riverdale_Park,_Maryland)",
-      fallbackWiki: "Riverdale_Park,_Maryland",
+      commonsFile: "File:Calvert Cemetery Nov 2008.JPG",
+      commonsCategory: "Category:Calvert_Family_Cemetery",
+      wiki: "Gravestone",
       commonsQuery: "Calvert Family Cemetery Riverdale Park",
-      caption: "Riversdale’s Calvert family estate—the family’s 1809–1864 burial ground sits across from the Riverdale MARC lot."
+      caption: "The Calvert Family Cemetery in Riverdale Park, burial ground of George and Rosalie Stier Calvert."
     },
     sources: [
       ["Riversdale Historical Society", "https://www.riversdale.org/"],
@@ -2360,10 +2377,11 @@ const loreEntries = [
     intro: "Rather than skirting the campus edge, Maryland’s 16-mile Purple Line threads overhead-wire light rail directly down UMD’s Campus Drive—with overnight test trains rolling by 2025–2026.",
     story: "After years of construction detours and the 2020 contractor walkout, the Purple Line’s boldest stretch took shape right through the University of Maryland: five campus-area stations carrying light-rail vehicles down Campus Drive past Rossborough Lane, Regents Drive, and Stamp Student Union to connect College Park–UMD Metro with Riverdale Park and East Riverdale. With overall construction past 90% and live-wire night test trains rolling under temporary traffic holds in 2025–2026, Maryland transit officials pushed to hold the late-2027 opening target even as contractors floated a July 2028 mitigation date.",
     media: {
-      wiki: "Light_rail",
-      fallbackWiki: "Purple_Line_(Maryland)",
-      commonsQuery: "Purple Line Maryland light rail train",
-      caption: "Purple Line light-rail vehicles began overnight live-wire testing along UMD’s Campus Drive as construction passed 90%."
+      commonsFile: "File:Purple Line Under Construction at US Route 1.jpg",
+      wiki: "Purple_Line_(Maryland)",
+      fallbackWiki: "Light_rail",
+      commonsQuery: "Purple Line Under Construction US Route 1 Maryland",
+      caption: "Maryland Purple Line light rail guideway under construction at U.S. Route 1 beside the University of Maryland."
     },
     sources: [
       ["Purple Line MD", "https://www.purplelinemd.com/"],
