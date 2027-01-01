@@ -1121,8 +1121,9 @@ const CORRIDOR_GEO = {
   "calvert-family-cemetery": [38.9642, -76.9348], // 6220 Rhode Island Ave (across from MARC lot)
   "manifest-bread":          [38.9636, -76.9344], // 6208 Rhode Island Ave
   "leland-hospital":     [38.9647, -76.9396], // 4408 Queensbury Rd (West Riverdale)
-  "whole-foods-lawsuit": [38.9693, -76.9371], // 6621 Baltimore Ave (Riverdale Park Station)
-  "ercoupe":             [38.9695, -76.9245], // ERCO plant near Kenilworth & Paint Branch
+  "whole-foods-lawsuit":     [38.9693, -76.9371], // 6621 Baltimore Ave (Riverdale Park Station)
+  "rinaldis-riverdale-bowl": [38.9670, -76.9212], // 6322 Kenilworth Ave (1962 bowling alley)
+  "ercoupe":                 [38.9695, -76.9245], // ERCO plant near Kenilworth & Paint Branch
 
   // Riverdale (East Riverdale) lore
   "two-riverdales":        [38.9625, -76.9185], // East of Kenilworth Ave
@@ -1147,6 +1148,7 @@ const CORRIDOR_GEO = {
   "boondocks-dbk":         [38.9890, -76.9432], // South Campus / Diamondback newsroom
   "tornado-2001":          [38.9905, -76.9412], // North UMD campus tornado track
   "town-hall-demolition":  [38.9912, -76.9333], // 8135 Baltimore Ave
+  "college-park-duckpins": [39.0022, -76.9312], // 9021 Baltimore Ave (College Park Lanes / Lucky Strike)
   "lakeland-high-school":  [38.9888, -76.9292], // Historic Lakeland school site
   "lakeland-reparations":  [38.9902, -76.9278], // Historic Lakeland community
   "lakeland-lake":         [38.9915, -76.9235], // Lake Artemesia

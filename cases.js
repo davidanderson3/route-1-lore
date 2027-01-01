@@ -2319,6 +2319,40 @@ const loreEntries = [
       ["miXt Food Hall", "https://www.mixtfoodhall.com/"],
       ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
     ]
+  },
+
+  // Corridor bowling & duckpin culture
+  {
+    id: "rinaldis-riverdale-bowl", place: "Riverdale Park", year: "1962–present", theme: "Civic & Arts",
+    title: "Nick Rinaldi’s 1962 bowling empire on Kenilworth Avenue", label: "Rinaldi’s Riverdale Bowl",
+    intro: "Opened in October 1962 at 6322 Kenilworth Avenue by suburban bowling impresario Nick Rinaldi, Rinaldi’s Riverdale Bowl still rolls 32 league lanes right on the Riverdale dividing line.",
+    story: "Before national entertainment chains took over the lanes, independent proprietor Nick Rinaldi built a Prince George’s and Montgomery County bowling empire—running neighborhood houses from Hyattsville’s Queenstown Bowl and Riggs Bowl to Nick Rinaldi Bowling Lanes on Kenilworth Avenue, which opened in October 1962. Surviving decades of suburban turnover as Rinaldi’s Riverdale Bowl, the renovated 32-lane house at 6322 Kenilworth Avenue remains a fiercely loyal home for league nights, tournaments, and the 11th Frame bar.",
+    media: {
+      wiki: "Bowling_alley",
+      fallbackWiki: "Riverdale_Park,_Maryland",
+      commonsQuery: "bowling alley lanes pins retro",
+      caption: "Opened in October 1962 at 6322 Kenilworth Avenue, Rinaldi’s Riverdale Bowl carries on Prince George’s County’s league-bowling tradition."
+    },
+    sources: [
+      ["Rinaldi’s Riverdale Bowl", "https://www.rinaldilanes.com/"],
+      ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
+    ]
+  },
+  {
+    id: "college-park-duckpins", place: "College Park", year: "1950s–present", theme: "Civic & Arts",
+    title: "When Route 1 split down the middle between duckpins and ten-pins", label: "College Park Lanes",
+    intro: "For decades at 9021 Baltimore Avenue, College Park’s 40-lane alley ran Maryland’s grapefruit-sized duckpin balls on lanes 1–20 right alongside ten-pins on lanes 21–40.",
+    story: "During Prince George’s County’s mid-century duckpin golden age, bowling alleys along Route 1—including Hyattsville’s Arcade Building and College Park Lanes at 9021 Baltimore Avenue—catered to Maryland’s fiercely loyal duckpin bowlers using three-pound, fingerless balls against squat pins. Even after Fair Lanes was bought by AMF in 1995, AMF College Park famously split its 40 lanes down the middle (duckpins on 1–20, ten-pins on 21–40) before aging pinsetters retired duckpins and the Route 1 house reinvented itself as blacklight-lit Bowlero and Lucky Strike.",
+    media: {
+      wiki: "Duckpin_bowling",
+      fallbackWiki: "College_Park,_Maryland",
+      commonsQuery: "duckpin bowling balls pins Maryland",
+      caption: "Maryland’s traditional fingerless duckpin balls once shared the lanes side-by-side with ten-pins at 9021 Baltimore Avenue."
+    },
+    sources: [
+      ["Duckpin bowling (Wikipedia)", "https://en.wikipedia.org/wiki/Duckpin_bowling"],
+      ["The Diamondback", "https://dbknews.com/"]
+    ]
   }
 ];
 
@@ -2869,5 +2903,13 @@ const loreConnections = [
   { from: "windom-monument", to: "place:Brentwood", kind: "place-link", label: "Joint 2024 park", why: "The Town of Brentwood and Town of North Brentwood co-created Windom Road Historic Barrier Park, dedicated June 29, 2024." },
   { from: "bartlett-usct", to: "place:Brentwood", kind: "place-link", label: "Platted Brentwood (1891)", why: "Captain Wallace Bartlett’s 1891 Holladay Land & Improvement Company platted the southern subdivision that incorporated as the Town of Brentwood on July 12, 1922." },
   { from: "gateway-farmers-market", to: "place:Brentwood", kind: "place-link", label: "3716 Rhode Island Ave", why: "The Bunker Hill Fire Station lot hosting the Saturday Gateway Farmers Market straddles the Mount Rainier–Brentwood border." },
-  { from: "latina-mayors", to: "place:Mount Rainier", kind: "place-link", label: "Mount Rainier’s 2021 milestone", why: "Right next door to Brentwood’s Rocio Treminio-Lopez, the City of Mount Rainier elected Celina Benitez as its first Latina mayor in 2021." }
+  { from: "latina-mayors", to: "place:Mount Rainier", kind: "place-link", label: "Mount Rainier’s 2021 milestone", why: "Right next door to Brentwood’s Rocio Treminio-Lopez, the City of Mount Rainier elected Celina Benitez as its first Latina mayor in 2021." },
+
+  // Bowling & duckpin threads
+  { from: "rinaldis-riverdale-bowl", to: "college-park-duckpins", kind: "thread", label: "Corridor bowling houses", why: "Two surviving Route 1–area bowling landmarks—Nick Rinaldi’s 1962 independent house on Kenilworth Avenue and the 40-lane College Park alley up Baltimore Avenue." },
+  { from: "rinaldis-riverdale-bowl", to: "two-riverdales", kind: "thread", label: "Right on Kenilworth Ave", why: "Rinaldi’s Riverdale Bowl sits directly along Kenilworth Avenue, the dividing line between the Town of Riverdale Park and unincorporated Riverdale." },
+  { from: "rinaldis-riverdale-bowl", to: "beltway-plaza-saga", kind: "thread", label: "1962–63 suburban hangouts", why: "Rinaldi’s Riverdale Bowl (1962) and Greenbelt’s Beltway Plaza Mall (1963) opened back-to-back as mid-century Prince George’s County weekend hangouts." },
+  { from: "rinaldis-riverdale-bowl", to: "pyramid-atlantic", kind: "thread", label: "Hyattsville–Riverdale lanes", why: "Both trace Prince George’s County’s mid-century bowling craze—from the Arcade Building’s vanished duckpin lanes in Hyattsville to Nick Rinaldi’s surviving 1962 alley." },
+  { from: "college-park-duckpins", to: "pyramid-atlantic", kind: "thread", label: "Maryland duckpin era", why: "Both buildings hosted Maryland’s beloved duckpin bowling tradition—Hyattsville’s historic Arcade Building and College Park Lanes’ former duckpin half." },
+  { from: "college-park-duckpins", to: "town-hall-demolition", kind: "thread", label: "North Baltimore Ave strip", why: "Just up Baltimore Avenue from the site of 75-year-old Town Hall Liquors, 9021 Baltimore Ave weathered decades of Route 1 reinvention from AMF duckpins to Lucky Strike." }
 ];
