@@ -119,7 +119,7 @@ const loreEntries = [
       wiki: "Woodridge,_Washington,_D.C.",
       fallbackWiki: "District_of_Columbia_Public_Library",
       commonsQuery: "Woodridge Washington DC",
-      caption: "Woodridge Neighborhood Library in Northeast Washington, D.C."
+      caption: "Woodridge, Northeast Washington, D.C., home to the Woodridge Neighborhood Library."
     },
     sources: [
       ["DC Public Library: Woodridge", "https://www.dclibrary.org/plan-visit/woodridge-library"]
@@ -790,7 +790,7 @@ const loreEntries = [
     media: {
       wiki: "University_Park,_Maryland",
       commonsQuery: "University Park MD Town Hall",
-      caption: "University Park Town Hall, housed in a former residence inside a town with no commercial properties."
+      caption: "University Park, Maryland — a residential town with no commercial properties."
     },
     sources: [
       ["University Park, Maryland", "https://en.wikipedia.org/wiki/University_Park,_Maryland"],
@@ -1095,7 +1095,7 @@ const loreEntries = [
       commonsCategory: "Category:Mount_Rainier,_Maryland",
       wiki: "Mount_Rainier,_Maryland",
       commonsQuery: "Mount Rainier Maryland arts",
-      caption: "3309 Bunker Hill Road in Mount Rainier, home to Joe’s Movement Emporium since its 2007 warehouse transformation."
+      caption: "Mount Rainier, Maryland — home to Joe’s Movement Emporium in the Gateway Arts District."
     },
     sources: [
       ["Joe’s Movement Emporium", "https://www.joesmovement.org/"]
@@ -1269,7 +1269,7 @@ const loreEntries = [
       wiki: "Brookland_(Washington,_D.C.)",
       fallbackWiki: "Monroe_Street_Market",
       commonsQuery: "Brookland Washington DC Monroe Street",
-      caption: "716 Monroe Street NE along Brookland’s Arts Walk transitioned from Brookland Pint to Right Proper Kitchen in 2025–2026."
+      caption: "Brookland, Northeast Washington, D.C. — where 716 Monroe Street NE transitioned from Brookland Pint to Right Proper Kitchen in 2025–2026."
     },
     sources: [
       ["DC Beer", "https://www.dcbeer.com/"],
@@ -1285,7 +1285,7 @@ const loreEntries = [
       wiki: "Woodridge,_Washington,_D.C.",
       fallbackWiki: "Submarine_sandwich",
       commonsQuery: "Rhode Island Avenue NE Washington DC",
-      caption: "Rhode Island Avenue NE in Woodridge, home to Subbs by Carl from 1987 until December 2026."
+      caption: "Woodridge, Northeast Washington, D.C. — home to Subbs by Carl at 2208 Rhode Island Avenue NE from 1987 until December 2026."
     },
     sources: [
       ["PoPville", "https://www.popville.com/"],
@@ -1301,7 +1301,7 @@ const loreEntries = [
       commonsCategory: "Category:Mount_Rainier,_Maryland",
       wiki: "Mount_Rainier,_Maryland",
       commonsQuery: "Mount Rainier Maryland mural",
-      caption: "Public street and wall murals in Mount Rainier’s Gateway Arts District."
+      caption: "Mount Rainier, Maryland — home to the 2025 Bunker Hill asphalt mural and 2026 Muhammad Ali mural."
     },
     sources: [
       ["City of Mount Rainier", "https://www.mountrainiermd.org/"],
@@ -1317,7 +1317,7 @@ const loreEntries = [
       wiki: "North_Brentwood,_Maryland",
       fallbackWiki: "Brentwood,_Maryland",
       commonsQuery: "North Brentwood Maryland",
-      caption: "Windom Road Historic Barrier Park, dedicated June 29, 2024 between North Brentwood and Brentwood."
+      caption: "North Brentwood, Maryland — where Windom Road Historic Barrier Park opened on June 29, 2024."
     },
     sources: [
       ["Town of North Brentwood", "https://www.northbrentwood.com/"],
@@ -1511,7 +1511,7 @@ const loreEntries = [
       commonsCategory: "Category:Mount_Rainier,_Maryland",
       wiki: "Mount_Rainier,_Maryland",
       commonsQuery: "Mount Rainier Maryland 34th Street",
-      caption: "Mount Rainier’s 34th Street commercial strip, where Sidney Lust’s Cameo Theatre operated at 3820 34th Street."
+      caption: "Mount Rainier, Maryland — where Sidney Lust’s Cameo Theatre operated at 3820 34th Street."
     },
     sources: [
       ["Cinema Treasures — Cameo Theatre", "https://cinematreasures.org/"],
@@ -1672,7 +1672,7 @@ const loreEntries = [
       commonsCategory: "Category:Mount_Rainier,_Maryland",
       wiki: "Mount_Rainier,_Maryland",
       commonsQuery: "Mount Rainier Maryland Rhode Island Avenue",
-      caption: "The historic Singer Building at 3310 Rhode Island Avenue in Mount Rainier, home to Pennyroyal Station since December 2020."
+      caption: "Mount Rainier, Maryland — where Pennyroyal Station opened in the historic Singer Building at 3310 Rhode Island Avenue in December 2020."
     },
     sources: [
       ["Pennyroyal Station", "https://www.pennyroyalstation.com/"],
@@ -1722,7 +1722,7 @@ const loreEntries = [
       commonsCategory: "Category:Mount_Rainier,_Maryland",
       wiki: "Mount_Rainier,_Maryland",
       commonsQuery: "Mount Rainier Maryland Rhode Island Avenue",
-      caption: "Rhode Island Avenue’s 1920s–30s commercial strip in Mount Rainier, home to Potomac Fish House & Deli at 3221."
+      caption: "Mount Rainier, Maryland — home to Potomac Fish House & Deli at 3221 Rhode Island Avenue."
     },
     sources: [
       ["Hyattsville Wire", "https://www.hyattsvillewire.com/"],
@@ -1820,7 +1820,7 @@ const loreEntries = [
       commonsCategory: "Category:Mount_Rainier,_Maryland",
       wiki: "Mount_Rainier,_Maryland",
       commonsQuery: "Mount Rainier Maryland Rhode Island Avenue",
-      caption: "Rhode Island Avenue at the Mount Rainier gateway, scene of the multi-year battle over Bass’ Liquors."
+      caption: "Mount Rainier, Maryland — scene of the multi-year battle over Bass’ Liquors on Rhode Island Avenue."
     },
     sources: [
       ["The Washington Post", "https://www.washingtonpost.com/"],
@@ -1836,7 +1836,7 @@ const loreEntries = [
       commonsCategory: "Category:Mount_Rainier,_Maryland",
       wiki: "Mount_Rainier,_Maryland",
       commonsQuery: "Mount Rainier City Hall Maryland",
-      caption: "Mount Rainier City Hall, focal point of the June 2026 council censure showdown."
+      caption: "Mount Rainier, Maryland — scene of the June 2026 City Hall council censure showdown."
     },
     sources: [
       ["The Baltimore Banner", "https://www.thebaltimorebanner.com/"],
