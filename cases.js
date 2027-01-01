@@ -2184,6 +2184,23 @@ const loreEntries = [
       ["Greenbelt Museum", "https://www.greenbeltmuseum.org/"],
       ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
     ]
+  },
+  {
+    id: "vanadu-house", place: "Hyattsville", year: "2000–present", theme: "Civic & Arts",
+    title: "Vanadu Art House: a Hirshhorn conservator’s metal-encrusted bungalow", label: "Vanadu Art House",
+    intro: "After 23 years conserving modern masters at the Hirshhorn Museum, A. Clarke Bedford wrapped his 1918 Hyattsville bungalow—and his daily commuter vans—in salvaged metal, appliances, and spires.",
+    story: "Before he covered a single wall at 3810 Nicholson Street in Hyattsville, A. Clarke Bedford’s art cars came first—culminating in “Vanadu,” a 1988 Ford Econoline hi-top van encrusted with horns, scrap metal, and spires (a pun on Xanadu) that he famously drove to work as an art conservator at the Smithsonian’s Hirshhorn Museum. Starting in the early 2000s, Bedford’s folk-art compulsion spilled onto the 1918 house itself—dubbed the “Assemblage Cottage”—coating its fences, facade, yard, and interior inch-by-inch with salvaged tools, statues, washing-machine parts, and metallic mosaics.",
+    media: {
+      wiki: "Art_car",
+      fallbackWiki: "Hyattsville,_Maryland",
+      commonsQuery: "art car sculpture metal",
+      caption: "Art-car assemblage like Clarke Bedford’s Vanadu van, which sparked his folk-art house at 3810 Nicholson Street in Hyattsville."
+    },
+    sources: [
+      ["Vanadu Art House", "https://vanaduarthouse.org/"],
+      ["Atlas Obscura — Vanadu Art House", "https://www.atlasobscura.com/"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
+    ]
   }
 ];
 
@@ -2686,5 +2703,11 @@ const loreConnections = [
   { from: "umd-pioneers-nyumburu", to: "may-1970-route1", kind: "thread", label: "Early 1970s UMD activism", why: "The same wave of early-1970s campus activism at UMD that challenged the Vietnam War also pushed the university to establish the Nyumburu Cultural Center in 1971." },
   { from: "greenbelt-integration", to: "new-deal-town", kind: "thread", label: "Breaking 1937 segregation", why: "Pastor Angela and Rivers Williams’s February 1966 move into 7-H Southway ended nearly three decades of whites-only residency in 1937 New Deal Greenbelt." },
   { from: "greenbelt-integration", to: "greenbelt-reparations", kind: "thread", label: "From 1966 to 2021", why: "Greenbelt’s 1960s fair-housing struggle and its 2021 voter-approved Reparations Commission form two chapters of reckoning with the city’s segregated origins." },
-  { from: "greenbelt-integration", to: "driskell-park", kind: "thread", label: "Overturning Jim Crow", why: "Both trace the dismantling of Prince George’s County’s Jim Crow exclusions—desegregating Old Greenbelt housing in 1966 and expunging Hyattsville’s 1927 park covenant in 2021." }
+  { from: "greenbelt-integration", to: "driskell-park", kind: "thread", label: "Overturning Jim Crow", why: "Both trace the dismantling of Prince George’s County’s Jim Crow exclusions—desegregating Old Greenbelt housing in 1966 and expunging Hyattsville’s 1927 park covenant in 2021." },
+  { from: "vanadu-house", to: "community-forklift", kind: "thread", label: "Salvage & assemblage", why: "Both turn cast-off regional hardware and appliances into treasure—Community Forklift’s architectural salvage warehouse in Edmonston and Clarke Bedford’s metal-encrusted house in Hyattsville." },
+  { from: "vanadu-house", to: "pyramid-atlantic", kind: "thread", label: "Hyattsville arts corridor", why: "Two pillars of Hyattsville’s unconventional visual arts scene—Pyramid Atlantic’s printmaking studios downtown and Vanadu Art House on Nicholson Street." },
+  { from: "vanadu-house", to: "washington-glass-school", kind: "thread", label: "Found-material sculpture", why: "Both transform salvaged everyday materials into monumental local art—recycled window glass in Mount Rainier and salvaged scrap metal and appliances at Vanadu." },
+  { from: "vanadu-house", to: "sears-houses", kind: "thread", label: "1918 bungalow transformed", why: "Beneath its dense armor of spires and mosaics, Vanadu Art House began as a classic 1918 streetcar-era Hyattsville bungalow." },
+  { from: "vanadu-house", to: "food-forests", kind: "thread", label: "Unconventional Hyattsville yards", why: "Hyattsville’s residential side streets trade standard suburban lawns for everything from edible public food forests to Clarke Bedford’s metal-sculpted yard." },
+  { from: "vanadu-house", to: "backyard-wood-kiln", kind: "thread", label: "Backyard artist landmarks", why: "Two remarkable private residential properties along the corridor turned into neighborhood art landmarks—Hyattsville’s Vanadu Art House and Mount Rainier’s 37th Street wood kiln." }
 ];

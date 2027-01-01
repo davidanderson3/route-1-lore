@@ -1079,6 +1079,7 @@ const CORRIDOR_POS = {
   "west-hyattsville-metro":   { x:  -315, y: -620 },
   "casa-mansion":             { x:  -575, y: -675 },
   "hispanic-festival":        { x:  -455, y: -925 },
+  "vanadu-house":             { x:  -110, y: -335 },
 
   // Edmonston lore
   "matsudaira":         { x:   875, y:   80 },
