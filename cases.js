@@ -2202,6 +2202,23 @@ const loreEntries = [
       ["Atlas Obscura — Vanadu Art House", "https://www.atlasobscura.com/"],
       ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
     ]
+  },
+  {
+    id: "gateway-farmers-market", place: "Mount Rainier", year: "2024–present", theme: "Civic & Arts",
+    title: "Gateway Farmers Market at the Bunker Hill Fire Station", label: "Gateway Farmers Mkt",
+    intro: "Launched by residents Megan Abbott and Gary Hall on May 4, 2024, Saturday mornings in the Bunker Hill Fire Station parking lot at 3716 Rhode Island Avenue brought a dedicated farmers market to Mount Rainier and Brentwood.",
+    story: "Filling a longtime gap for weekend farm-stand produce along the Mount Rainier–Brentwood border, local residents Megan Abbott and Gary Hall launched the Gateway Farmers Market on May 4, 2024 in the parking lot of the Bunker Hill Fire Station at 3716 Rhode Island Avenue. Running rain or shine on Saturday mornings from May through November, the market brings together regional growers (including neighboring ECO City Farms), bakers, flower stands, coffee pop-ups, craft makers, and live musicians right on Route 1.",
+    media: {
+      wiki: "Farmers'_market",
+      fallbackWiki: "Mount_Rainier_Historic_District",
+      commonsQuery: "farmers market fresh produce stand",
+      caption: "Saturday farm stands, bakers, and live music anchor the Gateway Farmers Market at 3716 Rhode Island Avenue."
+    },
+    sources: [
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"],
+      ["City of Mount Rainier", "https://www.mountrainiermd.org/"],
+      ["ECO City Farms", "https://www.ecoffshoots.org/"]
+    ]
   }
 ];
 
@@ -2710,5 +2727,11 @@ const loreConnections = [
   { from: "vanadu-house", to: "washington-glass-school", kind: "thread", label: "Found-material sculpture", why: "Both transform salvaged everyday materials into monumental local art—recycled window glass in Mount Rainier and salvaged scrap metal and appliances at Vanadu." },
   { from: "vanadu-house", to: "sears-houses", kind: "thread", label: "1918 bungalow transformed", why: "Beneath its dense armor of spires and mosaics, Vanadu Art House began as a classic 1918 streetcar-era Hyattsville bungalow." },
   { from: "vanadu-house", to: "food-forests", kind: "thread", label: "Unconventional Hyattsville yards", why: "Hyattsville’s residential side streets trade standard suburban lawns for everything from edible public food forests to Clarke Bedford’s metal-sculpted yard." },
-  { from: "vanadu-house", to: "backyard-wood-kiln", kind: "thread", label: "Backyard artist landmarks", why: "Two remarkable private residential properties along the corridor turned into neighborhood art landmarks—Hyattsville’s Vanadu Art House and Mount Rainier’s 37th Street wood kiln." }
+  { from: "vanadu-house", to: "backyard-wood-kiln", kind: "thread", label: "Backyard artist landmarks", why: "Two remarkable private residential properties along the corridor turned into neighborhood art landmarks—Hyattsville’s Vanadu Art House and Mount Rainier’s 37th Street wood kiln." },
+  { from: "gateway-farmers-market", to: "eco-city-farms", kind: "thread", label: "Local urban farm vendor", why: "Edmonston’s ECO City Farms brings locally grown produce straight to the Saturday Gateway Farmers Market at 3716 Rhode Island Avenue." },
+  { from: "gateway-farmers-market", to: "rfm-marc", kind: "thread", label: "Corridor farmers markets", why: "Two community farmers markets anchoring the Route 1 corridor—Thursday evenings at Riverdale Park’s MARC station and Saturday mornings in Mount Rainier and Brentwood." },
+  { from: "gateway-farmers-market", to: "glut-coop", kind: "thread", label: "Mount Rainier local food", why: "Both anchor Mount Rainier’s local-food culture—the 1969 worker-run Glut Food Co-op on 34th Street and the 2024-founded Saturday farmers market down Rhode Island Avenue." },
+  { from: "gateway-farmers-market", to: "pennyroyal-station", kind: "thread", label: "Rhode Island Ave food scene", why: "Just up Rhode Island Avenue from Pennyroyal Station, adding Saturday farm stands and bakers to Mount Rainier’s food strip." },
+  { from: "gateway-farmers-market", to: "fort-bunker-hill", kind: "thread", label: "Bunker Hill Fire Station", why: "Held in the Bunker Hill Fire Station parking lot, carrying the name of Brookland’s Civil War fort into Mount Rainier and Brentwood." },
+  { from: "gateway-farmers-market", to: "washington-glass-school", kind: "thread", label: "Gateway Arts neighbors", why: "Minutes from 3700 Otis Street, turning Saturday mornings in the Gateway Arts District into a market-and-studios stroll." }
 ];

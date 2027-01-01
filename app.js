@@ -1042,8 +1042,9 @@ const CORRIDOR_GEO = {
   "bike-coop":             [38.9442, -76.9628], // Mount Rainier Bike Co-op
   "clay-and-glass":        [38.9454, -76.9603], // 4051 34th St & 3706 Otis St
   "washington-glass-school":[38.9459, -76.9598], // 3700 Otis St
-  "backyard-wood-kiln":    [38.9445, -76.9585], // 3709 37th St
-  "latina-mayors":         [38.9433, -76.9563], // Brentwood / Mount Rainier border
+  "backyard-wood-kiln":     [38.9445, -76.9585], // 3709 37th St
+  "gateway-farmers-market": [38.9438, -76.9567], // 3716 Rhode Island Ave (Bunker Hill Fire Station)
+  "latina-mayors":          [38.9433, -76.9563], // Brentwood / Mount Rainier border
   "exorcist-lore":         [38.9372, -76.9498], // Town of Cottage City / Bunker Hill Rd
 
   // North Brentwood lore
