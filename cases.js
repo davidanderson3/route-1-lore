@@ -194,11 +194,10 @@ const loreEntries = [
     intro: "For decades, local legend pinned the real-life inspiration for The Exorcist to Bunker Hill Road in the City of Mount Rainier—just across the border from the actual house in the Town of Cottage City.",
     story: "In January 1949, unexplained knockings and shaking furniture were reported around a 14-year-old boy long known only as “Roland Doe,” setting off a series of Jesuit exorcisms in St. Louis that inspired Georgetown student William Peter Blatty’s 1971 novel. Rumor placed the house on Bunker Hill Road in Mount Rainier, but records later confirmed the family lived in the neighboring Town of Cottage City—and that the boy, Ronald Hunkeler, grew up to become a NASA engineer on the Apollo program.",
     media: {
-      wiki: "Mount_Rainier,_Maryland",
+      wiki: "Exorcism_of_Roland_Doe",
       fallbackWiki: "Cottage_City,_Maryland",
-      commonsCategory: "Category:Mount_Rainier,_Maryland",
-      commonsQuery: "Mount Rainier Maryland",
-      caption: "Neighboring Cottage City and Mount Rainier, where the 1949 events unfolded."
+      commonsQuery: "Cottage City Maryland",
+      caption: "The 1949 Roland Doe case unfolded in the Town of Cottage City just across the border from Mount Rainier."
     },
     sources: [
       ["Exorcism of Roland Doe", "https://en.wikipedia.org/wiki/Exorcism_of_Roland_Doe"],
@@ -227,10 +226,10 @@ const loreEntries = [
     intro: "Run with no bosses by a consensus workers’ collective since 1969, Mount Rainier’s famously eccentric food co-op nearly went under—until COVID-19 unexpectedly rescued it.",
     story: "Founded in 1969 by Vietnam War conscientious objectors, Glut Food Co-op at 4005 34th Street has spent more than half a century famous for bulk bins, handwritten signs, and open Monday-night meetings where every worker is a manager. By 2019, competition from newer organic chains—including Prince George’s County’s first Whole Foods up Route 1—pushed the tiny cooperative to the brink of closure. Then March 2020 hit: anxious neighbors flooded its narrow aisles and rallied behind fundraisers, pulling Mount Rainier’s fiercely independent institution back from the edge.",
     media: {
-      wiki: "Mount_Rainier,_Maryland",
-      commonsCategory: "Category:Mount_Rainier,_Maryland",
-      commonsQuery: "Mount Rainier 34th Street",
-      caption: "Mount Rainier’s 34th Street circle, home to Glut Food Co-op since 1969."
+      wiki: "Food_cooperative",
+      commonsQuery: "organic bulk food bins grocery cooperative",
+      fallbackWiki: "Mount_Rainier_Historic_District",
+      caption: "Cooperative bulk-bin grocery culture like Mount Rainier’s worker-run Glut Food Co-op at 4005 34th Street."
     },
     sources: [
       ["Washington Post Magazine: Glut’s fight to survive (2021)", "https://www.washingtonpost.com/lifestyle/magazine/the-food-co-op-glut-has-long-declared-itself-still-cheap-still-funky-but-can-it-still-survive/2021/06/11/3e63a4a4-b3f1-11eb-a980-a60af976ed44_story.html"],
@@ -498,9 +497,10 @@ const loreEntries = [
     intro: "Using a quirk in Maryland municipal charter law, Hyattsville became the second city in America to give 16- and 17-year-olds the ballot—sparking a corridor-wide debate.",
     story: "Following nearby Takoma Park’s 2013 experiment, the Hyattsville City Council voted in January 2015 to lower its municipal voting age to 16, drawing national headlines and spirited local arguments over whether high schoolers belonged in city elections. Rather than fizzling out, the idea hopped straight up and down Route 1: Greenbelt, Riverdale Park, Mount Rainier, and College Park all went on to adopt youth voting in local races, turning Prince George’s County into America’s unlikely test lab for teen ballots.",
     media: {
-      wiki: "Hyattsville,_Maryland",
-      commonsQuery: "Hyattsville City Building",
-      caption: "Hyattsville became the second U.S. municipality to let 16- and 17-year-olds vote in 2015."
+      wiki: "Voting_age",
+      fallbackWiki: "Hyattsville,_Maryland",
+      commonsQuery: "voting booth ballot election",
+      caption: "Hyattsville became the second U.S. municipality to let 16- and 17-year-olds vote in local elections in 2015."
     },
     sources: [
       ["Youth vote in the United States", "https://en.wikipedia.org/wiki/Youth_vote_in_the_United_States"],
@@ -1092,10 +1092,10 @@ const loreEntries = [
     intro: "Founded by Brooke Kidd and Ajax “Joe” Drayton in 1995, a Mount Rainier arts collective turned a 20,000-square-foot brick warehouse at 3309 Bunker Hill Road into Prince George’s County’s largest independent performing arts center.",
     story: "Growing out of World Arts Focus—launched by Brooke Kidd in 1992—Kidd teamed up with dancer Ajax “Joe” Drayton in 1995 to open Joe’s Movement Emporium in a modest Mount Rainier storefront so any everyday “Joe” had a place to move. After a $3.2 million capital campaign, the organization transformed an abandoned 20,000-square-foot industrial warehouse at 3309 Bunker Hill Road into modern theaters and dance studios that opened in 2007—anchoring the Gateway Arts District with live performances, after-school youth classes, and the CreativeWorks technical-production job-training program.",
     media: {
-      commonsCategory: "Category:Mount_Rainier,_Maryland",
-      wiki: "Mount_Rainier,_Maryland",
-      commonsQuery: "Mount Rainier Maryland arts",
-      caption: "Mount Rainier, Maryland — home to Joe’s Movement Emporium in the Gateway Arts District."
+      wiki: "Contemporary_dance",
+      fallbackWiki: "Mount_Rainier_Historic_District",
+      commonsQuery: "contemporary dance theater stage performance",
+      caption: "Dance, theater, and youth arts education anchor Joe’s Movement Emporium at 3309 Bunker Hill Road in Mount Rainier."
     },
     sources: [
       ["Joe’s Movement Emporium", "https://www.joesmovement.org/"]
@@ -1298,10 +1298,10 @@ const loreEntries = [
     intro: "Mount Rainier turned street asphalt and brick walls into public art—painting a native-plant mural to slow cars in 2025 and a voter-picked Muhammad Ali portrait in 2026.",
     story: "In October 2025, D.C. muralists Chalk Riot completed “Solstice Glow,” a sprawling native-flower street mural painted directly onto Bunker Hill Road outside Joe’s Movement Emporium to calm traffic and frame pedestrian crossings. Less than a year later, following a late-2025 community vote, local artist Jay F. Coleman painted a towering portrait of Muhammad Ali on the brick wall of Pizza D’Oro at 4000 34th Street during summer 2026.",
     media: {
-      commonsCategory: "Category:Mount_Rainier,_Maryland",
-      wiki: "Mount_Rainier,_Maryland",
-      commonsQuery: "Mount Rainier Maryland mural",
-      caption: "Mount Rainier, Maryland — home to the 2025 Bunker Hill asphalt mural and 2026 Muhammad Ali mural."
+      wiki: "Street_art",
+      fallbackWiki: "Mount_Rainier_Historic_District",
+      commonsQuery: "colorful street mural pavement art",
+      caption: "Vibrant street and wall murals—like Mount Rainier’s 2025 Bunker Hill asphalt mural and 2026 Muhammad Ali portrait."
     },
     sources: [
       ["City of Mount Rainier", "https://www.mountrainiermd.org/"],
@@ -1314,10 +1314,10 @@ const loreEntries = [
     intro: "In June 2024, North Brentwood and Brentwood dismantled their 1957 metal crash barrier and hoisted the original steel beam into a permanent reconciliation monument.",
     story: "After nearly a decade of joint planning between North Brentwood, Brentwood, and the Neighborhood Design Center, the two towns unveiled Windom Road Historic Barrier Park on June 29, 2024. Instead of scrapping the segregation-era corrugated guardrail, local artists Nehemiah Dixon III and Wesley Clark preserved the actual steel beam—lifting it diagonally skyward inside two massive sculpted hands alongside new bike paths, rain gardens, and historical markers.",
     media: {
-      wiki: "North_Brentwood,_Maryland",
-      fallbackWiki: "Brentwood,_Maryland",
-      commonsQuery: "North Brentwood Maryland",
-      caption: "North Brentwood, Maryland — where Windom Road Historic Barrier Park opened on June 29, 2024."
+      wiki: "Public_art",
+      fallbackWiki: "North_Brentwood,_Maryland",
+      commonsQuery: "outdoor memorial sculpture park",
+      caption: "Reconciliation public art—like the June 2024 Windom Road Historic Barrier Park sculpture between North Brentwood and Brentwood."
     },
     sources: [
       ["Town of North Brentwood", "https://www.northbrentwood.com/"],
@@ -1346,10 +1346,10 @@ const loreEntries = [
     intro: "Chris Vigilante converted a 4327 Gallatin Street garage into a coffee roastery in 2014, and Ken Carter followed in 2018 with Prince George’s County’s own urban honey meadery.",
     story: "After years of D.C. pop-ups, Chris Vigilante opened his first permanent roastery and surf-themed cafe inside an old auto repair garage at 4327 Gallatin Street in 2014, turning a quiet side street into an all-day neighborhood living room. Four years later, Ken Carter launched Maryland Meadworks nearby in Southern Hyattsville, fermenting local honey into small-batch meads and hosting live music and game nights.",
     media: {
-      wiki: "Hyattsville,_Maryland",
+      wiki: "Coffee_roasting",
       fallbackWiki: "Mead",
-      commonsQuery: "Hyattsville Maryland downtown",
-      caption: "Downtown Hyattsville’s maker wave pairs Vigilante Coffee’s Gallatin Street roastery with Maryland Meadworks."
+      commonsQuery: "coffee roastery cafe",
+      caption: "Small-batch coffee roasting and honey meadmaking anchor downtown Hyattsville’s Vigilante Coffee and Maryland Meadworks."
     },
     sources: [
       ["Vigilante Coffee", "https://www.vigilantecoffee.com/"],
@@ -1508,10 +1508,10 @@ const loreEntries = [
     intro: "Part of regional movie impresario Sidney Lust’s theater circuit, the Cameo Theatre at 3820 34th Street anchored Mount Rainier’s streetcar-era nightlife before becoming a church.",
     story: "Long before Mount Rainier’s commercial strip filled with arts studios and food co-ops, residents walked a few doors from the 34th Street streetcar terminal to catch double features at the Cameo Theatre. Operated by prominent D.C.-area exhibitor Sidney Lust at 3820 34th Street, the neighborhood movie house survived the decline of single-screen cinemas by adapting into a church—its marquee-era building still standing along the city’s main commercial street.",
     media: {
-      commonsCategory: "Category:Mount_Rainier,_Maryland",
-      wiki: "Mount_Rainier,_Maryland",
-      commonsQuery: "Mount Rainier Maryland 34th Street",
-      caption: "Mount Rainier, Maryland — where Sidney Lust’s Cameo Theatre operated at 3820 34th Street."
+      wiki: "Movie_theater",
+      fallbackWiki: "Mount_Rainier_Historic_District",
+      commonsQuery: "historic 1930s movie theater marquee",
+      caption: "Neighborhood 1930s movie-house heritage like Sidney Lust’s Cameo Theatre at 3820 34th Street in Mount Rainier."
     },
     sources: [
       ["Cinema Treasures — Cameo Theatre", "https://cinematreasures.org/"],
@@ -1556,10 +1556,10 @@ const loreEntries = [
     intro: "Inspired by Henry George, Hyattsville abolished taxes on houses and taxed only land in 1892—becoming the first U.S. municipal single-tax experiment before Maryland’s high court struck it down.",
     story: "In the summer of 1892, Hyattsville commissioners led by Georgist attorney Jackson H. Ralston used a state local act to exempt every building and piece of personal property in town from local taxes, shifting the entire levy onto land value alone (raising the rate from 15 to 25 cents per $100). Opponents sued all the way to the Maryland Court of Appeals, which voided the experiment in Wells v. Commissioners of Hyattsville in January 1893 under Article 15 of the Maryland Declaration of Rights—a ruling that eventually spurred Maryland’s 1915 constitutional amendment allowing property classification.",
     media: {
-      wiki: "Hyattsville,_Maryland",
-      fallbackWiki: "Henry_George",
-      commonsQuery: "Hyattsville Maryland historic",
-      caption: "Hyattsville tested America’s first municipal Georgist land-value tax in 1892 before the Maryland Court of Appeals voided it."
+      wiki: "Henry_George",
+      fallbackWiki: "Hyattsville,_Maryland",
+      commonsQuery: "Henry George economist",
+      caption: "Economist Henry George, whose single-tax ideas inspired Hyattsville’s 1892 land-value tax experiment."
     },
     sources: [
       ["Hyattsville, Maryland", "https://en.wikipedia.org/wiki/Hyattsville,_Maryland"],
@@ -1605,10 +1605,10 @@ const loreEntries = [
     intro: "Following the Cambodia invasion and Kent State shootings in May 1970, University of Maryland anti-war demonstrators repeatedly shut down Route 1—drawing hundreds of National Guard troops to campus.",
     story: "In early May 1970, outrage over the U.S. invasion of Cambodia and the killings at Kent State erupted across College Park. Students occupied campus buildings, set fires, and marched straight onto Baltimore Avenue to block commuter traffic along Route 1. Governor Marvin Mandel declared a state of emergency and sent hundreds of Maryland National Guard troops with fixed bayonets and tear gas onto the campus and highway corridor, turning Route 1 into an armed standoff for days.",
     media: {
-      wiki: "University_of_Maryland,_College_Park",
-      fallbackWiki: "U.S._Route_1_in_Maryland",
-      commonsQuery: "University of Maryland College Park Route 1",
-      caption: "Route 1 outside the University of Maryland, where anti-war protests brought National Guard troops in May 1970."
+      wiki: "Student_strike_of_1970",
+      fallbackWiki: "University_of_Maryland,_College_Park",
+      commonsQuery: "1970 anti-war campus protest",
+      caption: "The May 1970 nationwide campus anti-war wave shut down Route 1 and brought National Guard troops to UMD."
     },
     sources: [
       ["WETA Boundary Stones", "https://boundarystones.weta.org/"],
@@ -1669,10 +1669,10 @@ const loreEntries = [
     intro: "Spotted during a 2016 house hunt, Mount Rainier’s historic Singer Building—once the First National Bank of Maryland—reborn in December 2020 as an award-winning restaurant.",
     story: "Co-owner Erin Edwards first eyed the empty early-1900s Singer Building at 3310 Rhode Island Avenue while house-hunting in Mount Rainier in 2016, teaming up with D.C. hospitality veterans Chef Jesse Miller (Bar Pilar, Café St. Ex) and Garrick Lumsden (Acadiana). After a three-year buildout and pandemic delays, Pennyroyal Station opened in December 2020—taking its name from both the Pacific Northwest mint herb (a nod to Mount Rainier’s surveyor namesake) and the streetcar stop across the circle. Outside, Denver-based, Russian-born artist Yulia Avgustinovich painted a Mount Rainier Arts Commission mural weaving local buildings, native flora, and the old DC Transit Line 82 streetcar across the brick wall; inside, the comfort-food kitchen won the 2023 RAMW Casual Restaurant of the Year award.",
     media: {
-      commonsCategory: "Category:Mount_Rainier,_Maryland",
-      wiki: "Mount_Rainier,_Maryland",
-      commonsQuery: "Mount Rainier Maryland Rhode Island Avenue",
-      caption: "Mount Rainier, Maryland — where Pennyroyal Station opened in the historic Singer Building at 3310 Rhode Island Avenue in December 2020."
+      wiki: "Mentha_pulegium",
+      fallbackWiki: "Mount_Rainier_Historic_District",
+      commonsQuery: "Mentha pulegium pennyroyal",
+      caption: "Pennyroyal (Mentha pulegium), the aromatic mint herb that inspired the name of Mount Rainier’s Pennyroyal Station."
     },
     sources: [
       ["Pennyroyal Station", "https://www.pennyroyalstation.com/"],
@@ -1719,10 +1719,10 @@ const loreEntries = [
     intro: "Tucked into a 1920s–30s streetcar-era storefront at 3221 Rhode Island Avenue, Potomac Fish House & Deli draws regulars from across the DMV for whole fried croaker, whiting, and steam-bar platters cooked to order.",
     story: "Occupying one of the flat-front commercial blocks originally built in the 1920s and 1930s for commuters stepping off Mount Rainier’s streetcar circle, Potomac Fish House & Deli stays stubbornly no-frills even as newer restaurants and murals reshape Rhode Island Avenue. Regulars line up at the counter—or know to call ahead during peak hours—for fresh croaker, whiting, perch, trout, catfish, oysters, and crab cake sandwiches cleaned and fried or steamed to order alongside hush puppies, fries, and coleslaw.",
     media: {
-      commonsCategory: "Category:Mount_Rainier,_Maryland",
-      wiki: "Mount_Rainier,_Maryland",
-      commonsQuery: "Mount Rainier Maryland Rhode Island Avenue",
-      caption: "Mount Rainier, Maryland — home to Potomac Fish House & Deli at 3221 Rhode Island Avenue."
+      wiki: "Fish_fry",
+      fallbackWiki: "Mount_Rainier_Historic_District",
+      commonsQuery: "fried fish seafood platter",
+      caption: "Fried-to-order seafood platters like those served at Potomac Fish House & Deli at 3221 Rhode Island Avenue in Mount Rainier."
     },
     sources: [
       ["Hyattsville Wire", "https://www.hyattsvillewire.com/"],
@@ -1817,10 +1817,10 @@ const loreEntries = [
     intro: "Sitting right on Rhode Island Avenue at the D.C. line, Bass’ Liquors divided Mount Rainier for years—blamed for late-night blight by city leaders while defenders called it a neighborhood bank.",
     story: "For decades, few topics sparked sharper arguments in Mount Rainier than Bass’ Liquors right at the Maryland gateway. City mayors, councils, and nearby homeowners waged a drawn-out campaign before the county liquor board, arguing the late-night corner attracted loitering, public urination, and crime. Longtime patrons pushed back just as fiercely, noting the shop doubled as an informal check-cashing counter and convenience hub in an area short on traditional banks—before regulatory and licensing battles finally forced it to close.",
     media: {
-      commonsCategory: "Category:Mount_Rainier,_Maryland",
-      wiki: "Mount_Rainier,_Maryland",
-      commonsQuery: "Mount Rainier Maryland Rhode Island Avenue",
-      caption: "Mount Rainier, Maryland — scene of the multi-year battle over Bass’ Liquors on Rhode Island Avenue."
+      wiki: "U.S._Route_1_in_Maryland",
+      fallbackWiki: "Mount_Rainier_Historic_District",
+      commonsQuery: "US Route 1 Maryland",
+      caption: "U.S. Route 1 in Maryland — the gateway corridor where Mount Rainier’s multi-year battle over Bass’ Liquors unfolded."
     },
     sources: [
       ["The Washington Post", "https://www.washingtonpost.com/"],
@@ -1833,10 +1833,10 @@ const loreEntries = [
     intro: "City Hall politics boiled over in June 2026 when Mount Rainier’s council floated a censure resolution against Mayor Celina Benitez—only to yank it off the agenda under public pressure.",
     story: "Following 16 years under longtime Mayor Malinda Miles (2005–2021), Mount Rainier elected its first Latina mayor, Celina Benitez, in 2021—and municipal governance soon became gripping local theater. Alongside a police-union no-confidence vote aimed at city management, council tensions peaked with Resolution No. 09-2026 seeking to formally censure Benitez over council rules and presiding authority. At a closely watched June 2026 legislative session, the resolution was pulled from the agenda as fed-up residents urged officials to stop feuding and focus on city business.",
     media: {
-      commonsCategory: "Category:Mount_Rainier,_Maryland",
-      wiki: "Mount_Rainier,_Maryland",
-      commonsQuery: "Mount Rainier City Hall Maryland",
-      caption: "Mount Rainier, Maryland — scene of the June 2026 City Hall council censure showdown."
+      wiki: "City_council",
+      fallbackWiki: "Mount_Rainier_Historic_District",
+      commonsQuery: "city council chamber meeting",
+      caption: "Local council governance — focal point of Mount Rainier’s June 2026 City Hall censure showdown."
     },
     sources: [
       ["The Baltimore Banner", "https://www.thebaltimorebanner.com/"],
@@ -1849,10 +1849,10 @@ const loreEntries = [
     intro: "Along Hyattsville’s famously passionate H.O.P.E. listserv and neighboring University Park, hyper-local backyard feuds turned into gas leaf-blower bans and zoning fights over urban hens.",
     story: "Few suburbs debate lawn equipment and livestock with the fervor of Hyattsville’s long-running H.O.P.E. (Hyattsville Organization for a Positive Environment) email listserv and neighboring University Park forums. Heated threads over yard noise led both Hyattsville and University Park to outlaw gas-powered leaf blowers for residents and commercial landscapers alike, complete with code-enforcement warnings. Meanwhile, urban-homesteading advocates pushing to legalize backyard hens repeatedly collided with Prince George’s County zoning rules barring livestock on lots under half an acre.",
     media: {
-      wiki: "Hyattsville,_Maryland",
-      fallbackWiki: "University_Park,_Maryland",
-      commonsQuery: "Hyattsville Maryland residential street",
-      caption: "Quiet residential blocks in Hyattsville and University Park became battlegrounds over gas leaf blowers and backyard hens."
+      wiki: "Leaf_blower",
+      fallbackWiki: "Hyattsville,_Maryland",
+      commonsQuery: "backyard chickens suburban garden",
+      caption: "Gas leaf-blower bans and backyard hen debates turned quiet Hyattsville and University Park blocks into civic battlegrounds."
     },
     sources: [
       ["City of Hyattsville", "https://www.hyattsville.org/"],
@@ -1866,10 +1866,10 @@ const loreEntries = [
     intro: "After UMD’s 2002 NCAA basketball title turned Route 1 into a sea of burning couches and riot police, officials imposed expulsion rules and bulldozed the infamous Knox Boxes apartments.",
     story: "When Juan Dixon and Coach Gary Williams won Maryland’s first NCAA men’s basketball title on April 1, 2002, thousands of students poured onto Route 1—dragging couches off porches to feed bonfires while mounted police fired pepper spray through flying bottles. Determined to kill UMD’s “riot school” reputation, university leaders rolled out strict zero-tolerance expulsion rules and targeted the legendary low-rent student apartments known as the Knox Boxes off Knox Road—bulldozing the open-air party enclave for keycard-secured high-rises like Terrapin Row (2016).",
     media: {
-      wiki: "University_of_Maryland,_College_Park",
-      fallbackWiki: "U.S._Route_1_in_Maryland",
-      commonsQuery: "College Park Maryland Route 1",
-      caption: "Route 1 and Knox Road in College Park, transformed after the 2002 NCAA championship riots."
+      wiki: "2002_NCAA_Division_I_men's_basketball_tournament",
+      fallbackWiki: "Maryland_Terrapins_men's_basketball",
+      commonsQuery: "Maryland Terrapins basketball College Park",
+      caption: "Maryland’s 2002 NCAA championship sparked Route 1 riots and led to the clearing of College Park’s Knox Boxes."
     },
     sources: [
       ["The Diamondback", "https://dbknews.com/"],
@@ -2033,9 +2033,10 @@ const loreEntries = [
     intro: "Every September since 1980, Prince George’s County’s Hispanic Festival has packed Hyattsville’s Lane Manor Park with live Latin music, folkloric dance, crafts, and food.",
     story: "Founded in 1980 by the M-NCPPC Department of Parks and Recreation, the annual Prince George’s County Hispanic Festival at Lane Manor Park in Hyattsville grew alongside the county’s booming Central American, Mexican, and South American communities. For more than four decades, families from across the corridor have gathered each September for live salsa and cumbia stages, folkloric dance troupes, local artisans, and community booths celebrating Latino heritage.",
     media: {
-      wiki: "Hyattsville,_Maryland",
-      commonsQuery: "Hispanic festival music dance Maryland",
-      caption: "Hyattsville, Maryland — host of the annual Prince George’s County Hispanic Festival at Lane Manor Park since 1980."
+      wiki: "Baile_folklórico",
+      fallbackWiki: "Hyattsville,_Maryland",
+      commonsQuery: "baile folklorico festival dance",
+      caption: "Folkloric dance and Latin music headline Prince George’s County’s annual Hispanic Festival at Hyattsville’s Lane Manor Park."
     },
     sources: [
       ["M-NCPPC Parks — Hispanic Festival", "https://www.pgparks.com/"]
@@ -2063,10 +2064,10 @@ const loreEntries = [
     intro: "Along Route 1’s Gateway municipalities, Salvadoran-born Rocio Treminio-Lopez became Maryland’s first elected Latina mayor in Brentwood, joined next door by Mount Rainier’s Celina Benitez in 2021.",
     story: "Reflecting the rapid growth and civic leadership of the corridor’s Latino community, Salvadoran immigrant Rocio Treminio-Lopez stepped in as interim mayor of the Town of Brentwood in late 2014 before winning election as Maryland’s first elected Latina mayor—later partnering with North Brentwood’s mayor to dismantle the Windom Road segregation barrier. Right across the municipal border in 2021, the City of Mount Rainier elected Celina Benitez as its own first Latina mayor.",
     media: {
-      commonsCategory: "Category:Mount_Rainier,_Maryland",
-      wiki: "Mount_Rainier,_Maryland",
-      commonsQuery: "Mount Rainier Maryland",
-      caption: "Mount Rainier and neighboring Brentwood made Maryland political history with pioneering Latina mayors."
+      wiki: "Brentwood,_Maryland",
+      fallbackWiki: "Mount_Rainier_Historic_District",
+      commonsQuery: "Brentwood Maryland",
+      caption: "Brentwood and neighboring Mount Rainier made Maryland political history with pioneering Latina mayors."
     },
     sources: [
       ["Town of Brentwood", "https://www.brentwoodmd.gov/"],
@@ -2127,10 +2128,10 @@ const loreEntries = [
     intro: "Built on Webster Street alongside the Randall family’s early lots, North Brentwood AME Zion and First Baptist anchored the town—whose WWI dead include John Seaburn on Bladensburg’s Peace Cross.",
     story: "As Black families began buying lots in future North Brentwood in 1891, faith institutions quickly became the town’s civic backbone—led by North Brentwood AME Zion Church (built in the early 1900s on Webster Street) and First Baptist Church of North Brentwood. The tight-knit community also sent sons to fight in World War I despite Jim Crow at home, including North Brentwood’s John Seaburn, one of the African American soldiers among the 49 county men honored on Bladensburg’s 1925 Peace Cross.",
     media: {
-      commonsCategory: "Category:North_Brentwood,_Maryland",
-      wiki: "North_Brentwood,_Maryland",
-      commonsQuery: "North Brentwood Maryland church",
-      caption: "North Brentwood, Maryland — anchored by its historic AME Zion and First Baptist congregations."
+      wiki: "African_Methodist_Episcopal_Zion_Church",
+      fallbackWiki: "North_Brentwood,_Maryland",
+      commonsQuery: "historic African American church Maryland",
+      caption: "AME Zion and First Baptist congregations anchored North Brentwood’s early civic life alongside its 1891 founding lots."
     },
     sources: [
       ["The Washington Informer", "https://www.washingtoninformer.com/"],
@@ -2219,7 +2220,7 @@ const corridorPlaces = [
   {
     name: "Mount Rainier", code: "MR", region: "Prince George’s County, Maryland",
     summary: "An incorporated Prince George’s County city just across Eastern Avenue from D.C., built up around the 34th Street streetcar stop and a 1930s brick commercial circle.",
-    media: { commonsCategory: "Category:Mount_Rainier,_Maryland", wiki: "Mount_Rainier,_Maryland", caption: "City of Mount Rainier, Maryland." }
+    media: { wiki: "Mount_Rainier_Historic_District", fallbackWiki: "Mount_Rainier,_Maryland", commonsCategory: "Category:Mount_Rainier_Historic_District", caption: "City of Mount Rainier Historic District, Maryland." }
   },
   {
     name: "North Brentwood", code: "NB", region: "Prince George’s County, Maryland",

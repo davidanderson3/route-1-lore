@@ -88,7 +88,7 @@ for (const conn of loreConnections) {
 }
 
 // --- Live Wikimedia / Wikipedia Archival Photo Resolver ---
-const MEDIA_CACHE_PREFIX = "atlas.media.v3.";
+const MEDIA_CACHE_PREFIX = "atlas.media.v4.";
 const mediaCache = new Map();
 const mediaInFlight = new Map();
 const mediaQueue = [];
