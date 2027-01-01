@@ -1038,8 +1038,9 @@ const CORRIDOR_POS = {
   "battlefield-landmark":  { x:   970, y:  445 },
   "silted-port":           { x:   685, y:  555 },
   "anacostia-trails":      { x:   920, y:  525 },
-  "mussel-power":          { x:   970, y:  315 },
-  "carnes-balloon":        { x:   565, y:  710 },
+  "mussel-power":             { x:   970, y:  315 },
+  "carnes-balloon":           { x:   565, y:  710 },
+  "hospital-hill-annexation": { x:   835, y:  695 },
 
   // Hyattsville lore
   "crossing":              { x:   340, y:   25 },

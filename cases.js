@@ -1088,14 +1088,14 @@ const loreEntries = [
   },
   {
     id: "joes-movement", place: "Mount Rainier", year: "1995–present", theme: "Civic & Arts",
-    title: "A dance and theater anchor in the Gateway Arts District", label: "Joe’s Movement Emporium",
-    intro: "Since 1995, a Mount Rainier performing arts center has anchored dance, theater, and youth arts across the two-mile Gateway Arts District.",
-    story: "Founded in Mount Rainier in 1995, Joe’s Movement Emporium grew into the performing-arts flagship of Prince George’s County’s Gateway Arts District—a multi-town arts zone linking Mount Rainier, Brentwood, North Brentwood, and Hyattsville. Beyond staging contemporary dance, theater, and neighborhood performances, it runs after-school arts education and the CreativeWorks workforce program training local youth in technical production and creative trades.",
+    title: "How an empty warehouse became Joe’s Movement Emporium", label: "Joe’s Movement Emporium",
+    intro: "Founded by Brooke Kidd and Ajax “Joe” Drayton in 1995, a Mount Rainier arts collective turned a 20,000-square-foot brick warehouse at 3309 Bunker Hill Road into Prince George’s County’s largest independent performing arts center.",
+    story: "Growing out of World Arts Focus—launched by Brooke Kidd in 1992—Kidd teamed up with dancer Ajax “Joe” Drayton in 1995 to open Joe’s Movement Emporium in a modest Mount Rainier storefront so any everyday “Joe” had a place to move. After a $3.2 million capital campaign, the organization transformed an abandoned 20,000-square-foot industrial warehouse at 3309 Bunker Hill Road into modern theaters and dance studios that opened in 2007—anchoring the Gateway Arts District with live performances, after-school youth classes, and the CreativeWorks technical-production job-training program.",
     media: {
       commonsCategory: "Category:Mount_Rainier,_Maryland",
       wiki: "Mount_Rainier,_Maryland",
       commonsQuery: "Mount Rainier Maryland arts",
-      caption: "Mount Rainier, home to Joe’s Movement Emporium in the Gateway Arts District."
+      caption: "3309 Bunker Hill Road in Mount Rainier, home to Joe’s Movement Emporium since its 2007 warehouse transformation."
     },
     sources: [
       ["Joe’s Movement Emporium", "https://www.joesmovement.org/"]
@@ -1679,6 +1679,23 @@ const loreEntries = [
       ["RAMW — RAMMY Awards", "https://www.ramw.org/"],
       ["PoPville", "https://www.popville.com/"]
     ]
+  },
+  {
+    id: "hospital-hill-annexation", place: "Bladensburg", year: "2024–2026", theme: "Buildings",
+    title: "Bladensburg’s surprise annexation play for Hospital Hill", label: "Hospital Hill Fight",
+    intro: "When a half-billion-dollar redevelopment took shape on the 44-acre former Prince George’s Hospital Center hilltop, Bladensburg stunned neighboring Cheverly with a 2024 annexation vote.",
+    story: "Plans by Prince George’s County and developer UrbanAtlantic to remake the 44-acre former Prince George’s Hospital Center site (“Hospital Hill”) into 1,300+ apartments and townhomes, a 71-room hotel, 40,000 square feet of retail, and 70,000 square feet of medical offices triggered an explosive border fight in October 2024, when Bladensburg’s council voted to annex the parcel and parts of the B–W Parkway. Blindsided officials in neighboring Cheverly and the county Redevelopment Authority filed competing lawsuits; facing unified pushback, Bladensburg dropped its bid in 2025 so the site could join Cheverly, while pivoting to its own 2026 Port Towns Sector Plan, new municipal center plans, and the 59-unit Towns at Hamlet Woods.",
+    media: {
+      wiki: "Bladensburg,_Maryland",
+      fallbackWiki: "Cheverly,_Maryland",
+      commonsQuery: "Bladensburg Maryland",
+      caption: "Bladensburg and neighboring Cheverly clashed in 2024–2025 over the 44-acre Hospital Hill redevelopment."
+    },
+    sources: [
+      ["WUSA9", "https://www.wusa9.com/"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"],
+      ["Prince George’s Planning — Port Towns Sector Plan", "https://www.pgplanning.org/"]
+    ]
   }
 ];
 
@@ -2053,5 +2070,11 @@ const loreConnections = [
   { from: "pennyroyal-station", to: "bunker-hill-murals", kind: "thread", label: "Mount Rainier murals", why: "Yulia Avgustinovich’s mural on Pennyroyal Station joins Chalk Riot’s Bunker Hill asphalt art and Jay F. Coleman’s 34th Street Ali mural in Mount Rainier’s street-art wave." },
   { from: "pennyroyal-station", to: "glut-coop", kind: "thread", label: "34th St neighbors", why: "Pennyroyal Station and Mount Rainier’s 1969 Glut Food Co-op sit a block apart around the town’s 34th Street traffic circle." },
   { from: "pennyroyal-station", to: "manifest-bread", kind: "thread", label: "Route 1 dining wave", why: "Two acclaimed 2020s Prince George’s County dining standouts minutes apart—Pennyroyal Station in Mount Rainier and Manifest Bread in Riverdale Park." },
-  { from: "pennyroyal-station", to: "franklins", kind: "thread", label: "Adaptive-reuse dining", why: "Both turned century-old Route 1 commercial landmarks into beloved neighborhood restaurants—Hyattsville’s 1894 hardware store and Mount Rainier’s historic bank building." }
+  { from: "pennyroyal-station", to: "franklins", kind: "thread", label: "Adaptive-reuse dining", why: "Both turned century-old Route 1 commercial landmarks into beloved neighborhood restaurants—Hyattsville’s 1894 hardware store and Mount Rainier’s historic bank building." },
+  { from: "pennyroyal-station", to: "joes-movement", kind: "thread", label: "Dinner & a show corner", why: "Pennyroyal Station (3310 Rhode Island Ave) and Joe’s Movement Emporium (3309 Bunker Hill Rd) sit right around the corner from each other anchoring Mount Rainier’s arts strip." },
+  { from: "hospital-hill-annexation", to: "leland-hospital", kind: "thread", label: "PG County hospital eras", why: "Both trace Prince George’s County hospital landmarks—West Riverdale’s 1941 Leland Memorial Hospital and the 44-acre former Prince George’s Hospital Center hilltop beside Bladensburg." },
+  { from: "hospital-hill-annexation", to: "fbi-hq-war", kind: "thread", label: "2020s PG County turf wars", why: "Two high-stakes Prince George’s County development fights of the mid-2020s—Greenbelt’s FBI headquarters battle and Bladensburg’s 2024 annexation bid for Hospital Hill." },
+  { from: "hospital-hill-annexation", to: "whole-foods-lawsuit", kind: "thread", label: "Border development fights", why: "Like University Park’s lawsuit over Riverdale Park’s Whole Foods project, the 44-acre Hospital Hill redevelopment ignited a cross-border legal fight between Bladensburg and Cheverly." },
+  { from: "hospital-hill-annexation", to: "battlefield-landmark", kind: "thread", label: "Modern Bladensburg", why: "Both unfolded in Bladensburg in 2024–2026—the 1814 battlefield gaining National Register status while the town battled over Hospital Hill and shaped the Port Towns Sector Plan." },
+  { from: "hospital-hill-annexation", to: "two-riverdales", kind: "thread", label: "Municipal border quirks", why: "Both hinge on Prince George’s County’s patchwork of incorporated towns and unincorporated land—East Riverdale’s 1998 split and Bladensburg’s 2024 attempt to annex Hospital Hill." }
 ];
