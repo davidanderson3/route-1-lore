@@ -1974,6 +1974,23 @@ const loreEntries = [
       ["City of Greenbelt — Community Center", "https://www.greenbeltmd.gov/"],
       ["Greenbelt Online", "https://www.greenbeltonline.org/"]
     ]
+  },
+  {
+    id: "pgaamcc", place: "North Brentwood", year: "1991 / 2010–present", theme: "Civic & Arts",
+    title: "The Prince George’s African American Museum & Cultural Center", label: "PG African American Museum",
+    intro: "Growing out of the 1991 North Brentwood Historical Society and a 1996 Smithsonian exhibition, Prince George’s County’s African American museum opened on Rhode Island Avenue in 2010.",
+    story: "Launched in 1991 when local historians and former Mayor Lillian K. Beverly founded the North Brentwood Historical Society to gather oral histories and artifacts, the effort first reached regional audiences through the 1996–1997 “Footsteps from North Brentwood” exhibition at the Smithsonian’s Anacostia Community Museum. Opened in 2010 at 4519 Rhode Island Avenue in North Brentwood—the county’s first incorporated Black town—the Prince George’s African American Museum and Cultural Center (PGAAMCC) anchors the Gateway Arts District with rotating contemporary Black art exhibitions, county history archives, lectures, and youth workshops.",
+    media: {
+      wiki: "Prince_George's_African_American_Museum_and_Cultural_Center",
+      fallbackWiki: "North_Brentwood,_Maryland",
+      commonsQuery: "North Brentwood Maryland Rhode Island Avenue",
+      caption: "North Brentwood, Maryland — home to the Prince George’s African American Museum & Cultural Center at 4519 Rhode Island Avenue."
+    },
+    sources: [
+      ["Town of North Brentwood", "https://www.northbrentwood.com/"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"],
+      ["Visit Maryland — PGAAMCC", "https://www.visitmaryland.org/"]
+    ]
   }
 ];
 
@@ -2434,5 +2451,11 @@ const loreConnections = [
   { from: "greenbelt-pottery", to: "mother-and-child", kind: "thread", label: "Same 1937 arts building", why: "Greenbelt’s municipal pottery studio operates upstairs inside the 1937 Community Center adorned with Lenore Thomas Straus’s New Deal bas-reliefs." },
   { from: "greenbelt-pottery", to: "new-deal-town", kind: "thread", label: "1937 civic crafts", why: "Housed in Greenbelt’s original 1937 school-turned-Community Center, the pottery studio carries forward FDR’s planned-city emphasis on shared recreation and crafts." },
   { from: "greenbelt-pottery", to: "tool-library", kind: "thread", label: "Greenbelt maker spaces", why: "Greenbelt pairs its municipal pottery kilns at 15 Crescent Road with the volunteer Makerspace & Tool Library down the walk in Roosevelt Center." },
-  { from: "greenbelt-pottery", to: "clay-and-glass", kind: "thread", label: "PG County ceramics", why: "Two standout Prince George’s County clay hubs—Greenbelt’s municipal pottery studio and Mount Rainier’s Red Dirt Studio." }
+  { from: "greenbelt-pottery", to: "clay-and-glass", kind: "thread", label: "PG County ceramics", why: "Two standout Prince George’s County clay hubs—Greenbelt’s municipal pottery studio and Mount Rainier’s Red Dirt Studio." },
+  { from: "pgaamcc", to: "randalls", kind: "thread", label: "North Brentwood archives", why: "The museum grew directly out of the 1991 North Brentwood Historical Society collecting oral histories of Prince George’s County’s first incorporated Black town." },
+  { from: "pgaamcc", to: "siss-tavern", kind: "thread", label: "Blocks apart in town", why: "Both anchor North Brentwood’s cultural heritage just blocks apart—the museum on Rhode Island Avenue and historic Sis’s Tavern on 41st Avenue." },
+  { from: "pgaamcc", to: "windom-monument", kind: "thread", label: "North Brentwood public art", why: "Both celebrate and preserve North Brentwood’s Black heritage in the Gateway Arts District—inside PGAAMCC’s galleries and outdoors at Windom Road Historic Barrier Park." },
+  { from: "pgaamcc", to: "driskell-park", kind: "thread", label: "PG County Black art", why: "Both honor African American art and scholarship in Prince George’s County—the county’s African American museum in North Brentwood and Driskell Park up Route 1 in Hyattsville." },
+  { from: "pgaamcc", to: "lakeland-reparations", kind: "thread", label: "Documenting Black towns", why: "Both preserve the history of pioneering Prince George’s County Black communities—North Brentwood through PGAAMCC’s archives and Lakeland through College Park’s heritage and redress efforts." },
+  { from: "pgaamcc", to: "joes-movement", kind: "thread", label: "Gateway Arts District", why: "Neighboring cultural institutions along Route 1 in the Gateway Arts District—PGAAMCC in North Brentwood and Joe’s Movement Emporium just south in Mount Rainier." }
 ];

@@ -1039,6 +1039,7 @@ const CORRIDOR_POS = {
   "bartlett-usct":         { x:  -390, y: -285 },
   "siss-tavern":           { x:    25, y: -225 },
   "rosenwald-school":      { x:  -150, y:   45 },
+  "pgaamcc":               { x:   145, y:  145 },
 
   // Bladensburg lore
   "peace-cross":           { x:   245, y:  485 },
