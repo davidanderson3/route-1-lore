@@ -1257,6 +1257,200 @@ const loreEntries = [
     sources: [
       ["Greenbelt Makerspace & Tool Library", "https://www.greenbeltmakers.org/"]
     ]
+  },
+
+  // Recent 2014–2026 milestones, closures, murals & civic reckonings
+  {
+    id: "right-proper-monroe", place: "Brookland", year: "2025–2026", theme: "Civic & Arts",
+    title: "Right Proper Kitchen takes over the Brookland Arts Walk", label: "Right Proper Kitchen",
+    intro: "After Brookland Pint closed on Monroe Street in May 2025, D.C. craft brewer Right Proper moved its restaurant kitchen out of Shaw to reopen the corner.",
+    story: "For more than a decade, Brookland Pint anchored the corner of 716 Monroe Street NE beside the Brookland Arts Walk studios until closing its doors in May 2025. Rather than leaving the brick patio empty, Right Proper Brewing Company—which already brewed and poured nearby on Girard Street NE—relocated its full kitchen operations from Shaw and opened Right Proper Kitchen in the Monroe Street space in April 2026.",
+    media: {
+      wiki: "Brookland_(Washington,_D.C.)",
+      fallbackWiki: "Monroe_Street_Market",
+      commonsQuery: "Brookland Washington DC Monroe Street",
+      caption: "716 Monroe Street NE along Brookland’s Arts Walk transitioned from Brookland Pint to Right Proper Kitchen in 2025–2026."
+    },
+    sources: [
+      ["DC Beer", "https://www.dcbeer.com/"],
+      ["Right Proper Brewing Company", "https://www.rightproperbrewing.com/"]
+    ]
+  },
+  {
+    id: "subbs-by-carl", place: "Woodridge", year: "1987–2026", theme: "People",
+    title: "Subbs by Carl’s 39-year cash-only run on Rhode Island Ave", label: "Subbs by Carl",
+    intro: "For nearly four decades in Woodridge, Mr. Carl sliced cold-cut subs behind a no-frills, cash-only counter—until his retirement closed the shop at the end of 2026.",
+    story: "Opened in 1987 at 2208 Rhode Island Avenue NE, Subbs by Carl stayed stubbornly unchanged as new cafes and apartments rose around Ward 5. Regulars lined up with paper bills for stacked Italian cold cuts, tuna salad, and conversation with Mr. Carl behind the counter—until he officially retired and closed the shop on December 30, 2026 after 39 years.",
+    media: {
+      wiki: "Woodridge,_Washington,_D.C.",
+      fallbackWiki: "Submarine_sandwich",
+      commonsQuery: "Rhode Island Avenue NE Washington DC",
+      caption: "Rhode Island Avenue NE in Woodridge, home to Subbs by Carl from 1987 until December 2026."
+    },
+    sources: [
+      ["PoPville", "https://www.popville.com/"],
+      ["Capital City Post", "https://capitalcitypost.com/"]
+    ]
+  },
+  {
+    id: "bunker-hill-murals", place: "Mount Rainier", year: "2025–2026", theme: "Civic & Arts",
+    title: "Asphalt flowers on Bunker Hill Road and Muhammad Ali on 34th", label: "Mount Rainier Murals",
+    intro: "Mount Rainier turned street asphalt and brick walls into public art—painting a native-plant mural to slow cars in 2025 and a voter-picked Muhammad Ali portrait in 2026.",
+    story: "In October 2025, D.C. muralists Chalk Riot completed “Solstice Glow,” a sprawling native-flower street mural painted directly onto Bunker Hill Road outside Joe’s Movement Emporium to calm traffic and frame pedestrian crossings. Less than a year later, following a late-2025 community vote, local artist Jay F. Coleman painted a towering portrait of Muhammad Ali on the brick wall of Pizza D’Oro at 4000 34th Street during summer 2026.",
+    media: {
+      commonsCategory: "Category:Mount_Rainier,_Maryland",
+      wiki: "Mount_Rainier,_Maryland",
+      commonsQuery: "Mount Rainier Maryland mural",
+      caption: "Public street and wall murals in Mount Rainier’s Gateway Arts District."
+    },
+    sources: [
+      ["City of Mount Rainier", "https://www.mountrainiermd.org/"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
+    ]
+  },
+  {
+    id: "windom-monument", place: "North Brentwood", year: "2024", theme: "Civic & Arts",
+    title: "Two giant sculpted hands lift the 1957 segregation barrier", label: "Windom Road Monument",
+    intro: "In June 2024, North Brentwood and Brentwood dismantled their 1957 metal crash barrier and hoisted the original steel beam into a permanent reconciliation monument.",
+    story: "After nearly a decade of joint planning between North Brentwood, Brentwood, and the Neighborhood Design Center, the two towns unveiled Windom Road Historic Barrier Park on June 29, 2024. Instead of scrapping the segregation-era corrugated guardrail, local artists Nehemiah Dixon III and Wesley Clark preserved the actual steel beam—lifting it diagonally skyward inside two massive sculpted hands alongside new bike paths, rain gardens, and historical markers.",
+    media: {
+      wiki: "North_Brentwood,_Maryland",
+      fallbackWiki: "Brentwood,_Maryland",
+      commonsQuery: "North Brentwood Maryland",
+      caption: "Windom Road Historic Barrier Park, dedicated June 29, 2024 between North Brentwood and Brentwood."
+    },
+    sources: [
+      ["Town of North Brentwood", "https://www.northbrentwood.com/"],
+      ["Neighborhood Design Center", "https://ndc-md.org/"]
+    ]
+  },
+  {
+    id: "battlefield-landmark", place: "Bladensburg", year: "2023–2025", theme: "Buildings",
+    title: "The 1814 battlefield finally makes the National Register", label: "Bladensburg Landmark",
+    intro: "More than two centuries after the August 1814 battle that opened Washington to British troops, Bladensburg’s battlefield won National Register Historic District status in February 2025.",
+    story: "Long overshadowed by suburban highways and commercial strips along Annapolis Road, the Battle of Bladensburg Battlefield was officially listed on the National Register of Historic Places as a Historic District in February 2025—giving formal preservation recognition to the ground where the War of 1812 clash unfolded. The designation followed another major local milestone: the November 2023 grand opening of Prince George’s County’s redesigned Bladensburg Branch Library nearby on Annapolis Road.",
+    media: {
+      wiki: "Battle_of_Bladensburg",
+      fallbackWiki: "Bladensburg,_Maryland",
+      commonsQuery: "Bladensburg Maryland",
+      caption: "Bladensburg’s War of 1812 battlefield gained National Register Historic District listing in February 2025."
+    },
+    sources: [
+      ["Anacostia Trails Heritage Area", "https://www.anacostiatrails.org/"],
+      ["Town of Bladensburg", "https://www.bladensburgmd.gov/"]
+    ]
+  },
+  {
+    id: "vigilante-meadworks", place: "Hyattsville", year: "2014–present", theme: "Civic & Arts",
+    title: "A former auto garage roastery and a downtown meadery", label: "Vigilante & Meadworks",
+    intro: "Chris Vigilante converted a 4327 Gallatin Street garage into a coffee roastery in 2014, and Ken Carter followed in 2018 with Prince George’s County’s own urban honey meadery.",
+    story: "After years of D.C. pop-ups, Chris Vigilante opened his first permanent roastery and surf-themed cafe inside an old auto repair garage at 4327 Gallatin Street in 2014, turning a quiet side street into an all-day neighborhood living room. Four years later, Ken Carter launched Maryland Meadworks nearby in Southern Hyattsville, fermenting local honey into small-batch meads and hosting live music and game nights.",
+    media: {
+      wiki: "Hyattsville,_Maryland",
+      fallbackWiki: "Mead",
+      commonsQuery: "Hyattsville Maryland downtown",
+      caption: "Downtown Hyattsville’s maker wave pairs Vigilante Coffee’s Gallatin Street roastery with Maryland Meadworks."
+    },
+    sources: [
+      ["Vigilante Coffee", "https://www.vigilantecoffee.com/"],
+      ["Maryland Meadworks", "https://www.marylandmeadworks.com/"]
+    ]
+  },
+  {
+    id: "trolley-trail-day", place: "Hyattsville", year: "2018–present", theme: "Transit",
+    title: "Trolley Trail Day turns the old streetcar bed into a block party", label: "Trolley Trail Day",
+    intro: "Each spring, Trolley Trail Day turns 3.8 miles of former streetcar tracks into a multi-town festival linking Hyattsville, Riverdale Park, and College Park.",
+    story: "Coordinated across multiple Prince George’s County municipalities and local arts groups, the annual Trolley Trail Day invites walkers and cyclists to collect passport stamps at business hubs from Hyattsville through Riverdale Park up into College Park. Live bands, art markets, food pop-ups, and bike-safety clinics line the paved Rhode Island Avenue Trolley Trail—celebrating the car-free spine carved out of the old Line 82 streetcar bed.",
+    media: {
+      wiki: "Rhode_Island_Avenue_Trolley_Trail",
+      fallbackWiki: "Hyattsville,_Maryland",
+      commonsQuery: "Rhode Island Avenue Trolley Trail",
+      caption: "Cyclists and pedestrians gather each spring along the Rhode Island Avenue Trolley Trail for Trolley Trail Day."
+    },
+    sources: [
+      ["Hyattsville Community Development Corp.", "https://www.hycdc.org/"],
+      ["Anacostia Trails Heritage Area", "https://www.anacostiatrails.org/"]
+    ]
+  },
+  {
+    id: "up-porchfest", place: "University Park", year: "2023–present", theme: "Civic & Arts",
+    title: "A town with no storefronts turns front porches into stages", label: "UP Porchfest",
+    intro: "With commercial venues banned since 1936, University Park neighbors turned their residential front porches into an annual springtime walking music festival.",
+    story: "Organized by the University Park Civic Association, UP Porchfest invites bands, choirs, and soloists to plug in on front stoops and shaded lawns across the tree-lined town each May—returning in 2023, 2024, and 2025. Without a single commercial music hall inside municipal borders, residents wander street by street with lawn chairs, turning the town’s famously strict residential layout into an open-air concert map.",
+    media: {
+      wiki: "University_Park,_Maryland",
+      fallbackWiki: "Porchfest",
+      commonsQuery: "University Park Maryland houses",
+      caption: "Tree-lined residential porches host neighborhood musicians during University Park’s annual Porchfest."
+    },
+    sources: [
+      ["Town of University Park", "https://www.upmd.org/"],
+      ["University Park Civic Association", "https://www.upcamd.com/"]
+    ]
+  },
+  {
+    id: "manifest-bread", place: "Riverdale Park", year: "2018–2025", theme: "People",
+    title: "From home-kitchen sourdough pop-ups to Manifest Bread", label: "Manifest Bread",
+    intro: "Rick and Tyes Cook started baking naturally leavened sourdough at home in 2018 before opening Manifest Bread in Riverdale Park Town Center in 2023—and expanding in 2025.",
+    story: "What began in 2018 as a home-based cottage bakery selling loaves at pop-ups and supplying D.C.-area cafes grew into one of the region’s most-talked-about bakeries. On January 10, 2023, Rick and Tyes Cook opened Manifest Bread’s brick-and-mortar storefront at 6208 Rhode Island Avenue in Riverdale Park Town Center—drawing weekend lines for country loaves and pastries before expanding into a full sit-down neighborhood restaurant and pizzeria in mid-2025.",
+    media: {
+      commonsCategory: "Category:Riverdale_Park,_Maryland",
+      wiki: "Riverdale_Park,_Maryland",
+      commonsQuery: "Riverdale Park Town Center Maryland",
+      caption: "Riverdale Park Town Center along Rhode Island Avenue, home to Manifest Bread since January 2023."
+    },
+    sources: [
+      ["Manifest Bread", "https://manifestbread.com/"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
+    ]
+  },
+  {
+    id: "town-hall-demolition", place: "College Park", year: "1949–2024", theme: "Buildings",
+    title: "Town Hall Liquors pours its last drink after 75 years on Route 1", label: "Town Hall Liquors",
+    intro: "For 75 years at 8135 Baltimore Avenue, Town Hall Bar & Liquor Store was College Park’s wood-paneled dive bar—until a March 2024 last call ahead of a $150 million housing tower.",
+    story: "Opened in 1949, Town Hall paired a front liquor store with a low-ceilinged, neon-lit back bar that outlasted decades of shifting student hangouts along Baltimore Avenue. On Friday, March 22, 2024, alumni and longtime regulars packed in for one final last call before Austin-based developer LV Collective demolished the strip plaza to build a massive mixed-use student apartment complex—part of the rapid high-rise wave reshaping Route 1.",
+    media: {
+      wiki: "College_Park,_Maryland",
+      fallbackWiki: "U.S._Route_1_in_Maryland",
+      commonsQuery: "Baltimore Avenue College Park Maryland",
+      caption: "Baltimore Avenue in College Park, where 75-year-old Town Hall Liquors closed in March 2024 ahead of redevelopment."
+    },
+    sources: [
+      ["The Diamondback", "https://dbknews.com/"],
+      ["The MoCo Show", "https://mocoshow.com/"]
+    ]
+  },
+  {
+    id: "lakeland-reparations", place: "College Park", year: "2020–2025", theme: "Civic & Arts",
+    title: "College Park’s Lakeland Restorative Justice push", label: "Lakeland Redress",
+    intro: "After apologizing in 2020 for the urban-renewal demolition of historic Black Lakeland, College Park’s Restorative Justice Commission delivered a formal reparations framework in 2025.",
+    story: "In 2020, College Park’s mayor and council unanimously passed a resolution apologizing for 1960s–1980s urban renewal policies that razed a majority of homes and displaced roughly two-thirds of households in historically Black Lakeland. Working alongside the Lakeland Community Heritage Project and the African-American Redress Network, the College Park Restorative Justice Commission published a comprehensive 2025 harm report and presented a UN-aligned redress framework to the City Council covering legacy designations, memorialization, and housing and financial restitution.",
+    media: {
+      wiki: "Lakeland,_College_Park,_Maryland",
+      fallbackWiki: "Lake_Artemesia",
+      commonsQuery: "Lakeland College Park Maryland",
+      caption: "Historic Lakeland in College Park, focus of the city’s 2020 apology and 2025 restorative justice framework."
+    },
+    sources: [
+      ["City of College Park — Restorative Justice", "https://www.collegeparkmd.gov/"],
+      ["The Diamondback", "https://dbknews.com/"]
+    ]
+  },
+  {
+    id: "greenbelt-reparations", place: "Greenbelt", year: "2021–2025", theme: "Civic & Arts",
+    title: "Greenbelt voters approve a reparations commission at the ballot box", label: "Greenbelt Reparations",
+    intro: "In November 2021, 63% of Greenbelt voters passed Referendum No. 2094—launching a 21-member commission to reckon with the 1937 New Deal town’s whites-only founding.",
+    story: "Built by the federal government in 1937 as a model cooperative suburb that explicitly barred Black families for its first decades, Greenbelt took an unusual step in November 2021: residents voted 1,522 to 910 on Referendum No. 2094 to create a 21-member Reparations Commission by direct ballot measure. Appointed in late 2022 and convening in February 2023, the commission partnered with the Greenbelt Museum and University of Maryland researchers through 2025 to document harms to African American and Native American residents and weigh local remedies.",
+    media: {
+      wiki: "Greenbelt,_Maryland",
+      fallbackWiki: "Greenbelt_Historic_District",
+      commonsQuery: "Greenbelt Maryland",
+      caption: "Greenbelt, where voters approved a 21-member Reparations Commission by referendum in November 2021."
+    },
+    sources: [
+      ["City of Greenbelt — Reparations Commission", "https://www.greenbeltmd.gov/"],
+      ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
+    ]
   }
 ];
 
@@ -1547,5 +1741,43 @@ const loreConnections = [
   { from: "tool-library", to: "new-deal-town", kind: "thread", label: "Cooperative culture", why: "Greenbelt’s Makerspace and Tool Library extends the town’s 1937 cooperative ethos into modern tool sharing." },
   { from: "underpasses", to: "new-deal-town", kind: "thread", label: "1937 super-block design", why: "The pedestrian underpasses were engineered into Greenbelt’s 1937 super-block plan so kids could walk to school without crossing streets." },
   { from: "underpasses", to: "queens-chapel-barricade", kind: "thread", label: "Separating cars & walkers", why: "Two local ways of taming suburban car traffic—Greenbelt’s built-in 1937 underpasses and University Park’s 1980s street barricades." },
-  { from: "underpasses", to: "trolley-trail", kind: "thread", label: "Car-free pathways", why: "Both give local walkers and cyclists safe, car-free paths stitched through busy Prince George’s County neighborhoods." }
+  { from: "underpasses", to: "trolley-trail", kind: "thread", label: "Car-free pathways", why: "Both give local walkers and cyclists safe, car-free paths stitched through busy Prince George’s County neighborhoods." },
+
+  // Recent 2014–2026 threads
+  { from: "right-proper-monroe", to: "colonel-brooks", kind: "thread", label: "Monroe St corner legacy", why: "Right Proper Kitchen moved into Monroe Street Market in 2026—the same redevelopment that replaced Colonel Brooks’ Tavern a block away." },
+  { from: "right-proper-monroe", to: "dance-place", kind: "thread", label: "Brookland Arts Walk", why: "Both anchor the Monroe Street Arts Walk corridor right beside the Brookland–CUA Metro tracks." },
+  { from: "right-proper-monroe", to: "streetcar-82", kind: "thread", label: "Local craft breweries", why: "Two neighborhood craft brewers anchoring the corridor—Right Proper in Brookland and Streetcar 82 just up Route 1 in Hyattsville." },
+  { from: "subbs-by-carl", to: "library", kind: "thread", label: "Rhode Island Ave NE", why: "Subbs by Carl stood just a few blocks down Rhode Island Avenue NE from the Woodridge Neighborhood Library." },
+  { from: "subbs-by-carl", to: "line-82", kind: "thread", label: "Same Rhode Island Ave", why: "Mr. Carl’s counter operated for 39 years right on the Woodridge stretch of Rhode Island Avenue once ridden by Line 82 streetcars." },
+  { from: "subbs-by-carl", to: "town-hall-demolition", kind: "thread", label: "Longtime haunts closing", why: "Two beloved multi-decade neighborhood institutions that closed in 2024–2026—College Park’s 75-year-old Town Hall and Woodridge’s 39-year-old sub shop." },
+  { from: "bunker-hill-murals", to: "joes-movement", kind: "thread", label: "Outside Joe’s doors", why: "Chalk Riot painted the ‘Solstice Glow’ street mural directly on Bunker Hill Road in front of Joe’s Movement Emporium." },
+  { from: "bunker-hill-murals", to: "fort-bunker-hill", kind: "thread", label: "Same Bunker Hill Rd", why: "The 2025 asphalt mural stretches along Mount Rainier’s Bunker Hill Road, named for the Civil War fort in Brookland." },
+  { from: "bunker-hill-murals", to: "terminal", kind: "thread", label: "Same 34th St circle", why: "Jay F. Coleman’s 2026 Muhammad Ali portrait overlooks 34th Street steps from Mount Rainier’s old streetcar terminal." },
+  { from: "bunker-hill-murals", to: "clay-and-glass", kind: "thread", label: "Gateway Arts District", why: "Part of the same Mount Rainier Gateway Arts District pairing indoor maker studios with outdoor public murals." },
+  { from: "windom-monument", to: "windom-barrier", kind: "thread", label: "Same 1957 steel beam", why: "The June 2024 monument physically lifts and preserves the actual 1957 metal crash barrier that once blocked Windom Road." },
+  { from: "windom-monument", to: "siss-tavern", kind: "thread", label: "North Brentwood heritage", why: "Both anchor North Brentwood’s public art and preservation trail just blocks apart—the Barrier Park monument and Chanel Compton’s mural at Sis’s." },
+  { from: "windom-monument", to: "driskell-park", kind: "thread", label: "2020s racial reckonings", why: "Neighboring towns confronting Jim Crow relics in the 2020s—Hyattsville’s 2021 park renaming and North Brentwood’s 2024 barrier monument." },
+  { from: "battlefield-landmark", to: "bladensburg-1814", kind: "thread", label: "1814 battle recognized", why: "The February 2025 National Register listing formally recognized the exact Bladensburg grounds fought over in August 1814." },
+  { from: "battlefield-landmark", to: "bostwick", kind: "thread", label: "Bladensburg 1814 ridge", why: "Bostwick’s hilltop manor overlooks the Bladensburg battlefield corridor recognized on the National Register in 2025." },
+  { from: "battlefield-landmark", to: "peace-cross", kind: "thread", label: "Bladensburg crossroads", why: "Both mark major preservation milestones around Bladensburg’s historic crossroads—the Peace Cross rededication and the 2025 battlefield listing." },
+  { from: "vigilante-meadworks", to: "pyramid-atlantic", kind: "thread", label: "Same Gallatin Street", why: "Vigilante Coffee’s converted garage sits right across the street from Pyramid Atlantic in Hyattsville’s 1890 Arcade Building." },
+  { from: "vigilante-meadworks", to: "franklins", kind: "thread", label: "Downtown Hyattsville", why: "Together with Franklins, Vigilante Coffee and Maryland Meadworks built modern downtown Hyattsville’s food-and-drink strip." },
+  { from: "vigilante-meadworks", to: "streetcar-82", kind: "thread", label: "Hyattsville craft drinks", why: "Hyattsville’s independent craft beverage scene pairs Streetcar 82’s beer with Maryland Meadworks’ honey mead and Vigilante’s roastery." },
+  { from: "trolley-trail-day", to: "trolley-trail", kind: "thread", label: "Annual trail festival", why: "Trolley Trail Day is the yearly multi-town celebration centered directly on the 3.8-mile Rhode Island Avenue Trolley Trail." },
+  { from: "trolley-trail-day", to: "place:Riverdale Park", kind: "place-link", label: "Riverdale Park hub", why: "Riverdale Park Town Center serves as the middle festival hub along Trolley Trail Day’s route." },
+  { from: "trolley-trail-day", to: "place:College Park", kind: "place-link", label: "College Park hub", why: "Trolley Trail Day extends north into College Park with stops, live music, and bike rides." },
+  { from: "trolley-trail-day", to: "manifest-bread", kind: "thread", label: "Town Center trail stop", why: "Manifest Bread sits right along Riverdale Park’s Rhode Island Avenue corridor visited during Trolley Trail Day." },
+  { from: "up-porchfest", to: "no-storefronts", kind: "thread", label: "No-retail workaround", why: "Because University Park banned commercial storefronts in 1936, residents turned residential front porches into live music stages." },
+  { from: "up-porchfest", to: "bloomfield", kind: "thread", label: "University Park streets", why: "Porchfest unfolds across the leafy residential streets built around University Park’s historic Bloomfield estate." },
+  { from: "up-porchfest", to: "dance-place", kind: "thread", label: "Grassroots performances", why: "Two community-driven live performance traditions along the corridor—Brookland’s neighborhood theater and University Park’s front-porch concerts." },
+  { from: "manifest-bread", to: "vigilante-meadworks", kind: "thread", label: "Coffee & sourdough partners", why: "Before opening its own Riverdale Park storefront, Manifest Bread supplied naturally leavened loaves to local spots including Vigilante Coffee." },
+  { from: "manifest-bread", to: "whole-foods-lawsuit", kind: "thread", label: "Riverdale Park food boom", why: "Both mark Riverdale Park’s modern food-scene surge—from the big Whole Foods Station complex to indie sourdough standout Manifest Bread." },
+  { from: "manifest-bread", to: "trolley-trail", kind: "thread", label: "Steps from the trail", why: "Manifest Bread’s 6208 Rhode Island Avenue storefront sits right beside Riverdale Park’s stretch of the Trolley Trail." },
+  { from: "town-hall-demolition", to: "thirsty-turtle", kind: "thread", label: "Vanished Route 1 bars", why: "Both recall College Park’s older low-rise Route 1 bar strip—Thirsty Turtle closed in 2019, and 75-year-old Town Hall fell to high-rises in 2024." },
+  { from: "town-hall-demolition", to: "colonel-brooks", kind: "thread", label: "Old bars vs. new towers", why: "Like Colonel Brooks’ Tavern in Brookland, Town Hall Liquors was a decades-old neighborhood bar demolished for modern apartment blocks." },
+  { from: "lakeland-reparations", to: "lakeland-lake", kind: "thread", label: "Same historic Lakeland", why: "College Park’s Restorative Justice Commission addresses the 1960s–1980s urban renewal that displaced two-thirds of the Lakeland community beside Lake Artemesia." },
+  { from: "lakeland-reparations", to: "greenbelt-reparations", kind: "thread", label: "Parallel redress commissions", why: "Neighboring Prince George’s County cities launched parallel 2020s reparations and restorative justice commissions—College Park for Lakeland and Greenbelt by ballot." },
+  { from: "lakeland-reparations", to: "driskell-park", kind: "thread", label: "2020s racial reckonings", why: "Both reflect Prince George’s County municipalities confronting documented 20th-century racial exclusion in the 2020s." },
+  { from: "greenbelt-reparations", to: "new-deal-town", kind: "thread", label: "Reckoning with 1937", why: "Referendum No. 2094 created the commission specifically to examine and address harms tied to Greenbelt’s whites-only 1937 New Deal founding." },
+  { from: "greenbelt-reparations", to: "vote-16", kind: "thread", label: "Corridor ballot reforms", why: "Both show Prince George’s County towns using local elections and referendums to pioneer bold municipal policies." }
 ];

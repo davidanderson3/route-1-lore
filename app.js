@@ -995,39 +995,44 @@ const CORRIDOR_POS = {
   "bunche-house":     { x:  -930, y:  575 },
   "catacombs":        { x:  -895, y:   70 },
   "fort-bunker-hill": { x:  -650, y:   85 },
-  "colonel-brooks":   { x:  -715, y:  250 },
-  "dance-place":      { x: -1150, y:   10 },
+  "colonel-brooks":      { x:  -715, y:  250 },
+  "dance-place":         { x: -1150, y:   10 },
+  "right-proper-monroe": { x:  -945, y:  345 },
 
   // Woodridge lore
-  "chuck-brown":      { x:  -715, y:  570 },
-  "library":          { x:  -480, y:  615 },
-  "line-82":          { x:  -255, y:  605 },
-  "fort-lincoln":     { x:   -45, y:  535 },
+  "chuck-brown":         { x:  -715, y:  570 },
+  "library":             { x:  -480, y:  615 },
+  "line-82":             { x:  -255, y:  605 },
+  "fort-lincoln":        { x:   -45, y:  535 },
+  "subbs-by-carl":       { x:  -475, y:  785 },
 
   // Mount Rainier lore
-  "boundary-stone":   { x:  -415, y:  -65 },
-  "sears-houses":     { x:  -415, y:  165 },
-  "terminal":         { x:  -195, y:  385 },
-  "exorcist-lore":    { x:    85, y:  315 },
-  "glut-coop":        { x:   -45, y:  205 },
-  "joes-movement":    { x:  -590, y: -155 },
-  "clay-and-glass":   { x:  -615, y: -335 },
-  "bike-coop":        { x:  -385, y: -460 },
+  "boundary-stone":      { x:  -415, y:  -65 },
+  "sears-houses":        { x:  -415, y:  165 },
+  "terminal":            { x:  -195, y:  385 },
+  "exorcist-lore":       { x:    85, y:  315 },
+  "glut-coop":           { x:   -45, y:  205 },
+  "joes-movement":       { x:  -590, y: -155 },
+  "clay-and-glass":      { x:  -615, y: -335 },
+  "bike-coop":           { x:  -385, y: -460 },
+  "bunker-hill-murals":  { x:  -760, y: -235 },
 
   // North Brentwood lore
-  "windom-barrier":   { x:  -165, y: -110 },
-  "randalls":         { x:  -190, y: -325 },
-  "bartlett-usct":    { x:  -390, y: -285 },
-  "siss-tavern":      { x:    25, y: -225 },
+  "windom-barrier":      { x:  -165, y: -110 },
+  "windom-monument":     { x:  -295, y: -175 },
+  "randalls":            { x:  -190, y: -325 },
+  "bartlett-usct":       { x:  -390, y: -285 },
+  "siss-tavern":         { x:    25, y: -225 },
 
   // Bladensburg lore
-  "peace-cross":      { x:   245, y:  485 },
-  "dueling-grounds":  { x:   455, y:  545 },
-  "bostwick":         { x:   735, y:  215 },
-  "bladensburg-1814": { x:   790, y:  385 },
-  "silted-port":      { x:   685, y:  555 },
-  "anacostia-trails": { x:   920, y:  525 },
-  "mussel-power":     { x:   970, y:  315 },
+  "peace-cross":          { x:   245, y:  485 },
+  "dueling-grounds":      { x:   455, y:  545 },
+  "bostwick":             { x:   735, y:  215 },
+  "bladensburg-1814":     { x:   790, y:  385 },
+  "battlefield-landmark": { x:   970, y:  445 },
+  "silted-port":          { x:   685, y:  555 },
+  "anacostia-trails":     { x:   920, y:  525 },
+  "mussel-power":         { x:   970, y:  315 },
 
   // Hyattsville lore
   "crossing":             { x:   340, y:   25 },
@@ -1041,6 +1046,8 @@ const CORRIDOR_POS = {
   "vote-16":              { x:  -355, y: -445 },
   "food-forests":         { x:  -420, y: -625 },
   "pyramid-atlantic":     { x:   160, y: -285 },
+  "vigilante-meadworks":  { x:   310, y: -255 },
+  "trolley-trail-day":    { x:   495, y: -290 },
 
   // Edmonston lore
   "matsudaira":         { x:   875, y:   80 },
@@ -1053,6 +1060,7 @@ const CORRIDOR_POS = {
   "bloomfield":              { x:   -85, y: -670 },
   "no-storefronts":          { x:   -10, y: -810 },
   "queens-chapel-barricade": { x:  -245, y: -745 },
+  "up-porchfest":            { x:  -225, y: -905 },
 
   // Riverdale Park lore
   "trolley-trail":       { x:   450, y: -165 },
@@ -1062,6 +1070,7 @@ const CORRIDOR_POS = {
   "rosalie-letters":     { x:   965, y: -235 },
   "ercoupe":             { x:   735, y: -545 },
   "whole-foods-lawsuit": { x:   545, y: -575 },
+  "manifest-bread":      { x:   610, y: -445 },
 
   // Riverdale (East Riverdale) lore
   "two-riverdales":        { x: 1125, y: -265 },
@@ -1079,18 +1088,21 @@ const CORRIDOR_POS = {
   "berliner":         { x:   955, y: -695 },
   "boondocks-dbk":    { x:   155, y: -1025 },
   "testudo-fire":     { x:   350, y: -1135 },
-  "route-1-beating":  { x:   565, y: -1175 },
-  "thirsty-turtle":   { x:   755, y: -1010 },
+  "route-1-beating":       { x:   565, y: -1175 },
+  "thirsty-turtle":        { x:   755, y: -1010 },
+  "town-hall-demolition":  { x:   745, y: -1195 },
+  "lakeland-reparations":  { x:   535, y: -1330 },
 
   // Greenbelt lore
-  "new-deal-town":     { x:  855, y: -1135 },
-  "greenbelt-theatre": { x: 1085, y: -1150 },
-  "goddard-space":     { x: 1235, y:  -945 },
-  "fbi-hq-war":        { x: 1125, y:  -805 },
-  "sergey-brin":       { x: 1295, y: -1125 },
-  "new-deal-cafe":     { x:  975, y: -1330 },
-  "underpasses":       { x: 1195, y: -1335 },
-  "tool-library":      { x: 1445, y:  -975 }
+  "new-deal-town":         { x:  855, y: -1135 },
+  "greenbelt-theatre":     { x: 1085, y: -1150 },
+  "goddard-space":         { x: 1235, y:  -945 },
+  "fbi-hq-war":            { x: 1125, y:  -805 },
+  "sergey-brin":           { x: 1295, y: -1125 },
+  "new-deal-cafe":         { x:  975, y: -1330 },
+  "underpasses":           { x: 1195, y: -1335 },
+  "tool-library":          { x: 1445, y:  -975 },
+  "greenbelt-reparations": { x: 1385, y: -1295 }
 };
 
 function nodeGroupName(n) {
