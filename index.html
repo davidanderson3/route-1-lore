@@ -34,15 +34,10 @@ a{color:var(--green)}
 .topnav button.active{color:#fdf3d5;background:#344c44;border-color:#627269}
 .topnav button:hover{background:#344c44}
 
-.headline{padding:19px 25px 16px;border-bottom:1px solid var(--line);display:flex;gap:24px;align-items:flex-end;justify-content:space-between}
-.headline h2{font-size:clamp(24px,2.8vw,36px);font-family:var(--serif);font-weight:normal;letter-spacing:-.04em;margin:0 0 4px}
-.headline p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-.district{white-space:nowrap;font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding-bottom:4px}
-
-.workspace{display:grid;grid-template-columns:248px minmax(0,1fr) 342px;min-height:calc(100vh - 183px);align-items:stretch}
+.workspace{display:grid;grid-template-columns:248px minmax(0,1fr) 342px;min-height:calc(100vh - 93px);align-items:stretch}
 .side,.dossier{background:var(--paper);padding:16px;min-width:0}
 .side{border-right:1px solid var(--line)}
-.dossier{border-left:1px solid var(--line);overflow:auto;max-height:calc(100vh - 170px);min-height:640px}
+.dossier{border-left:1px solid var(--line);overflow:auto;max-height:calc(100vh - 93px);min-height:640px}
 .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px}
 .panel-head h3{margin:0;font-family:var(--serif);font-size:22px;font-weight:normal;letter-spacing:-.03em}
 .count{font:12px var(--mono);color:var(--muted);white-space:nowrap}
@@ -351,7 +346,7 @@ a{color:var(--green)}
 .hidden{display:none!important}
 
 @media(min-width:931px){
-  .workspace{height:calc(100vh - 196px);min-height:600px}
+  .workspace{height:calc(100vh - 93px);min-height:600px}
   .side{display:flex;flex-direction:column;overflow:hidden}
   .side .case-list{max-height:none;min-height:0;flex:1}
   .dossier{max-height:100%;min-height:0}
@@ -364,7 +359,6 @@ a{color:var(--green)}
   .side,.dossier{padding:13px}
   .graph-window{min-height:540px}
   .dossier h2{font-size:26px}
-  .district{display:none}
   .wordmark h1{font-size:27px}
 }
 @media(max-width:930px){
@@ -378,7 +372,6 @@ a{color:var(--green)}
   .dossier{max-height:none;min-height:0}
   .map-column{min-height:600px}
   .graph-window{min-height:500px}
-  .headline{padding:17px}
   .topnav button{padding:8px 9px}
   .mast{padding:12px 16px;gap:12px}
   .wordmark h1{font-size:23px}
@@ -396,11 +389,6 @@ a{color:var(--green)}
   .logo .loupe:after{height:8px;width:2.4px;right:-4px;bottom:-6px}
   .topnav{width:100%;margin:0;gap:5px;justify-content:space-between;border-top:1px solid #3c5047;padding:8px 0 2px}
   .topnav button{flex:1;min-height:42px;font-size:13px;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:3px}
-
-  body.page-graph .headline{display:none}
-  .headline{padding:14px 14px 12px}
-  .headline h2{font-size:25px}
-  .headline p{font-size:13.5px}
 
   .workspace{display:flex;flex-direction:column;min-height:auto}
   .side{display:block;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--paper)}
@@ -563,7 +551,6 @@ a{color:var(--green)}
 </style></head>
 <body class="page-graph">
 <header class="mast"><div class="logo" aria-hidden="true"><span class="loupe"></span></div><div class="wordmark"><h1>Route 1 Lore Atlas</h1><p>Places, overlooked history, and the threads between them.</p></div><nav class="topnav" aria-label="Primary navigation"><button data-page="graph" class="active">Lore graph</button><button data-page="archive">All lore</button><button data-page="notebook">Saved <span id="savedCount"></span></button><button data-page="about">About</button></nav></header>
-<section class="headline"><div><h2 id="pageTitle">The lore graph</h2><p id="pageDesc">Follow connections between places and stories from Woodridge to College Park and Greenbelt, with detours into Brookland, Bladensburg, Edmonston, and Riverdale.</p></div><div class="district">Corridor: US Route 1</div></section>
 <main>
 <div class="workspace" id="graphPage">
 <aside class="side" id="sidePanel"><div class="panel-head"><h3>Lore index</h3><span class="count" id="caseCount"></span></div><div class="side-controls"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search places or lore…" aria-label="Search lore"></label><button type="button" class="index-toggle" id="indexToggle" aria-expanded="false" aria-controls="indexDrawer">Index <span class="toggle-count" id="caseCountMobile"></span><span class="chev" aria-hidden="true">▾</span></button></div><div class="index-drawer" id="indexDrawer"><div class="filters" id="filters" aria-label="Lore themes"></div><div class="case-list" id="caseList"></div></div></aside>

@@ -11,10 +11,10 @@ const themes = {
 };
 const categories = ["All", ...Object.keys(themes)];
 const pages = {
-  graph: [$("pageTitle").textContent, $("pageDesc").textContent],
-  archive: ["All lore", "Browse stories across the corridor by place, date, or theme."],
-  notebook: ["Saved", "Pinned lore and personal notes stored in this browser."],
-  about: ["About the atlas", "Mapping places, overlooked local history, and the threads between them."]
+  graph: "Route 1 Lore Atlas",
+  archive: "All lore — Route 1 Lore Atlas",
+  notebook: "Saved — Route 1 Lore Atlas",
+  about: "About — Route 1 Lore Atlas"
 };
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -592,7 +592,7 @@ function showPage(name, options = {}) {
   for (const button of document.querySelectorAll("[data-page]")) {
     button.classList.toggle("active", button.dataset.page === name);
   }
-  [$("pageTitle").textContent, $("pageDesc").textContent] = pages[name];
+  document.title = pages[name];
   if (name === "graph") {
     resizeCanvas();
     requestFrame();
