@@ -1103,19 +1103,19 @@ const loreEntries = [
   },
   {
     id: "clay-and-glass", place: "Mount Rainier", year: "2000s–present", theme: "Civic & Arts",
-    title: "Sculptures from dug-up Maryland dirt and kiln-cast glass", label: "Red Dirt & Glass studios",
-    intro: "Inside Mount Rainier’s studio warehouses, artists fire sculptures from raw excavated Maryland clay right down the street from glass kilns and open-studio nights.",
-    story: "Ceramist Margaret Boozer founded Red Dirt Studio in Mount Rainier as a working warehouse and artist incubator centered on regional geology—digging up raw local Maryland clay and construction-site soils to turn them into terra cotta earthworks and sculptures. Nearby along Otis Street, the Washington Glass School and the Otis Street Arts Project (founded by sculptors Sean Hennessey and David Mordini at 3706–3708 Otis Street) pack the block with kiln-cast glass, installation workshops, and neighborhood open studios.",
+    title: "Sculptures from dug-up Maryland dirt on Otis Street", label: "Red Dirt & Otis St Arts",
+    intro: "Inside Mount Rainier’s studio warehouses, artists fire sculptures from raw excavated Maryland clay right down the street from open-studio workshops.",
+    story: "Ceramist Margaret Boozer founded Red Dirt Studio in Mount Rainier as a working warehouse and artist incubator centered on regional geology—digging up raw local Maryland clay and construction-site soils to turn them into terra cotta earthworks and sculptures. Nearby at 3706–3708 Otis Street, sculptors Sean Hennessey and David Mordini launched the Otis Street Arts Project, packing the industrial block beside the Washington Glass School with installation workshops, exhibition nights, and neighborhood open studios.",
     media: {
       wiki: "Margaret_Boozer",
       fallbackWiki: "Mount_Rainier,_Maryland",
-      commonsQuery: "kiln cast glass studio pottery",
-      caption: "Mount Rainier’s studio cluster spans Margaret Boozer’s Red Dirt Studio, Washington Glass School, and Otis Street Arts Project."
+      commonsQuery: "ceramic sculpture studio pottery",
+      caption: "Mount Rainier’s studio cluster spans Margaret Boozer’s Red Dirt Studio and Otis Street Arts Project."
     },
     sources: [
       ["Margaret Boozer", "https://en.wikipedia.org/wiki/Margaret_Boozer"],
       ["Red Dirt Studio", "https://www.reddirtstudio.net/"],
-      ["Washington Glass School", "https://www.washingtonglassschool.com/"]
+      ["Otis Street Arts Project", "https://www.otisstreetarts.org/"]
     ]
   },
   {
@@ -1696,6 +1696,22 @@ const loreEntries = [
       ["Hyattsville Wire", "https://www.hyattsvillewire.com/"],
       ["Prince George’s Planning — Port Towns Sector Plan", "https://www.pgplanning.org/"]
     ]
+  },
+  {
+    id: "washington-glass-school", place: "Mount Rainier", year: "2001 / 2006–present", theme: "Civic & Arts",
+    title: "Pushed out by Nationals Park, “Meltdown” became Mount Rainier’s glass hub", label: "Washington Glass School",
+    intro: "Seeded by a Smithsonian Renwick sale and holding its first class two days after 9/11, the Washington Glass School landed on Otis Street in 2006 after D.C. seized its Half Street studio for Nationals Park.",
+    story: "After artists Tim Tate and Erwin Timmers crossed paths at D.C.’s 2000 Artomatic festival—and the Smithsonian’s Renwick Gallery bought Tate’s sculpture—they used the proceeds to launch a warm-glass school originally dubbed “Meltdown,” holding its very first class on September 13, 2001 at students’ urging. Student-turned-co-director Michael Janis joined the leadership triad on Half Street SE before eminent domain cleared their block for Nationals Park in 2006, driving the studio over the border to 3700 Otis Street in Mount Rainier. Known for kiln-casting recycled window glass into architectural public art (including panels for the Library of Congress) and trophies like the Black Reel Awards, it grew into one of the nation’s largest warm-glass centers.",
+    media: {
+      wiki: "Washington_Glass_School",
+      fallbackWiki: "Mount_Rainier,_Maryland",
+      commonsQuery: "Washington Glass School Mount Rainier",
+      caption: "Washington Glass School & Studio at 3700 Otis Street in Mount Rainier’s Gateway Arts District."
+    },
+    sources: [
+      ["Washington Glass School (Wikipedia)", "https://en.wikipedia.org/wiki/Washington_Glass_School"],
+      ["Washington Glass School", "https://www.washingtonglassschool.com/"]
+    ]
   }
 ];
 
@@ -2076,5 +2092,11 @@ const loreConnections = [
   { from: "hospital-hill-annexation", to: "fbi-hq-war", kind: "thread", label: "2020s PG County turf wars", why: "Two high-stakes Prince George’s County development fights of the mid-2020s—Greenbelt’s FBI headquarters battle and Bladensburg’s 2024 annexation bid for Hospital Hill." },
   { from: "hospital-hill-annexation", to: "whole-foods-lawsuit", kind: "thread", label: "Border development fights", why: "Like University Park’s lawsuit over Riverdale Park’s Whole Foods project, the 44-acre Hospital Hill redevelopment ignited a cross-border legal fight between Bladensburg and Cheverly." },
   { from: "hospital-hill-annexation", to: "battlefield-landmark", kind: "thread", label: "Modern Bladensburg", why: "Both unfolded in Bladensburg in 2024–2026—the 1814 battlefield gaining National Register status while the town battled over Hospital Hill and shaped the Port Towns Sector Plan." },
-  { from: "hospital-hill-annexation", to: "two-riverdales", kind: "thread", label: "Municipal border quirks", why: "Both hinge on Prince George’s County’s patchwork of incorporated towns and unincorporated land—East Riverdale’s 1998 split and Bladensburg’s 2024 attempt to annex Hospital Hill." }
+  { from: "hospital-hill-annexation", to: "two-riverdales", kind: "thread", label: "Municipal border quirks", why: "Both hinge on Prince George’s County’s patchwork of incorporated towns and unincorporated land—East Riverdale’s 1998 split and Bladensburg’s 2024 attempt to annex Hospital Hill." },
+  { from: "washington-glass-school", to: "clay-and-glass", kind: "thread", label: "Next door on Otis St", why: "Washington Glass School at 3700 Otis Street sits right beside Otis Street Arts Project (3706–3708) and down the road from Red Dirt Studio." },
+  { from: "washington-glass-school", to: "joes-movement", kind: "thread", label: "Gateway Arts District", why: "Both moved into industrial Mount Rainier buildings in 2006–2007 to anchor Prince George’s County’s Gateway Arts District." },
+  { from: "washington-glass-school", to: "community-forklift", kind: "thread", label: "Recycled building glass", why: "Both center their craft on salvage—Erwin Timmers kiln-casting recycled architectural window glass in Mount Rainier and Community Forklift rescuing building materials in Edmonston." },
+  { from: "washington-glass-school", to: "pyramid-atlantic", kind: "thread", label: "Displaced D.C.-area arts", why: "Two signature Gateway Arts District maker centers—kiln-cast glass at 3700 Otis Street in Mount Rainier and printmaking/papermaking up Route 1 in Hyattsville." },
+  { from: "washington-glass-school", to: "dance-place", kind: "thread", label: "Priced out of central D.C.", why: "Both D.C. arts institutions survived urban displacement by putting down permanent roots along this corridor—Dance Place moving from Adams Morgan to Brookland, and Washington Glass School displaced by Nationals Park to Mount Rainier." },
+  { from: "washington-glass-school", to: "sears-houses", kind: "thread", label: "Otis Street neighbors", why: "The glass kilns at 3700 Otis Street hum right alongside Mount Rainier’s residential streets of Sears catalog bungalows." }
 ];
