@@ -2353,6 +2353,23 @@ const loreEntries = [
       ["Duckpin bowling (Wikipedia)", "https://en.wikipedia.org/wiki/Duckpin_bowling"],
       ["The Diamondback", "https://dbknews.com/"]
     ]
+  },
+  {
+    id: "purple-line-campus", place: "College Park", year: "2025–2028", theme: "Transit",
+    title: "Light rail straight down the middle of UMD’s Campus Drive", label: "Purple Line on Campus",
+    intro: "Rather than skirting the campus edge, Maryland’s 16-mile Purple Line threads overhead-wire light rail directly down UMD’s Campus Drive—with overnight test trains rolling by 2025–2026.",
+    story: "After years of construction detours and the 2020 contractor walkout, the Purple Line’s boldest stretch took shape right through the University of Maryland: five campus-area stations carrying light-rail vehicles down Campus Drive past Rossborough Lane, Regents Drive, and Stamp Student Union to connect College Park–UMD Metro with Riverdale Park and East Riverdale. With overall construction past 90% and live-wire night test trains rolling under temporary traffic holds in 2025–2026, Maryland transit officials pushed to hold the late-2027 opening target even as contractors floated a July 2028 mitigation date.",
+    media: {
+      wiki: "Light_rail",
+      fallbackWiki: "Purple_Line_(Maryland)",
+      commonsQuery: "Purple Line Maryland light rail train",
+      caption: "Purple Line light-rail vehicles began overnight live-wire testing along UMD’s Campus Drive as construction passed 90%."
+    },
+    sources: [
+      ["Purple Line MD", "https://www.purplelinemd.com/"],
+      ["The Diamondback", "https://dbknews.com/"],
+      ["Trains Magazine", "https://www.trains.com/"]
+    ]
   }
 ];
 
@@ -2911,5 +2928,11 @@ const loreConnections = [
   { from: "rinaldis-riverdale-bowl", to: "beltway-plaza-saga", kind: "thread", label: "1962–63 suburban hangouts", why: "Rinaldi’s Riverdale Bowl (1962) and Greenbelt’s Beltway Plaza Mall (1963) opened back-to-back as mid-century Prince George’s County weekend hangouts." },
   { from: "rinaldis-riverdale-bowl", to: "pyramid-atlantic", kind: "thread", label: "Hyattsville–Riverdale lanes", why: "Both trace Prince George’s County’s mid-century bowling craze—from the Arcade Building’s vanished duckpin lanes in Hyattsville to Nick Rinaldi’s surviving 1962 alley." },
   { from: "college-park-duckpins", to: "pyramid-atlantic", kind: "thread", label: "Maryland duckpin era", why: "Both buildings hosted Maryland’s beloved duckpin bowling tradition—Hyattsville’s historic Arcade Building and College Park Lanes’ former duckpin half." },
-  { from: "college-park-duckpins", to: "town-hall-demolition", kind: "thread", label: "North Baltimore Ave strip", why: "Just up Baltimore Avenue from the site of 75-year-old Town Hall Liquors, 9021 Baltimore Ave weathered decades of Route 1 reinvention from AMF duckpins to Lucky Strike." }
+  { from: "college-park-duckpins", to: "town-hall-demolition", kind: "thread", label: "North Baltimore Ave strip", why: "Just up Baltimore Avenue from the site of 75-year-old Town Hall Liquors, 9021 Baltimore Ave weathered decades of Route 1 reinvention from AMF duckpins to Lucky Strike." },
+  { from: "purple-line-campus", to: "purple-line-walkout", kind: "thread", label: "Recovery after 2020 exit", why: "Campus Drive’s 2025–2026 live-wire test trains mark the comeback after the May 2020 contractor walkout froze Purple Line tracks across College Park." },
+  { from: "purple-line-campus", to: "riverdale-purple-line", kind: "thread", label: "Same 16-mile rail line", why: "The Purple Line leaves UMD’s Campus Drive heading southeast through Riverdale Park–Kenilworth and Beacon Heights–East Pines." },
+  { from: "purple-line-campus", to: "rossborough", kind: "thread", label: "Tracks past Rossborough Ln", why: "Purple Line test trains roll down Campus Drive directly past Rossborough Lane and UMD’s historic 1798–1812 Rossborough Inn." },
+  { from: "purple-line-campus", to: "henson", kind: "thread", label: "Past Stamp Student Union", why: "The Campus Drive tracks run right beside Stamp Student Union and the Jim Henson and Kermit bronze statue." },
+  { from: "purple-line-campus", to: "line-82", kind: "thread", label: "Streetcars return to Route 1", why: "Nearly 70 years after Route 82 streetcars stopped running in 1958, overhead-wire light rail returns to College Park and Riverdale." },
+  { from: "purple-line-campus", to: "place:Riverdale Park", kind: "place-link", label: "Riverdale Park North stop", why: "East of College Park Metro, the Purple Line curves south into Riverdale Park’s Discovery District and Kenilworth stations." }
 ];

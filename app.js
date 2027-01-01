@@ -1141,6 +1141,7 @@ const CORRIDOR_GEO = {
   "route-1-beating":       [38.9822, -76.9372], // Route 1 College Park strip
   "may-1970-route1":       [38.9840, -76.9368], // Baltimore Ave at UMD main gate
   "rossborough":           [38.9852, -76.9382], // Rossborough Inn
+  "purple-line-campus":    [38.9866, -76.9428], // Campus Drive Purple Line alignment through UMD
   "great-fire":            [38.9858, -76.9408], // Morrill Quad / 1912 barracks site
   "testudo-fire":          [38.9860, -76.9445], // McKeldin Library Testudo statue
   "umd-pioneers-nyumburu": [38.9874, -76.9455], // Nyumburu Cultural Center & Johnson-Whittle Hall
@@ -2048,6 +2049,23 @@ function drawCanvas(now) {
     placeGeoLbl(38.971, -76.922, "NE BRANCH");
     placeGeoLbl(39.004, -76.917, "INDIAN CREEK");
     placeGeoLbl(38.923, -76.948, "ANACOSTIA RIVER");
+
+    // Real-geography Purple Line light-rail route (Adelphi -> UMD Campus Drive -> College Park Metro -> Riverdale Rd -> East Riverdale)
+    ctx.save();
+    ctx.strokeStyle = "rgba(176,136,214,0.48)";
+    ctx.lineWidth = Math.max(2.2, 5.5 * cam.scale);
+    ctx.setLineDash([10, 6]);
+    drawGeoWater([
+      [38.989, -76.976], [38.987, -76.956], [38.9866, -76.9428],
+      [38.9852, -76.9372], [38.9785, -76.9285], [38.9708, -76.9250],
+      [38.9655, -76.9185], [38.9638, -76.9060], [38.9585, -76.8900]
+    ]);
+    ctx.setLineDash([]);
+    ctx.font = "700 9.5px 'Courier New', monospace";
+    ctx.fillStyle = "rgba(198,164,232,0.72)";
+    ctx.textAlign = "center";
+    placeGeoLbl(38.9615, -76.8980, "PURPLE LINE");
+    ctx.restore();
 
     // True 1791 D.C. – Maryland diagonal border (Eastern Avenue, NE #1 -> NE #6 -> NE #7 -> Eastern Corner)
     const bp1 = geoToWorld(38.9665, -76.9999);
