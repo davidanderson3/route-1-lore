@@ -1991,6 +1991,199 @@ const loreEntries = [
       ["Hyattsville Wire", "https://www.hyattsvillewire.com/"],
       ["Visit Maryland — PGAAMCC", "https://www.visitmaryland.org/"]
     ]
+  },
+
+  // Hispanic/Latino & Black history and culture across the corridor
+  {
+    id: "edmonston-taco-row", place: "Edmonston", year: "Present day", theme: "People",
+    title: "La Sirenita, La Placita, and Edmonston Road’s taco row", label: "Edmonston Taco Row",
+    intro: "Along a short stretch of Edmonston Road, Eloísa Guzmán’s La Sirenita and Taqueria La Placita anchor Prince George’s County’s celebrated Mexican food strip.",
+    story: "Long before glossy food halls arrived on Route 1, Edmonston Road became a regional pilgrimage for Mexican cooking. At 4911 Edmonston Road, Eloísa Guzmán—affectionately known in the community as “La Madrina del Pueblo”—built La Sirenita into a longtime seafood and Mexican mainstay, while nearby Taqueria La Placita at 5020 Edmonston Road draws constant lines across the DMV for street tacos piled with asada, pastor, lengua, and tripas.",
+    media: {
+      wiki: "Taco",
+      fallbackWiki: "Edmonston,_Maryland",
+      commonsQuery: "Mexican street tacos cilantro onion",
+      caption: "Street tacos and Mexican seafood draw regional diners to Edmonston Road’s La Sirenita and Taqueria La Placita."
+    },
+    sources: [
+      ["La Sirenita Mexican Restaurant", "https://www.lasirenitamexicanrestaurant.com/"],
+      ["Taqueria La Placita", "https://www.taquerialaplacitamd.com/"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
+    ]
+  },
+  {
+    id: "casa-mansion", place: "Hyattsville", year: "2010–2011", theme: "Buildings",
+    title: "CASA turns a crumbling mansion into Maryland’s immigrant hub", label: "CASA Multicultural Ctr",
+    intro: "In 2010–2011, immigrant-advocacy group CASA restored the vacant McCormick-Goodhart Mansion at 8151 15th Avenue into a LEED Gold community headquarters.",
+    story: "Sitting vacant and crumbling near the Hyattsville–Langley Park border, the historic McCormick-Goodhart Mansion found an unexpected second life when CASA de Maryland led a multi-million-dollar historic tax-credit restoration in 2010–2011. Reopened as the LEED Gold CASA Multicultural Center at 8151 15th Avenue, the former estate now serves thousands of Latino and working-class immigrant families across Prince George’s County with legal aid, worker organizing, language classes, and community halls.",
+    media: {
+      wiki: "CASA_de_Maryland",
+      fallbackWiki: "Hyattsville,_Maryland",
+      commonsQuery: "Hyattsville Maryland historic building",
+      caption: "Hyattsville and neighboring Langley Park, home to CASA’s Multicultural Center in the restored McCormick-Goodhart Mansion."
+    },
+    sources: [
+      ["CASA", "https://wearecasa.org/"],
+      ["Encore Sustainable Architects", "https://encoresustainablearchitects.com/"]
+    ]
+  },
+  {
+    id: "hispanic-festival", place: "Hyattsville", year: "1980–present", theme: "Civic & Arts",
+    title: "Lane Manor Park’s Hispanic Festival since 1980", label: "PG Hispanic Festival",
+    intro: "Every September since 1980, Prince George’s County’s Hispanic Festival has packed Hyattsville’s Lane Manor Park with live Latin music, folkloric dance, crafts, and food.",
+    story: "Founded in 1980 by the M-NCPPC Department of Parks and Recreation, the annual Prince George’s County Hispanic Festival at Lane Manor Park in Hyattsville grew alongside the county’s booming Central American, Mexican, and South American communities. For more than four decades, families from across the corridor have gathered each September for live salsa and cumbia stages, folkloric dance troupes, local artisans, and community booths celebrating Latino heritage.",
+    media: {
+      wiki: "Hyattsville,_Maryland",
+      commonsQuery: "Hispanic festival music dance Maryland",
+      caption: "Hyattsville, Maryland — host of the annual Prince George’s County Hispanic Festival at Lane Manor Park since 1980."
+    },
+    sources: [
+      ["M-NCPPC Parks — Hispanic Festival", "https://www.pgparks.com/"]
+    ]
+  },
+  {
+    id: "festival-del-rio", place: "Bladensburg", year: "Present day", theme: "Civic & Arts",
+    title: "Festival del Río Anacostia at Bladensburg Waterfront Park", label: "Festival del Río",
+    intro: "At 4601 Annapolis Road, the annual bilingual Festival del Río Anacostia brings Latino families onto the river for boat rides, live music, food, and watershed stewardship.",
+    story: "Co-organized by watershed groups including the Anacostia Watershed Society at Bladensburg Waterfront Park, the bilingual Festival del Río Anacostia reconnects the corridor’s large Latino community with the river running right past their neighborhoods. Families board pontoon boats, sample Latin American food, dance to live music, and join hands-on Spanish-and-English ecology workshops aimed at restoring the Anacostia.",
+    media: {
+      wiki: "Bladensburg_Waterfront_Park",
+      fallbackWiki: "Bladensburg,_Maryland",
+      commonsQuery: "Bladensburg Waterfront Park Anacostia",
+      caption: "Bladensburg Waterfront Park along the Anacostia River, host of the annual bilingual Festival del Río Anacostia."
+    },
+    sources: [
+      ["Anacostia Watershed Society", "https://www.anacostiaws.org/"],
+      ["City of Mount Rainier", "https://www.mountrainiermd.org/"]
+    ]
+  },
+  {
+    id: "latina-mayors", place: "Mount Rainier", year: "2014–present", theme: "People",
+    title: "Maryland’s first Latina mayors along the Gateway line", label: "Gateway Latina Mayors",
+    intro: "Along Route 1’s Gateway municipalities, Salvadoran-born Rocio Treminio-Lopez became Maryland’s first elected Latina mayor in Brentwood, joined next door by Mount Rainier’s Celina Benitez in 2021.",
+    story: "Reflecting the rapid growth and civic leadership of the corridor’s Latino community, Salvadoran immigrant Rocio Treminio-Lopez stepped in as interim mayor of the Town of Brentwood in late 2014 before winning election as Maryland’s first elected Latina mayor—later partnering with North Brentwood’s mayor to dismantle the Windom Road segregation barrier. Right across the municipal border in 2021, the City of Mount Rainier elected Celina Benitez as its own first Latina mayor.",
+    media: {
+      commonsCategory: "Category:Mount_Rainier,_Maryland",
+      wiki: "Mount_Rainier,_Maryland",
+      commonsQuery: "Mount Rainier Maryland",
+      caption: "Mount Rainier and neighboring Brentwood made Maryland political history with pioneering Latina mayors."
+    },
+    sources: [
+      ["Town of Brentwood", "https://www.brentwoodmd.gov/"],
+      ["City of Mount Rainier", "https://www.mountrainiermd.org/"]
+    ]
+  },
+  {
+    id: "taco-triangle-habanero", place: "Riverdale", year: "Present day", theme: "People",
+    title: "Puebla tortillas and Salvadoran pupusas from Riverdale to Route 1", label: "Puebla & Salvadoran Kitchens",
+    intro: "Stretching from Kenilworth Avenue and Riverdale Road up to College Park, family-run kitchens bridge Puebla hand-pressed tortillas and Salvadoran pupuserias.",
+    story: "Around Kenilworth Avenue, Riverdale Road, and Baltimore Avenue, one of the region’s richest Latin American food corridors blends Central American and Mexican roots. The culinary family behind Taqueria Habanero—Dio Montero, Mirna Montero-Alvarado, and Carlos Alvarado—expanded their Puebla-style handmade corn tortillas onto College Park’s Route 1 while also carrying Salvadoran pupusa and traditional soup traditions through beloved local kitchens like Comedor y Pupuseria San Alejo and Cocineros in neighboring Hyattsville.",
+    media: {
+      wiki: "Pupusa",
+      fallbackWiki: "East_Riverdale,_Maryland",
+      commonsQuery: "pupusas Salvadoran food",
+      caption: "Salvadoran pupusas and Puebla-style corn tortillas anchor the Latin American culinary corridor from Riverdale to College Park."
+    },
+    sources: [
+      ["The Washington Post", "https://www.washingtonpost.com/"],
+      ["Taqueria Habanero", "https://www.taqueriahabanero.com/"]
+    ]
+  },
+  {
+    id: "lois-mailou-jones", place: "Brookland", year: "1930s–1998", theme: "People",
+    title: "Loïs Mailou Jones’s “Little Paris Studio” on Quincy Street", label: "Loïs Mailou Jones",
+    intro: "From 1220 Quincy Street NE in Brookland, painter and Howard professor Loïs Mailou Jones ran the “Little Paris Studio,” where Alma Thomas and fellow Black artists gathered to paint.",
+    story: "Internationally celebrated painter, textile designer, and longtime Howard University professor Loïs Mailou Jones (1905–1998) lived for decades at 1220 Quincy Street NE in Brookland. Drawing on her transformative years in Paris, she turned her Brookland residence into the famed “Little Paris Studio,” hosting regular critiques and painting sessions with local Black artists including Alma Thomas—cementing Brookland’s mid-century reputation as a vibrant haven for Black scholars and artists.",
+    media: {
+      wiki: "Lois_Mailou_Jones",
+      fallbackWiki: "Brookland_(Washington,_D.C.)",
+      commonsQuery: "Lois Mailou Jones artist",
+      caption: "Painter and Howard professor Loïs Mailou Jones hosted the “Little Paris Studio” at 1220 Quincy Street NE in Brookland."
+    },
+    sources: [
+      ["Loïs Mailou Jones (Wikipedia)", "https://en.wikipedia.org/wiki/Lois_Mailou_Jones"],
+      ["Historical Marker Database", "https://www.hmdb.org/"]
+    ]
+  },
+  {
+    id: "howard-divinity", place: "Brookland", year: "1986–1987", theme: "Buildings",
+    title: "Howard University School of Divinity moves into Holy Name College", label: "Howard Divinity Campus",
+    intro: "In 1986–1987, Howard University’s School of Divinity acquired Brookland’s historic Franciscan Holy Name College at 1400 Shepherd Street NE as its East Campus.",
+    story: "For decades, Brookland’s “Little Rome” skyline belonged to Catholic monasteries and seminaries—including Holy Name College at 1400 Shepherd Street NE. In 1986–1987, Howard University purchased the grand stone campus to house its School of Divinity and Mays Hall, adding an institutional Black academic flagship right into the heart of the neighborhood where Howard professors like Ralph Bunche, Sterling Brown, and Loïs Mailou Jones had already made their homes.",
+    media: {
+      wiki: "Howard_University_School_of_Divinity",
+      fallbackWiki: "Brookland_(Washington,_D.C.)",
+      commonsQuery: "Brookland Washington DC historic campus",
+      caption: "Brookland’s 1400 Shepherd Street NE campus served as the Howard University School of Divinity starting in 1986–1987."
+    },
+    sources: [
+      ["Howard University School of Divinity", "https://divinity.howard.edu/"],
+      ["Brookland, Washington, D.C.", "https://en.wikipedia.org/wiki/Brookland_(Washington,_D.C.)"]
+    ]
+  },
+  {
+    id: "nb-historic-churches", place: "North Brentwood", year: "1891–1925", theme: "Buildings",
+    title: "North Brentwood’s founding Black churches and WWI hero John Seaburn", label: "North Brentwood Churches",
+    intro: "Built on Webster Street alongside the Randall family’s early lots, North Brentwood AME Zion and First Baptist anchored the town—whose WWI dead include John Seaburn on Bladensburg’s Peace Cross.",
+    story: "As Black families began buying lots in future North Brentwood in 1891, faith institutions quickly became the town’s civic backbone—led by North Brentwood AME Zion Church (built in the early 1900s on Webster Street) and First Baptist Church of North Brentwood. The tight-knit community also sent sons to fight in World War I despite Jim Crow at home, including North Brentwood’s John Seaburn, one of the African American soldiers among the 49 county men honored on Bladensburg’s 1925 Peace Cross.",
+    media: {
+      commonsCategory: "Category:North_Brentwood,_Maryland",
+      wiki: "North_Brentwood,_Maryland",
+      commonsQuery: "North Brentwood Maryland church",
+      caption: "North Brentwood, Maryland — anchored by its historic AME Zion and First Baptist congregations."
+    },
+    sources: [
+      ["The Washington Informer", "https://www.washingtoninformer.com/"],
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
+    ]
+  },
+  {
+    id: "lakeland-high-school", place: "College Park", year: "1928–1950", theme: "Buildings",
+    title: "Lakeland’s 1928 Rosenwald High School for northern PG County", label: "Lakeland High School",
+    intro: "Opened in 1928 with community backing and a Rosenwald Fund grant, Lakeland High School served for over two decades as the vital segregated high school for Black students in northern Prince George’s County.",
+    story: "Before county schools desegregated, Black teenagers across northern Prince George’s County had nowhere close to attend high school until Lakeland families partnered with county funds and Julius Rosenwald’s school-building grant to open Lakeland High School in 1928. Operating as a high school until 1950 (before serving as a junior high and elementary school), the institution anchored generations of Lakeland and corridor-wide Black scholarship long before 1970s urban renewal reshaped the neighborhood.",
+    media: {
+      wiki: "Lakeland,_College_Park,_Maryland",
+      fallbackWiki: "Rosenwald_School",
+      commonsQuery: "Lakeland College Park Maryland",
+      caption: "Historic Lakeland in College Park, where the 1928 Rosenwald-funded Lakeland High School served Black students until 1950."
+    },
+    sources: [
+      ["Lakeland, College Park, Maryland", "https://en.wikipedia.org/wiki/Lakeland,_College_Park,_Maryland"],
+      ["Maryland Historical Trust", "https://mht.maryland.gov/"]
+    ]
+  },
+  {
+    id: "umd-pioneers-nyumburu", place: "College Park", year: "1951 / 1959 / 1971", theme: "People",
+    title: "Hiram Whittle, Elaine Johnson Coates, and Nyumburu’s “Freedom House”", label: "UMD Black Pioneers",
+    intro: "Hiram Whittle desegregated UMD’s undergraduate classes in 1951, Elaine Johnson Coates became the first Black woman graduate in 1959, and student organizing founded Nyumburu Cultural Center in 1971.",
+    story: "When Hiram Whittle entered the University of Maryland’s engineering college in 1951 as its first Black male undergraduate—followed by Elaine Johnson Coates arriving in 1955 and graduating in 1959 as UMD’s first Black woman bachelor’s recipient—they broke decades of segregation on the College Park campus (honored together in 2022’s Johnson-Whittle Hall). A dozen years later in 1971, Black student activism established the Nyumburu Cultural Center—named from the Swahili word for “freedom house”—as a permanent home for Black scholarship, arts, and community at UMD.",
+    media: {
+      wiki: "Elaine_Johnson_Coates",
+      fallbackWiki: "University_of_Maryland,_College_Park",
+      commonsQuery: "University of Maryland College Park campus",
+      caption: "University of Maryland in College Park, honoring pioneers Hiram Whittle and Elaine Johnson Coates alongside the 1971 Nyumburu Cultural Center."
+    },
+    sources: [
+      ["Elaine Johnson Coates (Wikipedia)", "https://en.wikipedia.org/wiki/Elaine_Johnson_Coates"],
+      ["The Diamondback", "https://dbknews.com/"]
+    ]
+  },
+  {
+    id: "greenbelt-integration", place: "Greenbelt", year: "1963–1966 / 2013", theme: "People",
+    title: "7-H Southway and the 1966 desegregation of Old Greenbelt", label: "Greenbelt Integration",
+    intro: "Built by a mixed-race workforce in 1937 yet kept all-white for nearly 30 years, Old Greenbelt’s housing barrier cracked on February 12, 1966 when Angela and Rivers Williams moved into 7-H Southway.",
+    story: "Though Black and white laborers worked side by side to build New Deal Greenbelt in 1937, Jim Crow rules barred Black families from living in the cooperative city for almost three decades. Around 1963, residents formed Greenbelt Citizens for Fair Housing to challenge real estate steering; working with the group, Pastor Angela (“Angie”) Williams and Rivers Williams moved into 7-H Southway in Greenbelt Homes Incorporated on February 12, 1966, breaking the barrier in Old Greenbelt. In 2013, the city elected Emmett Jordan as its first Black mayor.",
+    media: {
+      wiki: "Greenbelt_Historic_District",
+      fallbackWiki: "Greenbelt,_Maryland",
+      commonsQuery: "Greenbelt Homes Incorporated Maryland",
+      caption: "Old Greenbelt’s cooperative homes, where Pastor Angela and Rivers Williams broke the housing color line at 7-H Southway in February 1966."
+    },
+    sources: [
+      ["Greenbelt Museum", "https://www.greenbeltmuseum.org/"],
+      ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
+    ]
   }
 ];
 
@@ -2457,5 +2650,41 @@ const loreConnections = [
   { from: "pgaamcc", to: "windom-monument", kind: "thread", label: "North Brentwood public art", why: "Both celebrate and preserve North Brentwood’s Black heritage in the Gateway Arts District—inside PGAAMCC’s galleries and outdoors at Windom Road Historic Barrier Park." },
   { from: "pgaamcc", to: "driskell-park", kind: "thread", label: "PG County Black art", why: "Both honor African American art and scholarship in Prince George’s County—the county’s African American museum in North Brentwood and Driskell Park up Route 1 in Hyattsville." },
   { from: "pgaamcc", to: "lakeland-reparations", kind: "thread", label: "Documenting Black towns", why: "Both preserve the history of pioneering Prince George’s County Black communities—North Brentwood through PGAAMCC’s archives and Lakeland through College Park’s heritage and redress efforts." },
-  { from: "pgaamcc", to: "joes-movement", kind: "thread", label: "Gateway Arts District", why: "Neighboring cultural institutions along Route 1 in the Gateway Arts District—PGAAMCC in North Brentwood and Joe’s Movement Emporium just south in Mount Rainier." }
+  { from: "pgaamcc", to: "joes-movement", kind: "thread", label: "Gateway Arts District", why: "Neighboring cultural institutions along Route 1 in the Gateway Arts District—PGAAMCC in North Brentwood and Joe’s Movement Emporium just south in Mount Rainier." },
+
+  // Hispanic/Latino & Black history and culture threads
+  { from: "edmonston-taco-row", to: "place:Hyattsville", kind: "place-link", label: "Edmonston Rd border", why: "La Sirenita (4911) and Taqueria La Placita (5020) sit right along the Edmonston Road border linking Edmonston and Hyattsville." },
+  { from: "edmonston-taco-row", to: "taco-triangle-habanero", kind: "thread", label: "PG County Taco Triangle", why: "Together, Edmonston Road’s Mexican mainstays and Riverdale–College Park’s Puebla and Salvadoran kitchens anchor Prince George’s County’s Latin American food corridor." },
+  { from: "edmonston-taco-row", to: "potomac-fish-house", kind: "thread", label: "Beloved no-frills counters", why: "Two fiercely loyal Prince George’s County neighborhood food stops—Mount Rainier’s Potomac Fish House and Edmonston Road’s La Sirenita and Taqueria La Placita." },
+  { from: "casa-mansion", to: "hispanic-festival", kind: "thread", label: "Hyattsville Latino hubs", why: "Both anchor Hyattsville’s Latino community—year-round legal aid and organizing at CASA’s 15th Avenue mansion and the annual Hispanic Festival at Lane Manor Park." },
+  { from: "casa-mansion", to: "taco-triangle-habanero", kind: "thread", label: "Immigrant corridor", why: "CASA’s Multicultural Center serves the same vibrant Central American and Mexican immigrant corridor stretching across Hyattsville, Langley Park, and Riverdale." },
+  { from: "casa-mansion", to: "vote-16", kind: "thread", label: "Civic inclusion", why: "Both reflect Hyattsville’s grassroots organizing to expand voice and representation for underrepresented residents." },
+  { from: "hispanic-festival", to: "festival-del-rio", kind: "thread", label: "Latino cultural festivals", why: "Two signature Prince George’s County Latino celebrations—the 1980-founded Hispanic Festival in Hyattsville and the bilingual Festival del Río on Bladensburg’s waterfront." },
+  { from: "hispanic-festival", to: "driskell-park", kind: "thread", label: "Hyattsville park traditions", why: "Two flagship public parks in the City of Hyattsville hosting major cultural gatherings—Driskell Park and Lane Manor Park." },
+  { from: "festival-del-rio", to: "anacostia-trails", kind: "thread", label: "Waterfront Park hub", why: "Festival del Río Anacostia brings bilingual boat rides, music, and ecology directly to the Bladensburg Waterfront Park trailhead." },
+  { from: "festival-del-rio", to: "mussel-power", kind: "thread", label: "Anacostia restoration", why: "Both rally local Prince George’s County residents to restore the Anacostia River—through bilingual river festivals and native freshwater mussel releases." },
+  { from: "latina-mayors", to: "windom-monument", kind: "thread", label: "Brentwood mayor’s role", why: "Brentwood Mayor Rocio Treminio-Lopez partnered directly with North Brentwood’s mayor to dismantle the 1957 Windom Road segregation barrier in June 2024." },
+  { from: "latina-mayors", to: "mr-censure-drama", kind: "thread", label: "Mount Rainier’s first Latina mayor", why: "Celina Benitez made history as Mount Rainier’s first Latina mayor in 2021 before navigating the June 2026 council censure showdown." },
+  { from: "latina-mayors", to: "matsudaira", kind: "thread", label: "Immigrant mayors along Route 1", why: "Nearly a century apart along the corridor—Japanese-born Taro Matsudaira leading Edmonston in 1927 and Salvadoran-born Rocio Treminio-Lopez leading Brentwood starting in 2014." },
+  { from: "taco-triangle-habanero", to: "place:College Park", kind: "place-link", label: "Route 1 Taqueria Habanero", why: "The Montero family brought Taqueria Habanero’s Puebla-style handmade corn tortillas straight onto Baltimore Avenue in College Park." },
+  { from: "taco-triangle-habanero", to: "place:Hyattsville", kind: "place-link", label: "San Alejo & Cocineros", why: "Extended family ties link Taqueria Habanero to beloved Salvadoran pupusa and soup kitchens in Hyattsville." },
+  { from: "taco-triangle-habanero", to: "beltway-plaza-saga", kind: "thread", label: "Immigrant small businesses", why: "Both spotlight the independent immigrant-owned kitchens and shops powering everyday life from Riverdale up to Greenbelt’s Beltway Plaza." },
+  { from: "lois-mailou-jones", to: "sterling-brown", kind: "thread", label: "Brookland Howard salons", why: "Blocks apart in Brookland, Howard professors Loïs Mailou Jones (Quincy St) and Sterling Brown (Kearny St) ran legendary mid-century salons for Black artists and writers." },
+  { from: "lois-mailou-jones", to: "bunche-house", kind: "thread", label: "Mid-century Brookland", why: "Both Loïs Mailou Jones and Ralph Bunche were towering Howard University figures who made their mid-century homes in Brookland." },
+  { from: "lois-mailou-jones", to: "driskell-park", kind: "thread", label: "Black visual arts legacy", why: "Painter Loïs Mailou Jones and art historian David C. Driskell were two pillars of 20th-century African American art rooted along this exact D.C.–Maryland corridor." },
+  { from: "howard-divinity", to: "catacombs", kind: "thread", label: "Little Rome monasteries", why: "Howard’s School of Divinity moved into Brookland’s Franciscan Holy Name College at 1400 Shepherd St NE—just blocks from the Franciscan Monastery’s catacombs." },
+  { from: "howard-divinity", to: "lois-mailou-jones", kind: "thread", label: "Howard in Brookland", why: "Howard Divinity’s 1986–87 move to Shepherd Street planted an official Howard campus right inside the Brookland neighborhood long home to Howard faculty like Loïs Mailou Jones." },
+  { from: "howard-divinity", to: "sterling-brown", kind: "thread", label: "Howard in Brookland", why: "Joined Brookland’s decades-old Howard University intellectual community centered around faculty homes like Sterling Brown’s on Kearny Street." },
+  { from: "nb-historic-churches", to: "randalls", kind: "thread", label: "1891 town foundations", why: "North Brentwood AME Zion and First Baptist grew directly alongside the Randall family’s 1891 lots as the town’s civic backbone." },
+  { from: "nb-historic-churches", to: "peace-cross", kind: "thread", label: "WWI soldier John Seaburn", why: "North Brentwood’s John Seaburn is among the Black World War I soldiers honored alongside 48 fellow county servicemen on Bladensburg’s 1925 Peace Cross." },
+  { from: "nb-historic-churches", to: "pgaamcc", kind: "thread", label: "North Brentwood heritage", why: "North Brentwood’s founding churches and PGAAMCC’s archives preserve the living story of Prince George’s County’s first incorporated Black town." },
+  { from: "lakeland-high-school", to: "rosenwald-school", kind: "thread", label: "1920s Rosenwald schools", why: "Both Prince George’s County Black schools were built in the 1920s with grants from Julius Rosenwald’s fund—North Brentwood in 1924 and Lakeland High School in 1928." },
+  { from: "lakeland-high-school", to: "lakeland-lake", kind: "thread", label: "Heart of historic Lakeland", why: "Lakeland High School anchored generations of Black families in the historic Lakeland community beside today’s Lake Artemesia." },
+  { from: "lakeland-high-school", to: "lakeland-reparations", kind: "thread", label: "Lakeland heritage & redress", why: "Lakeland High School’s 1928–1950 legacy is central to the community history documented by College Park’s Restorative Justice Commission." },
+  { from: "umd-pioneers-nyumburu", to: "boondocks-dbk", kind: "thread", label: "Black student life at UMD", why: "From 1950s pioneers and 1971’s Nyumburu Cultural Center to Aaron McGruder launching The Boondocks in 1996, Black students reshaped UMD culture." },
+  { from: "umd-pioneers-nyumburu", to: "lakeland-high-school", kind: "thread", label: "Desegregating PG schools", why: "Just one year after Lakeland’s segregated high school era ended in 1950, Hiram Whittle broke the undergraduate color line right next door at UMD in 1951." },
+  { from: "umd-pioneers-nyumburu", to: "may-1970-route1", kind: "thread", label: "Early 1970s UMD activism", why: "The same wave of early-1970s campus activism at UMD that challenged the Vietnam War also pushed the university to establish the Nyumburu Cultural Center in 1971." },
+  { from: "greenbelt-integration", to: "new-deal-town", kind: "thread", label: "Breaking 1937 segregation", why: "Pastor Angela and Rivers Williams’s February 1966 move into 7-H Southway ended nearly three decades of whites-only residency in 1937 New Deal Greenbelt." },
+  { from: "greenbelt-integration", to: "greenbelt-reparations", kind: "thread", label: "From 1966 to 2021", why: "Greenbelt’s 1960s fair-housing struggle and its 2021 voter-approved Reparations Commission form two chapters of reckoning with the city’s segregated origins." },
+  { from: "greenbelt-integration", to: "driskell-park", kind: "thread", label: "Overturning Jim Crow", why: "Both trace the dismantling of Prince George’s County’s Jim Crow exclusions—desegregating Old Greenbelt housing in 1966 and expunging Hyattsville’s 1927 park covenant in 2021." }
 ];

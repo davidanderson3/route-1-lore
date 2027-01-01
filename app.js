@@ -1004,6 +1004,8 @@ const CORRIDOR_POS = {
   "right-proper-monroe":   { x:  -945, y:  345 },
   "north-central-freeway": { x: -1135, y:  210 },
   "sterling-brown":        { x: -1125, y:  445 },
+  "lois-mailou-jones":     { x: -1295, y:  325 },
+  "howard-divinity":       { x: -1085, y:  -125 },
 
   // Woodridge lore
   "chuck-brown":           { x:  -715, y:  570 },
@@ -1031,6 +1033,7 @@ const CORRIDOR_POS = {
   "bass-liquors-feud":       { x:  -285, y:   70 },
   "mr-censure-drama":        { x:  -595, y:  -10 },
   "backyard-wood-kiln":      { x:  -770, y:  -65 },
+  "latina-mayors":           { x:  -385, y: -230 },
 
   // North Brentwood lore
   "windom-barrier":        { x:  -165, y: -110 },
@@ -1040,6 +1043,7 @@ const CORRIDOR_POS = {
   "siss-tavern":           { x:    25, y: -225 },
   "rosenwald-school":      { x:  -150, y:   45 },
   "pgaamcc":               { x:   145, y:  145 },
+  "nb-historic-churches":  { x:   -45, y: -155 },
 
   // Bladensburg lore
   "peace-cross":           { x:   245, y:  485 },
@@ -1053,6 +1057,7 @@ const CORRIDOR_POS = {
   "carnes-balloon":           { x:   565, y:  710 },
   "hospital-hill-annexation": { x:   835, y:  695 },
   "jimmys-place":             { x:   315, y:  675 },
+  "festival-del-rio":         { x:  1115, y:  575 },
 
   // Hyattsville lore
   "crossing":              { x:   340, y:   25 },
@@ -1072,6 +1077,8 @@ const CORRIDOR_POS = {
   "morgan-wootten":           { x:   185, y: -560 },
   "leaf-blower-chicken-wars": { x:  -455, y: -775 },
   "west-hyattsville-metro":   { x:  -315, y: -620 },
+  "casa-mansion":             { x:  -575, y: -675 },
+  "hispanic-festival":        { x:  -455, y: -925 },
 
   // Edmonston lore
   "matsudaira":         { x:   875, y:   80 },
@@ -1079,6 +1086,7 @@ const CORRIDOR_POS = {
   "mount-rose":         { x:  1050, y:   15 },
   "community-forklift": { x:  1100, y:  195 },
   "eco-city-farms":     { x:  1245, y:   30 },
+  "edmonston-taco-row": { x:  1255, y:  255 },
 
   // University Park lore
   "bloomfield":              { x:   -85, y: -670 },
@@ -1102,6 +1110,7 @@ const CORRIDOR_POS = {
   "riverdale-purple-line": { x: 1275, y: -385 },
   "browning-baines":       { x: 1255, y: -555 },
   "purple-line-walkout":   { x: 1455, y: -445 },
+  "taco-triangle-habanero":{ x: 1445, y: -275 },
 
   // College Park lore
   "rossborough":      { x:   335, y: -695 },
@@ -1120,6 +1129,8 @@ const CORRIDOR_POS = {
   "may-1970-route1":       { x:   160, y: -1205 },
   "tornado-2001":          { x:   340, y: -1325 },
   "knox-boxes-riots":      { x:   725, y: -1355 },
+  "lakeland-high-school":  { x:   560, y: -1495 },
+  "umd-pioneers-nyumburu": { x:   155, y: -1385 },
 
   // Greenbelt lore
   "new-deal-town":         { x:  855, y: -1135 },
@@ -1136,6 +1147,7 @@ const CORRIDOR_POS = {
   "chasanow-red-scare":    { x:  925, y: -1495 },
   "beltway-plaza-saga":    { x: 1485, y: -1145 },
   "greenbelt-pottery":     { x: 1525, y: -1355 },
+  "greenbelt-integration": { x: 1495, y: -1515 },
 
   // Berwyn Heights lore
   "charlton-heights":      { x: 1045, y: -670 },
