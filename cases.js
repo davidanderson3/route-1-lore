@@ -191,8 +191,8 @@ const loreEntries = [
   {
     id: "exorcist-lore", place: "Mount Rainier", year: "1949", theme: "People",
     title: "The wrong address of the 1949 exorcism", label: "The 1949 exorcism",
-    intro: "For decades, local legend pinned the real-life inspiration for The Exorcist to Bunker Hill Road in Mount Rainier—one town over from the actual house.",
-    story: "In January 1949, unexplained knockings and shaking furniture were reported around a 14-year-old boy long known only as “Roland Doe,” setting off a series of Jesuit exorcisms in St. Louis that inspired Georgetown student William Peter Blatty’s 1971 novel. Rumor placed the house on Bunker Hill Road in Mount Rainier, but records later confirmed the family lived in neighboring Cottage City—and that the boy, Ronald Hunkeler, grew up to become a NASA engineer on the Apollo program.",
+    intro: "For decades, local legend pinned the real-life inspiration for The Exorcist to Bunker Hill Road in the City of Mount Rainier—just across the border from the actual house in the Town of Cottage City.",
+    story: "In January 1949, unexplained knockings and shaking furniture were reported around a 14-year-old boy long known only as “Roland Doe,” setting off a series of Jesuit exorcisms in St. Louis that inspired Georgetown student William Peter Blatty’s 1971 novel. Rumor placed the house on Bunker Hill Road in Mount Rainier, but records later confirmed the family lived in the neighboring Town of Cottage City—and that the boy, Ronald Hunkeler, grew up to become a NASA engineer on the Apollo program.",
     media: {
       wiki: "Mount_Rainier,_Maryland",
       fallbackWiki: "Cottage_City,_Maryland",
@@ -1137,7 +1137,7 @@ const loreEntries = [
     id: "food-forests", place: "Hyattsville", year: "2014–present", theme: "Civic & Arts",
     title: "Free pecans, figs, and greens on a former vacant lot", label: "Emerson Food Forest",
     intro: "Bring a basket and kitchen scissors: an empty residential lot in Hyattsville became an 8,600-square-foot pesticide-free public food forest—part of a whole chain of free foraging parks.",
-    story: "Planted around 2014 on a former vacant lot at 4515 Emerson Street from a design by permaculturist Lincoln Smith, Hyattsville’s Emerson Street Food Forest layers pecan and pomegranate trees over perennial berries, herbs, and greens—free for anyone to harvest. The idea spread quickly across neighboring towns: Hyattsville added the McClanahan Food Forest near Oliver Street, Mount Rainier planted community food forests with mushroom-inoculated logs at 31st and 37th Street parks, College Park planted a food forest right beside the Trolley Trail, and Greenbelt added one at Springhill Lake.",
+    story: "Planted around 2014 on a former vacant lot at 4515 Emerson Street from a design by permaculturist Lincoln Smith, Hyattsville’s Emerson Street Food Forest layers pecan and pomegranate trees over perennial berries, herbs, and greens—free for anyone to harvest. The idea spread quickly across neighboring cities: Hyattsville added the McClanahan Food Forest near Oliver Street, Mount Rainier planted community food forests with mushroom-inoculated logs at 31st and 37th Street parks, College Park planted a food forest right beside the Trolley Trail, and Greenbelt added one at Springhill Lake.",
     media: {
       wiki: "Forest_gardening",
       fallbackWiki: "Hyattsville,_Maryland",
@@ -1359,7 +1359,7 @@ const loreEntries = [
   {
     id: "trolley-trail-day", place: "Hyattsville", year: "2018–present", theme: "Transit",
     title: "Trolley Trail Day turns the old streetcar bed into a block party", label: "Trolley Trail Day",
-    intro: "Each spring, Trolley Trail Day turns 3.8 miles of former streetcar tracks into a multi-town festival linking Hyattsville, Riverdale Park, and College Park.",
+    intro: "Each spring, Trolley Trail Day turns 3.8 miles of former streetcar tracks into a corridor-wide festival linking the cities of Hyattsville and College Park with the Town of Riverdale Park.",
     story: "Coordinated across multiple Prince George’s County municipalities and local arts groups, the annual Trolley Trail Day invites walkers and cyclists to collect passport stamps at business hubs from Hyattsville through Riverdale Park up into College Park. Live bands, art markets, food pop-ups, and bike-safety clinics line the paved Rhode Island Avenue Trolley Trail—celebrating the car-free spine carved out of the old Line 82 streetcar bed.",
     media: {
       wiki: "Rhode_Island_Avenue_Trolley_Trail",
@@ -1506,7 +1506,7 @@ const loreEntries = [
     id: "cameo-theater", place: "Mount Rainier", year: "1930s–present", theme: "Buildings",
     title: "Sidney Lust’s Cameo Theatre on 34th Street", label: "Cameo Theatre",
     intro: "Part of regional movie impresario Sidney Lust’s theater circuit, the Cameo Theatre at 3820 34th Street anchored Mount Rainier’s streetcar-era nightlife before becoming a church.",
-    story: "Long before Mount Rainier’s commercial strip filled with arts studios and food co-ops, residents walked a few doors from the 34th Street streetcar terminal to catch double features at the Cameo Theatre. Operated by prominent D.C.-area exhibitor Sidney Lust at 3820 34th Street, the neighborhood movie house survived the decline of single-screen cinemas by adapting into a church—its marquee-era building still standing along the town’s main commercial street.",
+    story: "Long before Mount Rainier’s commercial strip filled with arts studios and food co-ops, residents walked a few doors from the 34th Street streetcar terminal to catch double features at the Cameo Theatre. Operated by prominent D.C.-area exhibitor Sidney Lust at 3820 34th Street, the neighborhood movie house survived the decline of single-screen cinemas by adapting into a church—its marquee-era building still standing along the city’s main commercial street.",
     media: {
       commonsCategory: "Category:Mount_Rainier,_Maryland",
       wiki: "Mount_Rainier,_Maryland",
@@ -1635,7 +1635,7 @@ const loreEntries = [
     id: "news-review-scotus", place: "Greenbelt", year: "1970", theme: "Civic & Arts",
     title: "Greenbelt’s volunteer newspaper wins at the Supreme Court", label: "News Review v. Bresler",
     intro: "When a developer and state lawmaker sued the volunteer-run Greenbelt News Review for reporting that residents called his council tactics “blackmail,” the paper won unanimously at the U.S. Supreme Court.",
-    story: "Publishing weekly since Greenbelt’s 1937 founding without missing an issue, the volunteer-staffed Greenbelt News Review faced an existential libel lawsuit from real estate developer and Maryland delegate Charles Bresler after quoting citizens who called his heated zoning negotiations “blackmail.” In Greenbelt Cooperative Publishing Ass’n v. Bresler (1970), the U.S. Supreme Court ruled unanimously for the town paper—establishing that “rhetorical hyperbole” in heated public debate is protected by the First Amendment.",
+    story: "Publishing weekly since Greenbelt’s 1937 founding without missing an issue, the volunteer-staffed Greenbelt News Review faced an existential libel lawsuit from real estate developer and Maryland delegate Charles Bresler after quoting citizens who called his heated zoning negotiations “blackmail.” In Greenbelt Cooperative Publishing Ass’n v. Bresler (1970), the U.S. Supreme Court ruled unanimously for the city’s paper—establishing that “rhetorical hyperbole” in heated public debate is protected by the First Amendment.",
     media: {
       wiki: "Greenbelt_Cooperative_Publishing_Ass'n,_Inc._v._Bresler",
       fallbackWiki: "Greenbelt_News_Review",
@@ -1830,7 +1830,7 @@ const loreEntries = [
   {
     id: "mr-censure-drama", place: "Mount Rainier", year: "2026", theme: "People",
     title: "The Mount Rainier City Hall censure showdown", label: "2026 Censure Drama",
-    intro: "Small-town politics boiled over in June 2026 when Mount Rainier’s council floated a censure resolution against Mayor Celina Benitez—only to yank it off the agenda under public pressure.",
+    intro: "City Hall politics boiled over in June 2026 when Mount Rainier’s council floated a censure resolution against Mayor Celina Benitez—only to yank it off the agenda under public pressure.",
     story: "Following 16 years under longtime Mayor Malinda Miles (2005–2021), Mount Rainier elected its first Latina mayor, Celina Benitez, in 2021—and municipal governance soon became gripping local theater. Alongside a police-union no-confidence vote aimed at city management, council tensions peaked with Resolution No. 09-2026 seeking to formally censure Benitez over council rules and presiding authority. At a closely watched June 2026 legislative session, the resolution was pulled from the agenda as fed-up residents urged officials to stop feuding and focus on city business.",
     media: {
       commonsCategory: "Category:Mount_Rainier,_Maryland",
@@ -1941,8 +1941,8 @@ const corridorPlaces = [
   },
   {
     name: "Mount Rainier", code: "MR", region: "Prince George’s County, Maryland",
-    summary: "A Prince George’s County town just across Eastern Avenue from D.C., built up around the 34th Street streetcar stop and a 1930s brick commercial circle.",
-    media: { commonsCategory: "Category:Mount_Rainier,_Maryland", wiki: "Mount_Rainier,_Maryland", caption: "Mount Rainier, Maryland." }
+    summary: "An incorporated Prince George’s County city just across Eastern Avenue from D.C., built up around the 34th Street streetcar stop and a 1930s brick commercial circle.",
+    media: { commonsCategory: "Category:Mount_Rainier,_Maryland", wiki: "Mount_Rainier,_Maryland", caption: "City of Mount Rainier, Maryland." }
   },
   {
     name: "North Brentwood", code: "NB", region: "Prince George’s County, Maryland",
@@ -1957,8 +1957,8 @@ const corridorPlaces = [
   },
   {
     name: "Hyattsville", code: "HY", region: "Prince George’s County, Maryland",
-    summary: "A railroad-era town named on an 1859 postmaster application along the B&O tracks, sitting just north of the Northwest Branch of the Anacostia.",
-    media: { commonsCategory: "Category:Hyattsville,_Maryland", wiki: "Hyattsville,_Maryland", caption: "Hyattsville, Maryland." }
+    summary: "An incorporated Prince George’s County city named on an 1859 postmaster application along the B&O tracks, sitting just north of the Northwest Branch of the Anacostia.",
+    media: { commonsCategory: "Category:Hyattsville,_Maryland", wiki: "Hyattsville,_Maryland", caption: "City of Hyattsville, Maryland." }
   },
   {
     name: "Edmonston", code: "ED", region: "Prince George’s County, Maryland",
@@ -1984,20 +1984,20 @@ const corridorPlaces = [
   },
   {
     name: "College Park", code: "CP", region: "Prince George’s County, Maryland",
-    summary: "Home to the University of Maryland, the world’s oldest continuously operating airport, and the historic community of Lakeland beside Lake Artemesia.",
-    media: { commonsCategory: "Category:College_Park,_Maryland", wiki: "College_Park,_Maryland", caption: "College Park, Maryland." }
+    summary: "An incorporated Prince George’s County city home to the University of Maryland, the world’s oldest continuously operating airport, and the historic community of Lakeland beside Lake Artemesia.",
+    media: { commonsCategory: "Category:College_Park,_Maryland", wiki: "College_Park,_Maryland", caption: "City of College Park, Maryland." }
   },
   {
     name: "Berwyn Heights", code: "BH", region: "Prince George’s County, Maryland",
-    summary: "A Victorian hilltop railroad suburb platted in 1888 as Charlton Heights above the Indian Creek valley and incorporated on April 2, 1896—tucked between College Park, Lake Artemesia, and Greenbelt.",
+    summary: "An incorporated town platted in 1888 as Charlton Heights above the Indian Creek valley and chartered on April 2, 1896—tucked between College Park, Lake Artemesia, and Greenbelt.",
     detour: true,
-    media: { wiki: "Berwyn_Heights,_Maryland", commonsQuery: "Berwyn Heights Maryland", caption: "Berwyn Heights, Maryland." }
+    media: { wiki: "Berwyn_Heights,_Maryland", commonsQuery: "Berwyn Heights Maryland", caption: "Town of Berwyn Heights, Maryland." }
   },
   {
     name: "Greenbelt", code: "GB", region: "Prince George’s County, Maryland",
-    summary: "One of three federally planned New Deal “greenbelt towns” built in 1937, famed for its Streamline Moderne cooperative center, pedestrian underpasses, and NASA Goddard Space Flight Center.",
+    summary: "An incorporated Prince George’s County city built in 1937 as one of three federally planned New Deal “greenbelt towns,” famed for its Streamline Moderne cooperative center, pedestrian underpasses, and NASA Goddard Space Flight Center.",
     detour: true,
-    media: { wiki: "Greenbelt,_Maryland", fallbackWiki: "Greenbelt_Historic_District", commonsQuery: "Roosevelt Center Greenbelt Maryland", caption: "Greenbelt, Maryland." }
+    media: { wiki: "Greenbelt,_Maryland", fallbackWiki: "Greenbelt_Historic_District", commonsQuery: "Roosevelt Center Greenbelt Maryland", caption: "City of Greenbelt, Maryland." }
   }
 ];
 
@@ -2061,7 +2061,7 @@ const loreConnections = [
   { from: "trolley-trail", to: "franklins", kind: "thread", label: "Beside the trail", why: "Franklins stands along Baltimore Avenue just blocks from the Hyattsville stretch of the Trolley Trail." },
   { from: "trolley-trail", to: "food-forests", kind: "thread", label: "Trolley Trail Food Forest", why: "College Park planted one of the corridor’s public food forests right alongside the Trolley Trail." },
   { from: "trolley-trail", to: "anacostia-trails", kind: "thread", label: "Connected bike trails", why: "Cyclists can ride seamlessly between the Trolley Trail and the Anacostia Tributary Trail System." },
-  { from: "trolley-trail", to: "place:Hyattsville", kind: "place-link", label: "Runs through town", why: "The Trolley Trail passes straight through Hyattsville’s Arts District along the old streetcar bed." },
+  { from: "trolley-trail", to: "place:Hyattsville", kind: "place-link", label: "Runs through Hyattsville", why: "The Trolley Trail passes straight through Hyattsville’s Arts District along the old streetcar bed." },
   { from: "trolley-trail", to: "place:College Park", kind: "place-link", label: "Runs into College Park", why: "The paved trail continues north from Riverdale Park into College Park." },
   { from: "terminal", to: "randalls", kind: "thread", label: "Rhode Island Ave", why: "Mount Rainier’s streetcar circle and North Brentwood sit just down Rhode Island Avenue from one another." },
   { from: "terminal", to: "crossing", kind: "thread", label: "Route 1 transit", why: "Mount Rainier’s traffic circle sits just south of the Route 1 bridge over the Northwest Branch." },
@@ -2083,8 +2083,8 @@ const loreConnections = [
   { from: "randalls", to: "windom-barrier", kind: "thread", label: "North Brentwood border", why: "The 1957 metal barricade went up along the southern edge of the Black town the Randalls helped incorporate in 1924." },
   { from: "siss-tavern", to: "windom-barrier", kind: "thread", label: "Blocks apart", why: "The Windom Road segregation barrier stood just a few blocks from Sis’s Tavern in North Brentwood." },
   { from: "randalls", to: "missing-s", kind: "thread", label: "Town-name quirks", why: "Both towns carry quirky naming stories—Randallstown renamed to North Brentwood, and Riversdale dropping its middle ‘s’." },
-  { from: "windom-barrier", to: "driskell-park", kind: "thread", label: "Jim Crow barriers", why: "Both document mid-20th-century segregation in neighboring towns—the physical Windom Road wall and Hyattsville’s whites-only park deed." },
-  { from: "siss-tavern", to: "driskell-park", kind: "thread", label: "Segregated-era neighbors", why: "Both reflect how Jim Crow shaped neighboring towns—Black nightlife thriving in North Brentwood while nearby Magruder Park carried a whites-only deed." },
+  { from: "windom-barrier", to: "driskell-park", kind: "thread", label: "Jim Crow barriers", why: "Both document mid-20th-century segregation in neighboring municipalities—the physical Windom Road wall and Hyattsville’s whites-only park deed." },
+  { from: "siss-tavern", to: "driskell-park", kind: "thread", label: "Segregated-era neighbors", why: "Both reflect how Jim Crow shaped neighboring municipalities—Black nightlife thriving in the Town of North Brentwood while nearby Magruder Park in Hyattsville carried a whites-only deed." },
   { from: "driskell-park", to: "lakeland-lake", kind: "thread", label: "Black heritage & parks", why: "Both county parks carry local Black history—Driskell’s overturned 1927 racial covenant and historic Lakeland beside Lake Artemesia." },
   { from: "bunche-house", to: "driskell-park", kind: "thread", label: "Black scholars & neighbors", why: "Both honor pioneering 20th-century Black scholars who made their homes here—Nobel laureate Ralph Bunche and art historian David C. Driskell." },
   { from: "bunche-house", to: "siss-tavern", kind: "thread", label: "Howard University circles", why: "Ralph Bunche chaired Howard’s political science department during the era when D.C.’s Howard Theatre crowd crossed into North Brentwood." },
@@ -2118,7 +2118,7 @@ const loreConnections = [
   { from: "matsudaira", to: "fort-lincoln", kind: "thread", label: "Buried at Fort Lincoln", why: "Edmonston’s Japanese-born mayor Taro Matsudaira is buried down the road at Fort Lincoln Cemetery." },
   { from: "green-street", to: "crossing", kind: "thread", label: "Anacostia floodwaters", why: "Edmonston’s flood-prone basin drains into the same Anacostia branch system that converges near the Route 1 bridge." },
   { from: "green-street", to: "silted-port", kind: "thread", label: "Anacostia watershed", why: "Green Street’s bioswales and permeable pavement cut stormwater runoff heading straight toward Bladensburg’s riverfront." },
-  { from: "exorcist-lore", to: "place:Bladensburg", kind: "place-link", label: "Cottage City border", why: "The real 1949 house stood in Cottage City, tucked between Mount Rainier and Bladensburg." },
+  { from: "exorcist-lore", to: "place:Bladensburg", kind: "place-link", label: "Town of Cottage City", why: "The real 1949 house stood in the Town of Cottage City, tucked between the City of Mount Rainier and the Town of Bladensburg." },
   { from: "exorcist-lore", to: "goddard-space", kind: "thread", label: "Boy became NASA engineer", why: "Ronald Hunkeler—the boy behind the 1949 Exorcist story—grew up to work as a NASA engineer in Maryland’s aerospace corridor." },
 
   // Riversdale, Riverdale, University Park, Purple Line & Whole Foods
@@ -2162,7 +2162,7 @@ const loreConnections = [
   { from: "van-deman", to: "berliner", kind: "thread", label: "Same College Park Airport", why: "Two early aviation firsts at College Park Airport—the first woman to fly a military demo (1912) and controlled helicopter flights (1920s)." },
   { from: "goddard-space", to: "airmail", kind: "thread", label: "Biplanes to satellites", why: "Just four decades separated College Park’s 1918 airmail biplanes from NASA opening Goddard Space Flight Center in neighboring Greenbelt." },
   { from: "goddard-space", to: "berliner", kind: "thread", label: "PG County aerospace", why: "Both anchor Prince George’s County’s aviation-to-space arc—from Berliner’s 1920s rotorcraft in College Park to NASA Goddard next door." },
-  { from: "postmaster", to: "airmail", kind: "thread", label: "Postal milestones", why: "Two local U.S. Postal Service firsts along Route 1—Hyattsville’s 1859 post office naming the town and College Park’s 1918 airmail field." },
+  { from: "postmaster", to: "airmail", kind: "thread", label: "Postal milestones", why: "Two local U.S. Postal Service firsts along Route 1—Hyattsville’s 1859 post office naming the future city and College Park’s 1918 airmail field." },
   { from: "postmaster", to: "great-fire", kind: "thread", label: "B&O Railroad corridor", why: "Hyattsville’s B&O station anchored the same rail line that rushed D.C. fire engines toward the 1912 College Park campus blaze." },
   { from: "great-fire", to: "place:Hyattsville", kind: "place-link", label: "Boarded displaced students", why: "After the 1912 fire destroyed the campus barracks, displaced students boarded in Hyattsville and College Park so classes resumed in six days." },
   { from: "great-fire", to: "lakeland-lake", kind: "thread", label: "Same B&O branch", why: "Both sit along the B&O Railroad corridor through College Park—fire engines rolled up it in 1912, and Lakeland grew beside its tracks." },
@@ -2184,17 +2184,17 @@ const loreConnections = [
   { from: "hyattsville-crossing", to: "lakeland-lake", kind: "thread", label: "1980s–93 Green Line build", why: "Both were reshaped by the same 1980s–1993 Green Line construction—bringing a station to Hyattsville and excavating gravel to form Lake Artemesia." },
   { from: "fbi-hq-war", to: "lakeland-lake", kind: "thread", label: "Greenbelt Green Line site", why: "The proposed Greenbelt FBI headquarters site sits right beside the Green Line terminus just north of Lake Artemesia." },
   { from: "fbi-hq-war", to: "new-deal-town", kind: "thread", label: "Federal mega-projects", why: "From the 1937 New Deal planned town to the 2023 FBI headquarters selection, Greenbelt has repeatedly been shaped by federal land bets." },
-  { from: "fbi-hq-war", to: "goddard-space", kind: "thread", label: "Federal agencies in Greenbelt", why: "Greenbelt already hosts NASA Goddard; the FBI headquarters fight centered on bringing a second huge federal campus to town." },
+  { from: "fbi-hq-war", to: "goddard-space", kind: "thread", label: "Federal agencies in Greenbelt", why: "The City of Greenbelt already hosts NASA Goddard; the FBI headquarters fight centered on bringing a second huge federal campus to the city." },
   { from: "new-deal-town", to: "lakeland-lake", kind: "thread", label: "Green Line & belt of woods", why: "Lake Artemesia’s trails connect directly into the greenbelt of woods and parkland planned around Greenbelt’s western edge." },
 
   // Civic policies, arts hubs, food forests & cooperatives
   { from: "vote-16", to: "place:Greenbelt", kind: "place-link", label: "Adopted teen voting", why: "Greenbelt followed Hyattsville’s lead, lowering its municipal voting age to 16." },
-  { from: "vote-16", to: "place:Riverdale Park", kind: "place-link", label: "Adopted teen voting", why: "Riverdale Park joined the wave of Route 1 towns letting 16- and 17-year-olds vote in city elections." },
-  { from: "vote-16", to: "place:Mount Rainier", kind: "place-link", label: "Adopted teen voting", why: "Mount Rainier adopted municipal voting at age 16 as part of the same local movement." },
-  { from: "vote-16", to: "place:College Park", kind: "place-link", label: "Adopted teen voting", why: "College Park also adopted 16-and-up voting for city elections." },
+  { from: "vote-16", to: "place:Riverdale Park", kind: "place-link", label: "Adopted teen voting", why: "The Town of Riverdale Park joined the wave of Route 1 municipalities letting 16- and 17-year-olds vote in local elections." },
+  { from: "vote-16", to: "place:Mount Rainier", kind: "place-link", label: "Adopted teen voting", why: "The City of Mount Rainier adopted municipal voting at age 16 as part of the same local movement." },
+  { from: "vote-16", to: "place:College Park", kind: "place-link", label: "Adopted teen voting", why: "The City of College Park also adopted 16-and-up voting for city elections." },
   { from: "joes-movement", to: "clay-and-glass", kind: "thread", label: "Gateway Arts District", why: "Neighboring arts anchors in Mount Rainier’s Gateway Arts District—live performance at Joe’s and ceramics/glass studios blocks away." },
   { from: "joes-movement", to: "pyramid-atlantic", kind: "thread", label: "Gateway Arts District", why: "Two flagship nonprofits anchoring opposite ends of the Gateway Arts District in Mount Rainier and Hyattsville." },
-  { from: "joes-movement", to: "glut-coop", kind: "thread", label: "Mount Rainier staples", why: "Both sit within a block of Mount Rainier’s town center as longtime community-run institutions." },
+  { from: "joes-movement", to: "glut-coop", kind: "thread", label: "Mount Rainier staples", why: "Both sit within a block of Mount Rainier’s city center as longtime community-run institutions." },
   { from: "joes-movement", to: "dance-place", kind: "thread", label: "Community dance stages", why: "Parallel grassroots dance theaters a few miles apart—both turned working spaces into community stages and youth arts hubs." },
   { from: "clay-and-glass", to: "sears-houses", kind: "thread", label: "Mount Rainier craft streets", why: "Otis Street’s artist studios sit tucked right inside Mount Rainier’s historic neighborhood of Sears kit homes and bungalows." },
   { from: "clay-and-glass", to: "community-forklift", kind: "thread", label: "Material reuse & craft", why: "Both sit minutes apart as hands-on maker spaces—working glass/ceramic studios in Mount Rainier and salvaged materials in Edmonston." },
@@ -2220,7 +2220,7 @@ const loreConnections = [
   { from: "new-deal-cafe", to: "glut-coop", kind: "thread", label: "Member-owned food co-ops", why: "Two surviving cooperative food landmarks along the corridor—Mount Rainier’s 1969 Glut Co-op and Greenbelt’s member-owned café." },
   { from: "glut-coop", to: "new-deal-town", kind: "thread", label: "Maryland co-op traditions", why: "Mount Rainier’s 1969 food co-op carries forward the same cooperative-living tradition Greenbelt pioneered in 1937." },
   { from: "tool-library", to: "new-deal-cafe", kind: "thread", label: "Roosevelt Center co-ops", why: "Both volunteer-driven cooperatives operate right inside Greenbelt’s historic Roosevelt Center." },
-  { from: "tool-library", to: "new-deal-town", kind: "thread", label: "Cooperative culture", why: "Greenbelt’s Makerspace and Tool Library extends the town’s 1937 cooperative ethos into modern tool sharing." },
+  { from: "tool-library", to: "new-deal-town", kind: "thread", label: "Cooperative culture", why: "Greenbelt’s Makerspace and Tool Library extends the city’s 1937 cooperative ethos into modern tool sharing." },
   { from: "underpasses", to: "new-deal-town", kind: "thread", label: "1937 super-block design", why: "The pedestrian underpasses were engineered into Greenbelt’s 1937 super-block plan so kids could walk to school without crossing streets." },
   { from: "underpasses", to: "queens-chapel-barricade", kind: "thread", label: "Separating cars & walkers", why: "Two local ways of taming suburban car traffic—Greenbelt’s built-in 1937 underpasses and University Park’s 1980s street barricades." },
   { from: "underpasses", to: "trolley-trail", kind: "thread", label: "Car-free pathways", why: "Both give local walkers and cyclists safe, car-free paths stitched through busy Prince George’s County neighborhoods." },
@@ -2238,14 +2238,14 @@ const loreConnections = [
   { from: "bunker-hill-murals", to: "clay-and-glass", kind: "thread", label: "Gateway Arts District", why: "Part of the same Mount Rainier Gateway Arts District pairing indoor maker studios with outdoor public murals." },
   { from: "windom-monument", to: "windom-barrier", kind: "thread", label: "Same 1957 steel beam", why: "The June 2024 monument physically lifts and preserves the actual 1957 metal crash barrier that once blocked Windom Road." },
   { from: "windom-monument", to: "siss-tavern", kind: "thread", label: "North Brentwood heritage", why: "Both anchor North Brentwood’s public art and preservation trail just blocks apart—the Barrier Park monument and Chanel Compton’s mural at Sis’s." },
-  { from: "windom-monument", to: "driskell-park", kind: "thread", label: "2020s racial reckonings", why: "Neighboring towns confronting Jim Crow relics in the 2020s—Hyattsville’s 2021 park renaming and North Brentwood’s 2024 barrier monument." },
+  { from: "windom-monument", to: "driskell-park", kind: "thread", label: "2020s racial reckonings", why: "Neighboring municipalities confronting Jim Crow relics in the 2020s—Hyattsville’s 2021 park renaming and North Brentwood’s 2024 barrier monument." },
   { from: "battlefield-landmark", to: "bladensburg-1814", kind: "thread", label: "1814 battle recognized", why: "The February 2025 National Register listing formally recognized the exact Bladensburg grounds fought over in August 1814." },
   { from: "battlefield-landmark", to: "bostwick", kind: "thread", label: "Bladensburg 1814 ridge", why: "Bostwick’s hilltop manor overlooks the Bladensburg battlefield corridor recognized on the National Register in 2025." },
   { from: "battlefield-landmark", to: "peace-cross", kind: "thread", label: "Bladensburg crossroads", why: "Both mark major preservation milestones around Bladensburg’s historic crossroads—the Peace Cross rededication and the 2025 battlefield listing." },
   { from: "vigilante-meadworks", to: "pyramid-atlantic", kind: "thread", label: "Same Gallatin Street", why: "Vigilante Coffee’s converted garage sits right across the street from Pyramid Atlantic in Hyattsville’s 1890 Arcade Building." },
   { from: "vigilante-meadworks", to: "franklins", kind: "thread", label: "Downtown Hyattsville", why: "Together with Franklins, Vigilante Coffee and Maryland Meadworks built modern downtown Hyattsville’s food-and-drink strip." },
   { from: "vigilante-meadworks", to: "streetcar-82", kind: "thread", label: "Hyattsville craft drinks", why: "Hyattsville’s independent craft beverage scene pairs Streetcar 82’s beer with Maryland Meadworks’ honey mead and Vigilante’s roastery." },
-  { from: "trolley-trail-day", to: "trolley-trail", kind: "thread", label: "Annual trail festival", why: "Trolley Trail Day is the yearly multi-town celebration centered directly on the 3.8-mile Rhode Island Avenue Trolley Trail." },
+  { from: "trolley-trail-day", to: "trolley-trail", kind: "thread", label: "Annual trail festival", why: "Trolley Trail Day is the yearly corridor-wide celebration centered directly on the 3.8-mile Rhode Island Avenue Trolley Trail." },
   { from: "trolley-trail-day", to: "place:Riverdale Park", kind: "place-link", label: "Riverdale Park hub", why: "Riverdale Park Town Center serves as the middle festival hub along Trolley Trail Day’s route." },
   { from: "trolley-trail-day", to: "place:College Park", kind: "place-link", label: "College Park hub", why: "Trolley Trail Day extends north into College Park with stops, live music, and bike rides." },
   { from: "trolley-trail-day", to: "manifest-bread", kind: "thread", label: "Town Center trail stop", why: "Manifest Bread sits right along Riverdale Park’s Rhode Island Avenue corridor visited during Trolley Trail Day." },
@@ -2261,7 +2261,7 @@ const loreConnections = [
   { from: "lakeland-reparations", to: "greenbelt-reparations", kind: "thread", label: "Parallel redress commissions", why: "Neighboring Prince George’s County cities launched parallel 2020s reparations and restorative justice commissions—College Park for Lakeland and Greenbelt by ballot." },
   { from: "lakeland-reparations", to: "driskell-park", kind: "thread", label: "2020s racial reckonings", why: "Both reflect Prince George’s County municipalities confronting documented 20th-century racial exclusion in the 2020s." },
   { from: "greenbelt-reparations", to: "new-deal-town", kind: "thread", label: "Reckoning with 1937", why: "Referendum No. 2094 created the commission specifically to examine and address harms tied to Greenbelt’s whites-only 1937 New Deal founding." },
-  { from: "greenbelt-reparations", to: "vote-16", kind: "thread", label: "Corridor ballot reforms", why: "Both show Prince George’s County towns using local elections and referendums to pioneer bold municipal policies." },
+  { from: "greenbelt-reparations", to: "vote-16", kind: "thread", label: "Corridor ballot reforms", why: "Both show Prince George’s County cities using local elections and referendums to pioneer bold municipal policies." },
 
   // Deeper historical & civic threads
   { from: "north-central-freeway", to: "mbt", kind: "thread", label: "Metro instead of I-95", why: "Canceling the North Central Freeway in 1977 redirected billions in federal highway money into building the Metro Red Line beside the B&O tracks." },
@@ -2305,7 +2305,7 @@ const loreConnections = [
   { from: "pennyroyal-station", to: "terminal", kind: "thread", label: "Same 34th St circle", why: "Pennyroyal Station occupies the historic Singer Building at 3310 Rhode Island Avenue right across from Mount Rainier’s 1939 streetcar terminal." },
   { from: "pennyroyal-station", to: "line-82", kind: "thread", label: "Line 82 exterior mural", why: "Yulia Avgustinovich’s exterior mural on Pennyroyal Station depicts the old DC Transit Line 82 streetcar that ran right past the building." },
   { from: "pennyroyal-station", to: "bunker-hill-murals", kind: "thread", label: "Mount Rainier murals", why: "Yulia Avgustinovich’s mural on Pennyroyal Station joins Chalk Riot’s Bunker Hill asphalt art and Jay F. Coleman’s 34th Street Ali mural in Mount Rainier’s street-art wave." },
-  { from: "pennyroyal-station", to: "glut-coop", kind: "thread", label: "34th St neighbors", why: "Pennyroyal Station and Mount Rainier’s 1969 Glut Food Co-op sit a block apart around the town’s 34th Street traffic circle." },
+  { from: "pennyroyal-station", to: "glut-coop", kind: "thread", label: "34th St neighbors", why: "Pennyroyal Station and Mount Rainier’s 1969 Glut Food Co-op sit a block apart around the city’s 34th Street traffic circle." },
   { from: "pennyroyal-station", to: "manifest-bread", kind: "thread", label: "Route 1 dining wave", why: "Two acclaimed 2020s Prince George’s County dining standouts minutes apart—Pennyroyal Station in Mount Rainier and Manifest Bread in Riverdale Park." },
   { from: "pennyroyal-station", to: "franklins", kind: "thread", label: "Adaptive-reuse dining", why: "Both turned century-old Route 1 commercial landmarks into beloved neighborhood restaurants—Hyattsville’s 1894 hardware store and Mount Rainier’s historic bank building." },
   { from: "pennyroyal-station", to: "joes-movement", kind: "thread", label: "Dinner & a show corner", why: "Pennyroyal Station (3310 Rhode Island Ave) and Joe’s Movement Emporium (3309 Bunker Hill Rd) sit right around the corner from each other anchoring Mount Rainier’s arts strip." },
@@ -2324,7 +2324,7 @@ const loreConnections = [
   { from: "potomac-fish-house", to: "terminal", kind: "thread", label: "1920s–30s streetcar block", why: "Potomac Fish House occupies one of the low-slung 1920s–30s Rhode Island Avenue storefronts originally built to serve riders stepping off Mount Rainier’s streetcar circle." },
   { from: "potomac-fish-house", to: "glut-coop", kind: "thread", label: "Old-school Mount Rainier", why: "Two fiercely unpretentious, longtime Mount Rainier food staples standing blocks apart—Glut’s bulk bins on 34th Street and Potomac Fish House’s fryers on Rhode Island Avenue." },
   { from: "potomac-fish-house", to: "subbs-by-carl", kind: "thread", label: "Rhode Island Ave counters", why: "Two beloved no-frills counter-service haunts right across the D.C.–Maryland line on Rhode Island Avenue—Woodridge’s Subbs by Carl and Mount Rainier’s Potomac Fish House." },
-  { from: "potomac-fish-house", to: "joes-movement", kind: "thread", label: "Town-center neighbors", why: "Steps apart near the Rhode Island Avenue and Bunker Hill Road crossroads in downtown Mount Rainier." },
+  { from: "potomac-fish-house", to: "joes-movement", kind: "thread", label: "City-center neighbors", why: "Steps apart near the Rhode Island Avenue and Bunker Hill Road crossroads in downtown Mount Rainier." },
 
   // Berwyn Heights threads
   { from: "charlton-heights", to: "odea-tower", kind: "thread", label: "Same 1888 subdivision", why: "The Charlton Heights Improvement Company built showcase pattern-book homes like the 1888 O’Dea House before foreclosing in the 1890s." },
@@ -2348,8 +2348,8 @@ const loreConnections = [
   { from: "bass-liquors-feud", to: "boundary-stone", kind: "thread", label: "Right at the D.C. line", why: "Bass’ Liquors sat right on Rhode Island Avenue at the Eastern Avenue border, making it a lightning rod over Mount Rainier’s gateway image." },
   { from: "bass-liquors-feud", to: "glut-coop", kind: "thread", label: "Mount Rainier identity fights", why: "Both sat at the heart of debates over Mount Rainier’s changing character—blue-collar corner institutions versus newer Arts District revitalization." },
   { from: "bass-liquors-feud", to: "potomac-fish-house", kind: "thread", label: "Same Rhode Island Ave strip", why: "Both were longtime Rhode Island Avenue fixtures near the Mount Rainier–D.C. line." },
-  { from: "mr-censure-drama", to: "bass-liquors-feud", kind: "thread", label: "Mount Rainier City Hall", why: "Both episodes spotlight Mount Rainier’s famously intense small-town municipal politics—from decades of liquor-board fights to the June 2026 council censure drama." },
-  { from: "mr-censure-drama", to: "hospital-hill-annexation", kind: "thread", label: "2020s town-hall drama", why: "Two unforgettable mid-2020s municipal flare-ups just down the road from each other—Bladensburg’s annexation lawsuits and Mount Rainier’s censure showdown." },
+  { from: "mr-censure-drama", to: "bass-liquors-feud", kind: "thread", label: "Mount Rainier City Hall", why: "Both episodes spotlight Mount Rainier’s famously intense City Hall politics—from decades of liquor-board fights to the June 2026 council censure drama." },
+  { from: "mr-censure-drama", to: "hospital-hill-annexation", kind: "thread", label: "2020s council drama", why: "Two unforgettable mid-2020s municipal flare-ups just down the road from each other—Bladensburg’s annexation lawsuits and Mount Rainier’s censure showdown." },
   { from: "leaf-blower-chicken-wars", to: "place:University Park", kind: "place-link", label: "Matched leaf-blower ban", why: "University Park joined neighboring Hyattsville in banning gas-powered leaf blowers for both residents and commercial crews." },
   { from: "leaf-blower-chicken-wars", to: "vote-16", kind: "thread", label: "Hyper-engaged Hyattsville", why: "The same intensely active civic culture that made Hyattsville a pioneer in teen voting turned listserv debates into binding leaf-blower ordinances." },
   { from: "leaf-blower-chicken-wars", to: "food-forests", kind: "thread", label: "Backyard urban farming", why: "Hyattsville’s urban-homesteading wave pushed public food forests forward while running backyard chicken advocates into county half-acre zoning rules." },
@@ -2358,13 +2358,13 @@ const loreConnections = [
   { from: "knox-boxes-riots", to: "town-hall-demolition", kind: "thread", label: "Old College Park cleared", why: "Both mark the physical erasure of gritty, low-rise “Old College Park”—first bulldozing the Knox Boxes apartments, later demolishing Town Hall Liquors for student high-rises." },
   { from: "knox-boxes-riots", to: "testudo-fire", kind: "thread", label: "UMD campus bonfire lore", why: "College Park’s notorious 2002 couch bonfires gave way a decade later to the bizarre 2013 finals-week blaze at the Testudo shrine." },
   { from: "knox-boxes-riots", to: "may-1970-route1", kind: "thread", label: "Riot police on Route 1", why: "Decades after National Guard troops cleared anti-war protesters from Route 1 in 1970, riot police returned to the same highway after the 2002 basketball title." },
-  { from: "chasanow-red-scare", to: "new-deal-town", kind: "thread", label: "1937 co-op under suspicion", why: "Greenbelt’s New Deal cooperative model made the town an irresistible target for McCarthy-era FBI rumor mills in 1953." },
-  { from: "chasanow-red-scare", to: "news-review-scotus", kind: "thread", label: "Greenbelt civil liberties", why: "Both put tiny Greenbelt in the national spotlight over civil liberties—Abraham Chasanow’s 1954 Red Scare exoneration and the town paper’s 1970 Supreme Court win." },
-  { from: "chasanow-red-scare", to: "calvo-swat-raid", kind: "thread", label: "Wrongly targeted locals", why: "Half a century apart in neighboring towns—Greenbelt’s Abraham Chasanow cleared of secret FBI accusations and Berwyn Heights’ mayor cleared after a botched SWAT raid." },
+  { from: "chasanow-red-scare", to: "new-deal-town", kind: "thread", label: "1937 co-op under suspicion", why: "Greenbelt’s New Deal cooperative model made the city an irresistible target for McCarthy-era FBI rumor mills in 1953." },
+  { from: "chasanow-red-scare", to: "news-review-scotus", kind: "thread", label: "Greenbelt civil liberties", why: "Both put Greenbelt in the national spotlight over civil liberties—Abraham Chasanow’s 1954 Red Scare exoneration and the city’s volunteer paper’s 1970 Supreme Court win." },
+  { from: "chasanow-red-scare", to: "calvo-swat-raid", kind: "thread", label: "Wrongly targeted locals", why: "Half a century apart in neighboring municipalities—Greenbelt’s Abraham Chasanow cleared of secret FBI accusations and Berwyn Heights’ mayor cleared after a botched SWAT raid." },
   { from: "beltway-plaza-saga", to: "new-deal-town", kind: "thread", label: "Old vs. new Greenbelt", why: "Greenbelt’s 1963 Beltway Plaza sits right on Greenbelt Road outside the 1937 historic district, sparking years of debate over adding 2,500 new apartments." },
   { from: "beltway-plaza-saga", to: "fbi-hq-war", kind: "thread", label: "Greenbelt mega-project limbo", why: "Both huge Greenbelt real estate plans—redeveloping Beltway Plaza and building a federal FBI headquarters—spent years tangled in approvals and delays." },
   { from: "beltway-plaza-saga", to: "whole-foods-lawsuit", kind: "thread", label: "Mall & retail flashpoints", why: "Like Riverdale Park’s Whole Foods Station battle, Greenbelt’s Beltway Plaza overhaul pitted dense mixed-use growth against traffic and neighborhood worries." },
-  { from: "beltway-plaza-saga", to: "place:Berwyn Heights", kind: "place-link", label: "Right on Greenbelt Rd", why: "Beltway Plaza sits directly across Greenbelt Road from Berwyn Heights, making it a daily shopping hub and traffic concern for both towns." },
+  { from: "beltway-plaza-saga", to: "place:Berwyn Heights", kind: "place-link", label: "Right on Greenbelt Rd", why: "Beltway Plaza sits directly across Greenbelt Road from the Town of Berwyn Heights, making it a daily shopping hub and traffic concern for both communities." },
   { from: "west-hyattsville-metro", to: "hyattsville-crossing", kind: "thread", label: "Next Green Line stop", why: "Both Hyattsville Green Line stations opened together on December 11, 1993—just one stop apart along the 7.96-mile Prince George’s County extension." },
   { from: "west-hyattsville-metro", to: "lakeland-lake", kind: "thread", label: "1993 Green Line build", why: "West Hyattsville opened in the exact same December 1993 Green Line debut whose gravel excavation created Lake Artemesia up the tracks." },
   { from: "west-hyattsville-metro", to: "anacostia-trails", kind: "thread", label: "NW Branch Trail access", why: "The paved Northwest Branch Trail runs directly beside West Hyattsville Metro and its Riverfront redevelopment." },
