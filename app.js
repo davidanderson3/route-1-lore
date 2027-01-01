@@ -1020,6 +1020,7 @@ const CORRIDOR_POS = {
   "bike-coop":             { x:  -385, y: -460 },
   "bunker-hill-murals":    { x:  -760, y: -235 },
   "cameo-theater":         { x:  -605, y:  390 },
+  "pennyroyal-station":    { x:  -275, y:  255 },
 
   // North Brentwood lore
   "windom-barrier":        { x:  -165, y: -110 },

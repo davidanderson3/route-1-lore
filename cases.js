@@ -1662,6 +1662,23 @@ const loreEntries = [
       ["Lenore Thomas Straus", "https://en.wikipedia.org/wiki/Lenore_Thomas_Straus"],
       ["Greenbelt Museum", "https://www.greenbeltmuseum.org/"]
     ]
+  },
+  {
+    id: "pennyroyal-station", place: "Mount Rainier", year: "2020–present", theme: "Civic & Arts",
+    title: "Pennyroyal Station turns a century-old bank into a Mount Rainier anchor", label: "Pennyroyal Station",
+    intro: "Spotted during a 2016 house hunt, Mount Rainier’s historic Singer Building—once the First National Bank of Maryland—reborn in December 2020 as an award-winning restaurant.",
+    story: "Co-owner Erin Edwards first eyed the empty early-1900s Singer Building at 3310 Rhode Island Avenue while house-hunting in Mount Rainier in 2016, teaming up with D.C. hospitality veterans Chef Jesse Miller (Bar Pilar, Café St. Ex) and Garrick Lumsden (Acadiana). After a three-year buildout and pandemic delays, Pennyroyal Station opened in December 2020—taking its name from both the Pacific Northwest mint herb (a nod to Mount Rainier’s surveyor namesake) and the streetcar stop across the circle. Outside, Denver-based, Russian-born artist Yulia Avgustinovich painted a Mount Rainier Arts Commission mural weaving local buildings, native flora, and the old DC Transit Line 82 streetcar across the brick wall; inside, the comfort-food kitchen won the 2023 RAMW Casual Restaurant of the Year award.",
+    media: {
+      commonsCategory: "Category:Mount_Rainier,_Maryland",
+      wiki: "Mount_Rainier,_Maryland",
+      commonsQuery: "Mount Rainier Maryland Rhode Island Avenue",
+      caption: "The historic Singer Building at 3310 Rhode Island Avenue in Mount Rainier, home to Pennyroyal Station since December 2020."
+    },
+    sources: [
+      ["Pennyroyal Station", "https://www.pennyroyalstation.com/"],
+      ["RAMW — RAMMY Awards", "https://www.ramw.org/"],
+      ["PoPville", "https://www.popville.com/"]
+    ]
   }
 ];
 
@@ -2030,5 +2047,11 @@ const loreConnections = [
   { from: "news-review-scotus", to: "greenbelt-reparations", kind: "thread", label: "Covering civic reckonings", why: "The volunteer-run Greenbelt News Review has chronicled Greenbelt’s civic debates from the 1970 Supreme Court case through the 2020s Reparations Commission." },
   { from: "mother-and-child", to: "new-deal-town", kind: "thread", label: "1939 New Deal sculpture", why: "Carved in 1939 for the Resettlement Administration, Mother and Child is the defining New Deal public sculpture of Greenbelt’s original town plan." },
   { from: "mother-and-child", to: "greenbelt-theatre", kind: "thread", label: "Roosevelt Center mall", why: "Both anchor Greenbelt’s 1937–1939 Streamline Moderne Roosevelt Center plaza just steps apart." },
-  { from: "mother-and-child", to: "new-deal-cafe", kind: "thread", label: "Roosevelt Center mall", why: "Lenore Thomas Straus’s limestone statue stands directly on the plaza outside the New Deal Café." }
+  { from: "mother-and-child", to: "new-deal-cafe", kind: "thread", label: "Roosevelt Center mall", why: "Lenore Thomas Straus’s limestone statue stands directly on the plaza outside the New Deal Café." },
+  { from: "pennyroyal-station", to: "terminal", kind: "thread", label: "Same 34th St circle", why: "Pennyroyal Station occupies the historic Singer Building at 3310 Rhode Island Avenue right across from Mount Rainier’s 1939 streetcar terminal." },
+  { from: "pennyroyal-station", to: "line-82", kind: "thread", label: "Line 82 exterior mural", why: "Yulia Avgustinovich’s exterior mural on Pennyroyal Station depicts the old DC Transit Line 82 streetcar that ran right past the building." },
+  { from: "pennyroyal-station", to: "bunker-hill-murals", kind: "thread", label: "Mount Rainier murals", why: "Yulia Avgustinovich’s mural on Pennyroyal Station joins Chalk Riot’s Bunker Hill asphalt art and Jay F. Coleman’s 34th Street Ali mural in Mount Rainier’s street-art wave." },
+  { from: "pennyroyal-station", to: "glut-coop", kind: "thread", label: "34th St neighbors", why: "Pennyroyal Station and Mount Rainier’s 1969 Glut Food Co-op sit a block apart around the town’s 34th Street traffic circle." },
+  { from: "pennyroyal-station", to: "manifest-bread", kind: "thread", label: "Route 1 dining wave", why: "Two acclaimed 2020s Prince George’s County dining standouts minutes apart—Pennyroyal Station in Mount Rainier and Manifest Bread in Riverdale Park." },
+  { from: "pennyroyal-station", to: "franklins", kind: "thread", label: "Adaptive-reuse dining", why: "Both turned century-old Route 1 commercial landmarks into beloved neighborhood restaurants—Hyattsville’s 1894 hardware store and Mount Rainier’s historic bank building." }
 ];
