@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#182c29">
 <meta name="description" content="An interactive graph of local lore and the connections between places and stories along Maryland's Route 1 corridor.">
 <title>Route 1 Lore Atlas</title>
 <style>
@@ -12,8 +13,10 @@
   --sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);font-family:var(--sans);color:var(--ink);font-size:16px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);font-family:var(--sans);color:var(--ink);font-size:16px;overflow-x:clip}
 button,input,textarea,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
 button{cursor:pointer;color:inherit}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d9a457;outline-offset:3px}
 a{color:var(--green)}
@@ -43,6 +46,9 @@ a{color:var(--green)}
 .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px}
 .panel-head h3{margin:0;font-family:var(--serif);font-size:22px;font-weight:normal;letter-spacing:-.03em}
 .count{font:12px var(--mono);color:var(--muted);white-space:nowrap}
+.side-controls{display:contents}
+.index-toggle{display:none}
+.index-drawer{display:contents}
 .searchbox{display:flex;align-items:center;gap:8px;border:1px solid #c9c0ab;background:#fffdf7;padding:0 10px;border-radius:3px}
 .searchbox input{min-width:0;width:100%;border:0;background:transparent;padding:11px 0;outline:none;font-size:14px}
 .searchbox span{font-size:19px;color:#787565}
@@ -66,9 +72,10 @@ a{color:var(--green)}
 .board-tools button{font-size:13px;color:#d9e0cd;background:transparent;border:1px solid #596d64;border-radius:4px;padding:7px 11px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
 .board-tools button.active{background:#dbc393;color:#283126;border-color:#dbc393;font-weight:600}
 .board-tools button:hover:not(.active){background:#344d44;border-color:#7d9286}
+.btn-short{display:none}
 .mode-text{font-size:12px;font-family:var(--mono);color:#b7c7b6;white-space:nowrap}
 
-.graph-window{position:relative;flex:1;min-height:570px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;background:radial-gradient(ellipse at 50% 48%,#2b443c 0%,#1d312b 60%,#142320 100%)}
+.graph-window{position:relative;flex:1;min-height:570px;overflow:hidden;touch-action:none;overscroll-behavior:contain;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 50% 48%,#2b443c 0%,#1d312b 60%,#142320 100%)}
 .graph-window:active{cursor:grabbing}
 .graph-window:before{position:absolute;inset:0;content:"";pointer-events:none;background-image:radial-gradient(rgba(227,224,183,.11) .85px,transparent .85px);background-size:22px 22px;opacity:.85}
 .edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
@@ -86,6 +93,7 @@ a{color:var(--green)}
 .node:focus-visible{outline:none}
 .node:focus-visible .symbol{outline:3px solid #f0d79c;outline-offset:4px}
 .node.is-hop-1{z-index:5}
+.node.place{z-index:6}
 .node.is-focal{z-index:10}
 .node.is-hover{z-index:14}
 
@@ -98,6 +106,9 @@ a{color:var(--green)}
   box-shadow:0 0 0 1px color-mix(in srgb,var(--node),white 28%),0 4px 14px rgba(9,20,17,.65);
   line-height:1;font:600 18px var(--serif);color:#fff8e4;
   transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,background .2s ease;
+}
+.node .symbol:after{
+  content:"";position:absolute;inset:-8px;border-radius:50%;
 }
 .node.place .symbol{
   width:46px;height:46px;border-radius:11px;
@@ -122,6 +133,7 @@ a{color:var(--green)}
   transition:background .18s,color .18s,border-color .18s,opacity .18s;
 }
 .node.place .node-label{color:#f4e3ae;border-color:rgba(205,187,125,.35)}
+.node.is-compact .node-meta{display:none}
 
 .node .node-rel{
   margin-top:4px;font:10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;
@@ -144,11 +156,20 @@ a{color:var(--green)}
 .node.is-focal .node-label{
   background:#f0dfb3;color:#1f3329;border-color:#f0dfb3;font-size:14.5px;
 }
-.node:hover .symbol,.node.is-hover .symbol{
+@media(hover:hover){
+  .node:hover .symbol{
+    transform:translate(-50%,-50%) scale(1.1);
+    box-shadow:0 0 0 3px #f5d896,0 0 0 8px rgba(242,207,125,.22),0 6px 18px rgba(8,18,14,.7);
+  }
+  .node:hover .node-label{
+    background:#f0dfb3;color:#21362b;border-color:#f0dfb3;
+  }
+}
+.node.is-hover .symbol{
   transform:translate(-50%,-50%) scale(1.1);
   box-shadow:0 0 0 3px #f5d896,0 0 0 8px rgba(242,207,125,.22),0 6px 18px rgba(8,18,14,.7);
 }
-.node:hover .node-label,.node.is-hover .node-label{
+.node.is-hover .node-label{
   background:#f0dfb3;color:#21362b;border-color:#f0dfb3;
 }
 .node.is-hover-neighbor .symbol{
@@ -157,7 +178,7 @@ a{color:var(--green)}
 
 /* Corridor mode pivot pill on selected node */
 .pivot-pill{
-  margin-top:5px;padding:3px 9px;border-radius:12px;
+  margin-top:5px;padding:4px 10px;border-radius:12px;
   background:#dbc393;color:#233025;border:0;
   font:700 11px var(--mono);letter-spacing:.03em;text-transform:uppercase;
   box-shadow:0 3px 10px rgba(8,18,15,.55);
@@ -182,16 +203,16 @@ a{color:var(--green)}
 .pivot-trail-inner.empty{display:none}
 .trail-back{
   background:rgba(219,195,147,.14);border:1px solid rgba(219,195,147,.38);
-  color:#f0dcab;border-radius:3px;padding:2px 7px;font:inherit;margin-right:4px;
+  color:#f0dcab;border-radius:3px;padding:2px 7px;font:inherit;margin-right:4px;flex:none;
 }
 .trail-back:hover{background:#dbc393;color:#243125}
 .trail-crumb{
   background:none;border:0;color:#c9d6c6;padding:2px 4px;border-radius:3px;
-  font:inherit;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font:inherit;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;
 }
 .trail-crumb:hover{background:rgba(255,255,255,.1);color:#f7ecc9}
 .trail-crumb.current{color:#f2dca4;font-weight:700}
-.trail-sep{color:#6f8578}
+.trail-sep{color:#6f8578;flex:none}
 
 .graph-hint{
   position:absolute;left:14px;bottom:14px;
@@ -199,6 +220,7 @@ a{color:var(--green)}
   background:rgba(21,36,31,.86);border:1px solid rgba(164,180,162,.18);
   padding:6px 10px;border-radius:4px;z-index:20;
 }
+.dossier-jump{display:none}
 .zoom-controls{
   position:absolute;right:14px;bottom:14px;
   display:flex;gap:5px;align-items:center;z-index:20;
@@ -221,13 +243,15 @@ a{color:var(--green)}
   display:flex;flex-wrap:wrap;gap:10px 18px;
   color:#d4dfcb;font-size:12px;line-height:1.3;background:#1e312b;
 }
-.legend span{display:flex;align-items:center;gap:6px}
+.legend span{display:flex;align-items:center;gap:6px;flex:none}
 .legend i{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--node)}
 .legend i.place-icon{border:1.5px solid #d4cb90;background:#2d483f;border-radius:3px;width:10px;height:10px}
 .legend i.dashed{width:20px;border-top:1.5px dashed #dfc99b;height:1px;background:none;border-radius:0}
 .legend i.corridor-line{width:22px;height:3px;border-top:1px solid #c9b078;border-bottom:1px solid #c9b078;background:none;border-radius:0}
 
 .case-tag{display:flex;align-items:center;gap:8px;justify-content:space-between;font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.case-tag-right{display:flex;align-items:center;gap:6px}
+.back-to-graph{display:none}
 .status{font-family:var(--mono);font-size:11px;border:1px solid currentColor;padding:4px 6px;border-radius:2px;text-transform:uppercase;white-space:nowrap}
 .status.doc{color:#406654}
 .status.place-badge{color:#8a6b2e}
@@ -332,60 +356,164 @@ a{color:var(--green)}
   .logo{width:45px;height:45px}
 }
 @media(max-width:680px){
-  .mast{flex-wrap:wrap;gap:10px;min-height:auto}
-  .topnav{width:100%;margin:0;overflow:auto;justify-content:space-between;border-top:1px solid #40544a;padding-top:8px}
-  .topnav button{flex:1;font-size:12px;padding:8px 6px}
+  .mast{flex-wrap:wrap;gap:8px 10px;min-height:auto;padding:10px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left))}
   .wordmark{flex:1}
-  .wordmark h1{font-size:21px}
-  .wordmark p{font-size:12px}
-  .logo{width:39px;height:39px}
-  .logo .loupe{width:17px;height:17px}
-  .headline{padding:15px 14px}
-  .headline h2{font-size:28px}
-  .headline p{font-size:13px}
-  .workspace{display:flex;flex-direction:column}
-  .side{gap:8px}
-  .side .panel-head h3{font-size:19px}
-  .side .filters{max-width:100%}
+  .wordmark h1{font-size:20px;line-height:1.1}
+  .wordmark p{display:none}
+  .logo{width:34px;height:34px}
+  .logo:before{inset:4px}
+  .logo .loupe{width:14px;height:14px;border-width:1.8px}
+  .logo .loupe:after{height:8px;width:2.4px;right:-4px;bottom:-6px}
+  .topnav{width:100%;margin:0;gap:5px;justify-content:space-between;border-top:1px solid #3c5047;padding:8px 0 2px}
+  .topnav button{flex:1;min-height:42px;font-size:13px;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:3px}
+
+  body.page-graph .headline{display:none}
+  .headline{padding:14px 14px 12px}
+  .headline h2{font-size:25px}
+  .headline p{font-size:13.5px}
+
+  .workspace{display:flex;flex-direction:column;min-height:auto}
+  .side{display:block;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .side .panel-head{display:none}
+  .side-controls{display:flex;align-items:center;gap:8px;width:100%}
+  .side .searchbox{flex:1;min-width:0;min-height:44px;padding:0 10px;border-radius:5px}
+  .side .searchbox input{font-size:16px;padding:9px 0}
+  .index-toggle{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;
+    min-height:44px;padding:0 12px;border-radius:5px;
+    border:1px solid #bfb59f;background:#fffdf7;color:var(--ink);
+    font-size:13px;font-weight:600;white-space:nowrap;
+  }
+  .index-toggle .chev{display:inline-block;transition:transform .2s ease;font-size:11px;color:var(--muted)}
+  .side.is-open .index-toggle{background:var(--green);border-color:var(--green);color:#fff}
+  .side.is-open .index-toggle .chev{transform:rotate(180deg);color:#f0dfb3}
+  .index-toggle .toggle-count{font:600 11.5px var(--mono);opacity:.82}
+
+  .index-drawer{display:none;padding-top:10px}
+  .side.is-open .index-drawer{display:block}
+  .side .filters{
+    display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    gap:6px;margin:0 0 10px;padding-bottom:2px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .side .filters::-webkit-scrollbar{display:none}
+  .filter{flex:none;min-height:38px;padding:7px 12px;font-size:13px;border-radius:4px}
+  .side .case-list{
+    display:flex;flex-direction:column;gap:4px;
+    max-height:42dvh;min-height:0;overflow-y:auto;
+    padding:0 0 4px;-webkit-overflow-scrolling:touch;
+  }
+  .case-item{flex:none;width:100%;min-height:52px;padding:10px}
+  .case-item strong{font-size:14.5px}
+  .case-item small{font-size:12.5px}
+
   .map-column{min-height:0}
-  .graph-window{height:500px;min-height:500px;flex:auto}
-  .board-tools{padding:8px 10px}
-  .board-tools button{font-size:12px;padding:7px 8px}
+  .board-tools{padding:7px 10px;min-height:auto;gap:6px}
+  .board-tools .left-tools{width:100%;flex-wrap:nowrap;gap:6px}
+  .board-tools button{
+    flex:1;min-height:40px;font-size:12.5px;padding:7px 6px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .btn-long{display:none}
+  .btn-short{display:inline}
   .mode-text{display:none}
-  .graph-hint{bottom:10px;left:8px;font-size:10px;padding:5px 7px}
-  .zoom-controls{right:8px;bottom:8px}
-  .zoom-controls button{min-width:30px;height:30px;font-size:14px}
-  .legend{gap:8px 12px;font-size:11px;padding:10px}
-  .dossier{border:0;border-top:3px solid #ae8e54;padding:18px}
-  .case-meta{font-size:13px}
-  .dossier p{font-size:15px}
-  .dossier h2{font-size:29px}
-  .lead-note{font-size:14.5px}
-  .archive,.notebook,.about{padding:16px}
-  .archive-grid{grid-template-columns:1fr}
-  .archive-controls{flex-direction:column;align-items:stretch}
-  .about .method{grid-template-columns:1fr}
-}
-@media(max-width:520px){
+
+  .graph-window{height:clamp(330px,49dvh,430px);min-height:330px;flex:none}
+  .node .symbol{width:38px;height:38px;font-size:16px}
+  .node.place .symbol{width:42px;height:42px;font-size:12px}
+  .node.is-focal .symbol{width:50px;height:50px;font-size:21px}
+  .node.place.is-focal .symbol{width:52px;height:52px;font-size:14px}
+  .node-meta{top:24px}
+  .node.place .node-meta{top:26px}
+  .node.is-focal .node-meta{top:31px}
+  .node .node-label{max-width:124px;font-size:12px;padding:2px 6px}
+  .node.is-focal .node-label{max-width:176px;font-size:13px;padding:3px 7px}
+  .node .node-rel{font-size:9.5px;padding:2px 5px;max-width:130px;overflow:hidden;text-overflow:ellipsis}
+  .pivot-pill{padding:5px 11px;font-size:11px;min-height:28px}
+
+  .pivot-trail{left:8px;top:8px;right:8px}
+  .pivot-trail-inner{
+    flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    padding:4px 7px;gap:4px;-webkit-overflow-scrolling:touch;
+  }
+  .pivot-trail-inner::-webkit-scrollbar{display:none}
+  .trail-back,.trail-crumb{min-height:32px;display:inline-flex;align-items:center}
+
   .graph-hint{display:none}
+  .dossier-jump{
+    display:inline-flex;align-items:center;gap:5px;
+    position:absolute;left:8px;bottom:8px;z-index:20;
+    min-height:40px;max-width:calc(100% - 210px);
+    padding:0 11px;border-radius:4px;
+    background:rgba(21,36,31,.92);border:1px solid rgba(219,195,147,.52);
+    color:#f2dca4;font:600 12px var(--mono);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .dossier-jump:active{background:#344d44}
+  .zoom-controls{right:8px;bottom:8px;gap:4px}
+  .zoom-controls button{min-width:40px;height:40px;font-size:17px;padding:0 8px}
+  .zoom-controls button.wide-btn{font-size:11.5px;padding:0 10px}
+  .zoom-label{display:none}
+
+  .legend{
+    flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    gap:14px;font-size:11.5px;padding:9px 12px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .legend::-webkit-scrollbar{display:none}
+
+  .dossier{
+    border:0;border-top:3px solid #ae8e54;
+    padding:16px max(15px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));
+    scroll-margin-top:8px;
+  }
+  .back-to-graph{
+    display:inline-flex;align-items:center;gap:4px;
+    min-height:34px;padding:4px 9px;border-radius:3px;
+    border:1px solid #bfb59f;background:#fffdf7;color:var(--green);
+    font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;
+  }
+  .back-to-graph:active{background:#e4e9d9}
+  .case-meta{font-size:13px}
+  .dossier p{font-size:15.5px;line-height:1.58}
+  .dossier .synopsis{font-size:17px}
+  .dossier h2{font-size:27px;margin:14px 0 6px}
+  .lead-note{font-size:14.5px}
+  .connection{min-height:48px;padding:11px 12px}
+  .connection strong{font-size:14.5px}
+  .connection small{font-size:12px}
+  .save{min-height:46px;padding:12px 14px;font-size:15px}
+  .evidence{gap:2px}
+  .evidence a{padding:8px 0;font-size:14px}
+  .dossier-figure .photo-credit a{display:inline-block;padding:4px 0}
+
+  .archive,.notebook,.about{
+    padding:14px max(14px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  }
+  .archive-grid{grid-template-columns:1fr}
+  .archive-controls{flex-direction:column;align-items:stretch;gap:10px}
+  .archive-controls .searchbox{min-height:44px}
+  .archive-controls input,.archive-controls select,.notebook textarea{font-size:16px}
+  .archive-controls select{min-height:44px}
+  .about .method{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
 </style></head>
-<body>
+<body class="page-graph">
 <header class="mast"><div class="logo" aria-hidden="true"><span class="loupe"></span></div><div class="wordmark"><h1>Route 1 Lore Atlas</h1><p>Places, overlooked history, and the threads between them.</p></div><nav class="topnav" aria-label="Primary navigation"><button data-page="graph" class="active">Lore graph</button><button data-page="archive">All lore</button><button data-page="notebook">Saved <span id="savedCount"></span></button><button data-page="about">About</button></nav></header>
-<section class="headline"><div><h2 id="pageTitle">The lore graph</h2><p id="pageDesc">Follow connections between places and stories from Woodridge to College Park, with detours into Brookland and Bladensburg.</p></div><div class="district">Corridor: US Route 1</div></section>
+<section class="headline"><div><h2 id="pageTitle">The lore graph</h2><p id="pageDesc">Follow connections between places and stories from Woodridge to College Park and Greenbelt, with detours into Brookland, Bladensburg, Edmonston, and Riverdale.</p></div><div class="district">Corridor: US Route 1</div></section>
 <main>
 <div class="workspace" id="graphPage">
-<aside class="side"><div class="panel-head"><h3>Lore index</h3><span class="count" id="caseCount"></span></div><label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search places or lore…" aria-label="Search lore"></label><div class="filters" id="filters" aria-label="Lore themes"></div><div class="case-list" id="caseList"></div></aside>
-<section class="map-column" aria-label="Interactive network of local lore">
+<aside class="side" id="sidePanel"><div class="panel-head"><h3>Lore index</h3><span class="count" id="caseCount"></span></div><div class="side-controls"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search places or lore…" aria-label="Search lore"></label><button type="button" class="index-toggle" id="indexToggle" aria-expanded="false" aria-controls="indexDrawer">Index <span class="toggle-count" id="caseCountMobile"></span><span class="chev" aria-hidden="true">▾</span></button></div><div class="index-drawer" id="indexDrawer"><div class="filters" id="filters" aria-label="Lore themes"></div><div class="case-list" id="caseList"></div></div></aside>
+<section class="map-column" id="mapColumn" aria-label="Interactive network of local lore">
   <div class="board-tools">
     <div class="left-tools">
-      <button id="localMode" class="active">Local pivot</button>
-      <button id="corridorMode">Corridor map</button>
-      <button id="surprise">Surprise me</button>
-      <button id="shareLink" title="Copy link to this view">Copy link</button>
+      <button id="localMode" class="active"><span class="btn-long">Local pivot</span><span class="btn-short">Local</span></button>
+      <button id="corridorMode"><span class="btn-long">Corridor map</span><span class="btn-short">Map</span></button>
+      <button id="surprise"><span class="btn-long">Surprise me</span><span class="btn-short">Surprise</span></button>
+      <button id="shareLink" title="Copy link to this view"><span class="btn-long">Copy link</span><span class="btn-short">Share</span></button>
     </div>
     <span class="mode-text" id="networkMetrics">—</span>
   </div>
@@ -394,6 +522,7 @@ a{color:var(--green)}
     <div class="nodes-layer" id="nodes"></div>
     <div class="pivot-trail" aria-label="Pivot trail"><div class="pivot-trail-inner empty" id="pivotTrail"></div></div>
     <div class="graph-hint" id="graphHint">Click any node to pivot · Scroll to zoom out · Drag to pan</div>
+    <button type="button" class="dossier-jump" id="dossierJump" aria-label="Scroll to selected lore details">Details ↓</button>
     <div class="zoom-controls">
       <button id="minus" aria-label="Zoom out">−</button>
       <span id="zoomLabel" class="zoom-label">100%</span>
@@ -407,7 +536,7 @@ a{color:var(--green)}
 </div>
 <section class="archive" id="archivePage"><div class="archive-controls"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="archiveSearch" type="search" placeholder="Search all lore…" aria-label="Search all lore"></label><select id="archiveFilter" aria-label="Filter lore themes"></select></div><div class="archive-grid" id="archiveGrid"></div></section>
 <section class="notebook" id="notebookPage"><h3>Pinned lore</h3><p class="note-label">Bookmark entries you want to keep handy. Pins and notes stay in this browser only.</p><div class="archive-grid" id="savedGrid"></div><h3>Lore notes</h3><textarea id="notes" placeholder="Connections spotted, local stories to add, places to remember…" aria-label="Personal lore notes"></textarea><p id="noteStatus" class="note-label" role="status">Saved on this device as you type.</p></section>
-<section class="about" id="aboutPage"><section><h3>Tracking the stories between places.</h3><p>The Route 1 Lore Atlas maps overlooked local history along Maryland’s Route 1 corridor and neighboring D.C. neighborhoods—focusing on how places, streets, rail lines, names, and buildings connect to one another.</p><h3>How to explore the graph</h3><p><strong>Local pivot</strong> centers the board on a single piece of lore or a single place so you can read its immediate connections without noise. Click any connected node to pivot the web smoothly around it. Scroll out (or click <strong>Zoom out</strong>) to reveal surrounding rings, or switch to <strong>Corridor map</strong> to see the full geographic sweep from Brookland and Woodridge up to College Park.</p><div class="method"><div><strong>Places</strong><p>Neighborhoods and stops linked along the Route 1 corridor and its Brookland detour.</p></div><div><strong>Shared themes</strong><p>Dashed lines linking stories across Transit, Mail, Names, and Buildings.</p></div><div><strong>Cross-corridor threads</strong><p>Direct historical ties like the B&amp;O Railroad, Rhode Island Avenue, and the Anacostia river crossing.</p></div></div><h3>Sources &amp; notes</h3><p>Every entry links directly to public historical references. Your pinned entries and notes stay private in your browser.</p></section></section>
+<section class="about" id="aboutPage"><section><h3>Tracking the stories between places.</h3><p>The Route 1 Lore Atlas maps overlooked local history along Maryland’s Route 1 corridor and neighboring D.C. neighborhoods—focusing on how places, streets, rail lines, names, and buildings connect to one another.</p><h3>How to explore the graph</h3><p><strong>Local pivot</strong> centers the board on a single piece of lore or a single place so you can read its immediate connections without noise. Tap or click any connected node to pivot the web smoothly around it. Pinch or scroll out (or tap <strong>Zoom out</strong>) to reveal surrounding rings, or switch to <strong>Corridor map</strong> to see the full geographic sweep from Brookland and Woodridge up through Hyattsville, Edmonston, University Park, Riverdale Park, Riverdale, College Park, and Greenbelt.</p><div class="method"><div><strong>Places</strong><p>Neighborhoods and stops linked along the Route 1 corridor and its Brookland, Bladensburg, Edmonston, Riverdale, and Greenbelt detours.</p></div><div><strong>Shared themes</strong><p>Dashed lines linking stories across Transit, Air &amp; Mail, Names, Buildings, and People.</p></div><div><strong>Cross-corridor threads</strong><p>Direct historical ties like the B&amp;O Railroad, Rhode Island Avenue, and the Anacostia river crossing.</p></div></div><h3>Sources &amp; notes</h3><p>Every entry links directly to public historical references. Your pinned entries and notes stay private in your browser.</p></section></section>
 </main>
 <script src="cases.js"></script><script src="app.js"></script>
 </body></html>

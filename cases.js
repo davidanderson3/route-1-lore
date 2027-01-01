@@ -535,6 +535,154 @@ const loreEntries = [
       ["Rosalie Stier Calvert", "https://en.wikipedia.org/wiki/Rosalie_Stier_Calvert"]
     ]
   },
+  {
+    id: "leland-hospital", place: "Riverdale Park", year: "1941", theme: "Buildings",
+    title: "Prince George’s County’s first hospital", label: "Leland Hospital",
+    intro: "Opened in West Riverdale in 1941 beside the Route 1 corridor, Eugene Leland Memorial Hospital became the county’s first modern hospital.",
+    story: "Built in the West Riverdale section platted west of Baltimore Avenue, Eugene Leland Memorial Hospital opened in 1941–1942 as Prince George’s County’s first hospital, anchoring a neighborhood of early-20th-century bungalows, Cape Cods, and revival homes. Listed at the heart of the West Riverdale Historic District on the National Register of Historic Places, the landmark brick building served generations across Route 1—including the tragic 1986 night doctors fought to save Maryland basketball star Len Bias—before its conversion into a senior care center.",
+    media: {
+      wiki: "West_Riverdale_Historic_District",
+      fallbackWiki: "Riverdale_Park,_Maryland",
+      commonsQuery: "Leland Memorial Hospital Riverdale",
+      caption: "Former Eugene Leland Memorial Hospital in the West Riverdale Historic District of Riverdale Park."
+    },
+    sources: [
+      ["West Riverdale Historic District", "https://en.wikipedia.org/wiki/West_Riverdale_Historic_District"],
+      ["Riverdale Park, Maryland", "https://en.wikipedia.org/wiki/Riverdale_Park,_Maryland"]
+    ]
+  },
+
+  // --- RIVERDALE (EAST RIVERDALE) ---
+  {
+    id: "two-riverdales", place: "Riverdale", year: "1920 / 1998", theme: "Names",
+    title: "One ZIP code, two Riverdales", label: "Two Riverdales",
+    intro: "Cross Kenilworth Avenue and your mailing address still says Riverdale, MD 20737—even though you’ve left the incorporated Town of Riverdale Park.",
+    story: "After the incorporated Town of Riverdale officially restored the name Riverdale Park in 1998, the much larger unincorporated community stretching east of Kenilworth Avenue toward the Baltimore–Washington Parkway—Eastpines, Riverdale Heights, Templeton Knolls, and Riverdale Hills—remained simply Riverdale (tracked by the Census as East Riverdale, population 18,459). Both sides share the 20737 post office and Riverdale Road, even though only Riverdale Park has a town charter and mayor.",
+    media: {
+      wiki: "East_Riverdale,_Maryland",
+      fallbackWiki: "Riverdale_Park,_Maryland",
+      commonsQuery: "Riverdale Maryland",
+      caption: "Unincorporated Riverdale (East Riverdale) lies east of Kenilworth Avenue from Riverdale Park."
+    },
+    sources: [
+      ["East Riverdale, Maryland", "https://en.wikipedia.org/wiki/East_Riverdale,_Maryland"],
+      ["Riverdale Park, Maryland", "https://en.wikipedia.org/wiki/Riverdale_Park,_Maryland"]
+    ]
+  },
+  {
+    id: "riverdale-purple-line", place: "Riverdale", year: "1954 / Present", theme: "Transit",
+    title: "From straightened floodplains to the Purple Line", label: "Kenilworth & Purple Line",
+    intro: "Hemmed between the straightened Northeast Branch, Kenilworth Avenue, and the B-W Parkway, unincorporated Riverdale is getting light rail right down Riverdale Road.",
+    story: "After flash floods in 1945, 1951, and 1952 prompted the Army Corps of Engineers to straighten the Northeast Branch in 1954, rapid postwar development filled East Riverdale between Kenilworth Avenue (MD 201) and the Baltimore–Washington Parkway (MD 295). Long bypassed by heavy rail Metro lines, the corridor is now anchored by two Purple Line light-rail stations—Riverdale Park–Kenilworth and Beacon Heights–East Pines—along Riverdale Road.",
+    media: {
+      wiki: "Purple_Line_(Maryland)",
+      fallbackWiki: "Baltimore–Washington_Parkway",
+      commonsQuery: "Purple Line Maryland",
+      caption: "The Purple Line corridor linking Kenilworth Avenue and Beacon Heights through Riverdale."
+    },
+    sources: [
+      ["Purple Line (Maryland)", "https://en.wikipedia.org/wiki/Purple_Line_(Maryland)"],
+      ["M-NCPPC: East Riverdale–Beacon Heights Sector Plan", "https://www.pgplanning.org/resource_library/the-approved-east-riverdale-beacon-heights-sector-plan/"]
+    ]
+  },
+  {
+    id: "browning-baines", place: "Riverdale", year: "1884–1896", theme: "Buildings",
+    title: "Rural Victorian roots beneath postwar East Riverdale", label: "Browning-Baines House",
+    intro: "Before mid-century brick neighborhoods covered the hills east of Kenilworth Avenue, country houses and a 19th-century cemetery marked rural Riverdale.",
+    story: "While Riverdale Park grew as a Victorian commuter village beside the B&O tracks, the rolling ground east of the Northeast Branch stayed largely rural through the late 1800s. Prince George’s County preservation surveys still flag rare surviving landmarks from that era inside East Riverdale—including the 1896 Browning-Baines House on 57th Avenue and the historic Cherry Hill Cemetery (1884–1940) on Ingraham Street—tucked amid neighborhoods built in the 1950s and 1960s.",
+    media: {
+      wiki: "East_Riverdale,_Maryland",
+      fallbackWiki: "Riverdale_Park,_Maryland",
+      commonsQuery: "Riverdale Maryland historic house",
+      caption: "Historic East Riverdale, where 19th-century landmarks sit inside postwar residential blocks."
+    },
+    sources: [
+      ["East Riverdale, Maryland", "https://en.wikipedia.org/wiki/East_Riverdale,_Maryland"],
+      ["M-NCPPC: East Riverdale–Beacon Heights Sector Plan", "https://www.pgplanning.org/resource_library/the-approved-east-riverdale-beacon-heights-sector-plan/"]
+    ]
+  },
+
+  // --- EDMONSTON ---
+  {
+    id: "matsudaira", place: "Edmonston", year: "1927 / 1943", theme: "People",
+    title: "America’s first Japanese American mayor", label: "Mayor Matsudaira",
+    intro: "An inventor and former circus manager helped separate Edmonston from East Hyattsville—and voters elected him mayor in 1927 and again in 1943 during World War II.",
+    story: "Born in Pennsylvania in 1885 to a Japanese civil engineer and an American mother, Kinjiro Matsudaira patented a thermometric fire detector in 1914 before settling beside the Anacostia and helping lead Edmonston’s 1924 incorporation. Elected mayor in 1927—reportedly the first Japanese American mayor in the United States—he made international headlines, then won re-election in 1943 at the height of World War II internment. Today a restored mural on Decatur Street honors his leadership alongside Edmonston’s first mayor, B. M. McQuin.",
+    media: {
+      wiki: "Kinjiro_Matsudaira",
+      fallbackWiki: "Edmonston,_Maryland",
+      commonsQuery: "Kinjiro Matsudaira",
+      caption: "Kinjiro Matsudaira, elected mayor of Edmonston in 1927 and re-elected in 1943."
+    },
+    sources: [
+      ["Kinjiro Matsudaira", "https://en.wikipedia.org/wiki/Kinjiro_Matsudaira"],
+      ["Town of Edmonston: History", "https://edmonstonmd.gov/history/"]
+    ]
+  },
+  {
+    id: "green-street", place: "Edmonston", year: "2009–2010", theme: "Transit",
+    title: "Ancient Greek screws and a rain-drinking street", label: "Decatur Green Street",
+    intro: "After decades of Anacostia flooding, Edmonston installed three massive Archimedes’ screws and rebuilt Decatur Street as Maryland’s first complete green street.",
+    story: "Built on low ground beside the Northeast Branch, Edmonston long fought floodwaters until the town championed a county pumping station driven by three giant Archimedes’ screws—an ancient Greek lift design rarely built at municipal scale in the U.S. In 2009–2010, the town followed up by reconstructing Decatur Street with permeable bike lanes, rain-garden bump-outs, elevated crosswalks, and wind-powered LED streetlights that capture nearly all stormwater runoff, earning White House recognition and inspiring green-street policies nationwide.",
+    media: {
+      wiki: "Edmonston,_Maryland",
+      commonsQuery: "Decatur Street Bridge Edmonston",
+      caption: "Decatur Street and the Northeast Branch crossing in Edmonston, Maryland."
+    },
+    sources: [
+      ["Edmonston, Maryland", "https://en.wikipedia.org/wiki/Edmonston,_Maryland"],
+      ["Town of Edmonston: History", "https://edmonstonmd.gov/history/"]
+    ]
+  },
+  {
+    id: "mount-rose", place: "Edmonston", year: "1868–1905", theme: "Names",
+    title: "Mount Rose, the homestead bought after emancipation", label: "Mount Rose",
+    intro: "After emancipation, enslaved diarist Adam Francis Plummer bought land carved from his former plantation—on ground that is now part of Edmonston.",
+    story: "After keeping his secret journal at Riversdale for more than two decades, Adam Francis Plummer purchased roughly a dozen acres east of the Calvert estate following emancipation and named the homestead Mount Rose for his love of cultivating roses. The tract—now inside Edmonston—became the gathering place where Plummer finally reunited surviving members of his separated family, remembered today in an Edmonston town mural.",
+    media: {
+      wiki: "Adam_Francis_Plummer",
+      fallbackWiki: "Edmonston,_Maryland",
+      commonsQuery: "Riversdale House Maryland",
+      caption: "Adam Francis Plummer’s post-emancipation Mount Rose homestead stood on ground now in Edmonston."
+    },
+    sources: [
+      ["Town of Edmonston: Historic Murals", "https://edmonstonmd.gov/historic-murals/"],
+      ["Smithsonian Magazine: Adam Francis Plummer’s diary", "https://www.smithsonianmag.com/history/diary-enslaved-man-shows-his-struggle-keep-his-family-together-180970276/"]
+    ]
+  },
+
+  // --- UNIVERSITY PARK ---
+  {
+    id: "bloomfield", place: "University Park", year: "c. 1800 / 1920s", theme: "Buildings",
+    title: "The plantation house hidden inside a 1920s suburb", label: "Bloomfield House",
+    intro: "Long before winding suburban lanes covered the hill west of Route 1, the Deakins family’s circa-1800 plantation house and cemetery anchored the tract.",
+    story: "When developers laid out University Park in the 1920s as an early automobile suburb of Tudor, Craftsman, and Colonial Revival homes, they built right around the estate’s original residence—Bloomfield (the Deakins House), dating to around 1800 and later remodeled with a grand Classical Revival portico—along with the nearby Deakins family cemetery. Today more than 1,100 houses surrounding it form the National Register–listed University Park Historic District.",
+    media: {
+      wiki: "University_Park_Historic_District_(University_Park,_Maryland)",
+      fallbackWiki: "University_Park,_Maryland",
+      commonsQuery: "University Park MD",
+      caption: "Historic residential streets of the University Park Historic District, built around the Bloomfield estate."
+    },
+    sources: [
+      ["University Park Historic District", "https://en.wikipedia.org/wiki/University_Park_Historic_District_(University_Park,_Maryland)"],
+      ["University Park, Maryland", "https://en.wikipedia.org/wiki/University_Park,_Maryland"]
+    ]
+  },
+  {
+    id: "no-storefronts", place: "University Park", year: "1936–present", theme: "Names",
+    title: "A whole town with no storefronts", label: "Zero storefronts",
+    intro: "Incorporated in 1936 along busy Baltimore Avenue, University Park still has no commercial properties—and runs Town Hall out of a former house.",
+    story: "Designed in the 1920s around curved, tree-lined streets and the Wells Run stream valley rather than a streetcar commercial strip, University Park was deliberately kept residential. Its only non-residential buildings are two churches, an elementary school (which replaced a two-room company schoolhouse later converted into a private home), and Town Hall itself—housed inside a former residence—while its stream-valley park, purchased in 1941, opened in the 1950s with a sunken garden and trails.",
+    media: {
+      wiki: "University_Park,_Maryland",
+      commonsQuery: "University Park MD Town Hall",
+      caption: "University Park Town Hall, housed in a former residence inside a town with no commercial properties."
+    },
+    sources: [
+      ["University Park, Maryland", "https://en.wikipedia.org/wiki/University_Park,_Maryland"],
+      ["University Park Historic District", "https://en.wikipedia.org/wiki/University_Park_Historic_District_(University_Park,_Maryland)"]
+    ]
+  },
 
   // --- COLLEGE PARK ---
   {
@@ -629,7 +777,7 @@ const loreEntries = [
   {
     id: "henson", place: "College Park", year: "1954–1960", theme: "People",
     title: "Where the Muppets started", label: "Jim Henson",
-    intro: "Before Sesame Street or Kermit went global, a Hyattsville high school cartoonist enrolled at Maryland and built his first TV puppets right off Route 1.",
+    intro: "Before Sesame Street or Kermit went global, a University Park teenager enrolled at Maryland and built his first TV puppets right off Route 1.",
     story: "Growing up in University Park beside Hyattsville, Jim Henson graduated from Northwestern High School in 1954 after illustrating student papers and building stage sets. Enrolling at the University of Maryland, College Park—where he studied studio art and graduated in home economics in 1960—Henson teamed up as a freshman with fellow student (and future wife) Jane Nebel to launch Sam and Friends on local WRC-TV, introducing an early prototype of Kermit. A bronze bench statue of Henson and Kermit now sits on campus blocks from Baltimore Avenue.",
     media: {
       wiki: "Jim_Henson",
@@ -638,6 +786,56 @@ const loreEntries = [
     },
     sources: [
       ["Jim Henson: Early life and University of Maryland", "https://en.wikipedia.org/wiki/Jim_Henson"]
+    ]
+  },
+
+  // --- GREENBELT ---
+  {
+    id: "new-deal-town", place: "Greenbelt", year: "1937", theme: "Buildings",
+    title: "The New Deal town built from scratch", label: "New Deal town",
+    intro: "In 1937, Franklin D. Roosevelt’s Resettlement Administration built an entire planned town of curved walkways, pedestrian underpasses, and cooperative shops ringed by woods.",
+    story: "Created by the federal Resettlement Administration alongside Greendale, Wisconsin, and Greenhills, Ohio, Greenbelt welcomed its first residents on October 1, 1937. Planners arranged 885 Art Deco and Streamline Moderne homes in superblocks separated from car traffic by footpaths and pedestrian underpasses, encircled by a protective greenbelt of forest and a lake. Originally segregated as a whites-only federal project before later integrating, its cooperative core—Roosevelt Center—is now a National Historic Landmark.",
+    media: {
+      wiki: "Greenbelt_Historic_District",
+      fallbackWiki: "Greenbelt,_Maryland",
+      commonsQuery: "Roosevelt Center Greenbelt Maryland",
+      caption: "Greenbelt Historic District, built in 1937 by the New Deal’s Resettlement Administration."
+    },
+    sources: [
+      ["Greenbelt, Maryland", "https://en.wikipedia.org/wiki/Greenbelt,_Maryland"],
+      ["Greenbelt Historic District", "https://en.wikipedia.org/wiki/Greenbelt_Historic_District"],
+      ["Greenbelt Museum: History", "https://www.greenbeltmuseum.org/greenbelt-history"]
+    ]
+  },
+  {
+    id: "greenbelt-theatre", place: "Greenbelt", year: "1938 / 2015", theme: "Buildings",
+    title: "The 1938 Art Deco cinema the city bought to save", label: "Old Greenbelt Theatre",
+    intro: "Opened in September 1938 with Shirley Temple on screen, Roosevelt Center’s Streamline Moderne movie house survived a 2002 closure threat when the city stepped in.",
+    story: "Built as the centerpiece of Roosevelt Center’s cooperative shopping plaza, the Greenbelt Theatre opened on September 21, 1938, screening Little Miss Broadway under a sleek curved Art Deco marquee. When its private owner threatened to shutter the auditorium for retail in 2002, the City of Greenbelt bought the landmark outright, restored its lobby and 35mm projection booth in 2014–2015, and handed operations to a community nonprofit—keeping movies running in the heart of Old Greenbelt.",
+    media: {
+      wiki: "Greenbelt_Cinema",
+      fallbackWiki: "Greenbelt_Historic_District",
+      commonsQuery: "Greenbelt Movie Theater Art Deco",
+      caption: "Old Greenbelt Theatre (1938) at Roosevelt Center in Greenbelt, Maryland."
+    },
+    sources: [
+      ["Greenbelt Cinema", "https://en.wikipedia.org/wiki/Greenbelt_Cinema"],
+      ["Old Greenbelt Theatre: History", "https://www.greenbeltcinema.org/history/"]
+    ]
+  },
+  {
+    id: "goddard-space", place: "Greenbelt", year: "1959", theme: "Air & Mail",
+    title: "NASA’s first space flight center in the woods", label: "NASA Goddard",
+    intro: "Carved out of federal Beltsville agricultural land beside Greenbelt in 1959, NASA’s first space flight center went from early satellites to Hubble and the James Webb telescope.",
+    story: "Established on May 1, 1959—initially called the Beltsville Space Center before being named for rocket pioneer Robert H. Goddard—the sprawling Greenbelt campus became NASA’s first space flight center. Built on former USDA research land just a few miles from College Park’s 1909 aviation field, Goddard grew into the agency’s hub for uncrewed spacecraft, Earth observation, satellite tracking, and flagship observatories including the Hubble and James Webb Space Telescopes.",
+    media: {
+      wiki: "Goddard_Space_Flight_Center",
+      commonsQuery: "Goddard Space Flight Center Greenbelt",
+      caption: "NASA Goddard Space Flight Center in Greenbelt, established May 1, 1959."
+    },
+    sources: [
+      ["Goddard Space Flight Center", "https://en.wikipedia.org/wiki/Goddard_Space_Flight_Center"],
+      ["History of the Goddard Space Flight Center", "https://en.wikipedia.org/wiki/History_of_the_Goddard_Space_Flight_Center"]
     ]
   }
 ];
@@ -676,14 +874,37 @@ const corridorPlaces = [
     media: { commonsCategory: "Category:Hyattsville,_Maryland", wiki: "Hyattsville,_Maryland", caption: "Hyattsville, Maryland." }
   },
   {
+    name: "Edmonston", code: "ED", region: "Prince George’s County, Maryland",
+    summary: "Incorporated in 1924 beside the Northeast Branch of the Anacostia after separating from East Hyattsville—known for America’s first Japanese American mayor, Adam Plummer’s Mount Rose homestead, and Maryland’s first green street.",
+    detour: true,
+    media: { wiki: "Edmonston,_Maryland", commonsQuery: "Edmonston Maryland", caption: "Edmonston, Maryland." }
+  },
+  {
+    name: "University Park", code: "UP", region: "Prince George’s County, Maryland",
+    summary: "A 1920s automobile-era garden suburb incorporated in 1936 across Route 1 from Riverdale Park—exclusively residential, with a stream-valley town park and zero commercial storefronts.",
+    media: { wiki: "University_Park,_Maryland", fallbackWiki: "University_Park_Historic_District_(University_Park,_Maryland)", commonsQuery: "University Park Maryland", caption: "University Park, Maryland." }
+  },
+  {
     name: "Riverdale Park", code: "RP", region: "Prince George’s County, Maryland",
-    summary: "Platted in 1889 on land from the Riversdale estate, spanning Calvert plantation history, a Victorian commuter town, and a postwar airplane factory.",
+    summary: "An incorporated town platted in 1889 on land from the Riversdale estate (incorporated as Riverdale in 1920 and renamed Riverdale Park in 1998)—spanning Calvert plantation history, West Riverdale, and a postwar airplane factory.",
     media: { commonsCategory: "Category:Riverdale_Park,_Maryland", wiki: "Riverdale_Park,_Maryland", caption: "Riverdale Park, Maryland." }
+  },
+  {
+    name: "Riverdale", code: "RV", region: "Prince George’s County, Maryland",
+    summary: "Unincorporated Greater/East Riverdale stretching east of Kenilworth Avenue toward the Baltimore–Washington Parkway—separate from the Town of Riverdale Park, encompassing Eastpines, Riverdale Heights, and Templeton Knolls.",
+    detour: true,
+    media: { wiki: "East_Riverdale,_Maryland", fallbackWiki: "Riverdale_Park,_Maryland", commonsQuery: "Riverdale Maryland", caption: "Unincorporated Riverdale (East Riverdale), Maryland." }
   },
   {
     name: "College Park", code: "CP", region: "Prince George’s County, Maryland",
     summary: "Home to the University of Maryland, the world’s oldest continuously operating airport, and the historic community of Lakeland beside Lake Artemesia.",
     media: { commonsCategory: "Category:College_Park,_Maryland", wiki: "College_Park,_Maryland", caption: "College Park, Maryland." }
+  },
+  {
+    name: "Greenbelt", code: "GB", region: "Prince George’s County, Maryland",
+    summary: "One of three federally planned New Deal “greenbelt towns” built in 1937, famed for its Streamline Moderne cooperative center, pedestrian underpasses, and NASA Goddard Space Flight Center.",
+    detour: true,
+    media: { wiki: "Greenbelt,_Maryland", fallbackWiki: "Greenbelt_Historic_District", commonsQuery: "Roosevelt Center Greenbelt Maryland", caption: "Greenbelt, Maryland." }
   }
 ];
 
@@ -694,8 +915,18 @@ const corridorLinks = [
   { from: "place:North Brentwood", to: "place:Hyattsville", kind: "corridor", label: "Route 1" },
   { from: "place:North Brentwood", to: "place:Bladensburg", kind: "detour", label: "US 1 Alt" },
   { from: "place:Hyattsville", to: "place:Bladensburg", kind: "detour", label: "Anacostia fork" },
+  { from: "place:Bladensburg", to: "place:Edmonston", kind: "detour", label: "NE Branch / Kenilworth" },
+  { from: "place:Hyattsville", to: "place:Edmonston", kind: "detour", label: "Decatur St" },
+  { from: "place:Edmonston", to: "place:Riverdale Park", kind: "detour", label: "NE Branch" },
+  { from: "place:Edmonston", to: "place:Riverdale", kind: "detour", label: "Kenilworth Ave" },
+  { from: "place:Riverdale Park", to: "place:Riverdale", kind: "detour", label: "Across Kenilworth Ave" },
+  { from: "place:Riverdale", to: "place:Greenbelt", kind: "detour", label: "B-W Pkwy / Kenilworth" },
+  { from: "place:Hyattsville", to: "place:University Park", kind: "corridor", label: "Route 1 / MD 410" },
+  { from: "place:University Park", to: "place:Riverdale Park", kind: "detour", label: "Across Route 1" },
   { from: "place:Hyattsville", to: "place:Riverdale Park", kind: "corridor", label: "Route 1" },
-  { from: "place:Riverdale Park", to: "place:College Park", kind: "corridor", label: "Route 1" }
+  { from: "place:University Park", to: "place:College Park", kind: "corridor", label: "Route 1" },
+  { from: "place:Riverdale Park", to: "place:College Park", kind: "corridor", label: "Route 1" },
+  { from: "place:College Park", to: "place:Greenbelt", kind: "detour", label: "Greenbelt Rd" }
 ];
 
 const loreConnections = [
@@ -760,6 +991,17 @@ const loreConnections = [
   { from: "rosalie-letters", to: "missing-s", kind: "thread", label: "Riversdale House" },
   { from: "rosalie-letters", to: "bladensburg-1814", kind: "thread", label: "Eyewitness to 1814" },
   { from: "plummer-diary", to: "silted-port", kind: "thread", label: "Tobacco & Anacostia" },
+  { from: "leland-hospital", to: "place:University Park", kind: "place-link", label: "West of Route 1" },
+  { from: "leland-hospital", to: "great-fire", kind: "thread", label: "UMD history" },
+  { from: "leland-hospital", to: "trolley-trail", kind: "thread", label: "West Riverdale" },
+  { from: "two-riverdales", to: "missing-s", kind: "thread", label: "Riverdale naming" },
+  { from: "two-riverdales", to: "place:Riverdale Park", kind: "place-link", label: "Shared 20737 ZIP" },
+  { from: "two-riverdales", to: "randalls", kind: "thread", label: "Town boundaries" },
+  { from: "riverdale-purple-line", to: "green-street", kind: "thread", label: "NE Branch floods" },
+  { from: "riverdale-purple-line", to: "trolley-trail", kind: "thread", label: "Rail returns to corridor" },
+  { from: "riverdale-purple-line", to: "place:College Park", kind: "place-link", label: "Purple Line corridor" },
+  { from: "browning-baines", to: "missing-s", kind: "thread", label: "1890s Riverdale" },
+  { from: "browning-baines", to: "two-riverdales", kind: "thread", label: "East Riverdale roots" },
   { from: "ercoupe", to: "berliner", kind: "thread", label: "Henry Berliner" },
   { from: "ercoupe", to: "place:College Park", kind: "place-link", label: "Next to the airport" },
   { from: "berliner", to: "airmail", kind: "thread", label: "College Park Airport" },
@@ -770,6 +1012,33 @@ const loreConnections = [
   { from: "rossborough", to: "postmaster", kind: "thread", label: "Baltimore Turnpike" },
   { from: "great-fire", to: "henson", kind: "thread", label: "Univ. of Maryland" },
   { from: "henson", to: "place:Hyattsville", kind: "place-link", label: "Northwestern High" },
+  { from: "henson", to: "place:University Park", kind: "place-link", label: "Childhood hometown" },
+
+  // Edmonston, University Park & Greenbelt threads
+  { from: "matsudaira", to: "place:Hyattsville", kind: "place-link", label: "Split from East Hyattsville" },
+  { from: "matsudaira", to: "randalls", kind: "thread", label: "1924 town incorporations" },
+  { from: "matsudaira", to: "fort-lincoln", kind: "thread", label: "Buried at Fort Lincoln" },
+  { from: "green-street", to: "anacostia-trails", kind: "thread", label: "Northeast Branch levee" },
+  { from: "green-street", to: "crossing", kind: "thread", label: "Anacostia floodwaters" },
+  { from: "green-street", to: "silted-port", kind: "thread", label: "Anacostia watershed" },
+  { from: "mount-rose", to: "plummer-diary", kind: "thread", label: "Post-emancipation homestead" },
+  { from: "mount-rose", to: "bartlett-usct", kind: "thread", label: "Plummer family roots" },
+  { from: "mount-rose", to: "place:Riverdale Park", kind: "place-link", label: "Former Riversdale land" },
+  { from: "bloomfield", to: "rossborough", kind: "thread", label: "Early 1800s Route 1 estates" },
+  { from: "bloomfield", to: "bellair", kind: "thread", label: "Estate turned suburb" },
+  { from: "bloomfield", to: "missing-s", kind: "thread", label: "Across Baltimore Ave" },
+  { from: "no-storefronts", to: "sears-houses", kind: "thread", label: "1920s suburban boom" },
+  { from: "no-storefronts", to: "lustine-glass", kind: "thread", label: "Automobile-era Route 1" },
+  { from: "no-storefronts", to: "bloomfield", kind: "thread", label: "University Park district" },
+  { from: "new-deal-town", to: "driskell-park", kind: "thread", label: "1930s segregated planning" },
+  { from: "new-deal-town", to: "lakeland-lake", kind: "thread", label: "Green Line & woods" },
+  { from: "new-deal-town", to: "no-storefronts", kind: "thread", label: "Planned 1930s suburbs" },
+  { from: "greenbelt-theatre", to: "new-deal-town", kind: "thread", label: "Roosevelt Center" },
+  { from: "greenbelt-theatre", to: "terminal", kind: "thread", label: "1930s town centers" },
+  { from: "greenbelt-theatre", to: "franklins", kind: "thread", label: "Saved landmarks" },
+  { from: "goddard-space", to: "airmail", kind: "thread", label: "Biplanes to satellites" },
+  { from: "goddard-space", to: "berliner", kind: "thread", label: "PG County aerospace" },
+  { from: "goddard-space", to: "exorcist-lore", kind: "thread", label: "NASA Apollo connection" },
 
   // Additional deep threads across the map
   { from: "bartlett-usct", to: "randalls", kind: "thread", label: "1891 first buyers" },
