@@ -1442,7 +1442,6 @@ function syncNodeContent() {
     const isHop1 = n.hop === 1;
     el.classList.toggle("is-focal", isFocal);
     el.classList.toggle("is-hop-1", isHop1);
-    el.classList.toggle("is-filtered-out", !matchingNodeIds.has(n.id));
     el.classList.toggle("show-pivot-pill", viewMode === "corridor" && isFocal);
     el.setAttribute("aria-pressed", String(isFocal));
 
@@ -1710,7 +1709,6 @@ function drawCanvas(now) {
 
     const touchesFocus = edge.a === focusId || edge.b === focusId;
     const touchesHover = hoverId && (edge.a === hoverId || edge.b === hoverId);
-    const bothMatched = matchingNodeIds.has(edge.a) && matchingNodeIds.has(edge.b);
 
     let alpha;
     if (touchesHover) {
@@ -1727,7 +1725,6 @@ function drawCanvas(now) {
       const wideAlpha = edge.kind === "corridor" ? 0.72 : (edge.kind === "place" ? 0.42 : 0.26);
       alpha = wideAlpha * (1 - localFactor) + localAlpha * localFactor;
     }
-    if (!bothMatched) alpha *= 0.14;
 
     const { cx, cy } = edgeControlPoint(sa.x, sa.y, sb.x, sb.y, edge);
 
@@ -1778,7 +1775,7 @@ function drawCanvas(now) {
     }
     ctx.restore();
 
-    if (bothMatched && (touchesHover || (touchesFocus && localFactor > 0.35))) {
+    if (touchesHover || (touchesFocus && localFactor > 0.35)) {
       const t = 0.52;
       const mt = 1 - t;
       const px = mt * mt * sa.x + 2 * mt * t * cx + t * t * sb.x;
@@ -2062,14 +2059,8 @@ function handleFilterChange() {
   for (const button of $("filters").children) {
     button.classList.toggle("active", button.textContent === category);
   }
-  if (!matchingNodeIds.has(focusId) && visibleLore.length) {
-    pivotTo(visibleLore[0].id, { forceFocusZoom: viewMode === "local" });
-    return;
-  }
-  syncNodeContent();
   renderIndex();
   syncUrl(false);
-  requestFrame();
 }
 
 for (const name of categories) {
@@ -2092,6 +2083,11 @@ $("legend").innerHTML =
   '<span><i class="dashed"></i>Historical thread</span>';
 
 $("search").oninput = handleFilterChange;
+$("search").addEventListener("keydown", event => {
+  if (event.key === "Enter" && visibleLore.length) {
+    pivotTo(visibleLore[0].id, { forceFocusZoom: viewMode === "local" });
+  }
+});
 $("archiveSearch").oninput = () => { renderArchive(); syncUrl(false); };
 $("archiveFilter").onchange = () => { renderArchive(); syncUrl(false); };
 
