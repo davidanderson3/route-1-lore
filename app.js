@@ -1022,6 +1022,7 @@ const CORRIDOR_POS = {
   "cameo-theater":           { x:  -605, y:  390 },
   "pennyroyal-station":      { x:  -275, y:  255 },
   "washington-glass-school": { x:  -785, y: -405 },
+  "potomac-fish-house":      { x:  -425, y:  340 },
 
   // North Brentwood lore
   "windom-barrier":        { x:  -165, y: -110 },

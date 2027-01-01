@@ -1712,6 +1712,22 @@ const loreEntries = [
       ["Washington Glass School (Wikipedia)", "https://en.wikipedia.org/wiki/Washington_Glass_School"],
       ["Washington Glass School", "https://www.washingtonglassschool.com/"]
     ]
+  },
+  {
+    id: "potomac-fish-house", place: "Mount Rainier", year: "Present day", theme: "People",
+    title: "Potomac Fish House’s old-school fried-to-order counter", label: "Potomac Fish House",
+    intro: "Tucked into a 1920s–30s streetcar-era storefront at 3221 Rhode Island Avenue, Potomac Fish House & Deli draws regulars from across the DMV for whole fried croaker, whiting, and steam-bar platters cooked to order.",
+    story: "Occupying one of the flat-front commercial blocks originally built in the 1920s and 1930s for commuters stepping off Mount Rainier’s streetcar circle, Potomac Fish House & Deli stays stubbornly no-frills even as newer restaurants and murals reshape Rhode Island Avenue. Regulars line up at the counter—or know to call ahead during peak hours—for fresh croaker, whiting, perch, trout, catfish, oysters, and crab cake sandwiches cleaned and fried or steamed to order alongside hush puppies, fries, and coleslaw.",
+    media: {
+      commonsCategory: "Category:Mount_Rainier,_Maryland",
+      wiki: "Mount_Rainier,_Maryland",
+      commonsQuery: "Mount Rainier Maryland Rhode Island Avenue",
+      caption: "Rhode Island Avenue’s 1920s–30s commercial strip in Mount Rainier, home to Potomac Fish House & Deli at 3221."
+    },
+    sources: [
+      ["Hyattsville Wire", "https://www.hyattsvillewire.com/"],
+      ["WETA — Mount Rainier Guide", "https://weta.org/"]
+    ]
   }
 ];
 
@@ -2098,5 +2114,10 @@ const loreConnections = [
   { from: "washington-glass-school", to: "community-forklift", kind: "thread", label: "Recycled building glass", why: "Both center their craft on salvage—Erwin Timmers kiln-casting recycled architectural window glass in Mount Rainier and Community Forklift rescuing building materials in Edmonston." },
   { from: "washington-glass-school", to: "pyramid-atlantic", kind: "thread", label: "Displaced D.C.-area arts", why: "Two signature Gateway Arts District maker centers—kiln-cast glass at 3700 Otis Street in Mount Rainier and printmaking/papermaking up Route 1 in Hyattsville." },
   { from: "washington-glass-school", to: "dance-place", kind: "thread", label: "Priced out of central D.C.", why: "Both D.C. arts institutions survived urban displacement by putting down permanent roots along this corridor—Dance Place moving from Adams Morgan to Brookland, and Washington Glass School displaced by Nationals Park to Mount Rainier." },
-  { from: "washington-glass-school", to: "sears-houses", kind: "thread", label: "Otis Street neighbors", why: "The glass kilns at 3700 Otis Street hum right alongside Mount Rainier’s residential streets of Sears catalog bungalows." }
+  { from: "washington-glass-school", to: "sears-houses", kind: "thread", label: "Otis Street neighbors", why: "The glass kilns at 3700 Otis Street hum right alongside Mount Rainier’s residential streets of Sears catalog bungalows." },
+  { from: "potomac-fish-house", to: "pennyroyal-station", kind: "thread", label: "Across Rhode Island Ave", why: "Potomac Fish House (3221 Rhode Island Ave) and Pennyroyal Station (3310 Rhode Island Ave) sit nearly across the street, pairing Mount Rainier’s old-school seafood counter with its 2020s dining flagship." },
+  { from: "potomac-fish-house", to: "terminal", kind: "thread", label: "1920s–30s streetcar block", why: "Potomac Fish House occupies one of the low-slung 1920s–30s Rhode Island Avenue storefronts originally built to serve riders stepping off Mount Rainier’s streetcar circle." },
+  { from: "potomac-fish-house", to: "glut-coop", kind: "thread", label: "Old-school Mount Rainier", why: "Two fiercely unpretentious, longtime Mount Rainier food staples standing blocks apart—Glut’s bulk bins on 34th Street and Potomac Fish House’s fryers on Rhode Island Avenue." },
+  { from: "potomac-fish-house", to: "subbs-by-carl", kind: "thread", label: "Rhode Island Ave counters", why: "Two beloved no-frills counter-service haunts right across the D.C.–Maryland line on Rhode Island Avenue—Woodridge’s Subbs by Carl and Mount Rainier’s Potomac Fish House." },
+  { from: "potomac-fish-house", to: "joes-movement", kind: "thread", label: "Town-center neighbors", why: "Steps apart near the Rhode Island Avenue and Bunker Hill Road crossroads in downtown Mount Rainier." }
 ];
