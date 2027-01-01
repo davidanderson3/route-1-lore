@@ -864,12 +864,12 @@ function renderDossier() {
           <span><strong>${n.title}</strong><small>${edge.kind === "place" ? n.data.region : edge.label}</small></span>
           <span class="conn-arrow">Pivot →</span>
         </button>`).join("")}
-      <h3>Connected lore</h3>
+      ${loreLinks.length ? `<h3>Connected lore</h3>
       ${loreLinks.map(({ node: n, edge }) => `
         <button class="connection" data-pivot="${n.id}">
           <span><strong>${n.title}</strong><small>${n.data.place} · ${relationSummary(focused, n, edge)}</small></span>
           <span class="conn-arrow">Pivot →</span>
-        </button>`).join("")}
+        </button>`).join("")}` : ""}
       <h3>Sources</h3>
       <div class="evidence">${item.sources.map(([name, url]) =>
         `<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>`).join("")}</div>
