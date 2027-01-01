@@ -433,8 +433,8 @@ $("notes").oninput = () => {
 let activePage = "graph";
 let focusId = "terminal";
 let prevFocusId = null;
-let viewMode = "local"; // "local" | "corridor"
-let hubGroupFilter = "All"; // "All" | "Places" | <theme name> (active on busy hubs in Local mode)
+let viewMode = "corridor";
+let hubGroupFilter = "All";
 let activeRings = { r1Inner: 245, r1Outer: 245, r2: 435, dualR1: false, activeCount: 0, totalDirect: 0 };
 let category = "All";
 let visibleLore = loreEntries;
@@ -469,13 +469,13 @@ function buildStateUrl() {
     }
   } else {
     if (focusId) params.set("node", focusId);
-    if (viewMode !== "local") params.set("view", viewMode);
     if (category !== "All") params.set("theme", category);
     const q = $("search").value.trim();
     if (q) params.set("q", q);
-    if (initialized && viewMode === "local") {
+    if (initialized) {
       const targetScale = camAnim ? camAnim.ts : cam.scale;
-      const ratio = targetScale / getLocalZoom();
+      const baseOverview = getOverviewCamera().scale;
+      const ratio = targetScale / baseOverview;
       if (Math.abs(ratio - 1) > 0.14) {
         params.set("z", ratio.toFixed(2));
       }
@@ -506,10 +506,10 @@ function scheduleZoomUrlSync() {
 function applyUrlState(isInitial = false) {
   const params = new URLSearchParams(window.location.search);
   const nextPage = pages[params.get("page")] ? params.get("page") : "graph";
-  const nextView = params.get("view") === "corridor" ? "corridor" : "local";
   const rawTheme = params.get("theme");
   const nextTheme = categories.includes(rawTheme) ? rawTheme : "All";
   const nextQuery = params.get("q") || "";
+  const hasExplicitNode = Boolean(params.get("node"));
   const nextNode = resolveUrlNodeId(params.get("node")) || "terminal";
   const rawZ = params.get("z");
   const rawZoomWord = params.get("zoom");
@@ -528,22 +528,27 @@ function applyUrlState(isInitial = false) {
     }
   }
 
-  viewMode = nextView;
+  viewMode = "corridor";
   showPage(nextPage, { sync: false });
   pivotTo(nextNode, {
     recordHistory: !isInitial,
-    forceFocusZoom: !rawZ && rawZoomWord !== "out",
+    focusCamera: hasExplicitNode && !rawZ && rawZoomWord !== "out",
+    fitOverview: !hasExplicitNode || rawZoomWord === "out",
     instant: isInitial,
     sync: false
   });
 
-  if (viewMode === "local") {
-    if (rawZoomWord === "out") {
-      animateCameraTo(getOverviewCamera(), isInitial ? 0 : 480);
-    } else if (rawZ && Number.isFinite(Number(rawZ))) {
-      const ratio = clamp(Number(rawZ), 0.25, 2.0);
-      animateCameraTo(getLocalFocusCamera(getLocalZoom() * ratio), isInitial ? 0 : 480);
-    }
+  if (rawZ && Number.isFinite(Number(rawZ))) {
+    const ratio = clamp(Number(rawZ), 0.5, 8.0);
+    const ov = getOverviewCamera();
+    const n = nodeMap.get(focusId);
+    const scale = clamp(ov.scale * ratio, 0.11, 2.2);
+    const w = viewport.clientWidth || 720;
+    const h = viewport.clientHeight || 560;
+    const target = hasExplicitNode && n
+      ? { x: w / 2 - n.tx * scale, y: h * 0.5 - n.ty * scale, scale }
+      : { x: w / 2 - ((w / 2 - ov.x) / ov.scale) * scale, y: h / 2 - ((h / 2 - ov.y) / ov.scale) * scale, scale };
+    animateCameraTo(target, isInitial ? 0 : 480);
   }
   suppressUrlSync = false;
   if (isInitial) syncUrl(false);
@@ -560,8 +565,8 @@ const cam = { x: 0, y: 0, scale: 1 };
 let camAnim = null;
 let layoutAnim = null;
 let pulseAnim = null;
-let corridorBlend = 0;
-let localFactor = 1;
+let corridorBlend = 1;
+let localFactor = 0;
 let initialized = false;
 let rafId = null;
 
@@ -711,8 +716,7 @@ function renderCards(grid, items, message) {
       category = "All";
       $("search").value = "";
       showPage("graph");
-      viewMode = "local";
-      pivotTo(items[i].id, { forceFocusZoom: true });
+      pivotTo(items[i].id, { focusCamera: true });
     };
   });
   if (grid.closest(".show-page")) hydrateGridPhotos(grid);
@@ -755,7 +759,7 @@ function renderIndex() {
   $("caseList").querySelectorAll("button").forEach((button, i) => {
     button.onclick = () => {
       if (isMobileView()) setMobileIndexOpen(false);
-      pivotTo(visibleLore[i].id, { forceFocusZoom: viewMode === "local" });
+      pivotTo(visibleLore[i].id, { focusCamera: true });
     };
   });
 }
@@ -836,13 +840,13 @@ function renderDossier() {
             <small>${edge.kind === "place" ? `${n.data.theme} · ${n.data.year}` : `${n.data.place} · ${edge.label}`}</small>
             ${edge.why ? `<span class="conn-why">${edge.why}</span>` : ""}
           </span>
-          <span class="conn-arrow">Pivot →</span>
+          <span class="conn-arrow">Go →</span>
         </button>`).join("") || empty("No lore linked yet.")}
       <h3>Neighboring stops</h3>
       ${stopLinks.map(({ node: n, edge }) => `
         <button class="connection" data-pivot="${n.id}">
           <span><strong>${n.title}</strong><small>${edge.label}</small></span>
-          <span class="conn-arrow">Pivot →</span>
+          <span class="conn-arrow">Go →</span>
         </button>`).join("")}`;
   } else {
     const item = focused.data;
@@ -870,7 +874,7 @@ function renderDossier() {
             <small>${edge.kind === "place" ? n.data.region : edge.label}</small>
             ${edge.why ? `<span class="conn-why">${edge.why}</span>` : ""}
           </span>
-          <span class="conn-arrow">Pivot →</span>
+          <span class="conn-arrow">Go →</span>
         </button>`).join("")}
       ${loreLinks.length ? `<h3>Connected lore</h3>
       ${loreLinks.map(({ node: n, edge }) => `
@@ -880,7 +884,7 @@ function renderDossier() {
             <small>${n.data.place} · ${relationSummary(focused, n, edge)}</small>
             ${edge.why ? `<span class="conn-why">${edge.why}</span>` : ""}
           </span>
-          <span class="conn-arrow">Pivot →</span>
+          <span class="conn-arrow">Go →</span>
         </button>`).join("")}` : ""}
       <h3>Sources</h3>
       <div class="evidence">${item.sources.map(([name, url]) =>
@@ -921,8 +925,7 @@ function renderDossier() {
 
   panel.querySelectorAll("[data-pivot]").forEach(btn => {
     btn.onclick = () => {
-      if (viewMode === "corridor") viewMode = "local";
-      pivotTo(btn.dataset.pivot, { forceFocusZoom: true });
+      pivotTo(btn.dataset.pivot, { focusCamera: true });
       if (isMobileView()) {
         panel.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
       }
@@ -961,7 +964,7 @@ function renderTrail() {
       const idx = Number(btn.dataset.trailIdx);
       if (idx === trailIndex) return;
       trailIndex = idx;
-      pivotTo(pivotHistory[idx], { recordHistory: false, forceFocusZoom: viewMode === "local" });
+      pivotTo(pivotHistory[idx], { recordHistory: false, focusCamera: true });
     };
   });
 }
@@ -969,7 +972,7 @@ function renderTrail() {
 function stepBack() {
   if (trailIndex <= 0) return;
   trailIndex--;
-  pivotTo(pivotHistory[trailIndex], { recordHistory: false, forceFocusZoom: viewMode === "local" });
+  pivotTo(pivotHistory[trailIndex], { recordHistory: false, focusCamera: true });
 }
 
 // --- Graph Layouts (79 nodes: 12 Places + 67 Lore Entries) ---
@@ -1614,10 +1617,13 @@ function getOverviewCamera(targetPositions) {
   return { x: w / 2 - cx * s, y: (h - bottomInset * 0.4) / 2 - cy * s, scale: s };
 }
 
-function getLocalFocusCamera(scale = getLocalZoom()) {
+function getNodeFocusCamera(id, targetPositions) {
   const w = viewport.clientWidth || 720;
   const h = viewport.clientHeight || 560;
-  return { x: w / 2, y: h * 0.5, scale };
+  const p = targetPositions ? targetPositions.get(id) : { x: nodeMap.get(id)?.tx || 0, y: nodeMap.get(id)?.ty || 0 };
+  const minReadable = w < 560 ? 0.54 : 0.66;
+  const scale = clamp(Math.max(cam.scale, minReadable), minReadable, 1.25);
+  return { x: w / 2 - p.x * scale, y: h * 0.5 - p.y * scale, scale };
 }
 
 function animateCameraTo(target, duration = 600) {
@@ -1638,15 +1644,14 @@ function animateCameraTo(target, duration = 600) {
   requestFrame();
 }
 
-// --- Core Pivot & Mode Transitions ---
+// --- Core Selection & Map Navigation ---
 function pivotTo(nextId, options = {}) {
-  const { recordHistory = true, forceFocusZoom = false, instant = false, sync = true } = options;
+  const { recordHistory = true, focusCamera = false, fitOverview = false, instant = false, sync = true } = options;
   if (!nodeMap.has(nextId)) return;
 
   const changed = nextId !== focusId;
   prevFocusId = changed ? focusId : prevFocusId;
   focusId = nextId;
-  if (changed) hubGroupFilter = "All";
 
   if (changed && recordHistory) {
     pivotHistory = pivotHistory.slice(0, trailIndex + 1);
@@ -1656,11 +1661,8 @@ function pivotTo(nextId, options = {}) {
     }
   }
 
-  const targetPositions = viewMode === "local"
-    ? computeLocalLayout(focusId, prevFocusId)
-    : computeCorridorLayout();
-
-  const dur = (instant || reducedMotion.matches || !initialized) ? 0 : 620;
+  const targetPositions = computeCorridorLayout();
+  const dur = (instant || reducedMotion.matches || !initialized) ? 0 : 540;
   const now = performance.now();
 
   for (const n of nodes) {
@@ -1669,31 +1671,25 @@ function pivotTo(nextId, options = {}) {
     n.sy = initialized ? n.y : t.y;
     n.tx = t.x;
     n.ty = t.y;
-    if (dur === 0) {
-      n.x = t.x;
-      n.y = t.y;
-    }
+    n.x = t.x;
+    n.y = t.y;
   }
-  layoutAnim = dur > 0 ? { start: now, duration: dur } : null;
+  layoutAnim = null;
 
   if (changed && prevFocusId && dur > 0) {
     pulseAnim = { fromId: prevFocusId, toId: focusId, start: now, duration: 760 };
   }
 
-  if (viewMode === "local") {
-    const baseZoom = getLocalZoom();
-    // Always breathe cleanly to frame the new node's ring size (unless user zoomed closer manually)
-    const desiredScale = (!initialized || forceFocusZoom || changed || cam.scale < baseZoom * 0.72)
-      ? baseZoom
-      : Math.min(1.45, cam.scale);
-    animateCameraTo(getLocalFocusCamera(desiredScale), dur);
-  } else if (!initialized || forceFocusZoom) {
+  if (fitOverview) {
     animateCameraTo(getOverviewCamera(targetPositions), dur);
+  } else if (focusCamera) {
+    animateCameraTo(getNodeFocusCamera(focusId, targetPositions), dur);
+  } else if (!initialized) {
+    animateCameraTo(getOverviewCamera(targetPositions), 0);
   }
 
   initialized = true;
   syncNodeContent();
-  renderHubFilters();
   updateToolbarAndMetrics();
   renderIndex();
   renderDossier();
@@ -1702,60 +1698,12 @@ function pivotTo(nextId, options = {}) {
   requestFrame();
 }
 
-function setViewMode(mode) {
-  if (viewMode === mode && initialized) {
-    if (mode === "local") animateCameraTo(getLocalFocusCamera(getLocalZoom()), 520);
-    else animateCameraTo(getOverviewCamera(), 520);
-    scheduleZoomUrlSync();
-    return;
-  }
-  viewMode = mode;
-  const targetPositions = mode === "local"
-    ? computeLocalLayout(focusId, null)
-    : computeCorridorLayout();
-
-  const dur = reducedMotion.matches ? 0 : 680;
-  const now = performance.now();
-  for (const n of nodes) {
-    const t = targetPositions.get(n.id);
-    n.sx = n.x;
-    n.sy = n.y;
-    n.tx = t.x;
-    n.ty = t.y;
-    if (dur === 0) { n.x = t.x; n.y = t.y; }
-  }
-  layoutAnim = dur > 0 ? { start: now, duration: dur } : null;
-
-  if (mode === "local") {
-    animateCameraTo(getLocalFocusCamera(getLocalZoom()), dur);
-  } else {
-    animateCameraTo(getOverviewCamera(targetPositions), dur);
-  }
-
-  syncNodeContent();
-  renderHubFilters();
-  updateToolbarAndMetrics();
-  syncUrl(true);
-  requestFrame();
-}
-
 function updateToolbarAndMetrics() {
-  $("localMode").classList.toggle("active", viewMode === "local");
-  $("corridorMode").classList.toggle("active", viewMode === "corridor");
-  const focusNode = nodeMap.get(focusId);
-  const directCount = (adj.get(focusId) || []).length;
   const touch = coarsePointer.matches;
-  if (viewMode === "local") {
-    $("networkMetrics").textContent = `${focusNode.label} · ${directCount} direct links`;
-    $("graphHint").textContent = touch
-      ? "Tap any node to pivot · Pinch to zoom · Drag to pan"
-      : "Click any node to pivot · Scroll to zoom out · Drag to pan";
-  } else {
-    $("networkMetrics").textContent = `${loreEntries.length} stories · ${corridorPlaces.length} places`;
-    $("graphHint").textContent = touch
-      ? "Tap to inspect · Tap again to pivot · Pinch to zoom"
-      : "Click to inspect · Double-click to pivot · Scroll to zoom";
-  }
+  $("networkMetrics").textContent = `${loreEntries.length} stories · ${corridorPlaces.length} places`;
+  $("graphHint").textContent = touch
+    ? "Tap to inspect · Tap again to zoom in · Pinch to zoom"
+    : "Click any node to inspect · Double-click to zoom in · Drag to pan";
 }
 
 let suppressClickUntil = 0;
@@ -1780,7 +1728,6 @@ function createNodeElements() {
       <span class="node-meta">
         <span class="node-label">${n.label}</span>
         <span class="node-rel"></span>
-        <span class="pivot-pill" role="button" tabindex="-1">Pivot here ↻</span>
       </span>`;
 
     btn.addEventListener("pointerenter", event => {
@@ -1804,33 +1751,17 @@ function createNodeElements() {
         event.stopPropagation();
         return;
       }
-      if (event.target.closest(".pivot-pill")) {
-        event.stopPropagation();
-        viewMode = "local";
-        pivotTo(n.id, { forceFocusZoom: true });
-        return;
-      }
-
-      if (viewMode === "local") {
-        if (n.id === focusId) {
-          animateCameraTo(getLocalFocusCamera(getLocalZoom()), 460);
-        } else {
-          pivotTo(n.id);
-        }
+      if (n.id === focusId) {
+        animateCameraTo(getNodeFocusCamera(n.id), 480);
+        scheduleZoomUrlSync();
       } else {
-        if (n.id === focusId) {
-          viewMode = "local";
-          pivotTo(n.id, { forceFocusZoom: true });
-        } else {
-          pivotTo(n.id, { forceFocusZoom: false });
-        }
+        pivotTo(n.id, { focusCamera: false });
       }
     });
 
     btn.addEventListener("dblclick", event => {
       event.stopPropagation();
-      viewMode = "local";
-      pivotTo(n.id, { forceFocusZoom: true });
+      pivotTo(n.id, { focusCamera: true });
     });
 
     n.el = btn;
@@ -1852,21 +1783,13 @@ function syncNodeContent() {
     const isHop1 = n.hop === 1;
     el.classList.toggle("is-focal", isFocal);
     el.classList.toggle("is-hop-1", isHop1);
-    el.classList.toggle("show-pivot-pill", viewMode === "corridor" && isFocal);
     el.setAttribute("aria-pressed", String(isFocal));
 
     const relEl = el.querySelector(".node-rel");
     if (isHop1 && directEdgeMap.has(n.id)) {
       const edge = directEdgeMap.get(n.id);
       const isGenericPlaceLink = edge.kind === "place";
-      // On crowded hubs (>=10 links), omit repetitive "Lore here" / "Place" pills so distinct cross-links stand out
-      if (activeRings.activeCount >= 10 && isGenericPlaceLink) {
-        relEl.textContent = "";
-      } else {
-        relEl.textContent = isGenericPlaceLink
-          ? (focusNode.type === "lore" ? "Place" : "Lore here")
-          : edge.label;
-      }
+      relEl.textContent = isGenericPlaceLink ? "" : edge.label;
       el.title = edge.why ? `${n.title}: ${edge.why}` : `${n.title} — ${edge.label}`;
     } else {
       relEl.textContent = "";
@@ -2242,59 +2165,28 @@ function drawCanvas(now) {
 }
 
 function updateNodeDOM() {
-  const baseZoom = getLocalZoom();
-  const zoomRatio = cam.scale / baseZoom;
-  localFactor = viewMode === "local"
-    ? clamp((zoomRatio - 0.54) / (0.86 - 0.54), 0, 1)
-    : 0;
-
-  const isCompactCorridor = viewMode === "corridor" && cam.scale < 0.36;
+  const baseOverview = getOverviewCamera().scale;
+  const isCompactCorridor = cam.scale < 0.36;
   const zoomVisualScale = clamp(
-    Math.pow(cam.scale / baseZoom, 0.46),
-    isCompactCorridor ? 0.52 : 0.62,
+    Math.pow(cam.scale / 0.72, 0.44),
+    isCompactCorridor ? 0.52 : 0.66,
     1.12
   );
-  const showRelBadges = viewMode === "local" && localFactor > 0.48;
+  const showRelBadges = cam.scale >= 0.48;
 
   for (const n of nodes) {
     const el = n.el;
     if (!el) continue;
     const s = worldToScreen(n.x, n.y);
 
-    let depthScale = 1;
-    let opacity = 1;
-    let compact = false;
-    if (viewMode === "local") {
-      if (n.hop === 0) {
-        depthScale = 1.04;
-        opacity = 1;
-      } else if (n.hop === 1) {
-        if (n.isParkedDirect) {
-          depthScale = 0.84;
-          opacity = 0.94 - 0.62 * localFactor;
-        } else {
-          depthScale = activeRings.activeCount >= 12 ? 0.90 : 0.98;
-          opacity = 1;
-        }
-      } else if (n.hop === 2) {
-        depthScale = 0.92 - 0.14 * localFactor;
-        opacity = 0.95 - 0.42 * localFactor;
-      } else {
-        depthScale = 0.86 - 0.22 * localFactor;
-        opacity = 0.90 - 0.70 * localFactor;
-      }
-      if (n.id === hoverId) {
-        opacity = 1;
-        depthScale = Math.max(depthScale, 1);
-      }
-    } else {
-      const isHighlight = n.id === focusId || n.id === hoverId;
-      compact = isCompactCorridor && n.type === "lore" && !isHighlight;
-      if (n.id === focusId) depthScale = 1.08;
-      else if (n.type === "place") depthScale = isCompactCorridor ? 0.96 : 1.02;
-      else depthScale = compact ? 0.64 : 0.86;
-      opacity = compact ? 0.86 : 1;
-    }
+    const isHighlight = n.id === focusId || n.id === hoverId || n.hop === 1;
+    const compact = isCompactCorridor && n.type === "lore" && !isHighlight;
+    let depthScale = 0.88;
+    if (n.id === focusId) depthScale = 1.08;
+    else if (n.type === "place") depthScale = isCompactCorridor ? 0.96 : 1.02;
+    else if (n.hop === 1) depthScale = isCompactCorridor ? 0.82 : 0.94;
+    else depthScale = compact ? 0.64 : 0.86;
+    const opacity = compact ? 0.86 : 1;
 
     const finalScale = zoomVisualScale * depthScale;
     el.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,0) scale(${finalScale.toFixed(3)})`;
@@ -2302,16 +2194,11 @@ function updateNodeDOM() {
 
     el.classList.toggle("is-compact", compact);
     const hasRelText = Boolean(el.querySelector(".node-rel")?.textContent);
-    el.classList.toggle("show-rel", n.hop === 1 && !n.isParkedDirect && hasRelText && showRelBadges);
+    el.classList.toggle("show-rel", n.hop === 1 && hasRelText && showRelBadges);
   }
 
-  $("zoomLabel").textContent = `${Math.round((cam.scale / baseZoom) * 100)}%`;
-  const fitBtn = $("fit");
-  if (viewMode === "local") {
-    fitBtn.textContent = localFactor > 0.45 ? "Zoom out" : "Focus in";
-  } else {
-    fitBtn.textContent = "Fit map";
-  }
+  $("zoomLabel").textContent = `${Math.round((cam.scale / baseOverview) * 100)}%`;
+  $("fit").textContent = "Fit map";
 }
 
 function tick(now) {
@@ -2496,21 +2383,17 @@ viewport.addEventListener("lostpointercapture", clearPointer);
 $("plus").onclick = () => smoothZoom(1.28);
 $("minus").onclick = () => smoothZoom(0.76);
 $("fit").onclick = () => {
-  if (viewMode === "local") {
-    if (localFactor > 0.45) animateCameraTo(getOverviewCamera(), 540);
-    else animateCameraTo(getLocalFocusCamera(getLocalZoom()), 540);
-    setTimeout(() => syncUrl(false), 560);
-  } else {
-    animateCameraTo(getOverviewCamera(), 540);
-  }
+  animateCameraTo(getOverviewCamera(), 520);
+  setTimeout(() => syncUrl(false), 540);
 };
-
-$("localMode").onclick = () => setViewMode("local");
-$("corridorMode").onclick = () => setViewMode("corridor");
+$("centerFocus").onclick = () => {
+  animateCameraTo(getNodeFocusCamera(focusId), 520);
+  setTimeout(() => syncUrl(false), 540);
+};
 $("surprise").onclick = () => {
   const pool = (visibleLore.length ? visibleLore : loreEntries).filter(item => item.id !== focusId);
   const pick = pool[Math.floor(Math.random() * pool.length)] ?? loreEntries[0];
-  pivotTo(pick.id, { forceFocusZoom: viewMode === "local" });
+  pivotTo(pick.id, { focusCamera: true });
 };
 
 const indexToggleBtn = $("indexToggle");
@@ -2589,7 +2472,7 @@ $("search").oninput = () => {
 $("search").addEventListener("keydown", event => {
   if (event.key === "Enter" && visibleLore.length) {
     if (isMobileView()) setMobileIndexOpen(false);
-    pivotTo(visibleLore[0].id, { forceFocusZoom: viewMode === "local" });
+    pivotTo(visibleLore[0].id, { focusCamera: true });
   }
 });
 $("archiveSearch").oninput = () => { renderArchive(); syncUrl(false); };
@@ -2617,17 +2500,11 @@ new ResizeObserver(() => {
   const nextW = viewport.clientWidth;
   lastVpWidth = nextW;
   resizeCanvas();
-  if (initialized && nextW > 0) {
-    if (viewMode === "local" && localFactor > 0.5) {
-      cam.x = nextW / 2;
-      cam.y = viewport.clientHeight * 0.5;
-      if (Math.abs(nextW - prevW) > 60) cam.scale = getLocalZoom();
-    } else if (viewMode === "corridor" && Math.abs(nextW - prevW) > 60) {
-      const ov = getOverviewCamera();
-      cam.x = ov.x;
-      cam.y = ov.y;
-      cam.scale = ov.scale;
-    }
+  if (initialized && nextW > 0 && Math.abs(nextW - prevW) > 60) {
+    const ov = getOverviewCamera();
+    cam.x = ov.x;
+    cam.y = ov.y;
+    cam.scale = ov.scale;
     requestFrame();
   }
 }).observe(viewport);

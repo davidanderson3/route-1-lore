@@ -171,18 +171,7 @@ a{color:var(--green)}
   box-shadow:0 0 0 2px #e6cb8e,0 4px 14px rgba(8,18,14,.65);
 }
 
-/* Corridor mode pivot pill on selected node */
-.pivot-pill{
-  margin-top:5px;padding:4px 10px;border-radius:12px;
-  background:#dbc393;color:#233025;border:0;
-  font:700 11px var(--mono);letter-spacing:.03em;text-transform:uppercase;
-  box-shadow:0 3px 10px rgba(8,18,15,.55);
-  display:none;
-}
-.node.show-pivot-pill .pivot-pill{display:inline-block}
-.pivot-pill:hover{background:#f0dfb3}
-
-/* Trail breadcrumb + hub cluster filter bar inside graph window */
+/* Trail breadcrumb bar inside graph window */
 .graph-top-ui{
   position:absolute;left:14px;top:12px;right:14px;
   display:flex;flex-direction:column;align-items:flex-start;gap:7px;
@@ -449,7 +438,6 @@ a{color:var(--green)}
   .node .node-label{max-width:124px;font-size:12px;padding:2px 6px}
   .node.is-focal .node-label{max-width:176px;font-size:13px;padding:3px 7px}
   .node .node-rel{font-size:9.5px;padding:2px 5px;max-width:130px;overflow:hidden;text-overflow:ellipsis}
-  .pivot-pill{padding:5px 11px;font-size:11px;min-height:28px}
 
   .pivot-trail{left:8px;top:8px;right:8px}
   .pivot-trail-inner{
@@ -559,26 +547,24 @@ a{color:var(--green)}
 <section class="map-column" id="mapColumn" aria-label="Interactive network of local lore">
   <div class="board-tools">
     <div class="left-tools">
-      <button id="localMode" class="active"><span class="btn-long">Local pivot</span><span class="btn-short">Local</span></button>
-      <button id="corridorMode"><span class="btn-long">Corridor map</span><span class="btn-short">Map</span></button>
+      <button id="centerFocus"><span class="btn-long">Center selected</span><span class="btn-short">Center</span></button>
       <button id="surprise"><span class="btn-long">Surprise me</span><span class="btn-short">Surprise</span></button>
       <button id="shareLink" title="Copy link to this view"><span class="btn-long">Copy link</span><span class="btn-short">Share</span></button>
     </div>
     <span class="mode-text" id="networkMetrics">—</span>
   </div>
-  <div class="graph-window" id="graphWindow" aria-label="Draggable and zoomable network">
+  <div class="graph-window" id="graphWindow" aria-label="Draggable and zoomable corridor map">
     <canvas class="edges" id="edges"></canvas>
     <div class="nodes-layer" id="nodes"></div>
     <div class="graph-top-ui">
-      <div class="pivot-trail" aria-label="Pivot trail"><div class="pivot-trail-inner empty" id="pivotTrail"></div></div>
-      <div class="hub-filters empty" id="hubFilters" aria-label="Filter direct connections"></div>
+      <div class="pivot-trail" aria-label="Visited trail"><div class="pivot-trail-inner empty" id="pivotTrail"></div></div>
     </div>
-    <div class="graph-hint" id="graphHint">Click any node to pivot · Scroll to zoom out · Drag to pan</div>
+    <div class="graph-hint" id="graphHint">Click any node to inspect · Double-click to zoom in · Drag to pan</div>
     <div class="zoom-controls">
       <button id="minus" aria-label="Zoom out">−</button>
       <span id="zoomLabel" class="zoom-label">100%</span>
       <button id="plus" aria-label="Zoom in">+</button>
-      <button id="fit" class="wide-btn" aria-label="Toggle zoom out and localized focus">Zoom out</button>
+      <button id="fit" class="wide-btn" aria-label="Fit entire corridor map">Fit map</button>
     </div>
   </div>
   <button type="button" class="mobile-story-cue" id="mobileStoryCue" aria-label="Read more about selected entry">
@@ -593,7 +579,7 @@ a{color:var(--green)}
 </div>
 <section class="archive" id="archivePage"><div class="archive-controls"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="archiveSearch" type="search" placeholder="Search all lore…" aria-label="Search all lore"></label><select id="archiveFilter" aria-label="Filter lore themes"></select></div><div class="archive-grid" id="archiveGrid"></div></section>
 <section class="notebook" id="notebookPage"><h3>Pinned lore</h3><p class="note-label">Bookmark entries you want to keep handy. Pins and notes stay in this browser only.</p><div class="archive-grid" id="savedGrid"></div><h3>Lore notes</h3><textarea id="notes" placeholder="Connections spotted, local stories to add, places to remember…" aria-label="Personal lore notes"></textarea><p id="noteStatus" class="note-label" role="status">Saved on this device as you type.</p></section>
-<section class="about" id="aboutPage"><section><h3>Tracking the stories between places.</h3><p>The Route 1 Lore Atlas maps overlooked local history along Maryland’s Route 1 corridor and neighboring D.C. neighborhoods—focusing on how places, streets, rail lines, names, and buildings connect to one another.</p><h3>How to explore the graph</h3><p><strong>Local pivot</strong> centers the board on a single piece of lore or a single place so you can read its immediate connections without noise. Tap or click any connected node to pivot the web smoothly around it. Pinch or scroll out (or tap <strong>Zoom out</strong>) to reveal surrounding rings, or switch to <strong>Corridor map</strong> to see the full geographic sweep from Brookland and Woodridge up through Hyattsville, Edmonston, University Park, Riverdale Park, Riverdale, College Park, Berwyn Heights, and Greenbelt.</p><div class="method"><div><strong>Places</strong><p>Neighborhoods and stops linked along the Route 1 corridor and its Brookland, Bladensburg, Edmonston, Riverdale, and Greenbelt detours.</p></div><div><strong>Shared themes</strong><p>Dashed lines linking stories across Transit, Air &amp; Mail, Names, Buildings, and People.</p></div><div><strong>Cross-corridor threads</strong><p>Direct historical ties like the B&amp;O Railroad, Rhode Island Avenue, and the Anacostia river crossing.</p></div></div><h3>Sources &amp; notes</h3><p>Every entry links directly to public historical references. Your pinned entries and notes stay private in your browser.</p></section></section>
+<section class="about" id="aboutPage"><section><h3>Tracking the stories between places.</h3><p>The Route 1 Lore Atlas maps overlooked local history along Maryland’s Route 1 corridor and neighboring D.C. neighborhoods—focusing on how places, streets, rail lines, names, and buildings connect to one another.</p><h3>How to explore the map</h3><p>The geographic <strong>Corridor map</strong> lays out places and stories from Brookland and Woodridge up through Mount Rainier, North Brentwood, Bladensburg, Hyattsville, Edmonston, University Park, Riverdale Park, Riverdale, College Park, Berwyn Heights, and Greenbelt. Click any node to read its story and highlight its connections, double-click (or click a connection in the right-hand panel) to zoom straight to a related entry, drag to pan, and use <strong>Fit map</strong> to zoom back out to the full corridor.</p><div class="method"><div><strong>Places</strong><p>Neighborhoods and stops linked along the Route 1 corridor and its Brookland, Bladensburg, Edmonston, Riverdale, Berwyn Heights, and Greenbelt detours.</p></div><div><strong>Themes</strong><p>Color-coded stories spanning Transit, Air &amp; Mail, Names, Buildings, People, and Civic &amp; Arts.</p></div><div><strong>Explained threads</strong><p>Every connection carries a short label and a plain-English note explaining how the two stories or places relate.</p></div></div><h3>Sources &amp; notes</h3><p>Every entry links directly to public historical references. Your pinned entries and notes stay private in your browser.</p></section></section>
 </main>
 <script src="cases.js"></script><script src="app.js"></script>
 </body></html>
