@@ -2640,10 +2640,149 @@ const loreEntries = [
     sources: [
       ["City of College Park: Hollywood", "https://www.collegeparkmd.gov/"]
     ]
+  },
+
+  // --- EDGEWOOD (NORTHEAST D.C.) ---
+  {
+    id: "edgewood-chase-mansion", place: "Edgewood", year: "1865–1968", theme: "Buildings",
+    title: "Salmon P. Chase’s Edgewood estate and St. Vincent’s Orphanage", label: "Chase’s Edgewood Estate",
+    intro: "Lincoln’s Treasury Secretary and Chief Justice built his country estate on former Metropolis View woods—giving Edgewood its name before it became a Catholic orphanage for nearly seven decades.",
+    story: "Around 1865, Chief Justice Salmon P. Chase—Abraham Lincoln’s wartime Treasury Secretary whose face later graced the $10,000 bill—built a grand hillside estate named Edgewood near today’s 4th and Edgewood Streets NE on tracts carved from Washington Berry’s earlier Metropolis View property. After Chase’s 1873 death, his famous socialite daughter Kate Chase Sprague battled mounting debts (temporarily aided by J.P. Morgan) before St. Vincent’s Orphanage Asylum and Catholic School acquired the property in 1900, operating on the hilltop until 1968.",
+    media: {
+      wiki: "Salmon_P._Chase",
+      fallbackWiki: "Kate_Chase",
+      commonsQuery: "Salmon P Chase Chief Justice portrait",
+      caption: "Chief Justice Salmon P. Chase, whose 1865 hilltop estate gave Northeast D.C.’s Edgewood neighborhood its name."
+    },
+    sources: [
+      ["Edgewood, Washington, D.C. (Wikipedia)", "https://en.wikipedia.org/wiki/Edgewood_(Washington,_D.C.)"],
+      ["DC Historic Preservation Office", "https://planning.dc.gov/"]
+    ]
+  },
+  {
+    id: "glenwood-cemetery", place: "Edgewood", year: "1852–present", theme: "Buildings",
+    title: "Glenwood Cemetery and the “Michelangelo of the Capitol”", label: "Glenwood Cemetery",
+    intro: "Founded in 1852 along Edgewood’s western edge on Lincoln Road NE, the winding Victorian garden cemetery holds the grave of U.S. Capitol fresco painter Constantino Brumidi.",
+    story: "Chartered in 1852 as one of Washington’s earliest picturesque rural cemeteries, Glenwood Cemetery stretches across rolling hillside paths just west of Edgewood along Lincoln Road NE. Among its 19th-century monuments lies Italian-American artist Constantino Brumidi—the “Michelangelo of the Capitol” who spent 25 years painting The Apotheosis of Washington and the Capitol Rotunda frieze before his death in 1880—alongside prominent D.C. architects and civic builders.",
+    media: {
+      wiki: "Glenwood_Cemetery_(Washington,_D.C.)",
+      fallbackWiki: "Constantino_Brumidi",
+      commonsQuery: "Glenwood Cemetery Washington DC",
+      caption: "Glenwood Cemetery (1852) along Lincoln Road NE, resting place of U.S. Capitol fresco artist Constantino Brumidi."
+    },
+    sources: [
+      ["Glenwood Cemetery", "https://www.theglenwoodcemetery.com/"],
+      ["Architect of the Capitol: Constantino Brumidi", "https://www.aoc.gov/"]
+    ]
+  },
+  {
+    id: "mess-hall-edgewood", place: "Edgewood", year: "2014–present", theme: "Civic & Arts",
+    title: "Mess Hall, D.C.’s culinary incubator off the B&O tracks", label: "Mess Hall (Edgewood)",
+    intro: "Tucked inside a converted industrial building at 703 Edgewood Street NE, a shared commercial-kitchen incubator launched dozens of D.C.’s favorite local food brands and restaurants.",
+    story: "Opened in 2014 at 703 Edgewood Street NE right beside the B&O / Metro tracks separating Edgewood from Brookland, Mess Hall became Washington’s flagship culinary incubator—giving upstart chefs, bakers, spice makers, and pop-up kitchens commercial prep space, mentorship, and public tasting events before they graduated to brick-and-mortar shops across the city and Route 1 corridor.",
+    media: {
+      wiki: "Commercial_kitchen",
+      fallbackWiki: "Culinary_arts",
+      commonsQuery: "commercial stainless culinary incubator kitchen",
+      caption: "Commercial culinary kitchen; Edgewood’s Mess Hall at 703 Edgewood Street NE has launched dozens of D.C.-area food startups since 2014."
+    },
+    sources: [
+      ["Mess Hall DC", "https://messhalldc.com/"]
+    ]
+  },
+  {
+    id: "metrobar-bryant-st", place: "Edgewood", year: "2021–present", theme: "Transit",
+    title: "Metrobar’s retired 5000-series railcar beside the Red Line", label: "Metrobar & Bryant St",
+    intro: "At 640 Rhode Island Avenue NE right beside the Metropolitan Branch Trail, a decommissioned Washington Metro railcar became a neighborhood cocktail bar and arts patio.",
+    story: "Anchored on the Edgewood side of the Rhode Island Avenue–Brentwood Metro corridor alongside the Bryant Street redevelopment, Metrobar transformed a retired, gut-renovated 5000-series Washington Metro railcar into an indoor-outdoor bar, live-music stage, and mural-lined patio. Cyclists coming off the Metropolitan Branch Trail and Red Line commuters literally drink inside a piece of retired D.C. transit history while live trains rumble past yards away.",
+    media: {
+      wiki: "Washington_Metro_rolling_stock",
+      fallbackWiki: "Red_Line_(Washington_Metro)",
+      commonsQuery: "Washington Metro 5000 series railcar Red Line",
+      caption: "Washington Metro 5000-series rolling stock; a retired car became the centerpiece of Metrobar at 640 Rhode Island Avenue NE."
+    },
+    sources: [
+      ["Metrobar DC", "https://metrobardc.com/"]
+    ]
+  },
+
+  // --- BRENTWOOD, D.C. (NORTHEAST D.C.) ---
+  {
+    id: "brentwood-mansion-latrobe", place: "Brentwood, D.C.", year: "1817–1917", theme: "Names",
+    title: "Mayor Robert Brent’s Latrobe mansion—and the two Brentwoods", label: "Brentwood Mansion",
+    intro: "Washington’s first mayor gifted his daughter a neoclassical estate with wings by Capitol architect Benjamin Henry Latrobe—giving D.C.’s Brentwood its name a century before Maryland’s Town of Brentwood.",
+    story: "In 1817, Robert Brent—the very first mayor of the City of Washington—commissioned renowned Capitol architect Benjamin Henry Latrobe to design wings for Brentwood, the grand neoclassical wedding-gift mansion near today’s Florida Avenue and 6th Street NE for his daughter Eleanor and Congressman Joseph Pearson. The estate hosted presidents including Ulysses S. Grant before burning in 1917, leaving behind D.C.’s Brentwood neighborhood—just five miles down Rhode Island Avenue from the separate, later-chartered Town of Brentwood, Maryland (1922).",
+    media: {
+      wiki: "Brentwood_Mansion",
+      fallbackWiki: "Benjamin_Henry_Latrobe",
+      commonsQuery: "Benjamin Henry Latrobe Brentwood Mansion Washington DC",
+      caption: "Architect Benjamin Henry Latrobe helped design Robert Brent’s 1817 Brentwood Mansion, which gave D.C.’s Brentwood neighborhood its name."
+    },
+    sources: [
+      ["Brentwood, Washington, D.C. (Wikipedia)", "https://en.wikipedia.org/wiki/Brentwood_(Washington,_D.C.)"],
+      ["Architect of the Capitol: Benjamin Henry Latrobe", "https://www.aoc.gov/"]
+    ]
+  },
+  {
+    id: "brentwood-village-1938", place: "Brentwood, D.C.", year: "1938–present", theme: "Buildings",
+    title: "Brentwood Village’s 1938 Tudor shopping court and Brookland Manor", label: "Brentwood Village (1938)",
+    intro: "Built along Rhode Island Avenue NE between 1938 and 1943, one of D.C.’s earliest FHA-backed apartment complexes paired red-brick garden courts with a whimsical Tudor drive-in shopping center.",
+    story: "Developed between 1938 and 1943 along Rhode Island Avenue NE in Brentwood, D.C., Brentwood Village pioneered early Federal Housing Administration garden-apartment planning alongside a striking half-timbered Tudor Revival drive-in shopping center built for the automobile age. Renamed Brookland Manor in later decades, the 20-acre site became the center of a years-long D.C. housing and preservation battle over the massive mixed-use RIA redevelopment.",
+    media: {
+      wiki: "Tudor_Revival_architecture",
+      fallbackWiki: "Garden_apartments",
+      commonsQuery: "Tudor Revival brick shopping center 1930s Washington DC",
+      caption: "Tudor Revival styling; Brentwood Village (1938–1943) paired garden apartments with an auto-era Tudor shopping court along Rhode Island Avenue NE."
+    },
+    sources: [
+      ["DC Historic Preservation Office", "https://planning.dc.gov/"],
+      ["Brentwood, Washington, D.C. (Wikipedia)", "https://en.wikipedia.org/wiki/Brentwood_(Washington,_D.C.)"]
+    ]
+  },
+  {
+    id: "brentwood-postal-2001", place: "Brentwood, D.C.", year: "2001", theme: "Air & Mail",
+    title: "The 2001 Brentwood postal anthrax tragedy", label: "Curseen–Morris Postal Ctr",
+    intro: "In October 2001, anthrax-laced letters bound for U.S. Senators passed through the giant Brentwood Road NE sorting hub—killing two postal workers who were kept on shift after Capitol Hill evacuated.",
+    story: "Weeks after September 11, 2001, anthrax-contaminated envelopes addressed to U.S. Senators Tom Daschle and Patrick Leahy sped through high-speed sorting machines at the Brentwood Processing and Distribution Center at 900 Brentwood Road NE. While Capitol Hill offices were promptly tested and closed, Brentwood’s predominantly Black postal workforce was initially told the facility was safe—resulting in the deaths of Joseph Curseen Jr. and Thomas Morris Jr. and a two-year decontamination closure before the hub was renamed the Curseen–Morris Processing and Distribution Center in 2003.",
+    media: {
+      wiki: "2001_anthrax_attacks",
+      fallbackWiki: "United_States_Postal_Service",
+      commonsQuery: "Curseen Morris Brentwood postal facility Washington DC",
+      caption: "The 2001 anthrax letters passed through D.C.’s Brentwood mail hub, now renamed the Curseen–Morris Processing and Distribution Center."
+    },
+    sources: [
+      ["2001 anthrax attacks (Wikipedia)", "https://en.wikipedia.org/wiki/2001_anthrax_attacks"]
+    ]
+  },
+  {
+    id: "rhode-island-metro-brentwood", place: "Brentwood, D.C.", year: "1976–present", theme: "Transit",
+    title: "Rhode Island Ave–Brentwood, Metro’s original 1976 Red Line terminus", label: "RI Ave–Brentwood Metro",
+    intro: "When Washington Metro opened its very first 4.6-mile stretch on March 27, 1976, the elevated Rhode Island Ave–Brentwood platform marked the northern end of the entire rail system.",
+    story: "Opening on March 27, 1976 as the northeastern terminus of Washington Metro’s inaugural Red Line segment from Farragut North, the elevated Rhode Island Ave–Brentwood station straddled the old B&O rail corridor between Brentwood and Edgewood. Decades later, its landmark pedestrian bridge and trailhead linked riders directly into the Metropolitan Branch Trail, Rhode Island Row, and Bryant Street.",
+    media: {
+      wiki: "Rhode_Island_Ave–Brentwood_station",
+      fallbackWiki: "Red_Line_(Washington_Metro)",
+      commonsQuery: "Rhode Island Ave Brentwood Metro station Washington DC",
+      caption: "Rhode Island Ave–Brentwood station, the original 1976 northeastern terminus of Washington Metro’s Red Line."
+    },
+    sources: [
+      ["Rhode Island Ave–Brentwood station (Wikipedia)", "https://en.wikipedia.org/wiki/Rhode_Island_Ave%E2%80%93Brentwood_station"]
+    ]
   }
 ];
 
 const corridorPlaces = [
+  {
+    name: "Edgewood", code: "EW", region: "Northeast Washington, D.C.",
+    summary: "Bounded by Rhode Island Ave NE, Michigan Ave NE, North Capitol St, and the Red Line / B&O tracks—named for Chief Justice Salmon P. Chase’s 1865 hilltop estate and home to Glenwood Cemetery, Mess Hall, and the Bryant Street arts-and-rail corridor.",
+    detour: true,
+    media: { wiki: "Edgewood_(Washington,_D.C.)", fallbackWiki: "Salmon_P._Chase", commonsQuery: "Edgewood Washington DC", caption: "Edgewood, Northeast Washington, D.C." }
+  },
+  {
+    name: "Brentwood, D.C.", code: "BDC", region: "Northeast Washington, D.C.",
+    summary: "A Northeast D.C. neighborhood along Rhode Island Avenue NE named for first Washington mayor Robert Brent’s 1817 Latrobe-designed estate—predating Maryland’s Town of Brentwood up Route 1 by more than a century.",
+    media: { wiki: "Brentwood_(Washington,_D.C.)", fallbackWiki: "Rhode_Island_Ave–Brentwood_station", commonsQuery: "Brentwood Washington DC Rhode Island Avenue", caption: "Brentwood, Northeast Washington, D.C." }
+  },
   {
     name: "Brookland", code: "BK", region: "Northeast Washington, D.C.",
     summary: "A Northeast D.C. neighborhood grown from Colonel Jehiel Brooks’s 1840 estate, later shaped by the 1873 B&O Metropolitan Branch and a dense cluster of Catholic institutions.",
@@ -2723,6 +2862,10 @@ const corridorPlaces = [
 ];
 
 const corridorLinks = [
+  { from: "place:Edgewood", to: "place:Brentwood, D.C.", kind: "detour", label: "Rhode Island Ave / Red Line" },
+  { from: "place:Edgewood", to: "place:Brookland", kind: "detour", label: "Across B&O / MBT" },
+  { from: "place:Brentwood, D.C.", to: "place:Brookland", kind: "detour", label: "12th St / MBT" },
+  { from: "place:Brentwood, D.C.", to: "place:Woodridge", kind: "corridor", label: "Route 1 (RI Ave NE)" },
   { from: "place:Brookland", to: "place:Woodridge", kind: "detour", label: "Detour west" },
   { from: "place:Woodridge", to: "place:Mount Rainier", kind: "corridor", label: "Route 1 · D.C. line" },
   { from: "place:Mount Rainier", to: "place:Brentwood", kind: "corridor", label: "Route 1" },
@@ -3246,5 +3389,25 @@ const loreConnections = [
   { from: "seabrook-schoolhouse", to: "goddard-space", kind: "thread", label: "Good Luck Rd corridor", why: "Seabrook’s 1896 schoolhouse sits along Good Luck Road just south of Greenbelt Road and NASA Goddard." },
   { from: "seabrook-schoolhouse", to: "two-riverdales", kind: "thread", label: "East of Kenilworth Ave", why: "East of unincorporated Riverdale, Good Luck Road and the old Pennsylvania Railroad linked rural crossroads like Seabrook." },
   { from: "hollywood-cp", to: "college-park-duckpins", kind: "thread", label: "North Baltimore Ave strip", why: "Hollywood’s 1950s shopping strip and Saturday farmers market anchor North College Park right up Route 1 from College Park Lanes." },
-  { from: "hollywood-cp", to: "cp-trolley-food-forest", kind: "thread", label: "North CP Trolley Trail", why: "The Rhode Island Avenue Trolley Trail and its food forest run right up into Hollywood and North College Park." }
+  { from: "hollywood-cp", to: "cp-trolley-food-forest", kind: "thread", label: "North CP Trolley Trail", why: "The Rhode Island Avenue Trolley Trail and its food forest run right up into Hollywood and North College Park." },
+
+  // Edgewood & Brentwood, D.C. threads
+  { from: "edgewood-chase-mansion", to: "bellair", kind: "thread", label: "1800s NE D.C. estates", why: "Salmon P. Chase’s 1865 Edgewood estate and Colonel Jehiel Brooks’s 1840 Bellair mansion were neighboring Northeast D.C. country estates that named their modern neighborhoods." },
+  { from: "edgewood-chase-mansion", to: "catacombs", kind: "thread", label: "Catholic NE D.C. era", why: "As Brookland became “Little Rome” in 1899, St. Vincent’s Orphanage & Catholic School took over the neighboring Chase estate in Edgewood in 1900." },
+  { from: "glenwood-cemetery", to: "fort-lincoln-spring-house", kind: "thread", label: "Historic D.C. cemeteries", why: "Two landmark Northeast garden cemeteries along the corridor—1852 Glenwood Cemetery beside Edgewood and Fort Lincoln Cemetery on Bladensburg Road." },
+  { from: "glenwood-cemetery", to: "national-arboretum", kind: "thread", label: "U.S. Capitol landmarks", why: "Glenwood Cemetery holds the grave of Capitol fresco artist Constantino Brumidi, while the nearby Arboretum displays the Capitol’s original 1828 East Portico columns." },
+  { from: "mess-hall-edgewood", to: "mbt", kind: "thread", label: "Right off the MBT", why: "Mess Hall’s culinary incubator sits on Edgewood Street NE just steps from the Metropolitan Branch Trail and B&O tracks." },
+  { from: "mess-hall-edgewood", to: "mixt-food-hall", kind: "thread", label: "Corridor food incubators", why: "Two launchpads for D.C.-area independent chefs—Edgewood’s Mess Hall commercial kitchen incubator and Brentwood, Maryland’s miXt Food Hall up Rhode Island Avenue." },
+  { from: "metrobar-bryant-st", to: "rhode-island-metro-brentwood", kind: "thread", label: "Retired railcar by Red Line", why: "Metrobar’s converted 5000-series railcar patio sits right alongside the Rhode Island Ave–Brentwood Red Line station." },
+  { from: "metrobar-bryant-st", to: "mbt", kind: "thread", label: "MBT trailside patio", why: "Metrobar sits directly along the Metropolitan Branch Trail, making it a signature stop for cyclists riding between NoMa and Brookland." },
+  { from: "metrobar-bryant-st", to: "right-proper-monroe", kind: "thread", label: "Red Line / MBT drinks", why: "One Metro stop apart along the Metropolitan Branch Trail—Metrobar in Edgewood and Right Proper’s Brookland production house." },
+  { from: "brentwood-mansion-latrobe", to: "place:Brentwood", kind: "place-link", label: "Two Brentwoods on US 1", why: "Mayor Robert Brent’s 1817 D.C. estate named Brentwood, D.C., a century before the separate Town of Brentwood, Maryland incorporated five miles up Rhode Island Avenue." },
+  { from: "brentwood-mansion-latrobe", to: "bostwick", kind: "thread", label: "Early Federal mansions", why: "Two storied early Federal-era estates along the corridor—Bladensburg’s 1746 Bostwick and Benjamin Henry Latrobe’s 1817 Brentwood Mansion in Northeast D.C." },
+  { from: "brentwood-village-1938", to: "new-deal-town", kind: "thread", label: "1930s planned housing", why: "Built just a year apart in 1937–1938, New Deal Greenbelt and D.C.’s FHA-backed Brentwood Village both pioneered planned garden-apartment living." },
+  { from: "brentwood-village-1938", to: "line-82", kind: "thread", label: "Rhode Island Ave streetcar", why: "Brentwood Village’s 1938 shopping center and apartments lined Rhode Island Avenue NE right along the Line 82 streetcar route into Maryland." },
+  { from: "brentwood-postal-2001", to: "airmail", kind: "thread", label: "Corridor postal history", why: "From the world’s first scheduled airmail flights at College Park Airport in 1918 to D.C.’s central Brentwood mail sorting hub." },
+  { from: "brentwood-postal-2001", to: "postmaster", kind: "thread", label: "USPS corridor hubs", why: "Two defining postal chapters along Route 1—Christopher Hyatt’s 1859 Hyattsville post office and the 2001 Curseen–Morris tragedy in Brentwood, D.C." },
+  { from: "rhode-island-metro-brentwood", to: "mbt", kind: "thread", label: "MBT bridge & trailhead", why: "The Rhode Island Ave–Brentwood Metro plaza hosts a major pedestrian bridge and trailhead for the Metropolitan Branch Trail." },
+  { from: "rhode-island-metro-brentwood", to: "west-hyattsville-metro", kind: "thread", label: "1976 vs. 1993 Metro stops", why: "Rhode Island Ave–Brentwood opened with Metro’s original 1976 Red Line, seventeen years before the Green Line reached West Hyattsville." },
+  { from: "rhode-island-metro-brentwood", to: "north-central-freeway", kind: "thread", label: "Metro won over the freeway", why: "Northeast D.C.’s freeway revolt redirected federal transit dollars into building Metro—starting with the 1976 Red Line to Rhode Island Ave–Brentwood." }
 ];

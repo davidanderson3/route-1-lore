@@ -28,7 +28,8 @@ const TOPIC_COLLECTIONS = {
     "right-proper-monroe", "subbs-by-carl", "vigilante-meadworks", "manifest-bread",
     "town-hall-demolition", "rfm-marc", "pennyroyal-station", "potomac-fish-house",
     "bass-liquors-feud", "edmonston-taco-row", "taco-triangle-habanero",
-    "gateway-farmers-market", "mixt-food-hall", "beltsville-barc", "hollywood-cp"
+    "gateway-farmers-market", "mixt-food-hall", "beltsville-barc", "hollywood-cp",
+    "mess-hall-edgewood", "metrobar-bryant-st"
   ]),
   "Gardens & Nature": new Set([
     "food-forests", "eco-city-farms", "monastery-garden-guild", "mr-food-forests",
@@ -37,7 +38,8 @@ const TOPIC_COLLECTIONS = {
     "trolley-trail-day", "mbt", "indian-creek-trail", "lakeland-lake",
     "driskell-park", "crossing", "silted-port", "bike-coop", "festival-del-rio",
     "national-arboretum", "kenilworth-gardens", "greenbelt-park-nps",
-    "buddy-attick-lake", "beltsville-barc", "adelphi-mill", "mr-nature-center"
+    "buddy-attick-lake", "beltsville-barc", "adelphi-mill", "mr-nature-center",
+    "glenwood-cemetery"
   ]),
   "Arts & Culture": new Set([
     "chuck-brown", "driskell-park", "henson", "boondocks-dbk", "greenbelt-theatre",
@@ -48,7 +50,7 @@ const TOPIC_COLLECTIONS = {
     "hispanic-festival", "lois-mailou-jones", "vanadu-house", "brentwood-arts-exchange",
     "rinaldis-riverdale-bowl", "college-park-duckpins", "morgan-wootten",
     "community-forklift", "tool-library", "testudo-fire", "exorcist-lore", "sergey-brin",
-    "northwestern-hs"
+    "northwestern-hs", "glenwood-cemetery", "mess-hall-edgewood", "metrobar-bryant-st"
   ]),
   "Transit & Air": new Set([
     "mbt", "line-82", "terminal", "trolley-trail", "trolley-trail-day",
@@ -57,7 +59,8 @@ const TOPIC_COLLECTIONS = {
     "north-central-freeway", "queens-chapel-barricade", "streetcar-82",
     "underpasses", "charlton-heights", "silted-port", "crossing", "anacostia-trails",
     "ercoupe", "airmail", "berliner", "van-deman", "carnes-balloon", "goddard-space",
-    "postmaster", "fort-totten", "seabrook-schoolhouse", "hollywood-cp"
+    "postmaster", "fort-totten", "seabrook-schoolhouse", "hollywood-cp",
+    "metrobar-bryant-st", "brentwood-postal-2001", "rhode-island-metro-brentwood"
   ]),
   "Historic Places": new Set([
     "bellair", "fort-bunker-hill", "catacombs", "bunche-house", "library",
@@ -72,7 +75,8 @@ const TOPIC_COLLECTIONS = {
     "lakeland-high-school", "casa-mansion", "tornado-2001", "national-arboretum",
     "kenilworth-gardens", "cheverly-garden-suburb", "greenbelt-park-nps",
     "buddy-attick-lake", "beltsville-barc", "adelphi-mill", "fort-totten",
-    "seabrook-schoolhouse"
+    "seabrook-schoolhouse", "edgewood-chase-mansion", "glenwood-cemetery",
+    "brentwood-mansion-latrobe", "brentwood-village-1938"
   ]),
   "Black History": new Set([
     "bunche-house", "chuck-brown", "randalls", "siss-tavern", "windom-barrier",
@@ -80,7 +84,8 @@ const TOPIC_COLLECTIONS = {
     "windom-monument", "lakeland-reparations", "greenbelt-reparations",
     "sterling-brown", "rosenwald-school", "pgaamcc", "lois-mailou-jones",
     "howard-divinity", "nb-historic-churches", "lakeland-high-school",
-    "umd-pioneers-nyumburu", "greenbelt-integration", "boondocks-dbk"
+    "umd-pioneers-nyumburu", "greenbelt-integration", "boondocks-dbk",
+    "brentwood-postal-2001"
   ]),
   "Latino Heritage": new Set([
     "edmonston-taco-row", "casa-mansion", "hispanic-festival",
@@ -94,7 +99,8 @@ const TOPIC_COLLECTIONS = {
     "hospital-hill-annexation", "calvo-swat-raid", "jimmys-place",
     "bass-liquors-feud", "mr-censure-drama", "leaf-blower-chicken-wars",
     "knox-boxes-riots", "chasanow-red-scare", "beltway-plaza-saga", "colonel-brooks",
-    "hyattsville-crossing", "cheverly-garden-suburb"
+    "hyattsville-crossing", "cheverly-garden-suburb", "edgewood-chase-mansion",
+    "brentwood-village-1938", "brentwood-postal-2001"
   ])
 };
 const TOPIC_NAMES = Object.keys(TOPIC_COLLECTIONS);
@@ -1244,7 +1250,9 @@ function geoToWorld(lat, lng) {
 }
 
 const CORRIDOR_GEO = {
-  // 14 Places (real town/neighborhood centers)
+  // 16 Places (real town/neighborhood centers)
+  "place:Edgewood":        [38.9265, -77.0012],
+  "place:Brentwood, D.C.": [38.9182, -76.9885],
   "place:Brookland":       [38.9333, -76.9936],
   "place:Woodridge":       [38.9285, -76.9735],
   "place:Mount Rainier":   [38.9415, -76.9649],
@@ -1259,6 +1267,16 @@ const CORRIDOR_GEO = {
   "place:College Park":    [38.9845, -76.9378],
   "place:Berwyn Heights":  [38.9942, -76.9114],
   "place:Greenbelt":       [39.0046, -76.8755],
+
+  // Edgewood & Brentwood, D.C. lore
+  "edgewood-chase-mansion":       [38.9278, -77.0018], // 4th & Edgewood St NE
+  "glenwood-cemetery":            [38.9212, -77.0062], // 2219 Lincoln Rd NE
+  "mess-hall-edgewood":           [38.9265, -76.9962], // 703 Edgewood St NE
+  "metrobar-bryant-st":           [38.9215, -76.9968], // 640 Rhode Island Ave NE
+  "rhode-island-metro-brentwood": [38.9209, -76.9958], // Rhode Island Ave–Brentwood Metro
+  "brentwood-mansion-latrobe":    [38.9108, -76.9965], // Near 6th & Florida Ave NE (1817 Brentwood site)
+  "brentwood-postal-2001":        [38.9165, -76.9922], // 900 Brentwood Rd NE (Curseen–Morris)
+  "brentwood-village-1938":       [38.9218, -76.9852], // 1300–1400 Rhode Island Ave NE (Brentwood Village)
 
   // Brookland lore (real street-level locations)
   "dance-place":           [38.9301, -76.9949], // 3225 8th St NE
@@ -1465,23 +1483,36 @@ const MAJOR_ROADS = [
     labelAt: 0.44,
     pts: [[38.9180, -76.9355], [38.9325, -76.9240], [38.9480, -76.9125], [38.9650, -76.9000], [38.9820, -76.8890], [38.9970, -76.8790], [39.0160, -76.8665]]
   },
-  // Primary Spine — U.S. Route 1 (straight Rhode Island Ave NE diagonal -> smooth Hyattsville bend -> straight Baltimore Ave NNE)
+  // Primary Spine — U.S. Route 1 (straight Rhode Island Ave NE diagonal -> smooth sweep at NW Branch -> straight Baltimore Ave NNE)
   {
     tier: "us1",
     name: "ROUTE 1 · RHODE ISLAND AVE",
-    labelAt: 0.14,
+    labelAt: 0.16,
     label2: "ROUTE 1 · BALTIMORE AVE",
-    label2At: 0.62,
+    label2At: 0.63,
     label3: "ROUTE 1 (US 1)",
     label3At: 0.90,
     pts: [
-      [38.9165, -76.9985], [38.9267, -76.9793], [38.9375, -76.9595],
-      [38.9433, -76.9486], [38.9476, -76.9412], [38.9522, -76.9400],
-      [38.9687, -76.9374], [38.9835, -76.9352], [39.0003, -76.9305],
-      [39.0175, -76.9265], [39.0265, -76.9245]
+      [38.9145, -77.0075], [38.9209, -76.9958], [38.9267, -76.9793],
+      [38.9375, -76.9595], [38.9433, -76.9486], [38.9464, -76.9435],
+      [38.9502, -76.9406], [38.9550, -76.9396], [38.9687, -76.9374],
+      [38.9835, -76.9352], [39.0003, -76.9305], [39.0175, -76.9265],
+      [39.0265, -76.9245]
     ]
   },
   // Major State Routes & Arterials
+  {
+    tier: "arterial",
+    name: "US 50 · NEW YORK AVE NE",
+    labelAt: 0.42,
+    pts: [[38.9085, -77.0070], [38.9135, -76.9880], [38.9178, -76.9685], [38.9205, -76.9460]]
+  },
+  {
+    tier: "arterial",
+    name: "NORTH CAPITOL ST",
+    labelAt: 0.52,
+    pts: [[38.9070, -77.0090], [38.9265, -77.0090], [38.9480, -77.0090]]
+  },
   {
     tier: "arterial",
     name: "US 1 ALT · BLADENSBURG RD",
@@ -2584,7 +2615,16 @@ function drawCanvas(now) {
       const drawPath = () => {
         ctx.beginPath();
         ctx.moveTo(sp[0].x, sp[0].y);
-        for (let i = 1; i < sp.length; i++) ctx.lineTo(sp[i].x, sp[i].y);
+        if (sp.length <= 2) {
+          ctx.lineTo(sp[sp.length - 1].x, sp[sp.length - 1].y);
+        } else {
+          for (let i = 1; i < sp.length - 1; i++) {
+            const mx = (sp[i].x + sp[i + 1].x) / 2;
+            const my = (sp[i].y + sp[i + 1].y) / 2;
+            ctx.quadraticCurveTo(sp[i].x, sp[i].y, mx, my);
+          }
+          ctx.lineTo(sp[sp.length - 1].x, sp[sp.length - 1].y);
+        }
         ctx.stroke();
       };
 
