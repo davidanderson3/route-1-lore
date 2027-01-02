@@ -2712,6 +2712,98 @@ function drawCanvas(now) {
       ctx.restore();
     }
 
+    // Real-geography Washington Metro Green Line (Petworth -> Fort Totten -> West Hyattsville -> Hyattsville Crossing -> College Park-UMD -> Greenbelt)
+    ctx.save();
+    const greenLinePts = [
+      [38.9400, -77.0115], [38.9518, -77.0022], [38.9536, -76.9855],
+      [38.9550, -76.9695], [38.9605, -76.9625], [38.9653, -76.9561],
+      [38.9708, -76.9435], [38.9784, -76.9282], [38.9935, -76.9202],
+      [39.0111, -76.9112]
+    ];
+    const greenStations = [
+      { lat: 38.9518, lng: -77.0022, name: "FORT TOTTEN" },
+      { lat: 38.9550, lng: -76.9695, name: "WEST HYATTSVILLE" },
+      { lat: 38.9653, lng: -76.9561, name: "HYATTSVILLE CROSSING" },
+      { lat: 38.9784, lng: -76.9282, name: "COLLEGE PARK–UMD" },
+      { lat: 39.0111, lng: -76.9112, name: "GREENBELT" }
+    ];
+    const greenSp = greenLinePts.map(([lat, lng]) => {
+      const wpt = geoToWorld(lat, lng);
+      return worldToScreen(wpt.x, wpt.y);
+    });
+    const glWidth = Math.max(2.6, 6.2 * cam.scale);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "rgba(10,22,18,0.78)";
+    ctx.lineWidth = glWidth + 2.8;
+    drawGeoWater(greenLinePts);
+    ctx.strokeStyle = "rgba(62,206,128,0.78)";
+    ctx.lineWidth = glWidth;
+    drawGeoWater(greenLinePts);
+
+    // Metro station markers along the Green Line
+    const stR = clamp(3.4 + cam.scale * 4.2, 3.6, 7.2);
+    for (const st of greenStations) {
+      const wpt = geoToWorld(st.lat, st.lng);
+      const spt = worldToScreen(wpt.x, wpt.y);
+      if (spt.x < -60 || spt.x > w + 60 || spt.y < -40 || spt.y > h + 40) continue;
+      ctx.beginPath();
+      ctx.arc(spt.x, spt.y, stR + 1.4, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(12,24,20,0.92)";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(spt.x, spt.y, stR, 0, Math.PI * 2);
+      ctx.fillStyle = "#173128";
+      ctx.fill();
+      ctx.strokeStyle = "#4be090";
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      if (cam.scale >= 0.28) {
+        ctx.font = "700 8.5px 'Courier New', monospace";
+        const tw = ctx.measureText(`M ${st.name}`).width + 8;
+        ctx.fillStyle = "rgba(16,32,26,0.88)";
+        ctx.beginPath();
+        ctx.roundRect(spt.x - tw / 2, spt.y - stR - 18, tw, 14, 3);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(75,224,144,0.45)";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        ctx.fillStyle = "#9ef5c5";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`M ${st.name}`, spt.x, spt.y - stR - 11);
+      }
+    }
+
+    // Crisp Green Line badges on open stretches
+    const drawGreenBadge = t => {
+      const pt = samplePolyline(greenSp, t);
+      if (pt.x < -80 || pt.x > w + 80 || pt.y < -40 || pt.y > h + 40) return;
+      ctx.save();
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate(pt.ang);
+      ctx.font = "700 9.5px 'Courier New', monospace";
+      const text = "GREEN LINE";
+      const tw = ctx.measureText(text).width + 12;
+      ctx.fillStyle = "rgba(16,34,27,0.92)";
+      ctx.beginPath();
+      ctx.roundRect(-tw / 2, -8, tw, 16, 3.5);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(75,224,144,0.72)";
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.fillStyle = "#8ef2bc";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, 0, 0.5);
+      ctx.restore();
+    };
+    drawGreenBadge(0.24);
+    drawGreenBadge(0.84);
+    ctx.restore();
+
     // Real-geography Purple Line light-rail route (Adelphi -> UMD Campus Drive -> College Park Metro -> Riverdale Rd -> East Riverdale)
     ctx.save();
     ctx.strokeStyle = "rgba(176,136,214,0.48)";
@@ -3368,6 +3460,7 @@ $("legend").innerHTML =
     `<span><i style="--node:${color}"></i>${theme}</span>`).join("") +
   '<span><i class="place-icon"></i>Place</span>' +
   '<span><i class="corridor-line"></i>US Route 1</span>' +
+  '<span><i class="green-line"></i>Green Line</span>' +
   '<span><i class="road-line"></i>Major roads</span>' +
   '<span><i class="dashed"></i>Historical thread</span>';
 
