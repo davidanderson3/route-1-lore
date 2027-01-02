@@ -166,7 +166,7 @@ a{color:var(--green)}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   transition:background .18s,color .18s,border-color .18s,opacity .18s;
 }
-.node.place .node-label{color:#f4e3ae;border-color:rgba(205,187,125,.35)}
+.node.place .node-label{color:#f4e3ae;border-color:rgba(205,187,125,.35);max-width:none;overflow:visible;text-overflow:clip}
 .node.is-compact .node-meta{display:none}
 .node.is-filtered-out{display:none!important}
 
@@ -190,6 +190,7 @@ a{color:var(--green)}
 }
 .node.is-focal .node-label{
   background:#f0dfb3;color:#1f3329;border-color:#f0dfb3;font-size:14.5px;
+  max-width:none;overflow:visible;text-overflow:clip;
 }
 @media(hover:hover){
   .node:hover .symbol{
@@ -482,7 +483,8 @@ a{color:var(--green)}
   .node.place .node-meta{top:26px}
   .node.is-focal .node-meta{top:31px}
   .node .node-label{max-width:124px;font-size:12px;padding:2px 6px}
-  .node.is-focal .node-label{max-width:176px;font-size:13px;padding:3px 7px}
+  .node.place .node-label{max-width:none;overflow:visible;text-overflow:clip}
+  .node.is-focal .node-label{max-width:none;overflow:visible;text-overflow:clip;font-size:13px;padding:3px 7px}
   .node .node-rel{font-size:9.5px;padding:2px 5px;max-width:130px;overflow:hidden;text-overflow:ellipsis}
 
   .pivot-trail{left:8px;top:8px;right:8px}
