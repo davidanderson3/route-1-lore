@@ -824,7 +824,8 @@ function hasActiveSidebarFilters() {
   );
 }
 
-function resetSidebarFilters() {
+function resetSidebarFilters(opts = {}) {
+  const { fit = true } = opts;
   $("search").value = "";
   category = "All";
   placeFilter = "All";
@@ -833,7 +834,7 @@ function resetSidebarFilters() {
   sortOrder = "corridor";
   pinnedOnly = false;
   hubsOnly = false;
-  handleFilterChange();
+  handleFilterChange({ fit });
 }
 
 function updateFilterMatches() {
@@ -1137,6 +1138,8 @@ function renderDossier() {
       if (pinnedOnly) {
         updateFilterMatches();
         syncFilterControlsUI();
+        updateToolbarAndMetrics();
+        requestFrame();
       }
       renderIndex();
       event.currentTarget.classList.toggle("is-saved", !isSaved);
@@ -2030,6 +2033,35 @@ function getOverviewCamera(targetPositions) {
   return { x: w / 2 - cx * s, y: (h - bottomInset * 0.4) / 2 - cy * s, scale: s };
 }
 
+function getFilteredFitCamera(targetPositions) {
+  if (!hasActiveSidebarFilters() || !matchingNodeIds.size) {
+    return getOverviewCamera(targetPositions);
+  }
+  const w = viewport.clientWidth || 720;
+  const h = viewport.clientHeight || 560;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, count = 0;
+  for (const n of nodes) {
+    if (!matchingNodeIds.has(n.id)) continue;
+    const p = targetPositions ? targetPositions.get(n.id) : { x: n.tx, y: n.ty };
+    minX = Math.min(minX, p.x);
+    maxX = Math.max(maxX, p.x);
+    minY = Math.min(minY, p.y);
+    maxY = Math.max(maxY, p.y);
+    count++;
+  }
+  if (!count) return getOverviewCamera(targetPositions);
+  if (count === 1) return getNodeFocusCamera([...matchingNodeIds][0], targetPositions);
+  const padX = w < 560 ? 180 : 160;
+  const padY = w < 560 ? 170 : 140;
+  const bottomInset = w < 560 ? 52 : 36;
+  const bw = Math.max(260, (maxX - minX) + padX * 2);
+  const bh = Math.max(220, (maxY - minY) + padY * 2);
+  const s = clamp(Math.min(w / bw, (h - bottomInset) / bh), 0.04, 1.15);
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  return { x: w / 2 - cx * s, y: (h - bottomInset * 0.4) / 2 - cy * s, scale: s };
+}
+
 function getNodeFocusCamera(id, targetPositions) {
   const w = viewport.clientWidth || 720;
   const h = viewport.clientHeight || 560;
@@ -2070,6 +2102,11 @@ function pivotTo(nextId, options = {}) {
   const { recordHistory = true, focusCamera = false, fitOverview = false, instant = false, sync = true } = options;
   if (!nodeMap.has(nextId)) return;
 
+  // If pivoting from a dossier link to a node currently hidden by active filters, reveal all nodes cleanly
+  if (hasActiveSidebarFilters() && !matchingNodeIds.has(nextId)) {
+    resetSidebarFilters({ fit: false });
+  }
+
   const changed = nextId !== focusId;
   prevFocusId = changed ? focusId : prevFocusId;
   focusId = nextId;
@@ -2102,7 +2139,10 @@ function pivotTo(nextId, options = {}) {
   }
 
   if (fitOverview) {
-    animateCameraTo(getOverviewCamera(targetPositions), dur);
+    const camTarget = hasActiveSidebarFilters() && matchingNodeIds.size
+      ? getFilteredFitCamera(targetPositions)
+      : getOverviewCamera(targetPositions);
+    animateCameraTo(camTarget, dur);
   } else if (focusCamera) {
     animateCameraTo(getNodeFocusCamera(focusId, targetPositions), dur);
   } else if (!initialized) {
@@ -2121,7 +2161,15 @@ function pivotTo(nextId, options = {}) {
 
 function updateToolbarAndMetrics() {
   const touch = coarsePointer.matches;
-  $("networkMetrics").textContent = `${loreEntries.length} stories · ${corridorPlaces.length} places`;
+  if (hasActiveSidebarFilters()) {
+    const placeSet = new Set();
+    for (const id of matchingNodeIds) {
+      if (id.startsWith("place:")) placeSet.add(id);
+    }
+    $("networkMetrics").textContent = `${visibleLore.length} matching · ${placeSet.size} ${placeSet.size === 1 ? "place" : "places"}`;
+  } else {
+    $("networkMetrics").textContent = `${loreEntries.length} stories · ${corridorPlaces.length} places`;
+  }
   $("graphHint").textContent = touch
     ? "Tap to inspect · Tap again to zoom in · Pinch to zoom"
     : "Click any node to inspect · Double-click to zoom in · Drag to pan";
@@ -2309,16 +2357,19 @@ function drawCanvas(now) {
   if (!w || !h) return;
   ctx.clearRect(0, 0, w, h);
 
+  const mapFiltering = hasActiveSidebarFilters();
   const focusNode = nodeMap.get(focusId);
   const focusScreen = worldToScreen(focusNode.x, focusNode.y);
 
-  // 1. Subtle spotlight behind focused node
-  const spotR = Math.max(160, 300 * cam.scale);
-  const grad = ctx.createRadialGradient(focusScreen.x, focusScreen.y, 10, focusScreen.x, focusScreen.y, spotR);
-  grad.addColorStop(0, `rgba(219,195,147,${0.12 * localFactor + 0.04})`);
-  grad.addColorStop(1, "rgba(219,195,147,0)");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, h);
+  // 1. Subtle spotlight behind focused node (only when visible)
+  if (!mapFiltering || matchingNodeIds.has(focusId)) {
+    const spotR = Math.max(160, 300 * cam.scale);
+    const grad = ctx.createRadialGradient(focusScreen.x, focusScreen.y, 10, focusScreen.x, focusScreen.y, spotR);
+    grad.addColorStop(0, `rgba(219,195,147,${0.12 * localFactor + 0.04})`);
+    grad.addColorStop(1, "rgba(219,195,147,0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  }
 
   // 2. Concentric local rings (matching live adaptive ring radii & elliptical aspect)
   const ringAlpha = localFactor * (1 - corridorBlend);
@@ -2540,6 +2591,7 @@ function drawCanvas(now) {
       ctx.setLineDash([2, 3]);
       ctx.lineWidth = 1;
       for (const n of nodes) {
+        if (mapFiltering && !matchingNodeIds.has(n.id)) continue;
         const anchor = CORRIDOR_POS[n.id];
         if (!anchor) continue;
         const dWorld = Math.hypot(n.x - anchor.x, n.y - anchor.y);
@@ -2631,6 +2683,7 @@ function drawCanvas(now) {
   // 4. Edges
   const pendingLabels = [];
   for (const edge of edges) {
+    if (mapFiltering && (!matchingNodeIds.has(edge.a) || !matchingNodeIds.has(edge.b))) continue;
     const na = nodeMap.get(edge.a);
     const nb = nodeMap.get(edge.b);
     const sa = worldToScreen(na.x, na.y);
@@ -2722,7 +2775,7 @@ function drawCanvas(now) {
   }
 
   // 5. Golden traversal spark along the pivot path
-  if (pulseAnim) {
+  if (pulseAnim && (!mapFiltering || (matchingNodeIds.has(pulseAnim.fromId) && matchingNodeIds.has(pulseAnim.toId)))) {
     const t = (now - pulseAnim.start) / pulseAnim.duration;
     if (t >= 1) {
       pulseAnim = null;
@@ -2766,6 +2819,7 @@ function drawCanvas(now) {
 
 function updateNodeDOM() {
   const baseOverview = getOverviewCamera().scale;
+  const mapFiltering = hasActiveSidebarFilters();
   const isCompactCorridor = cam.scale < 0.24;
   const zoomVisualScale = clamp(
     Math.pow(cam.scale / 0.56, 0.40),
@@ -2773,14 +2827,19 @@ function updateNodeDOM() {
     1.12
   );
   const showRelBadges = cam.scale >= 0.34;
+  const revealFilteredLabels = mapFiltering && visibleLore.length <= 36;
 
   for (const n of nodes) {
     const el = n.el;
     if (!el) continue;
+    const hiddenByFilter = mapFiltering && !matchingNodeIds.has(n.id);
+    el.classList.toggle("is-filtered-out", hiddenByFilter);
+    if (hiddenByFilter) continue;
+
     const s = worldToScreen(n.x, n.y);
 
     const isHighlight = n.id === focusId || n.id === hoverId || n.hop === 1;
-    const compact = isCompactCorridor && n.type === "lore" && !isHighlight;
+    const compact = isCompactCorridor && n.type === "lore" && !isHighlight && !revealFilteredLabels;
     let depthScale = 0.88;
     if (n.id === focusId) depthScale = 1.08;
     else if (n.type === "place") depthScale = isCompactCorridor ? 0.96 : 1.02;
@@ -2798,7 +2857,7 @@ function updateNodeDOM() {
   }
 
   $("zoomLabel").textContent = `${Math.round((cam.scale / baseOverview) * 100)}%`;
-  $("fit").textContent = "Fit map";
+  $("fit").textContent = mapFiltering && matchingNodeIds.size ? "Fit results" : "Fit map";
 }
 
 function tick(now) {
@@ -2987,7 +3046,10 @@ viewport.addEventListener("lostpointercapture", clearPointer);
 $("plus").onclick = () => smoothZoom(1.28);
 $("minus").onclick = () => smoothZoom(0.76);
 $("fit").onclick = () => {
-  animateCameraTo(getOverviewCamera(), 520);
+  const target = hasActiveSidebarFilters() && matchingNodeIds.size
+    ? getFilteredFitCamera()
+    : getOverviewCamera();
+  animateCameraTo(target, 520);
   setTimeout(() => syncUrl(false), 540);
 };
 $("centerFocus").onclick = () => {
@@ -3077,7 +3139,7 @@ function renderActiveFilterChips() {
     btn.title = `Remove ${c.label} filter`;
     btn.onclick = () => {
       c.clear();
-      handleFilterChange();
+      handleFilterChange({ fit: true });
     };
     host.append(btn);
   }
@@ -3133,10 +3195,19 @@ function syncFilterControlsUI() {
   renderActiveFilterChips();
 }
 
-function handleFilterChange() {
+function handleFilterChange(opts = {}) {
+  const { fit = false } = opts;
   updateFilterMatches();
   syncFilterControlsUI();
   renderIndex();
+  updateToolbarAndMetrics();
+  if (fit && initialized && activePage === "graph") {
+    const camTarget = hasActiveSidebarFilters() && matchingNodeIds.size
+      ? getFilteredFitCamera()
+      : getOverviewCamera();
+    animateCameraTo(camTarget, 460);
+  }
+  requestFrame();
   syncUrl(false);
 }
 
@@ -3155,7 +3226,7 @@ if ($("placeFilter")) {
   }
   $("placeFilter").onchange = () => {
     placeFilter = $("placeFilter").value;
-    handleFilterChange();
+    handleFilterChange({ fit: true });
   };
 }
 if ($("eraFilter")) {
@@ -3165,13 +3236,13 @@ if ($("eraFilter")) {
   }
   $("eraFilter").onchange = () => {
     eraFilter = $("eraFilter").value;
-    handleFilterChange();
+    handleFilterChange({ fit: true });
   };
 }
 if ($("sortFilter")) {
   $("sortFilter").onchange = () => {
     sortOrder = $("sortFilter").value;
-    handleFilterChange();
+    handleFilterChange({ fit: false });
   };
 }
 
@@ -3188,7 +3259,7 @@ for (const name of categories) {
   }
   button.onclick = () => {
     category = name;
-    handleFilterChange();
+    handleFilterChange({ fit: true });
   };
   $("filters").append(button);
   $("archiveFilter").add(new Option(name === "All" ? "All themes" : name, name));
@@ -3206,7 +3277,7 @@ if ($("topicFilters")) {
     btn.innerHTML = `<span>${tName}</span><span class="pill-n">${count}</span>`;
     btn.onclick = () => {
       topicFilter = topicFilter === tName ? "All" : tName;
-      handleFilterChange();
+      handleFilterChange({ fit: true });
     };
     $("topicFilters").append(btn);
     if ($("archiveTopic")) $("archiveTopic").add(new Option(`${tName} (${count})`, tName));
@@ -3222,13 +3293,13 @@ if ($("moreFiltersBtn")) {
 if ($("pinnedOnlyBtn")) {
   $("pinnedOnlyBtn").onclick = () => {
     pinnedOnly = !pinnedOnly;
-    handleFilterChange();
+    handleFilterChange({ fit: true });
   };
 }
 if ($("hubsOnlyBtn")) {
   $("hubsOnlyBtn").onclick = () => {
     hubsOnly = !hubsOnly;
-    handleFilterChange();
+    handleFilterChange({ fit: true });
   };
 }
 
