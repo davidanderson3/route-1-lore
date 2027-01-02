@@ -994,91 +994,6 @@ const loreEntries = [
       ["Washington Post: Strip Tease (1997)", "https://www.washingtonpost.com/archive/lifestyle/1997/08/20/strip-tease/e5e66f6c-cd01-4116-8e5f-1c3fb8069e7f/"]
     ]
   },
-
-  // --- GREENBELT ---
-  {
-    id: "new-deal-town", place: "Greenbelt", year: "1937", theme: "Buildings",
-    title: "The New Deal town built from scratch", label: "New Deal town",
-    intro: "In 1937, Franklin D. Roosevelt’s Resettlement Administration built an entire planned town of curved walkways, pedestrian underpasses, and cooperative shops ringed by woods.",
-    story: "Created by the federal Resettlement Administration alongside Greendale, Wisconsin, and Greenhills, Ohio, Greenbelt welcomed its first residents on October 1, 1937. Planners arranged 885 Art Deco and Streamline Moderne homes in superblocks separated from car traffic by footpaths and pedestrian underpasses, encircled by a protective greenbelt of forest and a lake. Originally segregated as a whites-only federal project before later integrating, its cooperative core—Roosevelt Center—is now a National Historic Landmark.",
-    media: {
-      wiki: "Greenbelt_Historic_District",
-      fallbackWiki: "Greenbelt,_Maryland",
-      commonsQuery: "Roosevelt Center Greenbelt Maryland",
-      caption: "Greenbelt Historic District, built in 1937 by the New Deal’s Resettlement Administration."
-    },
-    sources: [
-      ["Greenbelt, Maryland", "https://en.wikipedia.org/wiki/Greenbelt,_Maryland"],
-      ["Greenbelt Historic District", "https://en.wikipedia.org/wiki/Greenbelt_Historic_District"],
-      ["Greenbelt Museum: History", "https://www.greenbeltmuseum.org/greenbelt-history"]
-    ]
-  },
-  {
-    id: "greenbelt-theatre", place: "Greenbelt", year: "1938 / 2015", theme: "Buildings",
-    title: "The 1938 Art Deco cinema the city bought to save", label: "Old Greenbelt Theatre",
-    intro: "Opened in September 1938 with Shirley Temple on screen, Roosevelt Center’s Streamline Moderne movie house survived a 2002 closure threat when the city stepped in.",
-    story: "Built as the centerpiece of Roosevelt Center’s cooperative shopping plaza, the Greenbelt Theatre opened on September 21, 1938, screening Little Miss Broadway under a sleek curved Art Deco marquee. When its private owner threatened to shutter the auditorium for retail in 2002, the City of Greenbelt bought the landmark outright, restored its lobby and 35mm projection booth in 2014–2015, and handed operations to a community nonprofit—keeping movies running in the heart of Old Greenbelt.",
-    media: {
-      commonsFile: "File:Old Greenbelt Theatre June 2020.jpg",
-      wiki: "Greenbelt_Cinema",
-      fallbackWiki: "Movie_theater",
-      commonsQuery: "Old Greenbelt Theatre Maryland",
-      caption: "Old Greenbelt Theatre (1938), the Streamline Moderne movie house at Roosevelt Center."
-    },
-    sources: [
-      ["Greenbelt Cinema", "https://en.wikipedia.org/wiki/Greenbelt_Cinema"],
-      ["Old Greenbelt Theatre: History", "https://www.greenbeltcinema.org/history/"]
-    ]
-  },
-  {
-    id: "goddard-space", place: "Greenbelt", year: "1959", theme: "Air & Mail",
-    title: "NASA’s first space flight center in the woods", label: "NASA Goddard",
-    intro: "Carved out of federal Beltsville agricultural land beside Greenbelt in 1959, NASA’s first space flight center went from early satellites to Hubble and the James Webb telescope.",
-    story: "Established on May 1, 1959—initially called the Beltsville Space Center before being named for rocket pioneer Robert H. Goddard—the sprawling Greenbelt campus became NASA’s first space flight center. Built on former USDA research land just a few miles from College Park’s 1909 aviation field, Goddard grew into the agency’s hub for uncrewed spacecraft, Earth observation, satellite tracking, and flagship observatories including the Hubble and James Webb Space Telescopes.",
-    media: {
-      wiki: "Goddard_Space_Flight_Center",
-      commonsQuery: "Goddard Space Flight Center Greenbelt",
-      caption: "NASA Goddard Space Flight Center in Greenbelt, established May 1, 1959."
-    },
-    sources: [
-      ["Goddard Space Flight Center", "https://en.wikipedia.org/wiki/Goddard_Space_Flight_Center"],
-      ["History of the Goddard Space Flight Center", "https://en.wikipedia.org/wiki/History_of_the_Goddard_Space_Flight_Center"]
-    ]
-  },
-  {
-    id: "fbi-hq-war", place: "Greenbelt", year: "2023–2026", theme: "Buildings",
-    title: "The FBI headquarters pick that sparked a D.C.-area civil war", label: "FBI HQ turf war",
-    intro: "After a 15-year Maryland-vs.-Virginia brawl, a federal appointee overruled her own panel to pick Greenbelt—setting off conflict-of-interest uproar and a 2026 court showdown.",
-    story: "In July 2023, a three-person federal site panel unanimously recommended Springfield, Virginia, for the new FBI headquarters—only for a top GSA official (a former Metro real-estate executive, while Metro owns the 61-acre Greenbelt station site) to override them and choose Greenbelt that November. FBI Director Christopher Wray publicly protested an alleged “potential conflict of interest,” lawmakers cried scandal, and a February 2025 GSA Inspector General report faulted the process while finding no ethics violation. When federal officials tried in 2025 to scrap Greenbelt and move the FBI to D.C.’s Ronald Reagan Building instead, Maryland and Prince George’s County sued—and in August 2026 a federal judge blocked the D.C. move, putting Greenbelt right back in play.",
-    media: {
-      wiki: "J._Edgar_Hoover_Building",
-      fallbackWiki: "Greenbelt_station",
-      commonsQuery: "Greenbelt Metro station",
-      caption: "Replacing D.C.’s J. Edgar Hoover Building set off a years-long tug-of-war centered on Greenbelt’s Metro site."
-    },
-    sources: [
-      ["Washington Post: Md. FBI site pick had flaws but no conflict of interest (2025)", "https://www.washingtonpost.com/dc-md-va/2025/02/03/fbi-headquarters-greenbelt-gsa-report/"],
-      ["AP News: Judge stops FBI headquarters move to D.C. office building (2026)", "https://apnews.com/article/fbi-headquarters-maryland-reagan-building-f5a77411bf54f3e17beb9cd41fd046a8"],
-      ["Maryland Attorney General: Greenbelt FBI HQ lawsuit victory", "https://oag.maryland.gov/News/pages/STATEMENT-Attorney-General-Brown-on-Victory-in-Lawsuit-to-Restore-FBI-Headquarters-Project-to-Greenbelt.aspx"]
-    ]
-  },
-  {
-    id: "sergey-brin", place: "Greenbelt", year: "1987–1993", theme: "People",
-    title: "Google’s co-founder raced through Prince George’s County", label: "Sergey Brin’s PG years",
-    intro: "Before co-founding Google at Stanford, Sergey Brin finished Greenbelt’s Eleanor Roosevelt High School in three years and graduated from UMD at age 19.",
-    story: "After his family immigrated from the Soviet Union and settled in Adelphi while his father Michael Brin taught math at the University of Maryland, young Sergey Brin sped through Eleanor Roosevelt High School in Greenbelt—finishing in 1990 after just three years while already taking college math classes. He enrolled straight into UMD College Park, where he earned honors degrees in mathematics and computer science in May 1993 at just 19 before heading to Stanford and launching Google five years later.",
-    media: {
-      wiki: "Sergey_Brin",
-      fallbackWiki: "Eleanor_Roosevelt_High_School_(Maryland)",
-      commonsQuery: "Eleanor Roosevelt High School Greenbelt",
-      caption: "Google co-founder Sergey Brin graduated from Greenbelt’s Eleanor Roosevelt High School (1990) and UMD (1993)."
-    },
-    sources: [
-      ["Sergey Brin", "https://en.wikipedia.org/wiki/Sergey_Brin"],
-      ["Moment Magazine: The Story of Sergey Brin", "https://momentmag.com/the-story-of-sergey-brin/"]
-    ]
-  },
-
   // --- ART STUDIOS, PERFORMANCES, FOOD FORESTS & NEIGHBORHOOD INITIATIVES ---
   {
     id: "dance-place", place: "Brookland", year: "1980 / 1986", theme: "Civic & Arts",
@@ -1219,54 +1134,6 @@ const loreEntries = [
     sources: [
       ["Anacostia Watershed Society", "https://www.anacostiaws.org/"],
       ["George Washington House (Bladensburg)", "https://en.wikipedia.org/wiki/George_Washington_House_(Bladensburg,_Maryland)"]
-    ]
-  },
-  {
-    id: "new-deal-cafe", place: "Greenbelt", year: "1937 / 1995", theme: "Civic & Arts",
-    title: "A 1937 co-op supermarket and the live-music café next door", label: "Greenbelt Co-op & Café",
-    intro: "Greenbelt’s 1937 Roosevelt Center grocery pioneered self-service shopping under member ownership—and in 2021 stepped in to co-run the cooperative music café right beside it.",
-    story: "When Greenbelt opened in October 1937, its cooperative food store ditched clerk-service counters so shoppers could browse aisles themselves—documented by Farm Security Administration photographers—and residents bought the enterprise outright in 1940. Decades later, in 1995, neighbors founded the member-owned New Deal Café next door as “Greenbelt’s living room” for nightly live folk, jazz, and local art. In 2021 the two Roosevelt Center co-ops teamed up directly, pairing the 1937 supermarket’s kitchen management with the café’s community performance stage.",
-    media: {
-      commonsFile: "File:Roosevelt Center (5575827227).jpg",
-      wiki: "New_Deal_Cafe",
-      fallbackWiki: "Coffeehouse",
-      commonsQuery: "Roosevelt Center Greenbelt Maryland",
-      caption: "Roosevelt Center in Greenbelt, home to the member-owned New Deal Café and Greenbelt Co-op Supermarket."
-    },
-    sources: [
-      ["New Deal Café", "https://en.wikipedia.org/wiki/New_Deal_Cafe"],
-      ["Greenbelt Co-op Supermarket & Pharmacy", "https://www.greenbelt.coop/"]
-    ]
-  },
-  {
-    id: "underpasses", place: "Greenbelt", year: "1937", theme: "Civic & Arts",
-    title: "Tunnels built so kids never had to cross a street", label: "1937 Underpasses",
-    intro: "Old Greenbelt’s original 1937 super-blocks include concrete pedestrian tunnels diving right beneath Crescent Road so walkers and cars never meet.",
-    story: "Designed by New Deal planners to separate foot traffic completely from automobiles, historic Greenbelt arranged its townhouses facing inward toward leafy interior walkways rather than streets. Where footpaths met main roadways like Crescent Road on the way to school or Roosevelt Center, builders sank grade-separated concrete pedestrian underpasses—an architectural oddity residents still walk and bike through every day.",
-    media: {
-      commonsFile: "File:Greenbelt Pedestrian Walkway Underpass.JPG",
-      wiki: "Subway_(underpass)",
-      commonsQuery: "Greenbelt Pedestrian Walkway Underpass",
-      caption: "One of Greenbelt’s original 1937 concrete pedestrian underpasses carrying walkways beneath town streets."
-    },
-    sources: [
-      ["Greenbelt Historic District", "https://en.wikipedia.org/wiki/Greenbelt_Historic_District"],
-      ["Greenbelt Museum", "https://www.greenbeltmuseum.org/"]
-    ]
-  },
-  {
-    id: "tool-library", place: "Greenbelt", year: "Present day", theme: "Civic & Arts",
-    title: "Checking out a circular saw like a library book", label: "Greenbelt Tool Library",
-    intro: "Inside Roosevelt Center’s Granite Building, a volunteer cooperative lends hundreds of saws, garden tools, and kitchen gadgets—and runs Repair Cafés to fix broken gear.",
-    story: "Carrying Greenbelt’s cooperative streak into the modern maker movement, the nonprofit Greenbelt Makerspace and Tool Library lets members borrow hundreds of home-repair, gardening, crafting, and kitchen tools for a sliding-scale annual fee. Alongside tool lending, volunteer tinkerers host regular Repair Cafés where neighbors bring broken lamps, small appliances, and bicycles to be fixed instead of trashed.",
-    media: {
-      wiki: "Tool_library",
-      fallbackWiki: "Greenbelt_Historic_District",
-      commonsQuery: "tool library workshop",
-      caption: "Greenbelt Makerspace’s volunteer-run Tool Library and Repair Cafés operate out of Roosevelt Center."
-    },
-    sources: [
-      ["Greenbelt Makerspace & Tool Library", "https://www.greenbeltmakers.org/"]
     ]
   },
 
@@ -1447,22 +1314,6 @@ const loreEntries = [
       ["The Diamondback", "https://dbknews.com/"]
     ]
   },
-  {
-    id: "greenbelt-reparations", place: "Greenbelt", year: "2021–2025", theme: "Civic & Arts",
-    title: "Greenbelt voters approve a reparations commission at the ballot box", label: "Greenbelt Reparations",
-    intro: "In November 2021, 63% of Greenbelt voters passed Referendum No. 2094—launching a 21-member commission to reckon with the 1937 New Deal town’s whites-only founding.",
-    story: "Built by the federal government in 1937 as a model cooperative suburb that explicitly barred Black families for its first decades, Greenbelt took an unusual step in November 2021: residents voted 1,522 to 910 on Referendum No. 2094 to create a 21-member Reparations Commission by direct ballot measure. Appointed in late 2022 and convening in February 2023, the commission partnered with the Greenbelt Museum and University of Maryland researchers through 2025 to document harms to African American and Native American residents and weigh local remedies.",
-    media: {
-      wiki: "Reparations_for_slavery_in_the_United_States",
-      fallbackWiki: "Ballot_box",
-      commonsQuery: "voting ballot box local referendum",
-      caption: "Reparations advocacy and civic ballot action; Greenbelt voters approved a municipal Reparations Commission by a 63% majority in November 2021."
-    },
-    sources: [
-      ["City of Greenbelt — Reparations Commission", "https://www.greenbeltmd.gov/"],
-      ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
-    ]
-  },
 
   // Deeper historical & civic cuts across the corridor
   {
@@ -1640,38 +1491,6 @@ const loreEntries = [
     sources: [
       ["2001 College Park, Maryland tornado", "https://en.wikipedia.org/wiki/2001_College_Park,_Maryland_tornado"],
       ["WUSA9", "https://www.wusa9.com/"]
-    ]
-  },
-  {
-    id: "news-review-scotus", place: "Greenbelt", year: "1970", theme: "Civic & Arts",
-    title: "Greenbelt’s volunteer newspaper wins at the Supreme Court", label: "News Review v. Bresler",
-    intro: "When a developer and state lawmaker sued the volunteer-run Greenbelt News Review for reporting that residents called his council tactics “blackmail,” the paper won unanimously at the U.S. Supreme Court.",
-    story: "Publishing weekly since Greenbelt’s 1937 founding without missing an issue, the volunteer-staffed Greenbelt News Review faced an existential libel lawsuit from real estate developer and Maryland delegate Charles Bresler after quoting citizens who called his heated zoning negotiations “blackmail.” In Greenbelt Cooperative Publishing Ass’n v. Bresler (1970), the U.S. Supreme Court ruled unanimously for the city’s paper—establishing that “rhetorical hyperbole” in heated public debate is protected by the First Amendment.",
-    media: {
-      wiki: "Greenbelt_News_Review",
-      fallbackWiki: "Newspaper",
-      commonsQuery: "community newspaper printing press journalism",
-      caption: "The volunteer-run Greenbelt News Review, whose 1970 U.S. Supreme Court libel victory strengthened First Amendment protection for local journalism."
-    },
-    sources: [
-      ["Greenbelt Cooperative Publishing Ass'n v. Bresler", "https://en.wikipedia.org/wiki/Greenbelt_Cooperative_Publishing_Ass%27n,_Inc._v._Bresler"],
-      ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
-    ]
-  },
-  {
-    id: "mother-and-child", place: "Greenbelt", year: "1939", theme: "Civic & Arts",
-    title: "Lenore Thomas Straus’s 1939 Mother and Child", label: "Mother & Child Statue",
-    intro: "Carved in limestone in 1939 by Resettlement Administration sculptor Lenore Thomas Straus, Mother and Child anchors the north end of Greenbelt’s Roosevelt Center mall.",
-    story: "Hired by the federal Resettlement Administration to give Greenbelt’s Streamline Moderne town square a human centerpiece, sculptor Lenore Thomas Straus carved her monumental limestone Mother and Child in 1939—depicting a mother offering her child a drink of water. Standing at the north end of Roosevelt Center mall alongside her bas-reliefs on the Community Center, the statue remains the enduring visual emblem of FDR’s planned cooperative town.",
-    media: {
-      commonsFile: "File:Mother and Child Greenbelt 2018.jpg",
-      wiki: "Lenore_Thomas_Straus",
-      commonsQuery: "Mother and Child statue Greenbelt Maryland",
-      caption: "Lenore Thomas Straus’s 1939 limestone Mother and Child statue at Roosevelt Center in Greenbelt."
-    },
-    sources: [
-      ["Lenore Thomas Straus", "https://en.wikipedia.org/wiki/Lenore_Thomas_Straus"],
-      ["Greenbelt Museum", "https://www.greenbeltmuseum.org/"]
     ]
   },
   {
@@ -1891,38 +1710,6 @@ const loreEntries = [
     ]
   },
   {
-    id: "chasanow-red-scare", place: "Greenbelt", year: "1953–1957", theme: "People",
-    title: "Neighbor whispers, the FBI, and Greenbelt’s Red Scare movie", label: "Chasanow Red Scare",
-    intro: "In 1953, secret FBI informants whispered that Greenbelt civic leader Abraham Chasanow belonged to a “radical group”—getting him suspended from the Navy until 97 affidavits cleared him and inspired a Hollywood film.",
-    story: "Because Greenbelt was built in 1937 around government-planned cooperatives, McCarthy-era rumor mills loved casting it as a hotbed of radicals. In July 1953, longtime Navy Hydrographic Office civilian and Greenbelt leader Abraham Chasanow was abruptly suspended without pay as a “security risk” based on anonymous whispers to the FBI. Rallying 97 character affidavits from neighbors, colleagues, and admirals, Chasanow won full exoneration in May 1954—and Pulitzer-winning journalist Anthony Lewis’s reporting turned his Greenbelt ordeal into the 1956–57 20th Century Fox film Three Brave Men starring Ernest Borgnine.",
-    media: {
-      wiki: "Three_Brave_Men",
-      fallbackWiki: "McCarthyism",
-      commonsQuery: "1950s federal security hearing Red Scare",
-      caption: "The 1957 film Three Brave Men dramatized Greenbelt resident Abraham Chasanow’s real-life 1953 battle to clear his name during the Red Scare."
-    },
-    sources: [
-      ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"],
-      ["Three Brave Men (Wikipedia)", "https://en.wikipedia.org/wiki/Three_Brave_Men"]
-    ]
-  },
-  {
-    id: "beltway-plaza-saga", place: "Greenbelt", year: "2018–2025", theme: "Buildings",
-    title: "The never-ending Beltway Plaza Mall makeover saga", label: "Beltway Plaza Saga",
-    intro: "Dismissed by outsiders as a 1963 “dead mall” yet bustling with immigrant-owned shops, Greenbelt’s Beltway Plaza won approval for a 2,500-home overhaul—then spent years stuck in limbo.",
-    story: "Since 2018, few Greenbelt topics have sparked more council wrangling and neighborhood gossip than Quantum Companies’ grand plan to wrap 54-acre Beltway Plaza Mall in up to 2,500 apartments, a hotel, and pedestrian plazas. Residents split over Greenbelt Road traffic, school crowding, and the fate of independent immigrant shops keeping the retro mall lively even as national anchors like TJ Maxx and Joann departed. After intense hearings won Phase 1 approval (750 apartments, a 92-room hotel, and a 27,000-square-foot city rec hall) in September 2021, years of delays left the vintage 1963 footprint largely unchanged into 2025.",
-    media: {
-      wiki: "Beltway_Plaza_Mall",
-      fallbackWiki: "Shopping_mall",
-      commonsQuery: "Beltway Plaza Mall Greenbelt Maryland",
-      caption: "Beltway Plaza Mall in Greenbelt, one of Prince George’s County’s earliest indoor shopping centers, now slated for mixed-use redevelopment."
-    },
-    sources: [
-      ["UrbanTurf", "https://dc.urbanturf.com/"],
-      ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
-    ]
-  },
-  {
     id: "west-hyattsville-metro", place: "Hyattsville", year: "1993 / 2018–2026", theme: "Transit",
     title: "West Hyattsville Metro’s 25-year floodplain wait", label: "West Hyattsville Metro",
     intro: "Opened in December 1993 surrounded by surface parking, an old industrial brownfield, and the Northwest Branch 100-year floodplain, West Hyattsville Metro waited a quarter-century before apartments and clinics finally arrived.",
@@ -1971,23 +1758,6 @@ const loreEntries = [
     sources: [
       ["Joe Hicks Ceramics", "https://www.joehicksceramics.com/"],
       ["Hyattsville Wire", "https://www.hyattsvillewire.com/"]
-    ]
-  },
-  {
-    id: "greenbelt-pottery", place: "Greenbelt", year: "Present day", theme: "Civic & Arts",
-    title: "Upstairs kilns inside Greenbelt’s 1937 Community Center", label: "Greenbelt Pottery Studio",
-    intro: "On the second floor of Greenbelt’s Art Deco Community Center at 15 Crescent Road, municipal pottery rooms run wheels, multiple kilns, outdoor Raku firings, and Artists-in-Residence.",
-    story: "Tucked into Rooms 304 and 305 of Greenbelt’s historic 1937 Community Center—the same landmark building adorned with Lenore Thomas Straus’s New Deal bas-reliefs—the City of Greenbelt’s recreation department runs a full community ceramics studio. Separate hand-building, wheel-throwing, and kiln rooms host beginner-to-advanced classes, open studio hours, outdoor Raku firings, and resident ceramic artists continuing the city’s 1937 cooperative craft tradition.",
-    media: {
-      commonsFile: "File:2008 04 02 - Greenbelt - Community Center.jpg",
-      wiki: "Ceramic_art",
-      fallbackWiki: "Pottery",
-      commonsQuery: "Greenbelt Community Center Maryland",
-      caption: "Greenbelt Community Center (the 1937 Center School), home to Greenbelt’s public pottery studio and ceramics co-op."
-    },
-    sources: [
-      ["City of Greenbelt — Community Center", "https://www.greenbeltmd.gov/"],
-      ["Greenbelt Online", "https://www.greenbeltonline.org/"]
     ]
   },
   {
@@ -2186,22 +1956,6 @@ const loreEntries = [
     ]
   },
   {
-    id: "greenbelt-integration", place: "Greenbelt", year: "1963–1966 / 2013", theme: "People",
-    title: "7-H Southway and the 1966 desegregation of Old Greenbelt", label: "Greenbelt Integration",
-    intro: "Built by a mixed-race workforce in 1937 yet kept all-white for nearly 30 years, Old Greenbelt’s housing barrier cracked on February 12, 1966 when Angela and Rivers Williams moved into 7-H Southway.",
-    story: "Though Black and white laborers worked side by side to build New Deal Greenbelt in 1937, Jim Crow rules barred Black families from living in the cooperative city for almost three decades. Around 1963, residents formed Greenbelt Citizens for Fair Housing to challenge real estate steering; working with the group, Pastor Angela (“Angie”) Williams and Rivers Williams moved into 7-H Southway in Greenbelt Homes Incorporated on February 12, 1966, breaking the barrier in Old Greenbelt. In 2013, the city elected Emmett Jordan as its first Black mayor.",
-    media: {
-      commonsFile: "File:Greenbelt Museum Exterior 1.jpg",
-      wiki: "Fair_Housing_Act",
-      commonsQuery: "Greenbelt Museum historic house Maryland",
-      caption: "Historic 1937 Greenbelt Homes rowhouse (now the Greenbelt Museum), part of the cooperative community integrated in 1966."
-    },
-    sources: [
-      ["Greenbelt Museum", "https://www.greenbeltmuseum.org/"],
-      ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
-    ]
-  },
-  {
     id: "vanadu-house", place: "Hyattsville", year: "2000–present", theme: "Civic & Arts",
     title: "Vanadu Art House: a Hirshhorn conservator’s metal-encrusted bungalow", label: "Vanadu Art House",
     intro: "After 23 years conserving modern masters at the Hirshhorn Museum, A. Clarke Bedford wrapped his 1918 Hyattsville bungalow—and his daily commuter vans—in salvaged metal, appliances, and spires.",
@@ -2285,22 +2039,6 @@ const loreEntries = [
     sources: [
       ["Riversdale Historical Society", "https://www.riversdale.org/"],
       ["Historical Marker Database — Calvert Cemetery", "https://www.hmdb.org/"]
-    ]
-  },
-  {
-    id: "greenbelt-hidden-cemeteries", place: "Greenbelt", year: "1768–1850s / Present", theme: "Buildings",
-    title: "The 1700s farm cemeteries swallowed by Old Greenbelt’s woods", label: "Greenbelt Wooded Graves",
-    intro: "When the New Deal bought 2,623 acres of farmland in 1935 to build Greenbelt, it absorbed secluded 18th-century Hamilton, Walker, and Turner family burying grounds still tucked into the city’s woods.",
-    story: "Follow the walking path past the Greenbelt Homes, Inc. offices and community gardens at 1 Hamilton Place, and the 1937 planned city gives way to the Hamilton Cemetery—holding pre–Civil War graves on 1768’s “Hamilton’s Purchase,” with weathered marble stones sheltered inside a locked display case. Nearby, the Walker family burying ground recalls Scottish Jacobite settlers who built Toaping Castle around 1750, while the wrought-iron-fenced Turner Cemetery survives near Ivy Lane—all now documented under Greenbelt’s Cemetery Preservation Master Plan.",
-    media: {
-      wiki: "Gravestone",
-      fallbackWiki: "Greenbelt_Historic_District",
-      commonsQuery: "historic woodland family cemetery iron fence Maryland",
-      caption: "Hidden 18th- and 19th-century Hamilton, Walker, and Turner family graves survive inside Greenbelt’s wooded greenbelt."
-    },
-    sources: [
-      ["City of Greenbelt — Cemetery Preservation", "https://www.greenbeltmd.gov/"],
-      ["Greenbelt Museum", "https://www.greenbeltmuseum.org/"]
     ]
   },
 
@@ -2437,22 +2175,6 @@ const loreEntries = [
     ]
   },
   {
-    id: "greenbelt-three-sisters", place: "Greenbelt", year: "2008–present", theme: "Civic & Arts",
-    title: "CHEARS Food Forest and Greenbelt’s Three Sisters Gardens", label: "Greenbelt Food Forest",
-    intro: "From a quarter-acre edible forest at Springhill Lake to Indigenous corn-beans-squash demonstration gardens at Schrom Hills Park, Greenbelt’s CHEARS turned public lawns into living classrooms.",
-    story: "Working with permaculture designer Lincoln Smith—the same designer behind Hyattsville’s Emerson Street Food Forest—the Chesapeake Education, Arts and Research Society (CHEARS) planted Greenbelt’s quarter-acre Food Forest beside the Springhill Lake Recreation Center on Cherrywood Lane to pair fruit and nut trees with natural stormwater capture. Across town at Schrom Hills Park and other municipal plots, CHEARS’s Three Sisters Demonstration Gardens teach traditional Haudenosaunee corn, beans, and squash companion planting alongside Greenbelt’s historic 1937 allotment garden tradition.",
-    media: {
-      wiki: "Three_Sisters_(agriculture)",
-      fallbackWiki: "Companion_planting",
-      commonsQuery: "Three Sisters garden corn beans squash permaculture",
-      caption: "Three Sisters companion planting (corn, beans, and squash), taught at Greenbelt’s CHEARS demonstration gardens alongside the Springhill Lake Food Forest."
-    },
-    sources: [
-      ["CHEARS: Earth Squad & Gardens", "https://chears.org/"],
-      ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
-    ]
-  },
-  {
     id: "national-arboretum", place: "Woodridge", year: "1828 / 1927", theme: "Buildings",
     title: "The 1828 U.S. Capitol columns standing in an Arboretum meadow", label: "National Arboretum",
     intro: "Just south of Woodridge across New York Avenue and Bladensburg Road, 22 sandstone columns removed from the U.S. Capitol rise like classical ruins inside a 446-acre federal botanical garden.",
@@ -2498,54 +2220,6 @@ const loreEntries = [
     sources: [
       ["Town of Cheverly: History", "https://www.cheverly-md.gov/"],
       ["Cheverly, Maryland (Wikipedia)", "https://en.wikipedia.org/wiki/Cheverly,_Maryland"]
-    ]
-  },
-  {
-    id: "greenbelt-park-nps", place: "Greenbelt", year: "1950–present", theme: "Civic & Arts",
-    title: "Greenbelt Park’s 1,176-acre federal forest and campground", label: "Greenbelt Park (NPS)",
-    intro: "Tucked between East Riverdale, Berwyn Heights, and Old Greenbelt right off the Baltimore–Washington Parkway sits a 1,176-acre National Park Service forest with 174 campsites.",
-    story: "Originally acquired in the 1930s as part of the Resettlement Administration’s protective forested belt around Greenbelt, 1,176 acres of rolling tulip-poplar and oak woods were transferred to the National Park Service in 1950 as Greenbelt Park. Today its nine miles of trails, Sweetgum Picnic Area, and 174-site campground form the closest National Park campground to Washington, D.C., buffering the Route 1 corridor along the Baltimore–Washington Parkway.",
-    media: {
-      wiki: "Greenbelt_Park",
-      fallbackWiki: "National_Park_Service",
-      commonsQuery: "Greenbelt Park Maryland trail forest",
-      caption: "Wooded trails inside 1,176-acre Greenbelt Park, managed by the National Park Service since 1950."
-    },
-    sources: [
-      ["NPS: Greenbelt Park", "https://www.nps.gov/gree/"],
-      ["Greenbelt Park (Wikipedia)", "https://en.wikipedia.org/wiki/Greenbelt_Park"]
-    ]
-  },
-  {
-    id: "buddy-attick-lake", place: "Greenbelt", year: "1936–present", theme: "Civic & Arts",
-    title: "Buddy Attick Lake, dug by Depression-era crews for Greenbelt", label: "Buddy Attick Lake",
-    intro: "Before the first families moved into Old Greenbelt in 1937, federal relief workers dammed a woodland stream to build a 23-acre lake encircled by a 1.3-mile forested path.",
-    story: "Excavated in 1936 by federal relief laborers using hand tools and mule-drawn scrapers as part of the original New Deal town plan, Greenbelt Lake was later renamed Albert S. “Buddy” Attick Lake Park in honor of the city’s longtime public works superintendent. Today its 1.3-mile shaded perimeter loop draws walkers, birders, and kayakers right beside Old Greenbelt’s original 1937 courts.",
-    media: {
-      commonsFile: "File:Greenbelt - Albert S Buddy Attick Lake Park 01.JPG",
-      wiki: "Greenbelt_Lake",
-      fallbackWiki: "Lake",
-      commonsQuery: "Buddy Attick Lake Park Greenbelt Maryland",
-      caption: "Albert S. “Buddy” Attick Lake Park in Greenbelt, excavated in 1936 as part of the original New Deal town plan."
-    },
-    sources: [
-      ["City of Greenbelt: Buddy Attick Lake Park", "https://www.greenbeltmd.gov/"]
-    ]
-  },
-  {
-    id: "beltsville-barc", place: "Greenbelt", year: "1910 / 1934–present", theme: "Civic & Arts",
-    title: "BARC and the Beltsville Small White turkey", label: "USDA Beltsville (BARC)",
-    intro: "Just north of Greenbelt and College Park stretches a 6,500-acre federal agricultural research farm—where USDA scientists engineered a compact holiday turkey for apartment ovens.",
-    story: "Founded by the USDA in 1910 and expanded dramatically during the New Deal, the Henry A. Wallace Beltsville Agricultural Research Center (BARC) spans roughly 6,500 acres of experimental barns, fields, and woods directly north of Greenbelt and College Park. Among hundreds of breakthroughs in crop genetics and soil science, BARC breeders famously developed the Beltsville Small White turkey in the 1930s and 1940s to fit smaller urban refrigerators and ovens.",
-    media: {
-      wiki: "Henry_A._Wallace_Beltsville_Agricultural_Research_Center",
-      fallbackWiki: "Beltsville_Small_White",
-      commonsQuery: "Beltsville Agricultural Research Center Maryland",
-      caption: "The USDA Henry A. Wallace Beltsville Agricultural Research Center just north of Greenbelt and College Park."
-    },
-    sources: [
-      ["USDA ARS: Beltsville Agricultural Research Center", "https://www.ars.usda.gov/"],
-      ["Beltsville Agricultural Research Center (Wikipedia)", "https://en.wikipedia.org/wiki/Henry_A._Wallace_Beltsville_Agricultural_Research_Center"]
     ]
   },
   {
@@ -2991,12 +2665,6 @@ const corridorPlaces = [
     summary: "An incorporated town platted in 1888 as Charlton Heights above the Indian Creek valley and chartered on April 2, 1896—tucked between College Park, Lake Artemesia, and Greenbelt.",
     detour: true,
     media: { wiki: "Berwyn_Heights,_Maryland", commonsQuery: "Berwyn Heights Maryland", caption: "Town of Berwyn Heights, Maryland." }
-  },
-  {
-    name: "Greenbelt", code: "GB", region: "Prince George’s County, Maryland",
-    summary: "An incorporated Prince George’s County city built in 1937 as one of three federally planned New Deal “greenbelt towns,” famed for its Streamline Moderne cooperative center, pedestrian underpasses, and NASA Goddard Space Flight Center.",
-    detour: true,
-    media: { wiki: "Greenbelt,_Maryland", fallbackWiki: "Greenbelt_Historic_District", commonsQuery: "Roosevelt Center Greenbelt Maryland", caption: "City of Greenbelt, Maryland." }
   }
 ];
 
@@ -3018,16 +2686,13 @@ const corridorLinks = [
   { from: "place:Edmonston", to: "place:Riverdale Park", kind: "detour", label: "NE Branch" },
   { from: "place:Edmonston", to: "place:Riverdale", kind: "detour", label: "Kenilworth Ave" },
   { from: "place:Riverdale Park", to: "place:Riverdale", kind: "detour", label: "Across Kenilworth Ave" },
-  { from: "place:Riverdale", to: "place:Greenbelt", kind: "detour", label: "B-W Pkwy / Kenilworth" },
   { from: "place:Hyattsville", to: "place:University Park", kind: "corridor", label: "Route 1 / MD 410" },
   { from: "place:University Park", to: "place:Riverdale Park", kind: "detour", label: "Across Route 1" },
   { from: "place:Hyattsville", to: "place:Riverdale Park", kind: "corridor", label: "Route 1" },
   { from: "place:University Park", to: "place:College Park", kind: "corridor", label: "Route 1" },
   { from: "place:Riverdale Park", to: "place:College Park", kind: "corridor", label: "Route 1" },
   { from: "place:College Park", to: "place:Berwyn Heights", kind: "detour", label: "Berwyn Rd / Indian Creek" },
-  { from: "place:Riverdale", to: "place:Berwyn Heights", kind: "detour", label: "Kenilworth Ave" },
-  { from: "place:Berwyn Heights", to: "place:Greenbelt", kind: "detour", label: "Greenbelt Rd" },
-  { from: "place:College Park", to: "place:Greenbelt", kind: "detour", label: "Greenbelt Rd" }
+  { from: "place:Riverdale", to: "place:Berwyn Heights", kind: "detour", label: "Kenilworth Ave" }
 ];
 
 const loreConnections = [
@@ -3093,7 +2758,6 @@ const loreConnections = [
   { from: "driskell-park", to: "lakeland-lake", kind: "thread", label: "Black heritage & parks", why: "Both county parks carry local Black history—Driskell’s overturned 1927 racial covenant and historic Lakeland beside Lake Artemesia." },
   { from: "bunche-house", to: "driskell-park", kind: "thread", label: "Black scholars & neighbors", why: "Both honor pioneering 20th-century Black scholars who made their homes here—Nobel laureate Ralph Bunche and art historian David C. Driskell." },
   { from: "bunche-house", to: "siss-tavern", kind: "thread", label: "Howard University circles", why: "Ralph Bunche chaired Howard’s political science department during the era when D.C.’s Howard Theatre crowd crossed into North Brentwood." },
-  { from: "new-deal-town", to: "driskell-park", kind: "thread", label: "Segregated planning era", why: "Both reflect 1920s–1930s racial exclusion in Prince George’s County—Greenbelt opened whites-only in 1937, a decade after Magruder Park’s 1927 covenant." },
   { from: "hyattsville-crossing", to: "driskell-park", kind: "thread", label: "2020s renaming waves", why: "Hyattsville renamed both landmarks in the early 2020s—Magruder Park became Driskell Park in 2021, and Prince George’s Plaza Metro followed in 2022." },
   { from: "vote-16", to: "driskell-park", kind: "thread", label: "Hyattsville civic reforms", why: "Both highlight Hyattsville’s modern municipal reforms—expanding youth voting in 2015 and expunging its 1927 park covenant in 2021." },
 
@@ -3124,7 +2788,6 @@ const loreConnections = [
   { from: "green-street", to: "crossing", kind: "thread", label: "Anacostia floodwaters", why: "Edmonston’s flood-prone basin drains into the same Anacostia branch system that converges near the Route 1 bridge." },
   { from: "green-street", to: "silted-port", kind: "thread", label: "Anacostia watershed", why: "Green Street’s bioswales and permeable pavement cut stormwater runoff heading straight toward Bladensburg’s riverfront." },
   { from: "exorcist-lore", to: "place:Bladensburg", kind: "place-link", label: "Town of Cottage City", why: "The real 1949 house stood in the Town of Cottage City, tucked between the City of Mount Rainier and the Town of Bladensburg." },
-  { from: "exorcist-lore", to: "goddard-space", kind: "thread", label: "Boy became NASA engineer", why: "Ronald Hunkeler—the boy behind the 1949 Exorcist story—grew up to work as a NASA engineer in Maryland’s aerospace corridor." },
 
   // Riversdale, Riverdale, University Park, Purple Line & Whole Foods
   { from: "plummer-diary", to: "missing-s", kind: "thread", label: "Same Riversdale estate", why: "Adam Francis Plummer kept his diary while enslaved at the Calvert family’s Riversdale plantation—the estate that gave Riverdale Park its name." },
@@ -3157,7 +2820,6 @@ const loreConnections = [
   { from: "no-storefronts", to: "bloomfield", kind: "thread", label: "University Park origins", why: "University Park grew around the Bloomfield estate with strict residential covenants forbidding commercial storefronts." },
   { from: "no-storefronts", to: "sears-houses", kind: "thread", label: "1920s suburban boom", why: "Both grew out of the 1920s Route 1 housing boom—Mount Rainier with kit bungalows and University Park as a strictly residential enclave." },
   { from: "no-storefronts", to: "queens-chapel-barricade", kind: "thread", label: "Fiercely residential town", why: "From banning shops to barricading cut-through commuters, University Park built its identity around keeping its streets quiet." },
-  { from: "no-storefronts", to: "new-deal-town", kind: "thread", label: "Planned 1930s suburbs", why: "Contrasting 1920s–30s planned suburbs—University Park banned all retail inside town, while Greenbelt built a central cooperative plaza." },
 
   // Aviation, Rail, UMD, Green Line & Greenbelt
   { from: "ercoupe", to: "berliner", kind: "thread", label: "Both by Henry Berliner", why: "Aviation pioneer Henry Berliner built early helicopters at College Park Airport and later founded ERCO in Riverdale to mass-produce the Ercoupe." },
@@ -3165,8 +2827,6 @@ const loreConnections = [
   { from: "berliner", to: "airmail", kind: "thread", label: "Same College Park Airport", why: "Both milestones unfolded at College Park Airport—regular U.S. airmail in 1918 and Henry Berliner’s helicopter flights starting in 1920." },
   { from: "van-deman", to: "airmail", kind: "thread", label: "Same 1909 Wright field", why: "Bernetta Miller’s 1912 flights and the 1918 airmail launches both used the same Wright brothers airfield at College Park." },
   { from: "van-deman", to: "berliner", kind: "thread", label: "Same College Park Airport", why: "Two early aviation firsts at College Park Airport—the first woman to fly a military demo (1912) and controlled helicopter flights (1920s)." },
-  { from: "goddard-space", to: "airmail", kind: "thread", label: "Biplanes to satellites", why: "Just four decades separated College Park’s 1918 airmail biplanes from NASA opening Goddard Space Flight Center in neighboring Greenbelt." },
-  { from: "goddard-space", to: "berliner", kind: "thread", label: "PG County aerospace", why: "Both anchor Prince George’s County’s aviation-to-space arc—from Berliner’s 1920s rotorcraft in College Park to NASA Goddard next door." },
   { from: "postmaster", to: "airmail", kind: "thread", label: "Postal milestones", why: "Two local U.S. Postal Service firsts along Route 1—Hyattsville’s 1859 post office naming the future city and College Park’s 1918 airmail field." },
   { from: "postmaster", to: "great-fire", kind: "thread", label: "B&O Railroad corridor", why: "Hyattsville’s B&O station anchored the same rail line that rushed D.C. fire engines toward the 1912 College Park campus blaze." },
   { from: "great-fire", to: "place:Hyattsville", kind: "place-link", label: "Boarded displaced students", why: "After the 1912 fire destroyed the campus barracks, displaced students boarded in Hyattsville and College Park so classes resumed in six days." },
@@ -3178,22 +2838,13 @@ const loreConnections = [
   { from: "henson", to: "place:Hyattsville", kind: "place-link", label: "Northwestern High (1954)", why: "Jim Henson graduated from Hyattsville’s Northwestern High School in 1954 before enrolling at UMD." },
   { from: "henson", to: "place:University Park", kind: "place-link", label: "Childhood hometown", why: "Jim Henson grew up in University Park after his family moved to Maryland in 1948." },
   { from: "boondocks-dbk", to: "henson", kind: "thread", label: "UMD student creators", why: "Both launched iconic pop-culture creations while UMD undergraduates—Jim Henson’s early puppets in the 1950s and Aaron McGruder’s comic strip in 1996." },
-  { from: "boondocks-dbk", to: "sergey-brin", kind: "thread", label: "1990s UMD standouts", why: "Two famous 1990s UMD undergraduates—Sergey Brin (class of 1993) and Aaron McGruder, who debuted The Boondocks in The Diamondback in 1996." },
   { from: "boondocks-dbk", to: "driskell-park", kind: "thread", label: "PG County Black arts", why: "Two major voices in Black visual culture tied to Prince George’s County—scholar David C. Driskell and cartoonist Aaron McGruder." },
-  { from: "sergey-brin", to: "place:College Park", kind: "place-link", label: "UMD class of 1993", why: "Growing up in Greenbelt, Sergey Brin studied math and computer science at the University of Maryland, graduating in 1993." },
-  { from: "sergey-brin", to: "henson", kind: "thread", label: "Famous UMD alumni", why: "Two of UMD’s best-known alumni who grew up right along this stretch—Jim Henson in University Park and Sergey Brin in Greenbelt." },
-  { from: "sergey-brin", to: "goddard-space", kind: "thread", label: "Greenbelt STEM corridor", why: "Brin’s parents both worked in the same Greenbelt–College Park science hub—his mother at NASA Goddard and his father in UMD math." },
   { from: "thirsty-turtle", to: "route-1-beating", kind: "thread", label: "2010 Route 1 nightlife", why: "Both 2010 flashpoints put College Park’s Route 1 bar strip under national scrutiny—the March post-game beating and October’s Thirsty Turtle raid." },
   { from: "route-1-beating", to: "testudo-fire", kind: "thread", label: "UMD campus flashpoints", why: "Two 2010s viral College Park moments—the 2010 Route 1 post-game riot video and the 2013 finals-week Testudo blaze." },
   { from: "hyattsville-crossing", to: "queens-chapel-barricade", kind: "thread", label: "Green Line construction", why: "Building the Green Line through Prince George’s Plaza triggered the cut-through traffic that pushed University Park to barricade Queens Chapel Road." },
   { from: "hyattsville-crossing", to: "lakeland-lake", kind: "thread", label: "1980s–93 Green Line build", why: "Both were reshaped by the same 1980s–1993 Green Line construction—bringing a station to Hyattsville and excavating gravel to form Lake Artemesia." },
-  { from: "fbi-hq-war", to: "lakeland-lake", kind: "thread", label: "Greenbelt Green Line site", why: "The proposed Greenbelt FBI headquarters site sits right beside the Green Line terminus just north of Lake Artemesia." },
-  { from: "fbi-hq-war", to: "new-deal-town", kind: "thread", label: "Federal mega-projects", why: "From the 1937 New Deal planned town to the 2023 FBI headquarters selection, Greenbelt has repeatedly been shaped by federal land bets." },
-  { from: "fbi-hq-war", to: "goddard-space", kind: "thread", label: "Federal agencies in Greenbelt", why: "The City of Greenbelt already hosts NASA Goddard; the FBI headquarters fight centered on bringing a second huge federal campus to the city." },
-  { from: "new-deal-town", to: "lakeland-lake", kind: "thread", label: "Green Line & belt of woods", why: "Lake Artemesia’s trails connect directly into the greenbelt of woods and parkland planned around Greenbelt’s western edge." },
 
   // Civic policies, arts hubs, food forests & cooperatives
-  { from: "vote-16", to: "place:Greenbelt", kind: "place-link", label: "Adopted teen voting", why: "Greenbelt followed Hyattsville’s lead, lowering its municipal voting age to 16." },
   { from: "vote-16", to: "place:Riverdale Park", kind: "place-link", label: "Adopted teen voting", why: "The Town of Riverdale Park joined the wave of Route 1 municipalities letting 16- and 17-year-olds vote in local elections." },
   { from: "vote-16", to: "place:Mount Rainier", kind: "place-link", label: "Adopted teen voting", why: "The City of Mount Rainier adopted municipal voting at age 16 as part of the same local movement." },
   { from: "vote-16", to: "place:College Park", kind: "place-link", label: "Adopted teen voting", why: "The City of College Park also adopted 16-and-up voting for city elections." },
@@ -3206,7 +2857,6 @@ const loreConnections = [
   { from: "pyramid-atlantic", to: "franklins", kind: "thread", label: "Downtown Hyattsville", why: "Standing around the corner from each other, Franklins and the Arcade Building anchor downtown Hyattsville’s Arts District." },
   { from: "pyramid-atlantic", to: "anacostia-trails", kind: "thread", label: "Share Arcade Building", why: "Pyramid Atlantic Art Center shares Hyattsville’s restored 1890 Arcade Building with the Anacostia Trails Heritage Area." },
   { from: "food-forests", to: "place:Mount Rainier", kind: "place-link", label: "31st & 37th St sites", why: "Mount Rainier planted two public community food forests at 31st and 37th Street parks." },
-  { from: "food-forests", to: "place:Greenbelt", kind: "place-link", label: "Springhill Lake site", why: "Greenbelt added its own free-to-forage community food forest at Springhill Lake." },
   { from: "food-forests", to: "eco-city-farms", kind: "thread", label: "Urban permaculture", why: "Neighboring grassroots food initiatives—free perennial foraging parks in Hyattsville and educational urban hoop-house farms in Edmonston." },
   { from: "eco-city-farms", to: "place:Bladensburg", kind: "place-link", label: "Bladensburg farm site", why: "ECO City Farms operates educational urban growing plots in Bladensburg as well as Edmonston." },
   { from: "eco-city-farms", to: "green-street", kind: "thread", label: "Edmonston sustainability", why: "Both anchor Edmonston’s green-town identity—permeable bioswale streets and solar-heated community hoop houses." },
@@ -3216,19 +2866,6 @@ const loreConnections = [
   { from: "bike-coop", to: "glut-coop", kind: "thread", label: "Mount Rainier co-ops", why: "Both anchor Mount Rainier’s dense cooperative DIY culture—a volunteer bike collective and a 1969 member-run food co-op." },
   { from: "bike-coop", to: "trolley-trail", kind: "thread", label: "Local trail cyclists", why: "Volunteer mechanics at the Mount Rainier Bike Co-op help keep daily commuters rolling along the nearby Trolley Trail." },
   { from: "bike-coop", to: "anacostia-trails", kind: "thread", label: "Local trail cyclists", why: "The community bike shop supports riders using the Anacostia river trails just down the hill." },
-  { from: "bike-coop", to: "tool-library", kind: "thread", label: "DIY repair co-ops", why: "Both are volunteer collectives built around sharing tools and teaching neighbors to repair their own gear instead of tossing it." },
-  { from: "community-forklift", to: "tool-library", kind: "thread", label: "Reuse & repair culture", why: "Both keep materials out of landfills—Community Forklift by salvaging building supplies and Greenbelt’s Tool Library via lending and Repair Cafés." },
-  { from: "new-deal-cafe", to: "new-deal-town", kind: "thread", label: "1937 co-op grocery", why: "The New Deal Café occupies the original 1937 cooperative grocery storefront built for Greenbelt’s founding residents." },
-  { from: "new-deal-cafe", to: "greenbelt-theatre", kind: "thread", label: "Roosevelt Center", why: "Both sit side by side on Greenbelt’s 1937 Art Deco Roosevelt Center plaza." },
-  { from: "greenbelt-theatre", to: "new-deal-town", kind: "thread", label: "Roosevelt Center", why: "The 1938 Art Deco cinema was built as the cultural centerpiece of Greenbelt’s New Deal town center." },
-  { from: "greenbelt-theatre", to: "franklins", kind: "thread", label: "Saved landmarks", why: "Both are beloved mid-century Route 1–area landmarks restored into thriving community gathering spots." },
-  { from: "new-deal-cafe", to: "glut-coop", kind: "thread", label: "Member-owned food co-ops", why: "Two surviving cooperative food landmarks along the corridor—Mount Rainier’s 1969 Glut Co-op and Greenbelt’s member-owned café." },
-  { from: "glut-coop", to: "new-deal-town", kind: "thread", label: "Maryland co-op traditions", why: "Mount Rainier’s 1969 food co-op carries forward the same cooperative-living tradition Greenbelt pioneered in 1937." },
-  { from: "tool-library", to: "new-deal-cafe", kind: "thread", label: "Roosevelt Center co-ops", why: "Both volunteer-driven cooperatives operate right inside Greenbelt’s historic Roosevelt Center." },
-  { from: "tool-library", to: "new-deal-town", kind: "thread", label: "Cooperative culture", why: "Greenbelt’s Makerspace and Tool Library extends the city’s 1937 cooperative ethos into modern tool sharing." },
-  { from: "underpasses", to: "new-deal-town", kind: "thread", label: "1937 super-block design", why: "The pedestrian underpasses were engineered into Greenbelt’s 1937 super-block plan so kids could walk to school without crossing streets." },
-  { from: "underpasses", to: "queens-chapel-barricade", kind: "thread", label: "Separating cars & walkers", why: "Two local ways of taming suburban car traffic—Greenbelt’s built-in 1937 underpasses and University Park’s 1980s street barricades." },
-  { from: "underpasses", to: "trolley-trail", kind: "thread", label: "Car-free pathways", why: "Both give local walkers and cyclists safe, car-free paths stitched through busy Prince George’s County neighborhoods." },
 
   // Recent 2014–2026 threads
   { from: "right-proper-monroe", to: "colonel-brooks", kind: "thread", label: "Monroe St corner legacy", why: "Right Proper Kitchen moved into Monroe Street Market in 2026—the same redevelopment that replaced Colonel Brooks’ Tavern a block away." },
@@ -3263,10 +2900,7 @@ const loreConnections = [
   { from: "town-hall-demolition", to: "thirsty-turtle", kind: "thread", label: "Vanished Route 1 bars", why: "Both recall College Park’s older low-rise Route 1 bar strip—Thirsty Turtle closed in 2019, and 75-year-old Town Hall fell to high-rises in 2024." },
   { from: "town-hall-demolition", to: "colonel-brooks", kind: "thread", label: "Old bars vs. new towers", why: "Like Colonel Brooks’ Tavern in Brookland, Town Hall Liquors was a decades-old neighborhood bar demolished for modern apartment blocks." },
   { from: "lakeland-reparations", to: "lakeland-lake", kind: "thread", label: "Same historic Lakeland", why: "College Park’s Restorative Justice Commission addresses the 1960s–1980s urban renewal that displaced two-thirds of the Lakeland community beside Lake Artemesia." },
-  { from: "lakeland-reparations", to: "greenbelt-reparations", kind: "thread", label: "Parallel redress commissions", why: "Neighboring Prince George’s County cities launched parallel 2020s reparations and restorative justice commissions—College Park for Lakeland and Greenbelt by ballot." },
   { from: "lakeland-reparations", to: "driskell-park", kind: "thread", label: "2020s racial reckonings", why: "Both reflect Prince George’s County municipalities confronting documented 20th-century racial exclusion in the 2020s." },
-  { from: "greenbelt-reparations", to: "new-deal-town", kind: "thread", label: "Reckoning with 1937", why: "Referendum No. 2094 created the commission specifically to examine and address harms tied to Greenbelt’s whites-only 1937 New Deal founding." },
-  { from: "greenbelt-reparations", to: "vote-16", kind: "thread", label: "Corridor ballot reforms", why: "Both show Prince George’s County cities using local elections and referendums to pioneer bold municipal policies." },
 
   // Deeper historical & civic threads
   { from: "north-central-freeway", to: "mbt", kind: "thread", label: "Metro instead of I-95", why: "Canceling the North Central Freeway in 1977 redirected billions in federal highway money into building the Metro Red Line beside the B&O tracks." },
@@ -3276,9 +2910,7 @@ const loreConnections = [
   { from: "sterling-brown", to: "siss-tavern", kind: "thread", label: "Blues & Howard circles", why: "Sterling Brown hosted legendary blues-listening salons at his Brookland home during the same mid-century era Howard crowds jammed at Sis’s Tavern." },
   { from: "sterling-brown", to: "driskell-park", kind: "thread", label: "Black arts & scholarship", why: "Both honor pioneering 20th-century Black scholars and cultural elders rooted along this stretch—poet Sterling Brown and art historian David C. Driskell." },
   { from: "boys-reformatory", to: "fort-lincoln", kind: "thread", label: "Same Fort Lincoln hill", why: "The 300-acre National Training School for Boys sat on the Fort Lincoln ridge right beside Fort Lincoln Cemetery." },
-  { from: "boys-reformatory", to: "new-deal-town", kind: "thread", label: "Federal planned towns", why: "Three decades after FDR built Greenbelt as a federal planned town, the Johnson and Nixon administrations turned the closed boys’ school into Fort Lincoln New Town." },
   { from: "cameo-theater", to: "terminal", kind: "thread", label: "Same 34th St strip", why: "Sidney Lust’s Cameo Theatre stood at 3820 34th Street, a short walk from Mount Rainier’s 1939 streetcar terminal." },
-  { from: "cameo-theater", to: "greenbelt-theatre", kind: "thread", label: "1930s suburban cinemas", why: "Two 1930s neighborhood movie houses built along the corridor—Greenbelt’s revived Art Deco cinema and Mount Rainier’s converted Cameo Theatre." },
   { from: "cameo-theater", to: "bunker-hill-murals", kind: "thread", label: "34th Street landmarks", why: "Both sit along Mount Rainier’s 34th Street main drag—the former Cameo Theatre at 3820 and the 2026 Muhammad Ali mural at 4000." },
   { from: "rosenwald-school", to: "randalls", kind: "thread", label: "Same 1924 milestone", why: "North Brentwood opened its Rosenwald-funded school in 1924—the exact year the town incorporated as Prince George’s County’s first Black municipality." },
   { from: "rosenwald-school", to: "sears-houses", kind: "thread", label: "Julius Rosenwald & Sears", why: "Sears, Roebuck co-owner Julius Rosenwald funded thousands of Black schools like North Brentwood’s while Sears mail-order catalog homes filled neighboring Mount Rainier." },
@@ -3301,12 +2933,6 @@ const loreConnections = [
   { from: "may-1970-route1", to: "great-fire", kind: "thread", label: "UMD turning points", why: "Two dramatic moments that reshaped campus life at Maryland—the 1912 barracks fire and the 1970 anti-war shutdown." },
   { from: "tornado-2001", to: "great-fire", kind: "thread", label: "UMD campus disasters", why: "Two catastrophic events in University of Maryland history—the 1912 barracks fire and the $100 million F3 tornado of September 2001." },
   { from: "tornado-2001", to: "rossborough", kind: "thread", label: "Historic UMD campus", why: "The September 2001 F3 tornado tore straight across the historic University of Maryland grounds surrounding Rossborough Inn." },
-  { from: "news-review-scotus", to: "new-deal-town", kind: "thread", label: "1937 co-op newspaper", why: "Founded by resident volunteers in 1937, the Greenbelt News Review has covered the New Deal town every week without missing an issue." },
-  { from: "news-review-scotus", to: "peace-cross", kind: "thread", label: "Local SCOTUS First Amend.", why: "Two Prince George’s County disputes that reached the U.S. Supreme Court on First Amendment grounds—the 1970 News Review libel case and the 2019 Peace Cross ruling." },
-  { from: "news-review-scotus", to: "greenbelt-reparations", kind: "thread", label: "Covering civic reckonings", why: "The volunteer-run Greenbelt News Review has chronicled Greenbelt’s civic debates from the 1970 Supreme Court case through the 2020s Reparations Commission." },
-  { from: "mother-and-child", to: "new-deal-town", kind: "thread", label: "1939 New Deal sculpture", why: "Carved in 1939 for the Resettlement Administration, Mother and Child is the defining New Deal public sculpture of Greenbelt’s original town plan." },
-  { from: "mother-and-child", to: "greenbelt-theatre", kind: "thread", label: "Roosevelt Center mall", why: "Both anchor Greenbelt’s 1937–1939 Streamline Moderne Roosevelt Center plaza just steps apart." },
-  { from: "mother-and-child", to: "new-deal-cafe", kind: "thread", label: "Roosevelt Center mall", why: "Lenore Thomas Straus’s limestone statue stands directly on the plaza outside the New Deal Café." },
   { from: "pennyroyal-station", to: "terminal", kind: "thread", label: "Same 34th St circle", why: "Pennyroyal Station occupies the historic Singer Building at 3310 Rhode Island Avenue right across from Mount Rainier’s 1939 streetcar terminal." },
   { from: "pennyroyal-station", to: "line-82", kind: "thread", label: "Line 82 exterior mural", why: "Yulia Avgustinovich’s exterior mural on Pennyroyal Station depicts the old DC Transit Line 82 streetcar that ran right past the building." },
   { from: "pennyroyal-station", to: "bunker-hill-murals", kind: "thread", label: "Mount Rainier murals", why: "Yulia Avgustinovich’s mural on Pennyroyal Station joins Chalk Riot’s Bunker Hill asphalt art and Jay F. Coleman’s 34th Street Ali mural in Mount Rainier’s street-art wave." },
@@ -3315,7 +2941,6 @@ const loreConnections = [
   { from: "pennyroyal-station", to: "franklins", kind: "thread", label: "Adaptive-reuse dining", why: "Both turned century-old Route 1 commercial landmarks into beloved neighborhood restaurants—Hyattsville’s 1894 hardware store and Mount Rainier’s historic bank building." },
   { from: "pennyroyal-station", to: "joes-movement", kind: "thread", label: "Dinner & a show corner", why: "Pennyroyal Station (3310 Rhode Island Ave) and Joe’s Movement Emporium (3309 Bunker Hill Rd) sit right around the corner from each other anchoring Mount Rainier’s arts strip." },
   { from: "hospital-hill-annexation", to: "leland-hospital", kind: "thread", label: "PG County hospital eras", why: "Both trace Prince George’s County hospital landmarks—West Riverdale’s 1941 Leland Memorial Hospital and the 44-acre former Prince George’s Hospital Center hilltop beside Bladensburg." },
-  { from: "hospital-hill-annexation", to: "fbi-hq-war", kind: "thread", label: "2020s PG County turf wars", why: "Two high-stakes Prince George’s County development fights of the mid-2020s—Greenbelt’s FBI headquarters battle and Bladensburg’s 2024 annexation bid for Hospital Hill." },
   { from: "hospital-hill-annexation", to: "whole-foods-lawsuit", kind: "thread", label: "Border development fights", why: "Like University Park’s lawsuit over Riverdale Park’s Whole Foods project, the 44-acre Hospital Hill redevelopment ignited a cross-border legal fight between Bladensburg and Cheverly." },
   { from: "hospital-hill-annexation", to: "battlefield-landmark", kind: "thread", label: "Modern Bladensburg", why: "Both unfolded in Bladensburg in 2024–2026—the 1814 battlefield gaining National Register status while the town battled over Hospital Hill and shaped the Port Towns Sector Plan." },
   { from: "hospital-hill-annexation", to: "two-riverdales", kind: "thread", label: "Municipal border quirks", why: "Both hinge on Prince George’s County’s patchwork of incorporated towns and unincorporated land—East Riverdale’s 1998 split and Bladensburg’s 2024 attempt to annex Hospital Hill." },
@@ -3341,9 +2966,7 @@ const loreConnections = [
   { from: "calvo-swat-raid", to: "route-1-beating", kind: "thread", label: "PG County policing scrutiny", why: "Two high-profile 2008–2010 incidents miles apart—the botched SWAT raid on Berwyn Heights’ mayor and the videotaped Route 1 beating in College Park—that forced national scrutiny of Prince George’s County policing." },
   { from: "indian-creek-trail", to: "lakeland-lake", kind: "thread", label: "Trail meets Lake Artemesia", why: "The Indian Creek Trail runs right past Berwyn Heights’ Sports Park straight into Lake Artemesia on the town’s western edge." },
   { from: "indian-creek-trail", to: "anacostia-trails", kind: "thread", label: "Anacostia trail network", why: "Indian Creek Trail feeds directly into the Northeast Branch Trail and the broader 30-plus-mile Anacostia Tributary Trail System." },
-  { from: "indian-creek-trail", to: "new-deal-town", kind: "thread", label: "Borders Greenbelt woods", why: "Greenbelt Road and the greenbelt of woods link Berwyn Heights’ Indian Creek valley directly into neighboring Greenbelt." },
   { from: "indian-creek-trail", to: "place:College Park", kind: "place-link", label: "Shared Lake Artemesia", why: "Indian Creek and Lake Artemesia form the shared greenway border between Berwyn Heights and College Park." },
-  { from: "indian-creek-trail", to: "place:Greenbelt", kind: "place-link", label: "Trail north to Greenbelt", why: "The Indian Creek Trail heads north from Berwyn Heights straight along the edge of Greenbelt." },
 
   // Local gossip, feuds & scandals threads
   { from: "jimmys-place", to: "boundary-stone", kind: "thread", label: "Straddled 1791 border", why: "The 1791 boundary stones (including NE #7 inside nearby Fort Lincoln Cemetery) marked the exact Eastern Avenue D.C.–Maryland line that Jimmy’s Place straddled." },
@@ -3363,13 +2986,6 @@ const loreConnections = [
   { from: "knox-boxes-riots", to: "town-hall-demolition", kind: "thread", label: "Old College Park cleared", why: "Both mark the physical erasure of gritty, low-rise “Old College Park”—first bulldozing the Knox Boxes apartments, later demolishing Town Hall Liquors for student high-rises." },
   { from: "knox-boxes-riots", to: "testudo-fire", kind: "thread", label: "UMD campus bonfire lore", why: "College Park’s notorious 2002 couch bonfires gave way a decade later to the bizarre 2013 finals-week blaze at the Testudo shrine." },
   { from: "knox-boxes-riots", to: "may-1970-route1", kind: "thread", label: "Riot police on Route 1", why: "Decades after National Guard troops cleared anti-war protesters from Route 1 in 1970, riot police returned to the same highway after the 2002 basketball title." },
-  { from: "chasanow-red-scare", to: "new-deal-town", kind: "thread", label: "1937 co-op under suspicion", why: "Greenbelt’s New Deal cooperative model made the city an irresistible target for McCarthy-era FBI rumor mills in 1953." },
-  { from: "chasanow-red-scare", to: "news-review-scotus", kind: "thread", label: "Greenbelt civil liberties", why: "Both put Greenbelt in the national spotlight over civil liberties—Abraham Chasanow’s 1954 Red Scare exoneration and the city’s volunteer paper’s 1970 Supreme Court win." },
-  { from: "chasanow-red-scare", to: "calvo-swat-raid", kind: "thread", label: "Wrongly targeted locals", why: "Half a century apart in neighboring municipalities—Greenbelt’s Abraham Chasanow cleared of secret FBI accusations and Berwyn Heights’ mayor cleared after a botched SWAT raid." },
-  { from: "beltway-plaza-saga", to: "new-deal-town", kind: "thread", label: "Old vs. new Greenbelt", why: "Greenbelt’s 1963 Beltway Plaza sits right on Greenbelt Road outside the 1937 historic district, sparking years of debate over adding 2,500 new apartments." },
-  { from: "beltway-plaza-saga", to: "fbi-hq-war", kind: "thread", label: "Greenbelt mega-project limbo", why: "Both huge Greenbelt real estate plans—redeveloping Beltway Plaza and building a federal FBI headquarters—spent years tangled in approvals and delays." },
-  { from: "beltway-plaza-saga", to: "whole-foods-lawsuit", kind: "thread", label: "Mall & retail flashpoints", why: "Like Riverdale Park’s Whole Foods Station battle, Greenbelt’s Beltway Plaza overhaul pitted dense mixed-use growth against traffic and neighborhood worries." },
-  { from: "beltway-plaza-saga", to: "place:Berwyn Heights", kind: "place-link", label: "Right on Greenbelt Rd", why: "Beltway Plaza sits directly across Greenbelt Road from the Town of Berwyn Heights, making it a daily shopping hub and traffic concern for both communities." },
   { from: "west-hyattsville-metro", to: "hyattsville-crossing", kind: "thread", label: "Next Green Line stop", why: "Both Hyattsville Green Line stations opened together on December 11, 1993—just one stop apart along the 7.96-mile Prince George’s County extension." },
   { from: "west-hyattsville-metro", to: "lakeland-lake", kind: "thread", label: "1993 Green Line build", why: "West Hyattsville opened in the exact same December 1993 Green Line debut whose gravel excavation created Lake Artemesia up the tracks." },
   { from: "west-hyattsville-metro", to: "anacostia-trails", kind: "thread", label: "NW Branch Trail access", why: "The paved Northwest Branch Trail runs directly beside West Hyattsville Metro and its Riverfront redevelopment." },
@@ -3386,10 +3002,6 @@ const loreConnections = [
   { from: "backyard-wood-kiln", to: "food-forests", kind: "thread", label: "Same 37th Street", why: "Joe Hicks’s backyard pottery kiln sits along 37th Street in Mount Rainier, right near the city’s 37th Street public food forest." },
   { from: "backyard-wood-kiln", to: "sears-houses", kind: "thread", label: "Bungalow-lot craft", why: "A custom 2,000-degree brick wood kiln tucked right into Mount Rainier’s streetcar-era residential neighborhood." },
   { from: "backyard-wood-kiln", to: "district-clay", kind: "thread", label: "Regional clay community", why: "Together with District Clay Center just over the D.C. line, Mount Rainier’s ceramicists anchor the DMV’s studio-pottery scene." },
-  { from: "greenbelt-pottery", to: "mother-and-child", kind: "thread", label: "Same 1937 arts building", why: "Greenbelt’s municipal pottery studio operates upstairs inside the 1937 Community Center adorned with Lenore Thomas Straus’s New Deal bas-reliefs." },
-  { from: "greenbelt-pottery", to: "new-deal-town", kind: "thread", label: "1937 civic crafts", why: "Housed in Greenbelt’s original 1937 school-turned-Community Center, the pottery studio carries forward FDR’s planned-city emphasis on shared recreation and crafts." },
-  { from: "greenbelt-pottery", to: "tool-library", kind: "thread", label: "Greenbelt maker spaces", why: "Greenbelt pairs its municipal pottery kilns at 15 Crescent Road with the volunteer Makerspace & Tool Library down the walk in Roosevelt Center." },
-  { from: "greenbelt-pottery", to: "clay-and-glass", kind: "thread", label: "PG County ceramics", why: "Two standout Prince George’s County clay hubs—Greenbelt’s municipal pottery studio and Mount Rainier’s Red Dirt Studio." },
   { from: "pgaamcc", to: "randalls", kind: "thread", label: "North Brentwood archives", why: "The museum grew directly out of the 1991 North Brentwood Historical Society collecting oral histories of Prince George’s County’s first incorporated Black town." },
   { from: "pgaamcc", to: "siss-tavern", kind: "thread", label: "Blocks apart in town", why: "Both anchor North Brentwood’s cultural heritage just blocks apart—the museum on Rhode Island Avenue and historic Sis’s Tavern on 41st Avenue." },
   { from: "pgaamcc", to: "windom-monument", kind: "thread", label: "North Brentwood public art", why: "Both celebrate and preserve North Brentwood’s Black heritage in the Gateway Arts District—inside PGAAMCC’s galleries and outdoors at Windom Road Historic Barrier Park." },
@@ -3413,7 +3025,6 @@ const loreConnections = [
   { from: "latina-mayors", to: "matsudaira", kind: "thread", label: "Immigrant mayors along Route 1", why: "Nearly a century apart along the corridor—Japanese-born Taro Matsudaira leading Edmonston in 1927 and Salvadoran-born Rocio Treminio-Lopez leading Brentwood starting in 2014." },
   { from: "taco-triangle-habanero", to: "place:College Park", kind: "place-link", label: "Route 1 Taqueria Habanero", why: "The Montero family brought Taqueria Habanero’s Puebla-style handmade corn tortillas straight onto Baltimore Avenue in College Park." },
   { from: "taco-triangle-habanero", to: "place:Hyattsville", kind: "place-link", label: "San Alejo & Cocineros", why: "Extended family ties link Taqueria Habanero to beloved Salvadoran pupusa and soup kitchens in Hyattsville." },
-  { from: "taco-triangle-habanero", to: "beltway-plaza-saga", kind: "thread", label: "Immigrant small businesses", why: "Both spotlight the independent immigrant-owned kitchens and shops powering everyday life from Riverdale up to Greenbelt’s Beltway Plaza." },
   { from: "lois-mailou-jones", to: "sterling-brown", kind: "thread", label: "Brookland Howard salons", why: "Blocks apart in Brookland, Howard professors Loïs Mailou Jones (Quincy St) and Sterling Brown (Kearny St) ran legendary mid-century salons for Black artists and writers." },
   { from: "lois-mailou-jones", to: "bunche-house", kind: "thread", label: "Mid-century Brookland", why: "Both Loïs Mailou Jones and Ralph Bunche were towering Howard University figures who made their mid-century homes in Brookland." },
   { from: "lois-mailou-jones", to: "driskell-park", kind: "thread", label: "Black visual arts legacy", why: "Painter Loïs Mailou Jones and art historian David C. Driskell were two pillars of 20th-century African American art rooted along this exact D.C.–Maryland corridor." },
@@ -3429,9 +3040,6 @@ const loreConnections = [
   { from: "umd-pioneers-nyumburu", to: "boondocks-dbk", kind: "thread", label: "Black student life at UMD", why: "From 1950s pioneers and 1971’s Nyumburu Cultural Center to Aaron McGruder launching The Boondocks in 1996, Black students reshaped UMD culture." },
   { from: "umd-pioneers-nyumburu", to: "lakeland-high-school", kind: "thread", label: "Desegregating PG schools", why: "Just one year after Lakeland’s segregated high school era ended in 1950, Hiram Whittle broke the undergraduate color line right next door at UMD in 1951." },
   { from: "umd-pioneers-nyumburu", to: "may-1970-route1", kind: "thread", label: "Early 1970s UMD activism", why: "The same wave of early-1970s campus activism at UMD that challenged the Vietnam War also pushed the university to establish the Nyumburu Cultural Center in 1971." },
-  { from: "greenbelt-integration", to: "new-deal-town", kind: "thread", label: "Breaking 1937 segregation", why: "Pastor Angela and Rivers Williams’s February 1966 move into 7-H Southway ended nearly three decades of whites-only residency in 1937 New Deal Greenbelt." },
-  { from: "greenbelt-integration", to: "greenbelt-reparations", kind: "thread", label: "From 1966 to 2021", why: "Greenbelt’s 1960s fair-housing struggle and its 2021 voter-approved Reparations Commission form two chapters of reckoning with the city’s segregated origins." },
-  { from: "greenbelt-integration", to: "driskell-park", kind: "thread", label: "Overturning Jim Crow", why: "Both trace the dismantling of Prince George’s County’s Jim Crow exclusions—desegregating Old Greenbelt housing in 1966 and expunging Hyattsville’s 1927 park covenant in 2021." },
   { from: "vanadu-house", to: "community-forklift", kind: "thread", label: "Salvage & assemblage", why: "Both turn cast-off regional hardware and appliances into treasure—Community Forklift’s architectural salvage warehouse in Edmonston and Clarke Bedford’s metal-encrusted house in Hyattsville." },
   { from: "vanadu-house", to: "pyramid-atlantic", kind: "thread", label: "Hyattsville arts corridor", why: "Two pillars of Hyattsville’s unconventional visual arts scene—Pyramid Atlantic’s printmaking studios downtown and Vanadu Art House on Nicholson Street." },
   { from: "vanadu-house", to: "washington-glass-school", kind: "thread", label: "Found-material sculpture", why: "Both transform salvaged everyday materials into monumental local art—recycled window glass in Mount Rainier and salvaged scrap metal and appliances at Vanadu." },
@@ -3457,9 +3065,6 @@ const loreConnections = [
   { from: "calvert-family-cemetery", to: "missing-s", kind: "thread", label: "Same Riversdale family", why: "The 1809–1864 cemetery holds the Calvert family who owned the Riversdale estate that gave Riverdale Park its name." },
   { from: "calvert-family-cemetery", to: "rfm-marc", kind: "thread", label: "Across from MARC lot", why: "The Calvert Family Cemetery sits directly opposite the Riverdale MARC station parking lot where the Thursday farmers market gathers." },
   { from: "calvert-family-cemetery", to: "rossborough", kind: "thread", label: "UMD Foundation (2025)", why: "In 2025, Riversdale Historical Society transferred the cemetery—resting place of UMD co-founder Charles Benedict Calvert—to the University of Maryland Foundation." },
-  { from: "greenbelt-hidden-cemeteries", to: "new-deal-town", kind: "thread", label: "Pre-1937 farm graves", why: "When the federal government assembled 2,623 acres of farmland in 1935 to build New Deal Greenbelt, it preserved the secluded Hamilton, Walker, and Turner family plots inside the woods." },
-  { from: "greenbelt-hidden-cemeteries", to: "underpasses", kind: "thread", label: "Off the wooded footpaths", why: "Old Greenbelt’s famous pedestrian footpaths lead right past GHI’s community gardens to the hidden 1768 Hamilton family graves." },
-  { from: "greenbelt-hidden-cemeteries", to: "evergreen-cemetery-1725", kind: "thread", label: "1700s PG County graves", why: "Both preserve 18th-century Scottish-settler and colonial-era Prince George’s County burying grounds surrounded by modern suburbs." },
 
   // Brentwood threads
   { from: "brentwood-arts-exchange", to: "joes-movement", kind: "thread", label: "Gateway Arts anchors", why: "Two flagship spaces of Prince George’s County’s Gateway Arts District minutes apart—Brentwood Arts Exchange (3901 Rhode Island Ave) and Joe’s Movement Emporium in Mount Rainier." },
@@ -3477,7 +3082,6 @@ const loreConnections = [
   // Bowling & duckpin threads
   { from: "rinaldis-riverdale-bowl", to: "college-park-duckpins", kind: "thread", label: "Corridor bowling houses", why: "Two surviving Route 1–area bowling landmarks—Nick Rinaldi’s 1962 independent house on Kenilworth Avenue and the 40-lane College Park alley up Baltimore Avenue." },
   { from: "rinaldis-riverdale-bowl", to: "two-riverdales", kind: "thread", label: "Right on Kenilworth Ave", why: "Rinaldi’s Riverdale Bowl sits directly along Kenilworth Avenue, the dividing line between the Town of Riverdale Park and unincorporated Riverdale." },
-  { from: "rinaldis-riverdale-bowl", to: "beltway-plaza-saga", kind: "thread", label: "1962–63 suburban hangouts", why: "Rinaldi’s Riverdale Bowl (1962) and Greenbelt’s Beltway Plaza Mall (1963) opened back-to-back as mid-century Prince George’s County weekend hangouts." },
   { from: "rinaldis-riverdale-bowl", to: "pyramid-atlantic", kind: "thread", label: "Hyattsville–Riverdale lanes", why: "Both trace Prince George’s County’s mid-century bowling craze—from the Arcade Building’s vanished duckpin lanes in Hyattsville to Nick Rinaldi’s surviving 1962 alley." },
   { from: "college-park-duckpins", to: "pyramid-atlantic", kind: "thread", label: "Maryland duckpin era", why: "Both buildings hosted Maryland’s beloved duckpin bowling tradition—Hyattsville’s historic Arcade Building and College Park Lanes’ former duckpin half." },
   { from: "college-park-duckpins", to: "town-hall-demolition", kind: "thread", label: "North Baltimore Ave strip", why: "Just up Baltimore Avenue from the site of 75-year-old Town Hall Liquors, 9021 Baltimore Ave weathered decades of Route 1 reinvention from AMF duckpins to Lucky Strike." },
@@ -3496,10 +3100,6 @@ const loreConnections = [
   { from: "mr-food-forests", to: "backyard-wood-kiln", kind: "thread", label: "Same 37th Street corridor", why: "Mount Rainier’s 37th Street park food forest sits just down the street from the neighborhood’s backyard wood-fired pottery kiln." },
   { from: "cp-trolley-food-forest", to: "trolley-trail", kind: "thread", label: "Planted along Trolley Trail", why: "College Park’s public food forest sits right alongside the Rhode Island Avenue Trolley Trail between Greenbelt Road and Tecumseh Street." },
   { from: "cp-trolley-food-forest", to: "food-forests", kind: "thread", label: "Route 1 food forest wave", why: "Part of the municipal food-forest network linking Hyattsville’s Emerson Street lot, Mount Rainier, College Park, and Greenbelt." },
-  { from: "greenbelt-three-sisters", to: "food-forests", kind: "thread", label: "Same permaculture designer", why: "Permaculturist Lincoln Smith helped design both Hyattsville’s Emerson Street Food Forest and Greenbelt’s Springhill Lake Food Forest." },
-  { from: "greenbelt-three-sisters", to: "new-deal-town", kind: "thread", label: "1937 allotment garden roots", why: "CHEARS’s food forest and Three Sisters gardens continue Greenbelt’s original 1937 New Deal tradition of resident allotment gardens." },
-  { from: "greenbelt-three-sisters", to: "green-street", kind: "thread", label: "Stormwater & edible beds", why: "Both pair neighborhood plantings with stormwater capture—Edmonston’s Decatur Street rain gardens and Greenbelt’s Springhill Lake Food Forest." },
-  { from: "greenbelt-three-sisters", to: "beltway-plaza-saga", kind: "thread", label: "Greenbelt West neighbors", why: "CHEARS’s Springhill Lake Food Forest on Cherrywood Lane sits minutes from Greenbelt West’s Beltway Plaza." },
 
   // Perimeter & corridor-gap landmark threads
   { from: "national-arboretum", to: "fort-lincoln", kind: "thread", label: "Across Bladensburg Rd", why: "The U.S. National Arboretum’s 446 acres sit just across Bladensburg Road and New York Avenue from Fort Lincoln and Woodridge." },
@@ -3509,14 +3109,6 @@ const loreConnections = [
   { from: "kenilworth-gardens", to: "mussel-power", kind: "thread", label: "Restoring tidal marshes", why: "Both anchor the ecological comeback of the tidal Anacostia—mussel propagation at Bladensburg and restored aquatic marshes at Kenilworth." },
   { from: "cheverly-garden-suburb", to: "hospital-hill-annexation", kind: "thread", label: "Cheverly vs. Bladensburg", why: "The Town of Cheverly fought neighboring Bladensburg in court over the annexation and redevelopment of Hospital Hill on Cheverly’s western edge." },
   { from: "cheverly-garden-suburb", to: "driskell-park", kind: "thread", label: "Magruder family land", why: "Cheverly’s 1918 site was carved from historic Magruder family farmland, echoing Hyattsville’s former Magruder Park (now Driskell Park)." },
-  { from: "greenbelt-park-nps", to: "new-deal-town", kind: "thread", label: "1937 greenbelt buffer", why: "Greenbelt Park’s 1,176 acres began as part of the original 1937 New Deal protective greenbelt before becoming a National Park Service unit in 1950." },
-  { from: "greenbelt-park-nps", to: "buddy-attick-lake", kind: "thread", label: "Greenbelt’s twin woods", why: "Together, Buddy Attick Lake Park and 1,176-acre Greenbelt Park preserve the wooded buffer envisioned around Old Greenbelt." },
-  { from: "greenbelt-park-nps", to: "indian-creek-trail", kind: "thread", label: "Berwyn Heights border", why: "Greenbelt Park’s northwestern woods sit just across Kenilworth Avenue and Greenbelt Road from Berwyn Heights." },
-  { from: "buddy-attick-lake", to: "new-deal-town", kind: "thread", label: "1936 WPA lake", why: "Relief workers dug Greenbelt Lake in 1936 as the western recreational centerpiece of the planned 1937 New Deal town." },
-  { from: "buddy-attick-lake", to: "lakeland-lake", kind: "thread", label: "Corridor artificial lakes", why: "Two beloved man-made lakes minutes apart—Depression-era Buddy Attick Lake in Greenbelt and Metro-era Lake Artemesia in College Park." },
-  { from: "beltsville-barc", to: "new-deal-town", kind: "thread", label: "New Deal federal neighbors", why: "Greenbelt was sited directly beside the USDA’s Beltsville Agricultural Research Center so federal farm workers could live in the new planned town." },
-  { from: "beltsville-barc", to: "goddard-space", kind: "thread", label: "Carved from USDA land", why: "In 1959, the federal government carved NASA Goddard Space Flight Center directly out of surplus land from the Beltsville Agricultural Research Center." },
-  { from: "beltsville-barc", to: "eco-city-farms", kind: "thread", label: "PG County farm science", why: "From 6,500-acre federal agricultural research at BARC to small-plot urban farming at Edmonston’s ECO City Farms." },
   { from: "adelphi-mill", to: "casa-mansion", kind: "thread", label: "McCormick-Goodhart estate", why: "Frederick McCormick-Goodhart owned both the 1796 Adelphi Mill and the nearby 1924 Langley Park Mansion (now CASA’s Multicultural Center)." },
   { from: "adelphi-mill", to: "crossing", kind: "thread", label: "Same Northwest Branch", why: "Adelphi Mill’s 1796 millrace drew power from the same Northwest Branch that flows south through West Hyattsville to the Route 1 bridge." },
   { from: "northwestern-hs", to: "henson", kind: "thread", label: "Jim Henson (Class of ’54)", why: "Jim Henson honed his earliest television puppets as a student at Hyattsville’s Northwestern High School before heading to the University of Maryland." },
@@ -3525,7 +3117,6 @@ const loreConnections = [
   { from: "mr-nature-center", to: "west-hyattsville-metro", kind: "thread", label: "Chillum–Hamilton corridor", why: "The wooded ridge of Mount Rainier Nature Center bridges Mount Rainier and the West Hyattsville Metro valley." },
   { from: "fort-totten", to: "fort-bunker-hill", kind: "thread", label: "1861 Civil War Fort Circle", why: "Neighboring 1861 Union earthworks in the Civil War Defenses of Washington guarding Brookland and the approaches to D.C." },
   { from: "fort-totten", to: "west-hyattsville-metro", kind: "thread", label: "Green Line gateway", why: "Today’s Fort Totten Metro hub carries Green Line trains directly north into West Hyattsville, Hyattsville Crossing, College Park, and Greenbelt." },
-  { from: "seabrook-schoolhouse", to: "goddard-space", kind: "thread", label: "Good Luck Rd corridor", why: "Seabrook’s 1896 schoolhouse sits along Good Luck Road just south of Greenbelt Road and NASA Goddard." },
   { from: "seabrook-schoolhouse", to: "two-riverdales", kind: "thread", label: "East of Kenilworth Ave", why: "East of unincorporated Riverdale, Good Luck Road and the old Pennsylvania Railroad linked rural crossroads like Seabrook." },
   { from: "hollywood-cp", to: "college-park-duckpins", kind: "thread", label: "North Baltimore Ave strip", why: "Hollywood’s 1950s shopping strip and Saturday farmers market anchor North College Park right up Route 1 from College Park Lanes." },
   { from: "hollywood-cp", to: "cp-trolley-food-forest", kind: "thread", label: "North CP Trolley Trail", why: "The Rhode Island Avenue Trolley Trail and its food forest run right up into Hollywood and North College Park." },
@@ -3542,7 +3133,6 @@ const loreConnections = [
   { from: "metrobar-bryant-st", to: "right-proper-monroe", kind: "thread", label: "Red Line / MBT drinks", why: "One Metro stop apart along the Metropolitan Branch Trail—Metrobar in Edgewood and Right Proper’s Brookland production house." },
   { from: "brentwood-mansion-latrobe", to: "place:Brentwood", kind: "place-link", label: "Two Brentwoods on US 1", why: "Mayor Robert Brent’s 1817 D.C. estate named Brentwood, D.C., a century before the separate Town of Brentwood, Maryland incorporated five miles up Rhode Island Avenue." },
   { from: "brentwood-mansion-latrobe", to: "bostwick", kind: "thread", label: "Early Federal mansions", why: "Two storied early Federal-era estates along the corridor—Bladensburg’s 1746 Bostwick and Benjamin Henry Latrobe’s 1817 Brentwood Mansion in Northeast D.C." },
-  { from: "brentwood-village-1938", to: "new-deal-town", kind: "thread", label: "1930s planned housing", why: "Built just a year apart in 1937–1938, New Deal Greenbelt and D.C.’s FHA-backed Brentwood Village both pioneered planned garden-apartment living." },
   { from: "brentwood-village-1938", to: "line-82", kind: "thread", label: "Rhode Island Ave streetcar", why: "Brentwood Village’s 1938 shopping center and apartments lined Rhode Island Avenue NE right along the Line 82 streetcar route into Maryland." },
   { from: "brentwood-postal-2001", to: "airmail", kind: "thread", label: "Corridor postal history", why: "From the world’s first scheduled airmail flights at College Park Airport in 1918 to D.C.’s central Brentwood mail sorting hub." },
   { from: "brentwood-postal-2001", to: "postmaster", kind: "thread", label: "USPS corridor hubs", why: "Two defining postal chapters along Route 1—Christopher Hyatt’s 1859 Hyattsville post office and the 2001 Curseen–Morris tragedy in Brentwood, D.C." },

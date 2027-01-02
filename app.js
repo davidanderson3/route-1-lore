@@ -24,34 +24,30 @@ const SORT_VALUES = ["corridor", "oldest", "newest", "connected", "alpha"];
 const TOPIC_COLLECTIONS = {
   "Food & Drink": new Set([
     "colonel-brooks", "glut-coop", "siss-tavern", "franklins", "streetcar-82",
-    "whole-foods-lawsuit", "rossborough", "thirsty-turtle", "new-deal-cafe",
-    "right-proper-monroe", "subbs-by-carl", "vigilante-meadworks", "manifest-bread",
+    "whole-foods-lawsuit", "rossborough", "thirsty-turtle", "right-proper-monroe", "subbs-by-carl", "vigilante-meadworks", "manifest-bread",
     "town-hall-demolition", "rfm-marc", "pennyroyal-station", "potomac-fish-house",
     "bass-liquors-feud", "edmonston-taco-row", "taco-triangle-habanero",
-    "gateway-farmers-market", "mixt-food-hall", "beltsville-barc", "hollywood-cp",
+    "gateway-farmers-market", "mixt-food-hall", "hollywood-cp",
     "mess-hall-edgewood", "metrobar-bryant-st", "crossroads-farmers-market",
     "peruvian-pollo-corridor", "pupuseria-la-familiar", "tacos-a-la-madre"
   ]),
   "Gardens & Nature": new Set([
     "food-forests", "eco-city-farms", "monastery-garden-guild", "mr-food-forests",
-    "cp-trolley-food-forest", "greenbelt-three-sisters", "green-street",
+    "cp-trolley-food-forest", "green-street",
     "leaf-blower-chicken-wars", "mussel-power", "anacostia-trails", "trolley-trail",
     "trolley-trail-day", "mbt", "indian-creek-trail", "lakeland-lake",
     "driskell-park", "crossing", "silted-port", "bike-coop", "festival-del-rio",
-    "national-arboretum", "kenilworth-gardens", "greenbelt-park-nps",
-    "buddy-attick-lake", "beltsville-barc", "adelphi-mill", "mr-nature-center",
+    "national-arboretum", "kenilworth-gardens", "adelphi-mill", "mr-nature-center",
     "glenwood-cemetery", "crossroads-farmers-market"
   ]),
   "Arts & Culture": new Set([
-    "chuck-brown", "driskell-park", "henson", "boondocks-dbk", "greenbelt-theatre",
-    "dance-place", "joes-movement", "clay-and-glass", "pyramid-atlantic",
-    "new-deal-cafe", "bunker-hill-murals", "windom-monument", "up-porchfest",
-    "sterling-brown", "cameo-theater", "mother-and-child", "washington-glass-school",
-    "district-clay", "backyard-wood-kiln", "greenbelt-pottery", "pgaamcc",
+    "chuck-brown", "driskell-park", "henson", "boondocks-dbk", "dance-place", "joes-movement", "clay-and-glass", "pyramid-atlantic",
+    "bunker-hill-murals", "windom-monument", "up-porchfest",
+    "sterling-brown", "cameo-theater", "washington-glass-school",
+    "district-clay", "backyard-wood-kiln", "pgaamcc",
     "hispanic-festival", "lois-mailou-jones", "vanadu-house", "brentwood-arts-exchange",
     "rinaldis-riverdale-bowl", "college-park-duckpins", "morgan-wootten",
-    "community-forklift", "tool-library", "testudo-fire", "exorcist-lore", "sergey-brin",
-    "northwestern-hs", "glenwood-cemetery", "mess-hall-edgewood", "metrobar-bryant-st",
+    "community-forklift", "testudo-fire", "exorcist-lore", "northwestern-hs", "glenwood-cemetery", "mess-hall-edgewood", "metrobar-bryant-st",
     "quique-aviles-gateway"
   ]),
   "Transit & Air": new Set([
@@ -59,9 +55,8 @@ const TOPIC_COLLECTIONS = {
     "hyattsville-crossing", "west-hyattsville-metro", "riverdale-purple-line",
     "purple-line-walkout", "purple-line-campus", "rfm-marc",
     "north-central-freeway", "queens-chapel-barricade", "streetcar-82",
-    "underpasses", "charlton-heights", "silted-port", "crossing", "anacostia-trails",
-    "ercoupe", "airmail", "berliner", "van-deman", "carnes-balloon", "goddard-space",
-    "postmaster", "fort-totten", "seabrook-schoolhouse", "hollywood-cp",
+    "charlton-heights", "silted-port", "crossing", "anacostia-trails",
+    "ercoupe", "airmail", "berliner", "van-deman", "carnes-balloon", "postmaster", "fort-totten", "seabrook-schoolhouse", "hollywood-cp",
     "metrobar-bryant-st", "brentwood-postal-2001", "rhode-island-metro-brentwood"
   ]),
   "Historic Places": new Set([
@@ -70,13 +65,12 @@ const TOPIC_COLLECTIONS = {
     "peace-cross", "bostwick", "bladensburg-1814", "battlefield-landmark",
     "armory", "lustine-glass", "missing-s", "rosalie-letters", "leland-hospital",
     "two-riverdales", "browning-baines", "matsudaira", "mount-rose", "bloomfield",
-    "no-storefronts", "great-fire", "rossborough", "new-deal-town", "boys-reformatory",
+    "no-storefronts", "great-fire", "rossborough", "boys-reformatory",
     "cameo-theater", "rosenwald-school", "odea-tower", "charlton-heights",
     "fort-lincoln-spring-house", "evergreen-cemetery-1725", "calvert-family-cemetery",
-    "greenbelt-hidden-cemeteries", "howard-divinity", "nb-historic-churches",
+    "howard-divinity", "nb-historic-churches",
     "lakeland-high-school", "casa-mansion", "tornado-2001", "national-arboretum",
-    "kenilworth-gardens", "cheverly-garden-suburb", "greenbelt-park-nps",
-    "buddy-attick-lake", "beltsville-barc", "adelphi-mill", "fort-totten",
+    "kenilworth-gardens", "cheverly-garden-suburb", "adelphi-mill", "fort-totten",
     "seabrook-schoolhouse", "edgewood-chase-mansion", "glenwood-cemetery",
     "brentwood-mansion-latrobe", "brentwood-village-1938",
     "langley-park-diaspora", "st-mark-st-bernard"
@@ -84,10 +78,9 @@ const TOPIC_COLLECTIONS = {
   "Black History": new Set([
     "bunche-house", "chuck-brown", "randalls", "siss-tavern", "windom-barrier",
     "bartlett-usct", "driskell-park", "plummer-diary", "mount-rose", "lakeland-lake",
-    "windom-monument", "lakeland-reparations", "greenbelt-reparations",
-    "sterling-brown", "rosenwald-school", "pgaamcc", "lois-mailou-jones",
+    "windom-monument", "lakeland-reparations", "sterling-brown", "rosenwald-school", "pgaamcc", "lois-mailou-jones",
     "howard-divinity", "nb-historic-churches", "lakeland-high-school",
-    "umd-pioneers-nyumburu", "greenbelt-integration", "boondocks-dbk",
+    "umd-pioneers-nyumburu", "boondocks-dbk",
     "brentwood-postal-2001"
   ]),
   "Latino Heritage": new Set([
@@ -99,12 +92,9 @@ const TOPIC_COLLECTIONS = {
   ]),
   "Local Drama": new Set([
     "windom-barrier", "vote-16", "whole-foods-lawsuit", "purple-line-walkout",
-    "queens-chapel-barricade", "thirsty-turtle", "route-1-beating", "fbi-hq-war",
-    "town-hall-demolition", "lakeland-reparations", "greenbelt-reparations",
-    "north-central-freeway", "single-tax", "may-1970-route1", "news-review-scotus",
-    "hospital-hill-annexation", "calvo-swat-raid", "jimmys-place",
+    "queens-chapel-barricade", "thirsty-turtle", "route-1-beating", "town-hall-demolition", "lakeland-reparations", "north-central-freeway", "single-tax", "may-1970-route1", "hospital-hill-annexation", "calvo-swat-raid", "jimmys-place",
     "bass-liquors-feud", "mr-censure-drama", "leaf-blower-chicken-wars",
-    "knox-boxes-riots", "chasanow-red-scare", "beltway-plaza-saga", "colonel-brooks",
+    "knox-boxes-riots", "colonel-brooks",
     "hyattsville-crossing", "cheverly-garden-suburb", "edgewood-chase-mansion",
     "brentwood-village-1938", "brentwood-postal-2001", "deni-taveras-milestone"
   ])
@@ -1256,7 +1246,7 @@ function geoToWorld(lat, lng) {
 }
 
 const CORRIDOR_GEO = {
-  // 16 Places (real town/neighborhood centers)
+  // 15 Places (real town/neighborhood centers)
   "place:Edgewood":        [38.9265, -77.0012],
   "place:Brentwood, D.C.": [38.9182, -76.9885],
   "place:Brookland":       [38.9333, -76.9936],
@@ -1272,7 +1262,6 @@ const CORRIDOR_GEO = {
   "place:Riverdale":       [38.9640, -76.9155],
   "place:College Park":    [38.9845, -76.9378],
   "place:Berwyn Heights":  [38.9942, -76.9114],
-  "place:Greenbelt":       [39.0046, -76.8755],
 
   // Edgewood & Brentwood, D.C. lore
   "edgewood-chase-mansion":       [38.9278, -77.0018], // 4th & Edgewood St NE
@@ -1458,29 +1447,7 @@ const CORRIDOR_GEO = {
   "indian-creek-trail":    [38.9922, -76.9182], // Indian Creek Trail & Sports Park
   "odea-tower":            [38.9936, -76.9135], // 5804 Ruatan St
   "charlton-heights":      [38.9945, -76.9102], // Berwyn Heights ridge
-  "calvo-swat-raid":       [38.9958, -76.9125], // Berwyn Heights residential streets
-
-  // Greenbelt lore
-  "fbi-hq-war":            [39.0110, -76.9111], // Greenbelt Metro Station site
-  "beltsville-barc":       [39.0190, -76.8965], // USDA Beltsville Agricultural Research Center (BARC)
-  "buddy-attick-lake":     [39.0052, -76.8902], // 555 Crescent Rd (Buddy Attick Lake Park)
-  "greenbelt-park-nps":    [38.9832, -76.8935], // 6565 Greenbelt Rd (1,176-acre NPS Greenbelt Park)
-  "beltway-plaza-saga":    [38.9985, -76.9045], // 6000 Greenbelt Rd
-  "greenbelt-three-sisters":[38.9958, -76.9005], // Springhill Lake Food Forest & Three Sisters Gardens
-  "sergey-brin":           [39.0002, -76.8920], // West Greenbelt / Eleanor Roosevelt HS area
-  "greenbelt-integration": [38.9998, -76.8808], // 7-H Southway (Old Greenbelt)
-  "new-deal-town":         [39.0014, -76.8772], // Old Greenbelt Historic District
-  "underpasses":           [39.0028, -76.8792], // Crescent Rd pedestrian underpasses
-  "greenbelt-pottery":     [39.0026, -76.8768], // 15 Crescent Rd (Community Center)
-  "mother-and-child":      [39.0020, -76.8762], // North end of Roosevelt Center mall
-  "greenbelt-theatre":     [39.0018, -76.8757], // 129 Centerway (Roosevelt Center)
-  "new-deal-cafe":         [39.0014, -76.8753], // 113 Centerway (Roosevelt Center)
-  "tool-library":          [39.0011, -76.8748], // Granite Building, Roosevelt Center
-  "news-review-scotus":    [39.0032, -76.8756], // Greenbelt News Review office
-  "chasanow-red-scare":    [39.0048, -76.8778], // Old Greenbelt co-op courts
-  "greenbelt-reparations":       [39.0052, -76.8732], // 25 Crescent Rd (Greenbelt Municipal Bldg)
-  "greenbelt-hidden-cemeteries": [39.0044, -76.8818], // 1 Hamilton Pl (Hamilton, Walker & Turner graves)
-  "goddard-space":               [38.9958, -76.8527]  // 8800 Greenbelt Rd (NASA Goddard)
+  "calvo-swat-raid":       [38.9958, -76.9125]  // Berwyn Heights residential streets
 };
 
 // Real WGS84 major roads projected onto the corridor map
@@ -1598,12 +1565,6 @@ const MAJOR_ROADS = [
     name: "CAMPUS DR · PAINT BRANCH PKWY",
     labelAt: 0.55,
     pts: [[38.9866, -76.9475], [38.9866, -76.9370], [38.9820, -76.9270], [38.9800, -76.9180]]
-  },
-  {
-    tier: "local",
-    name: "CRESCENT RD",
-    labelAt: 0.48,
-    pts: [[38.9972, -76.8825], [39.0014, -76.8792], [39.0052, -76.8750], [39.0020, -76.8712], [38.9980, -76.8750]]
   }
 ];
 
