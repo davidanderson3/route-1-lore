@@ -22,69 +22,57 @@ const ERA_OPTIONS = [
 const ERA_LABELS = Object.fromEntries(ERA_OPTIONS);
 const SORT_VALUES = ["corridor", "oldest", "newest", "connected", "alpha"];
 const TOPIC_COLLECTIONS = {
-  "Food Forests & Gardens": new Set([
-    "food-forests", "eco-city-farms", "monastery-garden-guild", "mr-food-forests",
-    "cp-trolley-food-forest", "greenbelt-three-sisters", "green-street",
-    "leaf-blower-chicken-wars"
-  ]),
   "Food & Drink": new Set([
     "colonel-brooks", "glut-coop", "siss-tavern", "franklins", "streetcar-82",
-    "whole-foods-lawsuit", "rossborough", "thirsty-turtle", "food-forests",
-    "eco-city-farms", "new-deal-cafe", "right-proper-monroe", "subbs-by-carl",
-    "vigilante-meadworks", "manifest-bread", "town-hall-demolition", "rfm-marc",
-    "pennyroyal-station", "potomac-fish-house", "bass-liquors-feud",
-    "edmonston-taco-row", "taco-triangle-habanero", "gateway-farmers-market",
-    "mixt-food-hall"
+    "whole-foods-lawsuit", "rossborough", "thirsty-turtle", "new-deal-cafe",
+    "right-proper-monroe", "subbs-by-carl", "vigilante-meadworks", "manifest-bread",
+    "town-hall-demolition", "rfm-marc", "pennyroyal-station", "potomac-fish-house",
+    "bass-liquors-feud", "edmonston-taco-row", "taco-triangle-habanero",
+    "gateway-farmers-market", "mixt-food-hall", "beltsville-barc", "hollywood-cp"
   ]),
-  "Breweries & Bars": new Set([
-    "colonel-brooks", "siss-tavern", "franklins", "streetcar-82", "rossborough",
-    "thirsty-turtle", "right-proper-monroe", "vigilante-meadworks",
-    "town-hall-demolition", "pennyroyal-station", "bass-liquors-feud"
+  "Gardens & Nature": new Set([
+    "food-forests", "eco-city-farms", "monastery-garden-guild", "mr-food-forests",
+    "cp-trolley-food-forest", "greenbelt-three-sisters", "green-street",
+    "leaf-blower-chicken-wars", "mussel-power", "anacostia-trails", "trolley-trail",
+    "trolley-trail-day", "mbt", "indian-creek-trail", "lakeland-lake",
+    "driskell-park", "crossing", "silted-port", "bike-coop", "festival-del-rio",
+    "national-arboretum", "kenilworth-gardens", "greenbelt-park-nps",
+    "buddy-attick-lake", "beltsville-barc", "adelphi-mill", "mr-nature-center"
   ]),
-  "Markets & Co-ops": new Set([
-    "glut-coop", "bike-coop", "community-forklift", "new-deal-cafe",
-    "tool-library", "greenbelt-pottery", "greenbelt-integration", "new-deal-town",
-    "greenbelt-theatre", "gateway-farmers-market", "rfm-marc", "up-porchfest",
-    "food-forests", "eco-city-farms"
-  ]),
-  "Arts & Craft": new Set([
+  "Arts & Culture": new Set([
     "chuck-brown", "driskell-park", "henson", "boondocks-dbk", "greenbelt-theatre",
     "dance-place", "joes-movement", "clay-and-glass", "pyramid-atlantic",
     "new-deal-cafe", "bunker-hill-murals", "windom-monument", "up-porchfest",
     "sterling-brown", "cameo-theater", "mother-and-child", "washington-glass-school",
     "district-clay", "backyard-wood-kiln", "greenbelt-pottery", "pgaamcc",
-    "hispanic-festival", "lois-mailou-jones", "vanadu-house", "brentwood-arts-exchange"
+    "hispanic-festival", "lois-mailou-jones", "vanadu-house", "brentwood-arts-exchange",
+    "rinaldis-riverdale-bowl", "college-park-duckpins", "morgan-wootten",
+    "community-forklift", "tool-library", "testudo-fire", "exorcist-lore", "sergey-brin",
+    "northwestern-hs"
   ]),
-  "Pottery & Glass": new Set([
-    "clay-and-glass", "washington-glass-school", "district-clay",
-    "backyard-wood-kiln", "greenbelt-pottery", "brentwood-arts-exchange",
-    "vanadu-house"
-  ]),
-  "Music & Stage": new Set([
-    "chuck-brown", "siss-tavern", "colonel-brooks", "greenbelt-theatre",
-    "dance-place", "joes-movement", "new-deal-cafe", "up-porchfest",
-    "cameo-theater", "hispanic-festival", "festival-del-rio", "henson"
-  ]),
-  "Bowling & Sports": new Set([
-    "rinaldis-riverdale-bowl", "college-park-duckpins", "pyramid-atlantic",
-    "morgan-wootten", "knox-boxes-riots", "route-1-beating", "jimmys-place",
-    "indian-creek-trail"
-  ]),
-  "Trails & Rivers": new Set([
-    "mbt", "chuck-brown", "silted-port", "anacostia-trails", "driskell-park",
-    "crossing", "trolley-trail", "green-street", "lakeland-lake", "bike-coop",
-    "mussel-power", "underpasses", "trolley-trail-day", "indian-creek-trail",
-    "festival-del-rio", "cp-trolley-food-forest"
-  ]),
-  "Rail & Streetcars": new Set([
+  "Transit & Air": new Set([
     "mbt", "line-82", "terminal", "trolley-trail", "trolley-trail-day",
     "hyattsville-crossing", "west-hyattsville-metro", "riverdale-purple-line",
     "purple-line-walkout", "purple-line-campus", "rfm-marc",
     "north-central-freeway", "queens-chapel-barricade", "streetcar-82",
-    "underpasses", "charlton-heights"
+    "underpasses", "charlton-heights", "silted-port", "crossing", "anacostia-trails",
+    "ercoupe", "airmail", "berliner", "van-deman", "carnes-balloon", "goddard-space",
+    "postmaster", "fort-totten", "seabrook-schoolhouse", "hollywood-cp"
   ]),
-  "Aviation & Space": new Set([
-    "ercoupe", "airmail", "berliner", "van-deman", "carnes-balloon", "goddard-space"
+  "Historic Places": new Set([
+    "bellair", "fort-bunker-hill", "catacombs", "bunche-house", "library",
+    "fort-lincoln", "boundary-stone", "sears-houses", "dueling-grounds",
+    "peace-cross", "bostwick", "bladensburg-1814", "battlefield-landmark",
+    "armory", "lustine-glass", "missing-s", "rosalie-letters", "leland-hospital",
+    "two-riverdales", "browning-baines", "matsudaira", "mount-rose", "bloomfield",
+    "no-storefronts", "great-fire", "rossborough", "new-deal-town", "boys-reformatory",
+    "cameo-theater", "rosenwald-school", "odea-tower", "charlton-heights",
+    "fort-lincoln-spring-house", "evergreen-cemetery-1725", "calvert-family-cemetery",
+    "greenbelt-hidden-cemeteries", "howard-divinity", "nb-historic-churches",
+    "lakeland-high-school", "casa-mansion", "tornado-2001", "national-arboretum",
+    "kenilworth-gardens", "cheverly-garden-suburb", "greenbelt-park-nps",
+    "buddy-attick-lake", "beltsville-barc", "adelphi-mill", "fort-totten",
+    "seabrook-schoolhouse"
   ]),
   "Black History": new Set([
     "bunche-house", "chuck-brown", "randalls", "siss-tavern", "windom-barrier",
@@ -98,18 +86,6 @@ const TOPIC_COLLECTIONS = {
     "edmonston-taco-row", "casa-mansion", "hispanic-festival",
     "festival-del-rio", "latina-mayors", "taco-triangle-habanero"
   ]),
-  "Historic Houses": new Set([
-    "bellair", "bunche-house", "sears-houses", "bostwick", "missing-s",
-    "rosalie-letters", "browning-baines", "mount-rose", "bloomfield",
-    "rossborough", "sterling-brown", "lois-mailou-jones", "odea-tower",
-    "casa-mansion", "vanadu-house", "new-deal-town"
-  ]),
-  "Cemeteries & Forts": new Set([
-    "fort-bunker-hill", "catacombs", "fort-lincoln", "boundary-stone",
-    "dueling-grounds", "peace-cross", "bladensburg-1814", "battlefield-landmark",
-    "fort-lincoln-spring-house", "evergreen-cemetery-1725",
-    "calvert-family-cemetery", "greenbelt-hidden-cemeteries", "bloomfield"
-  ]),
   "Local Drama": new Set([
     "windom-barrier", "vote-16", "whole-foods-lawsuit", "purple-line-walkout",
     "queens-chapel-barricade", "thirsty-turtle", "route-1-beating", "fbi-hq-war",
@@ -117,7 +93,8 @@ const TOPIC_COLLECTIONS = {
     "north-central-freeway", "single-tax", "may-1970-route1", "news-review-scotus",
     "hospital-hill-annexation", "calvo-swat-raid", "jimmys-place",
     "bass-liquors-feud", "mr-censure-drama", "leaf-blower-chicken-wars",
-    "knox-boxes-riots", "chasanow-red-scare", "beltway-plaza-saga"
+    "knox-boxes-riots", "chasanow-red-scare", "beltway-plaza-saga", "colonel-brooks",
+    "hyattsville-crossing", "cheverly-garden-suburb"
   ])
 };
 const TOPIC_NAMES = Object.keys(TOPIC_COLLECTIONS);
@@ -1297,8 +1274,10 @@ const CORRIDOR_GEO = {
   "catacombs":             [38.9369, -76.9849], // 1400 Quincy St NE (Franciscan Monastery)
   "monastery-garden-guild":[38.9378, -76.9835], // Franciscan Monastery back farm & greenhouse
   "howard-divinity":       [38.9403, -76.9856], // 1400 Shepherd St NE
+  "fort-totten":           [38.9518, -76.9965], // Fort Totten Park (1861 Civil War earthworks)
 
   // Woodridge lore
+  "national-arboretum":    [38.9122, -76.9668], // 3501 New York Ave NE (National Capitol Columns)
   "district-clay":         [38.9188, -76.9718], // 2414 Douglas St NE (Langdon)
   "chuck-brown":           [38.9255, -76.9756], // 2901 20th St NE (Langdon Park)
   "library":               [38.9265, -76.9794], // 1801 Hamlin St NE
@@ -1321,6 +1300,7 @@ const CORRIDOR_GEO = {
   "glut-coop":             [38.9436, -76.9639], // 4005 34th St
   "sears-houses":          [38.9438, -76.9672], // Mount Rainier residential bungalow streets
   "mr-food-forests":       [38.9428, -76.9686], // 31st & 37th St Food Forests & Community Garden
+  "mr-nature-center":      [38.9482, -76.9688], // 4701 31st Pl (Mount Rainier Nature Center)
   "bike-coop":             [38.9442, -76.9628], // Mount Rainier Bike Co-op
   "clay-and-glass":        [38.9454, -76.9603], // 4051 34th St & 3706 Otis St
   "washington-glass-school":[38.9459, -76.9598], // 3700 Otis St
@@ -1342,6 +1322,7 @@ const CORRIDOR_GEO = {
   "bartlett-usct":         [38.9487, -76.9542], // Capt. Bartlett’s 1887 subdivision
 
   // Bladensburg lore
+  "kenilworth-gardens":       [38.9135, -76.9428], // 1550 Anacostia Ave NE (Kenilworth Aquatic Gardens)
   "jimmys-place":             [38.9277, -76.9537], // Eastern Ave & Bladensburg Rd
   "dueling-grounds":          [38.9333, -76.9477], // 38th Ave & Bladensburg Rd (Colmar Manor)
   "anacostia-trails":         [38.9344, -76.9408], // 4601 Annapolis Rd (Waterfront Park)
@@ -1355,6 +1336,7 @@ const CORRIDOR_GEO = {
   "battlefield-landmark":     [38.9415, -76.9310], // Annapolis Rd battlefield district
   "evergreen-cemetery-1725":  [38.9418, -76.9278], // Newton & 52nd St (1725 Evergreen Cemetery)
   "hospital-hill-annexation": [38.9312, -76.9228], // 3001 Hospital Dr (Cheverly / Bladensburg border)
+  "cheverly-garden-suburb":   [38.9282, -76.9145], // Town of Cheverly (1918 hillside garden suburb)
 
   // Hyattsville lore
   "crossing":                 [38.9462, -76.9422], // US 1 bridge over Northwest Branch
@@ -1375,8 +1357,10 @@ const CORRIDOR_GEO = {
   "vanadu-house":             [38.9577, -76.9554], // 3810 Nicholson St
   "leaf-blower-chicken-wars": [38.9585, -76.9495], // Hyattsville residential blocks
   "hyattsville-crossing":     [38.9653, -76.9562], // 3575 East-West Hwy (Metro)
+  "northwestern-hs":          [38.9735, -76.9598], // 7000 Adelphi Rd (Northwestern High School)
   "hispanic-festival":        [38.9746, -76.9748], // Lane Manor Park
   "casa-mansion":             [38.9907, -76.9826], // 8151 15th Ave (McCormick-Goodhart Mansion)
+  "adelphi-mill":             [38.9990, -76.9708], // 8402 Riggs Rd (1796 Adelphi Mill)
 
   // Edmonston lore
   "community-forklift": [38.9482, -76.9293], // 4671 Tanglewood Dr
@@ -1411,6 +1395,7 @@ const CORRIDOR_GEO = {
   "taco-triangle-habanero":[38.9632, -76.9125], // Riverdale Road / Kenilworth culinary strip
   "browning-baines":       [38.9668, -76.9192], // Historic East Riverdale
   "purple-line-walkout":   [38.9685, -76.9105], // East Riverdale / Beacon Heights Purple Line
+  "seabrook-schoolhouse":  [38.9768, -76.8668], // Good Luck Rd & Seabrook (1896 Schoolhouse)
 
   // College Park lore
   "van-deman":             [38.9798, -76.9235], // College Park Airport (1909 Wright field)
@@ -1430,6 +1415,7 @@ const CORRIDOR_GEO = {
   "tornado-2001":          [38.9905, -76.9412], // North UMD campus tornado track
   "town-hall-demolition":  [38.9912, -76.9333], // 8135 Baltimore Ave
   "college-park-duckpins": [39.0029, -76.9315], // 9021 Baltimore Ave (College Park Lanes / Lucky Strike)
+  "hollywood-cp":          [39.0148, -76.9292], // 9800 Rhode Island Ave / Hollywood Shopping Center
   "cp-trolley-food-forest":[38.9968, -76.9296], // Trolley Trail Food Forest (Greenbelt Rd to Tecumseh St)
   "lakeland-high-school":  [38.9888, -76.9292], // Historic Lakeland school site
   "lakeland-reparations":  [38.9902, -76.9278], // Historic Lakeland community
@@ -1443,6 +1429,9 @@ const CORRIDOR_GEO = {
 
   // Greenbelt lore
   "fbi-hq-war":            [39.0110, -76.9111], // Greenbelt Metro Station site
+  "beltsville-barc":       [39.0190, -76.8965], // USDA Beltsville Agricultural Research Center (BARC)
+  "buddy-attick-lake":     [39.0052, -76.8902], // 555 Crescent Rd (Buddy Attick Lake Park)
+  "greenbelt-park-nps":    [38.9832, -76.8935], // 6565 Greenbelt Rd (1,176-acre NPS Greenbelt Park)
   "beltway-plaza-saga":    [38.9985, -76.9045], // 6000 Greenbelt Rd
   "greenbelt-three-sisters":[38.9958, -76.9005], // Springhill Lake Food Forest & Three Sisters Gardens
   "sergey-brin":           [39.0002, -76.8920], // West Greenbelt / Eleanor Roosevelt HS area
@@ -3302,14 +3291,8 @@ if ($("sortFilter")) {
   };
 }
 
-// Populate ONE unified visible filter bar with uniform pill style & counts
-const themeCounts = new Map();
-for (const item of loreEntries) {
-  themeCounts.set(item.theme, (themeCounts.get(item.theme) || 0) + 1);
-}
-const hubsCount = loreEntries.filter(item => getNodeDegree(item.id) >= HUB_DEGREE_MIN).length;
-
-$("archiveFilter").add(new Option("All filters", "All"));
+// Populate ONE clean, non-scrolling filter bar (All + 8 non-overlapping categories + Pinned)
+$("archiveFilter").add(new Option("All categories", "All"));
 const addFilterPill = (kind, value, innerHtml, onclick) => {
   const button = document.createElement("button");
   button.type = "button";
@@ -3329,21 +3312,6 @@ addFilterPill("all", "All", `<span>All</span><span class="pill-n">${loreEntries.
   handleFilterChange({ fit: true });
 });
 
-for (const name of Object.keys(themes)) {
-  const count = themeCounts.get(name) || 0;
-  addFilterPill(
-    "theme",
-    name,
-    `<span>${name}</span><span class="pill-n">${count}</span>`,
-    () => {
-      category = category === name ? "All" : name;
-      if (category !== "All") topicFilter = "All";
-      handleFilterChange({ fit: true });
-    }
-  );
-  $("archiveFilter").add(new Option(`${name} (${count})`, name));
-}
-
 for (const tName of TOPIC_NAMES) {
   const count = TOPIC_COLLECTIONS[tName].size;
   addFilterPill(
@@ -3361,10 +3329,6 @@ for (const tName of TOPIC_NAMES) {
 
 addFilterPill("pinned", "pinned", `<span>★ Pinned</span><span class="pill-n" id="pinnedPillCount">${pinned.size}</span>`, () => {
   pinnedOnly = !pinnedOnly;
-  handleFilterChange({ fit: true });
-});
-addFilterPill("hubs", "hubs", `<span>◎ Major hubs</span><span class="pill-n">${hubsCount}</span>`, () => {
-  hubsOnly = !hubsOnly;
   handleFilterChange({ fit: true });
 });
 

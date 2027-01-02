@@ -2451,6 +2451,195 @@ const loreEntries = [
       ["CHEARS: Earth Squad & Gardens", "https://chears.org/"],
       ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
     ]
+  },
+  {
+    id: "national-arboretum", place: "Woodridge", year: "1828 / 1927", theme: "Buildings",
+    title: "The 1828 U.S. Capitol columns standing in an Arboretum meadow", label: "National Arboretum",
+    intro: "Just south of Woodridge across New York Avenue and Bladensburg Road, 22 sandstone columns removed from the U.S. Capitol rise like classical ruins inside a 446-acre federal botanical garden.",
+    story: "Established by Congress in 1927 on Mount Hamilton overlooking the Anacostia River, the U.S. National Arboretum pairs bonsai pavilions, azalea hillsides, and Asian valley trails with one of Washington’s most surreal landmarks: the 22 Corinthian sandstone columns that held up the East Portico of the U.S. Capitol from 1828 until 1958, reinstalled in 1990 over a reflecting pool designed by landscape architect Russell Page.",
+    media: {
+      wiki: "National_Capitol_Columns",
+      fallbackWiki: "United_States_National_Arboretum",
+      commonsQuery: "National Capitol Columns Arboretum Washington DC",
+      caption: "The 1828 National Capitol Columns standing at the U.S. National Arboretum near Bladensburg Road."
+    },
+    sources: [
+      ["National Capitol Columns (Wikipedia)", "https://en.wikipedia.org/wiki/National_Capitol_Columns"],
+      ["U.S. National Arboretum", "https://www.usna.usda.gov/"]
+    ]
+  },
+  {
+    id: "kenilworth-gardens", place: "Bladensburg", year: "1880s–present", theme: "Civic & Arts",
+    title: "Walter Shaw’s water-lily ponds on the tidal Anacostia", label: "Kenilworth Gardens",
+    intro: "A disabled Civil War veteran planted a dozen Maine water lilies along the Anacostia marshes just downstream of Bladensburg—sparking the nation’s only National Park devoted to aquatic plants.",
+    story: "In the 1880s, Treasury clerk and wounded Civil War veteran Walter B. Shaw began cultivating hardy Maine water lilies and exotic lotuses in ponds dug into his wife’s family marshland along the Anacostia River. His daughter Helen Fowler expanded the ponds into a commercial sensation that drew presidents and botanists before Congress preserved the tidal sanctuary in 1938 as Kenilworth Park & Aquatic Gardens, now linked directly to Bladensburg Waterfront Park by the Anacostia Riverwalk Trail.",
+    media: {
+      wiki: "Kenilworth_Park_and_Aquatic_Gardens",
+      fallbackWiki: "Nelumbo_nucifera",
+      commonsQuery: "Kenilworth Aquatic Gardens lotus water lilies Washington DC",
+      caption: "Blooming lotuses and water-lily ponds at Kenilworth Park & Aquatic Gardens along the Anacostia River."
+    },
+    sources: [
+      ["NPS: Kenilworth Park & Aquatic Gardens", "https://www.nps.gov/keaq/"],
+      ["Kenilworth Park and Aquatic Gardens (Wikipedia)", "https://en.wikipedia.org/wiki/Kenilworth_Park_and_Aquatic_Gardens"]
+    ]
+  },
+  {
+    id: "cheverly-garden-suburb", place: "Bladensburg", year: "1918 / 1931", theme: "Buildings",
+    title: "Cheverly, the 1918 hilltop garden suburb next to Hospital Hill", label: "Town of Cheverly",
+    intro: "Ohio stockbroker Robert Marshall bought the historic Magruder estate east of Bladensburg in 1918 to carve out a winding, tree-shaded commuter suburb overlooking the Anacostia valley.",
+    story: "Platted in 1918 by developer Robert Marshall on rolling farmland purchased from the Magruder family and incorporated as a town in 1931, Cheverly rejected flat urban grids in favor of curving hillside lanes, stone entrance pillars, and wooded parks. Decades later, its steep western flank—Hospital Hill, home to Prince George’s Hospital Center from 1944 to 2021—became the center of a high-stakes annexation and redevelopment tussle with neighboring Bladensburg.",
+    media: {
+      wiki: "Cheverly,_Maryland",
+      fallbackWiki: "Garden_city_movement",
+      commonsQuery: "Cheverly Maryland historic suburb",
+      caption: "The Town of Cheverly, laid out in 1918 as a hillside commuter suburb east of Bladensburg."
+    },
+    sources: [
+      ["Town of Cheverly: History", "https://www.cheverly-md.gov/"],
+      ["Cheverly, Maryland (Wikipedia)", "https://en.wikipedia.org/wiki/Cheverly,_Maryland"]
+    ]
+  },
+  {
+    id: "greenbelt-park-nps", place: "Greenbelt", year: "1950–present", theme: "Civic & Arts",
+    title: "Greenbelt Park’s 1,176-acre federal forest and campground", label: "Greenbelt Park (NPS)",
+    intro: "Tucked between East Riverdale, Berwyn Heights, and Old Greenbelt right off the Baltimore–Washington Parkway sits a 1,176-acre National Park Service forest with 174 campsites.",
+    story: "Originally acquired in the 1930s as part of the Resettlement Administration’s protective forested belt around Greenbelt, 1,176 acres of rolling tulip-poplar and oak woods were transferred to the National Park Service in 1950 as Greenbelt Park. Today its nine miles of trails, Sweetgum Picnic Area, and 174-site campground form the closest National Park campground to Washington, D.C., buffering the Route 1 corridor along the Baltimore–Washington Parkway.",
+    media: {
+      wiki: "Greenbelt_Park",
+      fallbackWiki: "National_Park_Service",
+      commonsQuery: "Greenbelt Park Maryland trail forest",
+      caption: "Wooded trails inside 1,176-acre Greenbelt Park, managed by the National Park Service since 1950."
+    },
+    sources: [
+      ["NPS: Greenbelt Park", "https://www.nps.gov/gree/"],
+      ["Greenbelt Park (Wikipedia)", "https://en.wikipedia.org/wiki/Greenbelt_Park"]
+    ]
+  },
+  {
+    id: "buddy-attick-lake", place: "Greenbelt", year: "1936–present", theme: "Civic & Arts",
+    title: "Buddy Attick Lake, dug by Depression-era crews for Greenbelt", label: "Buddy Attick Lake",
+    intro: "Before the first families moved into Old Greenbelt in 1937, federal relief workers dammed a woodland stream to build a 23-acre lake encircled by a 1.3-mile forested path.",
+    story: "Excavated in 1936 by federal relief laborers using hand tools and mule-drawn scrapers as part of the original New Deal town plan, Greenbelt Lake was later renamed Albert S. “Buddy” Attick Lake Park in honor of the city’s longtime public works superintendent. Today its 1.3-mile shaded perimeter loop draws walkers, birders, and kayakers right beside Old Greenbelt’s original 1937 courts.",
+    media: {
+      commonsFile: "File:Greenbelt - Albert S Buddy Attick Lake Park 01.JPG",
+      wiki: "Greenbelt_Lake",
+      fallbackWiki: "Lake",
+      commonsQuery: "Buddy Attick Lake Park Greenbelt Maryland",
+      caption: "Albert S. “Buddy” Attick Lake Park in Greenbelt, excavated in 1936 as part of the original New Deal town plan."
+    },
+    sources: [
+      ["City of Greenbelt: Buddy Attick Lake Park", "https://www.greenbeltmd.gov/"]
+    ]
+  },
+  {
+    id: "beltsville-barc", place: "Greenbelt", year: "1910 / 1934–present", theme: "Civic & Arts",
+    title: "BARC and the Beltsville Small White turkey", label: "USDA Beltsville (BARC)",
+    intro: "Just north of Greenbelt and College Park stretches a 6,500-acre federal agricultural research farm—where USDA scientists engineered a compact holiday turkey for apartment ovens.",
+    story: "Founded by the USDA in 1910 and expanded dramatically during the New Deal, the Henry A. Wallace Beltsville Agricultural Research Center (BARC) spans roughly 6,500 acres of experimental barns, fields, and woods directly north of Greenbelt and College Park. Among hundreds of breakthroughs in crop genetics and soil science, BARC breeders famously developed the Beltsville Small White turkey in the 1930s and 1940s to fit smaller urban refrigerators and ovens.",
+    media: {
+      wiki: "Henry_A._Wallace_Beltsville_Agricultural_Research_Center",
+      fallbackWiki: "Beltsville_Small_White",
+      commonsQuery: "Beltsville Agricultural Research Center Maryland",
+      caption: "The USDA Henry A. Wallace Beltsville Agricultural Research Center just north of Greenbelt and College Park."
+    },
+    sources: [
+      ["USDA ARS: Beltsville Agricultural Research Center", "https://www.ars.usda.gov/"],
+      ["Beltsville Agricultural Research Center (Wikipedia)", "https://en.wikipedia.org/wiki/Henry_A._Wallace_Beltsville_Agricultural_Research_Center"]
+    ]
+  },
+  {
+    id: "adelphi-mill", place: "Hyattsville", year: "1796–present", theme: "Buildings",
+    title: "Adelphi Mill, Prince George’s County’s 1796 survivor on Northwest Branch", label: "Adelphi Mill (1796)",
+    intro: "Built by the Scholfield brothers along the Northwest Branch in 1796, a whitewashed stone-and-frame grist mill outlasted every other historic watermill in Prince George’s County.",
+    story: "Constructed in 1796 by brothers Issachar and Mahlon Scholfield along the rushing waters of the Northwest Branch of the Anacostia, Adelphi Mill ground grain and carded wool for northern Prince George’s County farms for more than a century. Later acquired by Frederick McCormick-Goodhart as part of his sprawling Langley Park estate before passing to M-NCPPC in 1950, it stands today along the Northwest Branch Trail as the county’s oldest and only surviving historic mill.",
+    media: {
+      wiki: "Adelphi_Mill",
+      fallbackWiki: "Gristmill",
+      commonsQuery: "Adelphi Mill Maryland Northwest Branch",
+      caption: "Historic 1796 Adelphi Mill on the Northwest Branch of the Anacostia, Prince George’s County’s last surviving watermill."
+    },
+    sources: [
+      ["Adelphi Mill (Wikipedia)", "https://en.wikipedia.org/wiki/Adelphi_Mill"],
+      ["M-NCPPC: Adelphi Mill", "https://www.pgparks.com/"]
+    ]
+  },
+  {
+    id: "northwestern-hs", place: "Hyattsville", year: "1951–present", theme: "People",
+    title: "Northwestern High School and Jim Henson’s first TV puppets", label: "Northwestern High",
+    intro: "Before Kermit ever reached the University of Maryland, teenager Jim Henson was already sewing puppets at Hyattsville’s Northwestern High School—Class of 1954.",
+    story: "Opened in 1951 on Adelphi Road in Hyattsville, Northwestern High School became the launching pad for University Park teenager Jim Henson, who joined the school’s puppetry club and landed his first local Washington television puppet gig while still a senior in 1954. Today the school’s Visual and Performing Arts academy bears the Jim Henson name, linking Hyattsville’s public high school directly to College Park’s Muppets legacy.",
+    media: {
+      wiki: "Northwestern_High_School_(Hyattsville,_Maryland)",
+      fallbackWiki: "Puppetry",
+      commonsQuery: "Northwestern High School Hyattsville Maryland",
+      caption: "Northwestern High School on Adelphi Road in Hyattsville, alma mater of Muppets creator Jim Henson (Class of 1954)."
+    },
+    sources: [
+      ["Northwestern High School (Wikipedia)", "https://en.wikipedia.org/wiki/Northwestern_High_School_(Hyattsville,_Maryland)"],
+      ["PGCPS: Jim Henson School of Arts", "https://www.pgcps.org/"]
+    ]
+  },
+  {
+    id: "mr-nature-center", place: "Mount Rainier", year: "1970s–present", theme: "Civic & Arts",
+    title: "Mount Rainier Nature Center tucked into the Chillum hillside", label: "MR Nature Center",
+    intro: "Hidden on a wooded ridge at 4701 31st Place between Mount Rainier and Chillum, a neighborhood nature center houses native owls, turtles, and pollinator trails minutes from Route 1.",
+    story: "Perched in a wooded pocket along 31st Place on Mount Rainier’s northern edge toward Chillum and West Hyattsville, the M-NCPPC Mount Rainier Nature Center & Recreation Park turns an inner-suburban hillside into a hands-on wildlife classroom. Families drop in for live native reptiles and raptors, pollinator gardens, creek walks, and seasonal nature programs right between the Route 1 arts corridor and Northwest Branch woods.",
+    media: {
+      wiki: "Nature_center",
+      fallbackWiki: "Pollinator_garden",
+      commonsQuery: "nature center woodland pollinator garden trail Maryland",
+      caption: "Woodland nature center and pollinator garden; Mount Rainier Nature Center anchors a wooded hillside along 31st Place."
+    },
+    sources: [
+      ["M-NCPPC: Mount Rainier Nature Center", "https://www.pgparks.com/"]
+    ]
+  },
+  {
+    id: "fort-totten", place: "Brookland", year: "1861–1865", theme: "Buildings",
+    title: "Fort Totten’s Civil War earthworks above the Red & Green Lines", label: "Fort Totten (1861)",
+    intro: "Just north of Brookland above today’s busy Metro transfer station, wooded earthen parapets still mark the Union fort whose heavy guns fired on Jubal Early’s 1864 raid.",
+    story: "Built in 1861 as part of the Civil War Defenses of Washington linking Fort Bunker Hill and Fort Stevens, Fort Totten mounted 20 cannons—including a massive 100-pounder Parrott rifle that shelled Confederate troops advancing down 7th Street in July 1864. Preserved today inside Fort Circle Parks just north of Brookland, its earthen walls sit directly uphill from the Red and Green Line hub carrying commuters into West Hyattsville and College Park.",
+    media: {
+      wiki: "Fort_Totten_(Washington,_D.C.)",
+      fallbackWiki: "Fort_Totten_station",
+      commonsQuery: "Fort Totten Civil War earthworks Washington DC",
+      caption: "Civil War earthworks at Fort Totten, linking Brookland’s Fort Circle history with the Green Line into Maryland."
+    },
+    sources: [
+      ["Fort Totten (Wikipedia)", "https://en.wikipedia.org/wiki/Fort_Totten_(Washington,_D.C.)"],
+      ["NPS: Civil War Defenses of Washington", "https://www.nps.gov/cwdw/"]
+    ]
+  },
+  {
+    id: "seabrook-schoolhouse", place: "Riverdale", year: "1896–present", theme: "Buildings",
+    title: "Seabrook’s 1896 schoolhouse along Good Luck Road", label: "Seabrook Schoolhouse",
+    intro: "East of Riverdale along Good Luck Road and the old Pennsylvania Railroad tracks, an 1896 frame schoolhouse preserves the rural village era before the BW Parkway.",
+    story: "Built in 1896 near the Pennsylvania Railroad’s Seabrook stop (now on the MARC Penn Line) along Good Luck Road east of East Riverdale, the historic Seabrook Schoolhouse served farm and railroad families for generations. Preserved by local historians as a rare surviving 19th-century county frame school, it anchors the eastern flank of the corridor between Riverdale, Lanham, and NASA Goddard.",
+    media: {
+      wiki: "One-room_school",
+      fallbackWiki: "Seabrook_station_(MARC)",
+      commonsQuery: "historic 1896 wooden schoolhouse Maryland",
+      caption: "Historic 19th-century frame schoolhouse architecture; Seabrook’s 1896 schoolhouse survives along Good Luck Road east of Riverdale."
+    },
+    sources: [
+      ["M-NCPPC: Prince George’s Historic Sites", "https://www.pgparks.com/"]
+    ]
+  },
+  {
+    id: "hollywood-cp", place: "College Park", year: "1950s–present", theme: "Transit",
+    title: "Hollywood’s mid-century Route 1 strip in North College Park", label: "Hollywood (North CP)",
+    intro: "Just below the Capital Beltway, North College Park’s Hollywood neighborhood built a quirky 1950s main street anchored by independent bike builders, bakeries, and a Saturday market.",
+    story: "Developed in the postwar boom north of Paint Branch along Rhode Island Avenue and Baltimore Avenue, College Park’s Hollywood neighborhood grew its own neighborhood identity far from UMD’s fraternity row—centered on the mid-century Hollywood Shopping Center, longtime independent bike shop Proteus Bicycles, and the Saturday Hollywood Farmers Market just south of I-495.",
+    media: {
+      wiki: "Bicycle_shop",
+      fallbackWiki: "Strip_mall",
+      commonsQuery: "independent neighborhood bicycle shop community market",
+      caption: "Independent neighborhood bicycle shop culture; North College Park’s Hollywood strip pairs Proteus Bicycles with its mid-century shopping center and Saturday market."
+    },
+    sources: [
+      ["City of College Park: Hollywood", "https://www.collegeparkmd.gov/"]
+    ]
   }
 ];
 
@@ -3028,5 +3217,34 @@ const loreConnections = [
   { from: "greenbelt-three-sisters", to: "food-forests", kind: "thread", label: "Same permaculture designer", why: "Permaculturist Lincoln Smith helped design both Hyattsville’s Emerson Street Food Forest and Greenbelt’s Springhill Lake Food Forest." },
   { from: "greenbelt-three-sisters", to: "new-deal-town", kind: "thread", label: "1937 allotment garden roots", why: "CHEARS’s food forest and Three Sisters gardens continue Greenbelt’s original 1937 New Deal tradition of resident allotment gardens." },
   { from: "greenbelt-three-sisters", to: "green-street", kind: "thread", label: "Stormwater & edible beds", why: "Both pair neighborhood plantings with stormwater capture—Edmonston’s Decatur Street rain gardens and Greenbelt’s Springhill Lake Food Forest." },
-  { from: "greenbelt-three-sisters", to: "beltway-plaza-saga", kind: "thread", label: "Greenbelt West neighbors", why: "CHEARS’s Springhill Lake Food Forest on Cherrywood Lane sits minutes from Greenbelt West’s Beltway Plaza." }
+  { from: "greenbelt-three-sisters", to: "beltway-plaza-saga", kind: "thread", label: "Greenbelt West neighbors", why: "CHEARS’s Springhill Lake Food Forest on Cherrywood Lane sits minutes from Greenbelt West’s Beltway Plaza." },
+
+  // Perimeter & corridor-gap landmark threads
+  { from: "national-arboretum", to: "fort-lincoln", kind: "thread", label: "Across Bladensburg Rd", why: "The U.S. National Arboretum’s 446 acres sit just across Bladensburg Road and New York Avenue from Fort Lincoln and Woodridge." },
+  { from: "national-arboretum", to: "kenilworth-gardens", kind: "thread", label: "Across the Anacostia", why: "Two iconic Anacostia botanical sanctuaries face each other across the river—the U.S. National Arboretum on Mount Hamilton and Kenilworth Aquatic Gardens on the east bank." },
+  { from: "national-arboretum", to: "monastery-garden-guild", kind: "thread", label: "Northeast D.C. gardens", why: "Two celebrated Northeast D.C. garden landscapes minutes apart—the federal Arboretum and Brookland’s volunteer Monastery Garden Guild." },
+  { from: "kenilworth-gardens", to: "anacostia-trails", kind: "thread", label: "Anacostia Riverwalk link", why: "The Anacostia Riverwalk Trail connects Bladensburg Waterfront Park directly south into Kenilworth Aquatic Gardens." },
+  { from: "kenilworth-gardens", to: "mussel-power", kind: "thread", label: "Restoring tidal marshes", why: "Both anchor the ecological comeback of the tidal Anacostia—mussel propagation at Bladensburg and restored aquatic marshes at Kenilworth." },
+  { from: "cheverly-garden-suburb", to: "hospital-hill-annexation", kind: "thread", label: "Cheverly vs. Bladensburg", why: "The Town of Cheverly fought neighboring Bladensburg in court over the annexation and redevelopment of Hospital Hill on Cheverly’s western edge." },
+  { from: "cheverly-garden-suburb", to: "driskell-park", kind: "thread", label: "Magruder family land", why: "Cheverly’s 1918 site was carved from historic Magruder family farmland, echoing Hyattsville’s former Magruder Park (now Driskell Park)." },
+  { from: "greenbelt-park-nps", to: "new-deal-town", kind: "thread", label: "1937 greenbelt buffer", why: "Greenbelt Park’s 1,176 acres began as part of the original 1937 New Deal protective greenbelt before becoming a National Park Service unit in 1950." },
+  { from: "greenbelt-park-nps", to: "buddy-attick-lake", kind: "thread", label: "Greenbelt’s twin woods", why: "Together, Buddy Attick Lake Park and 1,176-acre Greenbelt Park preserve the wooded buffer envisioned around Old Greenbelt." },
+  { from: "greenbelt-park-nps", to: "indian-creek-trail", kind: "thread", label: "Berwyn Heights border", why: "Greenbelt Park’s northwestern woods sit just across Kenilworth Avenue and Greenbelt Road from Berwyn Heights." },
+  { from: "buddy-attick-lake", to: "new-deal-town", kind: "thread", label: "1936 WPA lake", why: "Relief workers dug Greenbelt Lake in 1936 as the western recreational centerpiece of the planned 1937 New Deal town." },
+  { from: "buddy-attick-lake", to: "lakeland-lake", kind: "thread", label: "Corridor artificial lakes", why: "Two beloved man-made lakes minutes apart—Depression-era Buddy Attick Lake in Greenbelt and Metro-era Lake Artemesia in College Park." },
+  { from: "beltsville-barc", to: "new-deal-town", kind: "thread", label: "New Deal federal neighbors", why: "Greenbelt was sited directly beside the USDA’s Beltsville Agricultural Research Center so federal farm workers could live in the new planned town." },
+  { from: "beltsville-barc", to: "goddard-space", kind: "thread", label: "Carved from USDA land", why: "In 1959, the federal government carved NASA Goddard Space Flight Center directly out of surplus land from the Beltsville Agricultural Research Center." },
+  { from: "beltsville-barc", to: "eco-city-farms", kind: "thread", label: "PG County farm science", why: "From 6,500-acre federal agricultural research at BARC to small-plot urban farming at Edmonston’s ECO City Farms." },
+  { from: "adelphi-mill", to: "casa-mansion", kind: "thread", label: "McCormick-Goodhart estate", why: "Frederick McCormick-Goodhart owned both the 1796 Adelphi Mill and the nearby 1924 Langley Park Mansion (now CASA’s Multicultural Center)." },
+  { from: "adelphi-mill", to: "crossing", kind: "thread", label: "Same Northwest Branch", why: "Adelphi Mill’s 1796 millrace drew power from the same Northwest Branch that flows south through West Hyattsville to the Route 1 bridge." },
+  { from: "northwestern-hs", to: "henson", kind: "thread", label: "Jim Henson (Class of ’54)", why: "Jim Henson honed his earliest television puppets as a student at Hyattsville’s Northwestern High School before heading to the University of Maryland." },
+  { from: "northwestern-hs", to: "hyattsville-crossing", kind: "thread", label: "Adelphi Rd neighbors", why: "Northwestern High School sits on Adelphi Road just uphill from Hyattsville Crossing Metro station." },
+  { from: "mr-nature-center", to: "mr-food-forests", kind: "thread", label: "Mount Rainier green space", why: "Mount Rainier’s wooded Nature Center on 31st Place pairs wildlife education with the city’s nearby 31st and 37th Street food forests." },
+  { from: "mr-nature-center", to: "west-hyattsville-metro", kind: "thread", label: "Chillum–Hamilton corridor", why: "The wooded ridge of Mount Rainier Nature Center bridges Mount Rainier and the West Hyattsville Metro valley." },
+  { from: "fort-totten", to: "fort-bunker-hill", kind: "thread", label: "1861 Civil War Fort Circle", why: "Neighboring 1861 Union earthworks in the Civil War Defenses of Washington guarding Brookland and the approaches to D.C." },
+  { from: "fort-totten", to: "west-hyattsville-metro", kind: "thread", label: "Green Line gateway", why: "Today’s Fort Totten Metro hub carries Green Line trains directly north into West Hyattsville, Hyattsville Crossing, College Park, and Greenbelt." },
+  { from: "seabrook-schoolhouse", to: "goddard-space", kind: "thread", label: "Good Luck Rd corridor", why: "Seabrook’s 1896 schoolhouse sits along Good Luck Road just south of Greenbelt Road and NASA Goddard." },
+  { from: "seabrook-schoolhouse", to: "two-riverdales", kind: "thread", label: "East of Kenilworth Ave", why: "East of unincorporated Riverdale, Good Luck Road and the old Pennsylvania Railroad linked rural crossroads like Seabrook." },
+  { from: "hollywood-cp", to: "college-park-duckpins", kind: "thread", label: "North Baltimore Ave strip", why: "Hollywood’s 1950s shopping strip and Saturday farmers market anchor North College Park right up Route 1 from College Park Lanes." },
+  { from: "hollywood-cp", to: "cp-trolley-food-forest", kind: "thread", label: "North CP Trolley Trail", why: "The Rhode Island Avenue Trolley Trail and its food forest run right up into Hollywood and North College Park." }
 ];
