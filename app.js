@@ -999,6 +999,8 @@ function renderArchive() {
 
 function renderNotebook() {
   $("savedCount").textContent = pinned.size ? `(${pinned.size})` : "";
+  const pinnedPillCount = $("pinnedPillCount");
+  if (pinnedPillCount) pinnedPillCount.textContent = String(pinned.size);
   renderCards(
     $("savedGrid"),
     loreEntries.filter(item => pinned.has(item.id)),
@@ -3300,7 +3302,13 @@ if ($("sortFilter")) {
   };
 }
 
-// Populate ONE unified visible filter bar: All + core themes + subject filters + quick toggles
+// Populate ONE unified visible filter bar with uniform pill style & counts
+const themeCounts = new Map();
+for (const item of loreEntries) {
+  themeCounts.set(item.theme, (themeCounts.get(item.theme) || 0) + 1);
+}
+const hubsCount = loreEntries.filter(item => getNodeDegree(item.id) >= HUB_DEGREE_MIN).length;
+
 $("archiveFilter").add(new Option("All filters", "All"));
 const addFilterPill = (kind, value, innerHtml, onclick) => {
   const button = document.createElement("button");
@@ -3313,7 +3321,7 @@ const addFilterPill = (kind, value, innerHtml, onclick) => {
   $("filters").append(button);
 };
 
-addFilterPill("all", "All", "<span>All</span>", () => {
+addFilterPill("all", "All", `<span>All</span><span class="pill-n">${loreEntries.length}</span>`, () => {
   category = "All";
   topicFilter = "All";
   pinnedOnly = false;
@@ -3322,17 +3330,18 @@ addFilterPill("all", "All", "<span>All</span>", () => {
 });
 
 for (const name of Object.keys(themes)) {
+  const count = themeCounts.get(name) || 0;
   addFilterPill(
     "theme",
     name,
-    `<i class="dot" style="--node:${themes[name]}" aria-hidden="true"></i><span>${name}</span>`,
+    `<span>${name}</span><span class="pill-n">${count}</span>`,
     () => {
       category = category === name ? "All" : name;
       if (category !== "All") topicFilter = "All";
       handleFilterChange({ fit: true });
     }
   );
-  $("archiveFilter").add(new Option(name, name));
+  $("archiveFilter").add(new Option(`${name} (${count})`, name));
 }
 
 for (const tName of TOPIC_NAMES) {
@@ -3350,11 +3359,11 @@ for (const tName of TOPIC_NAMES) {
   $("archiveFilter").add(new Option(`${tName} (${count})`, `topic:${tName}`));
 }
 
-addFilterPill("pinned", "pinned", "<span>★ Pinned</span>", () => {
+addFilterPill("pinned", "pinned", `<span>★ Pinned</span><span class="pill-n" id="pinnedPillCount">${pinned.size}</span>`, () => {
   pinnedOnly = !pinnedOnly;
   handleFilterChange({ fit: true });
 });
-addFilterPill("hubs", "hubs", "<span>◎ Major hubs</span>", () => {
+addFilterPill("hubs", "hubs", `<span>◎ Major hubs</span><span class="pill-n">${hubsCount}</span>`, () => {
   hubsOnly = !hubsOnly;
   handleFilterChange({ fit: true });
 });
