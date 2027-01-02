@@ -29,7 +29,8 @@ const TOPIC_COLLECTIONS = {
     "town-hall-demolition", "rfm-marc", "pennyroyal-station", "potomac-fish-house",
     "bass-liquors-feud", "edmonston-taco-row", "taco-triangle-habanero",
     "gateway-farmers-market", "mixt-food-hall", "beltsville-barc", "hollywood-cp",
-    "mess-hall-edgewood", "metrobar-bryant-st"
+    "mess-hall-edgewood", "metrobar-bryant-st", "crossroads-farmers-market",
+    "peruvian-pollo-corridor", "pupuseria-la-familiar", "tacos-a-la-madre"
   ]),
   "Gardens & Nature": new Set([
     "food-forests", "eco-city-farms", "monastery-garden-guild", "mr-food-forests",
@@ -39,7 +40,7 @@ const TOPIC_COLLECTIONS = {
     "driskell-park", "crossing", "silted-port", "bike-coop", "festival-del-rio",
     "national-arboretum", "kenilworth-gardens", "greenbelt-park-nps",
     "buddy-attick-lake", "beltsville-barc", "adelphi-mill", "mr-nature-center",
-    "glenwood-cemetery"
+    "glenwood-cemetery", "crossroads-farmers-market"
   ]),
   "Arts & Culture": new Set([
     "chuck-brown", "driskell-park", "henson", "boondocks-dbk", "greenbelt-theatre",
@@ -50,7 +51,8 @@ const TOPIC_COLLECTIONS = {
     "hispanic-festival", "lois-mailou-jones", "vanadu-house", "brentwood-arts-exchange",
     "rinaldis-riverdale-bowl", "college-park-duckpins", "morgan-wootten",
     "community-forklift", "tool-library", "testudo-fire", "exorcist-lore", "sergey-brin",
-    "northwestern-hs", "glenwood-cemetery", "mess-hall-edgewood", "metrobar-bryant-st"
+    "northwestern-hs", "glenwood-cemetery", "mess-hall-edgewood", "metrobar-bryant-st",
+    "quique-aviles-gateway"
   ]),
   "Transit & Air": new Set([
     "mbt", "line-82", "terminal", "trolley-trail", "trolley-trail-day",
@@ -76,7 +78,8 @@ const TOPIC_COLLECTIONS = {
     "kenilworth-gardens", "cheverly-garden-suburb", "greenbelt-park-nps",
     "buddy-attick-lake", "beltsville-barc", "adelphi-mill", "fort-totten",
     "seabrook-schoolhouse", "edgewood-chase-mansion", "glenwood-cemetery",
-    "brentwood-mansion-latrobe", "brentwood-village-1938"
+    "brentwood-mansion-latrobe", "brentwood-village-1938",
+    "langley-park-diaspora", "st-mark-st-bernard"
   ]),
   "Black History": new Set([
     "bunche-house", "chuck-brown", "randalls", "siss-tavern", "windom-barrier",
@@ -89,7 +92,10 @@ const TOPIC_COLLECTIONS = {
   ]),
   "Latino Heritage": new Set([
     "edmonston-taco-row", "casa-mansion", "hispanic-festival",
-    "festival-del-rio", "latina-mayors", "taco-triangle-habanero"
+    "festival-del-rio", "latina-mayors", "taco-triangle-habanero",
+    "langley-park-diaspora", "crossroads-farmers-market", "deni-taveras-milestone",
+    "la-clinica-del-pueblo", "quique-aviles-gateway", "st-mark-st-bernard",
+    "peruvian-pollo-corridor", "pupuseria-la-familiar", "tacos-a-la-madre"
   ]),
   "Local Drama": new Set([
     "windom-barrier", "vote-16", "whole-foods-lawsuit", "purple-line-walkout",
@@ -100,7 +106,7 @@ const TOPIC_COLLECTIONS = {
     "bass-liquors-feud", "mr-censure-drama", "leaf-blower-chicken-wars",
     "knox-boxes-riots", "chasanow-red-scare", "beltway-plaza-saga", "colonel-brooks",
     "hyattsville-crossing", "cheverly-garden-suburb", "edgewood-chase-mansion",
-    "brentwood-village-1938", "brentwood-postal-2001"
+    "brentwood-village-1938", "brentwood-postal-2001", "deni-taveras-milestone"
   ])
 };
 const TOPIC_NAMES = Object.keys(TOPIC_COLLECTIONS);
@@ -1320,6 +1326,7 @@ const CORRIDOR_GEO = {
   "mr-food-forests":       [38.9428, -76.9686], // 31st & 37th St Food Forests & Community Garden
   "mr-nature-center":      [38.9482, -76.9688], // 4701 31st Pl (Mount Rainier Nature Center)
   "bike-coop":             [38.9442, -76.9628], // Mount Rainier Bike Co-op
+  "quique-aviles-gateway": [38.9432, -76.9612], // Mount Rainier / Gateway Arts District stages
   "clay-and-glass":        [38.9454, -76.9603], // 4051 34th St & 3706 Otis St
   "washington-glass-school":[38.9459, -76.9598], // 3700 Otis St
   "backyard-wood-kiln":     [38.9445, -76.9585], // 3709 37th St
@@ -1375,8 +1382,12 @@ const CORRIDOR_GEO = {
   "vanadu-house":             [38.9577, -76.9554], // 3810 Nicholson St
   "leaf-blower-chicken-wars": [38.9585, -76.9495], // Hyattsville residential blocks
   "hyattsville-crossing":     [38.9653, -76.9562], // 3575 East-West Hwy (Metro)
+  "deni-taveras-milestone":   [38.9602, -76.9585], // District 2 (Hyattsville / Chillum corridor)
+  "la-clinica-del-pueblo":    [38.9695, -76.9685], // Adelphi Rd / Hyattsville Latino health hub
   "northwestern-hs":          [38.9735, -76.9598], // 7000 Adelphi Rd (Northwestern High School)
   "hispanic-festival":        [38.9746, -76.9748], // Lane Manor Park
+  "crossroads-farmers-market":[38.9874, -76.9862], // Takoma/Langley Crossroads Farmers Market
+  "langley-park-diaspora":    [38.9885, -76.9815], // Langley Park / University Blvd Crossroads
   "casa-mansion":             [38.9907, -76.9826], // 8151 15th Ave (McCormick-Goodhart Mansion)
   "adelphi-mill":             [38.9990, -76.9708], // 8402 Riggs Rd (1796 Adelphi Mill)
 
@@ -1398,6 +1409,7 @@ const CORRIDOR_GEO = {
   "trolley-trail":       [38.9585, -76.9370], // Rhode Island Ave Trolley Trail
   "plummer-diary":       [38.9602, -76.9322], // Riversdale estate grounds
   "missing-s":           [38.9609, -76.9317], // 4811 Riverdale Rd (Riversdale House)
+  "st-mark-st-bernard":  [38.9618, -76.9355], // 5700 St. Bernard Dr (Riverdale Park) & St. Mark (Hyattsville)
   "rosalie-letters":     [38.9610, -76.9312], // Riversdale House Museum
   "rfm-marc":                [38.9633, -76.9347], // 4650 Queensbury Rd (MARC station)
   "calvert-family-cemetery": [38.9642, -76.9348], // 6220 Rhode Island Ave (across from MARC lot)
@@ -1411,6 +1423,7 @@ const CORRIDOR_GEO = {
   "two-riverdales":        [38.9625, -76.9185], // East of Kenilworth Ave
   "riverdale-purple-line": [38.9648, -76.9165], // Riverdale Road Purple Line station
   "taco-triangle-habanero":[38.9632, -76.9125], // Riverdale Road / Kenilworth culinary strip
+  "peruvian-pollo-corridor":[38.9692, -76.9265], // Kenilworth / Route 1 Peruvian pollo a la brasa belt
   "browning-baines":       [38.9668, -76.9192], // Historic East Riverdale
   "purple-line-walkout":   [38.9685, -76.9105], // East Riverdale / Beacon Heights Purple Line
   "seabrook-schoolhouse":  [38.9768, -76.8668], // Good Luck Rd & Seabrook (1896 Schoolhouse)
@@ -1423,6 +1436,8 @@ const CORRIDOR_GEO = {
   "thirsty-turtle":        [38.9815, -76.9375], // 7416 Baltimore Ave
   "route-1-beating":       [38.9822, -76.9372], // Route 1 College Park strip
   "may-1970-route1":       [38.9840, -76.9368], // Baltimore Ave at UMD main gate
+  "pupuseria-la-familiar": [38.9838, -76.9352], // Baltimore Ave, College Park (Pupuseria La Familiar)
+  "tacos-a-la-madre":      [38.9942, -76.9318], // Berwyn Rd, College Park (Tacos a la Madre)
   "rossborough":           [38.9852, -76.9382], // Rossborough Inn
   "purple-line-campus":    [38.9866, -76.9428], // Campus Drive Purple Line alignment through UMD
   "great-fire":            [38.9858, -76.9408], // Morrill Quad / 1912 barracks site

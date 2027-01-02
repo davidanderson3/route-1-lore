@@ -2768,6 +2768,145 @@ const loreEntries = [
     sources: [
       ["Rhode Island Ave–Brentwood station (Wikipedia)", "https://en.wikipedia.org/wiki/Rhode_Island_Ave%E2%80%93Brentwood_station"]
     ]
+  },
+
+  // --- EXPANDED LATINO HERITAGE ACROSS THE CORRIDOR ---
+  {
+    id: "langley-park-diaspora", place: "Hyattsville", year: "1980s–present", theme: "People",
+    title: "Langley Park’s Salvadoran and Central American Crossroads", label: "Langley Park Crossroads",
+    intro: "Postwar brick garden apartments carved from a 1923 estate transformed in the 1980s into the cultural heart of the Washington region’s Salvadoran and Central American diaspora.",
+    story: "When Central American families—predominantly Salvadorans fleeing civil war—arrived in the D.C. suburbs during the 1980s and 1990s, the postwar apartment courts of Langley Park and the Takoma/Langley Crossroads became their northern Prince George’s County anchor. Along University Boulevard and New Hampshire Avenue, immigrant entrepreneurs built a dense commercial corridor of panaderías, pupuserías, travel agencies, soccer leagues, and bilingual grocers directly beside CASA’s Multicultural Center.",
+    media: {
+      wiki: "Salvadoran_Americans",
+      fallbackWiki: "Langley_Park,_Maryland",
+      commonsQuery: "Salvadoran community mural Langley Park Maryland",
+      caption: "Salvadoran-American heritage; since the 1980s, Langley Park and the Takoma/Langley Crossroads have anchored the D.C. region’s Central American diaspora."
+    },
+    sources: [
+      ["Langley Park, Maryland (Wikipedia)", "https://en.wikipedia.org/wiki/Langley_Park,_Maryland"],
+      ["Takoma/Langley Crossroads CDA", "https://takomalangley.org/"]
+    ]
+  },
+  {
+    id: "crossroads-farmers-market", place: "Hyattsville", year: "2007–present", theme: "Civic & Arts",
+    title: "Crossroads Farmers Market’s pioneering double-dollar SNAP model", label: "Crossroads Market",
+    intro: "Launched at the Takoma/Langley Crossroads in 2007, this bilingual neighborhood market became a national pioneer in doubling federal SNAP dollars for fresh local produce.",
+    story: "Founded in 2007 by the Crossroads Community Food Network at the Takoma/Langley Crossroads, Crossroads Farmers Market was the first farmers market in the country to launch a choice-based nutrition incentive matching federal SNAP benefits dollar-for-dollar. Pairing bilingual nutrition educators with regional and immigrant growers, the market turned an asphalt parking lot in Langley Park into a celebrated model for equitable urban food access.",
+    media: {
+      wiki: "Local_food",
+      fallbackWiki: "Organic_farming",
+      commonsQuery: "farmers market fresh vegetables baskets produce",
+      caption: "Fresh local produce; launched in 2007 at the Takoma/Langley Crossroads, Crossroads Farmers Market pioneered double-dollar SNAP matching."
+    },
+    sources: [
+      ["Crossroads Community Food Network", "https://www.crossroadscommunityfoodnetwork.org/"]
+    ]
+  },
+  {
+    id: "deni-taveras-milestone", place: "Hyattsville", year: "2014–present", theme: "People",
+    title: "Deni Taveras breaks the Prince George’s County Council barrier", label: "Deni Taveras (2014)",
+    intro: "In 2014, Dominican-American leader Deni Taveras won District 2—covering Mount Rainier, Brentwood, Hyattsville, and Langley Park—becoming the first Latina ever elected to the County Council.",
+    story: "Representing Prince George’s County Council District 2—spanning the inner-Beltway Route 1 towns of Mount Rainier, Brentwood, North Brentwood, Hyattsville, Chillum, and Langley Park—Dominican-American chemist and policy advocate Deni Taveras made history in 2014 as the first Latina elected to the County Council. Serving two terms before winning election to the Maryland House of Delegates (District 47B) in 2022, her victory opened a new era of Latino representation across northern Prince George’s County.",
+    media: {
+      wiki: "Deni_Taveras",
+      fallbackWiki: "Maryland_House_of_Delegates",
+      commonsQuery: "Maryland State House Annapolis House of Delegates",
+      caption: "Deni Taveras became the first Latina elected to the Prince George’s County Council in 2014, representing District 2 from Mount Rainier to Langley Park."
+    },
+    sources: [
+      ["Deni Taveras (Wikipedia)", "https://en.wikipedia.org/wiki/Deni_Taveras"]
+    ]
+  },
+  {
+    id: "la-clinica-del-pueblo", place: "Hyattsville", year: "2014–present", theme: "Civic & Arts",
+    title: "La Clínica del Pueblo crosses into Prince George’s County", label: "La Clínica del Pueblo",
+    intro: "Founded in 1983 in D.C.’s Mount Pleasant by Salvadoran refugees and volunteer doctors, the bilingual community health center expanded into Hyattsville to follow Latino families east.",
+    story: "Born in 1983 as a one-room volunteer clinic for Central American refugees in Northwest D.C., La Clínica del Pueblo followed the regional shift of Latino families into northern Prince George’s County by opening clinical and community health hubs in Hyattsville along Adelphi Road and Langley Park. Anchored by bilingual doctors and neighborhood health promoters (promotoras), it provides primary care, mental health services, and health-equity advocacy across the corridor.",
+    media: {
+      wiki: "Community_health_center",
+      fallbackWiki: "Clinic",
+      commonsQuery: "community health clinic bilingual healthcare center",
+      caption: "Community health clinic care; La Clínica del Pueblo expanded from D.C. into Hyattsville to provide bilingual medical care and promotoras outreach."
+    },
+    sources: [
+      ["La Clínica del Pueblo", "https://www.lcdp.org/"]
+    ]
+  },
+  {
+    id: "quique-aviles-gateway", place: "Mount Rainier", year: "1990s–present", theme: "Civic & Arts",
+    title: "Quique Avilés and Salvadoran spoken word in the Gateway Arts District", label: "Quique Avilés",
+    intro: "Salvadoran-born poet, playwright, and community organizer Quique Avilés brought bilingual theater and unvarnished stories of Central American Washington to Mount Rainier and Route 1.",
+    story: "Arriving in Washington, D.C. from El Salvador as a teenager in 1980, poet and performance artist Quique Avilés spent decades chronicling immigrant working-class life through solo plays, spoken word, and youth arts groups like LatiNegro and Paso Nuevo. Performing and collaborating across Mount Rainier’s Joe’s Movement Emporium and Gateway Arts District venues, his work bridged Salvadoran, Black, and D.C. neighborhood histories along the Route 1 border.",
+    media: {
+      wiki: "Spoken_word",
+      fallbackWiki: "Poetry_slam",
+      commonsQuery: "spoken word poet stage microphone performance",
+      caption: "Spoken-word performance; Salvadoran-American poet Quique Avilés brought bilingual theater and immigrant storytelling to Mount Rainier and the Gateway Arts District."
+    },
+    sources: [
+      ["Hola Cultura: Quique Avilés", "https://www.holacultura.com/"]
+    ]
+  },
+  {
+    id: "st-mark-st-bernard", place: "Riverdale Park", year: "1950s–present", theme: "Buildings",
+    title: "St. Bernard and St. Mark: Route 1’s bilingual Catholic parishes", label: "St. Bernard & St. Mark",
+    intro: "Mid-century suburban parishes in Riverdale Park and Hyattsville evolved into bustling bilingual hubs for Our Lady of Guadalupe processions, Las Posadas, and immigrant mutual aid.",
+    story: "Built during the postwar suburban boom along Route 1 and Adelphi Road, St. Bernard of Clairvaux in Riverdale Park and St. Mark the Evangelist in Hyattsville underwent a generational transformation alongside their neighborhoods. Today both parishes anchor thousands of Salvadoran, Mexican, Guatemalan, and pan-Latino families with Spanish-language Masses, December Our Lady of Guadalupe celebrations, Las Posadas pageants, and parish food pantries.",
+    media: {
+      wiki: "Our_Lady_of_Guadalupe",
+      fallbackWiki: "Las_Posadas",
+      commonsQuery: "Our Lady of Guadalupe procession parish celebration",
+      caption: "Our Lady of Guadalupe devotion—celebrated each December with Spanish-language Masses and processions at Riverdale Park’s St. Bernard and Hyattsville’s St. Mark."
+    },
+    sources: [
+      ["St. Mark the Evangelist, Hyattsville", "https://stmarkhyattsville.org/"],
+      ["Archdiocese of Washington", "https://adw.org/"]
+    ]
+  },
+  {
+    id: "peruvian-pollo-corridor", place: "Riverdale", year: "1990s–present", theme: "Civic & Arts",
+    title: "The Route 1 Pollo a la Brasa charcoal-chicken belt", label: "Pollo a la Brasa Belt",
+    intro: "Spiced Peruvian rotisserie chicken—served blistered off wood charcoal with fiery green ají verde sauce—became northern Prince George’s County’s unofficial comfort food.",
+    story: "Starting in the 1990s and 2000s, Peruvian-American restaurateurs turned Route 1, University Boulevard, and Kenilworth Avenue into one of the East Coast’s densest strips for pollo a la brasa. Anchored by regional powerhouse Sardi’s Pollo a la Brasa in Beltsville alongside neighborhood charcoal-chicken counters in Riverdale, Hyattsville, and Langley Park, crisp spiced bird paired with yuca fries, plantains, and creamy ají verde became a corridor-wide ritual.",
+    media: {
+      wiki: "Pollo_a_la_brasa",
+      fallbackWiki: "Rotisserie_chicken",
+      commonsQuery: "Peruvian pollo a la brasa charcoal chicken",
+      caption: "Peruvian pollo a la brasa, turned into a Route 1 and Prince George’s County staple by Sardi’s and neighborhood rotisseries from Riverdale to Beltsville."
+    },
+    sources: [
+      ["Pollo a la brasa (Wikipedia)", "https://en.wikipedia.org/wiki/Pollo_a_la_brasa"]
+    ]
+  },
+  {
+    id: "pupuseria-la-familiar", place: "College Park", year: "2007–present", theme: "People",
+    title: "Pupusería La Familiar and El Comalito’s handmade pupusas", label: "Pupusería La Familiar",
+    intro: "Opened on Baltimore Avenue in 2007 by Raquel Hernandez—alongside family-run stalwarts like Riverdale Park’s El Comalito—hand-patted pupusas and horchata de morro bridged town and campus.",
+    story: "When Raquel Hernandez opened Pupusería La Familiar on Baltimore Avenue in College Park in 2007, she built a counter where University of Maryland students, construction workers, and Salvadoran families sat elbow-to-elbow over fresh corn and rice pupusas, curtido, pan con gallina, and toasted-seed horchata de morro. Paired with multi-generational family kitchens like El Comalito in Riverdale Park and Langley Park, the pupusería became an unmistakable Route 1 institution.",
+    media: {
+      wiki: "Horchata",
+      fallbackWiki: "Curtido",
+      commonsQuery: "Salvadoran horchata de morro curtido pupusas",
+      caption: "Traditional horchata, served alongside handmade corn and rice pupusas at College Park’s Pupusería La Familiar (since 2007) and Riverdale Park’s El Comalito."
+    },
+    sources: [
+      ["Takoma/Langley Crossroads: El Comalito", "https://takomalangley.org/"]
+    ]
+  },
+  {
+    id: "tacos-a-la-madre", place: "College Park", year: "2020–present", theme: "Civic & Arts",
+    title: "Tacos a la Madre’s pandemic pop-up to Berwyn Road staple", label: "Tacos a la Madre",
+    intro: "Born as a pandemic pre-order pop-up before claiming a Berwyn Road storefront in College Park, this taquería fused Mexican birria and carne asada with Maryland crab-cake tacos.",
+    story: "Launching during the 2020 pandemic as a pre-order pop-up that quickly built a cult following across northern Prince George’s County, Tacos a la Madre opened its brick-and-mortar shop on Berwyn Road in College Park. Balancing slow-braised birria and street-style carne asada with inventive Maryland touches like crab-cake tacos and a deep vegan menu, it represents a newer generation of Route 1 Latino restaurateurs blending regional Mexican craft with local flavor.",
+    media: {
+      wiki: "Birria",
+      fallbackWiki: "Carne_asada",
+      commonsQuery: "birria tacos consomme Mexican street food",
+      caption: "Mexican birria tacos; Tacos a la Madre grew from a 2020 pop-up into a College Park storefront on Berwyn Road."
+    },
+    sources: [
+      ["Tacos a la Madre", "https://www.tacosalamadre.com/"]
+    ]
   }
 ];
 
@@ -3409,5 +3548,26 @@ const loreConnections = [
   { from: "brentwood-postal-2001", to: "postmaster", kind: "thread", label: "USPS corridor hubs", why: "Two defining postal chapters along Route 1—Christopher Hyatt’s 1859 Hyattsville post office and the 2001 Curseen–Morris tragedy in Brentwood, D.C." },
   { from: "rhode-island-metro-brentwood", to: "mbt", kind: "thread", label: "MBT bridge & trailhead", why: "The Rhode Island Ave–Brentwood Metro plaza hosts a major pedestrian bridge and trailhead for the Metropolitan Branch Trail." },
   { from: "rhode-island-metro-brentwood", to: "west-hyattsville-metro", kind: "thread", label: "1976 vs. 1993 Metro stops", why: "Rhode Island Ave–Brentwood opened with Metro’s original 1976 Red Line, seventeen years before the Green Line reached West Hyattsville." },
-  { from: "rhode-island-metro-brentwood", to: "north-central-freeway", kind: "thread", label: "Metro won over the freeway", why: "Northeast D.C.’s freeway revolt redirected federal transit dollars into building Metro—starting with the 1976 Red Line to Rhode Island Ave–Brentwood." }
+  { from: "rhode-island-metro-brentwood", to: "north-central-freeway", kind: "thread", label: "Metro won over the freeway", why: "Northeast D.C.’s freeway revolt redirected federal transit dollars into building Metro—starting with the 1976 Red Line to Rhode Island Ave–Brentwood." },
+
+  // Expanded Latino heritage threads
+  { from: "langley-park-diaspora", to: "casa-mansion", kind: "thread", label: "Same Langley Park hub", why: "CASA’s restored McCormick-Goodhart Mansion sits right in the heart of Langley Park’s Salvadoran and Central American community." },
+  { from: "langley-park-diaspora", to: "hispanic-festival", kind: "thread", label: "University Blvd corridor", why: "Launched in 1980 at nearby Lane Manor Park, Prince George’s annual Hispanic Festival grew alongside Langley Park’s Salvadoran diaspora." },
+  { from: "langley-park-diaspora", to: "crossroads-farmers-market", kind: "thread", label: "Takoma/Langley Crossroads", why: "Crossroads Farmers Market anchors the commercial intersection at the heart of Langley Park’s Central American neighborhood." },
+  { from: "crossroads-farmers-market", to: "gateway-farmers-market", kind: "thread", label: "Corridor farmers markets", why: "Two community-first Route 1–area markets—Crossroads’ pioneering SNAP-matching market in Langley Park and Mount Rainier’s Saturday Gateway Farmers Market." },
+  { from: "crossroads-farmers-market", to: "eco-city-farms", kind: "thread", label: "Equitable local food", why: "Both pioneer urban food equity in Prince George’s County—Crossroads Farmers Market through double-dollar SNAP incentives and ECO City Farms through local urban agriculture." },
+  { from: "deni-taveras-milestone", to: "latina-mayors", kind: "thread", label: "2014 Latina political wave", why: "In 2014, Deni Taveras became the first Latina elected to the Prince George’s County Council representing District 2 at the same moment Rocio Treminio-Lopez stepped in as Brentwood’s pioneering Latina mayor." },
+  { from: "deni-taveras-milestone", to: "casa-mansion", kind: "thread", label: "District 2 & Langley Park", why: "Taveras’s District 2 Council seat encompassed Langley Park, Hyattsville, Brentwood, and Mount Rainier—the heart of CASA’s Prince George’s organizing base." },
+  { from: "la-clinica-del-pueblo", to: "langley-park-diaspora", kind: "thread", label: "Serving Central American PG", why: "Founded by Salvadoran refugees in D.C., La Clínica del Pueblo expanded into Hyattsville and Langley Park to serve northern Prince George’s County’s Latino families." },
+  { from: "la-clinica-del-pueblo", to: "northwestern-hs", kind: "thread", label: "Adelphi Rd neighbors", why: "La Clínica del Pueblo’s Prince George’s County hub sits along Adelphi Road near Northwestern High School and Hyattsville Crossing." },
+  { from: "quique-aviles-gateway", to: "joes-movement", kind: "thread", label: "Gateway stage & poetry", why: "Salvadoran-American poet Quique Avilés performed and collaborated across Mount Rainier’s Joe’s Movement Emporium and Gateway Arts District venues." },
+  { from: "quique-aviles-gateway", to: "brentwood-arts-exchange", kind: "thread", label: "Gateway Arts District", why: "Avilés’s bilingual theater and spoken word helped shape the multicultural arts voice of Mount Rainier and neighboring Brentwood." },
+  { from: "st-mark-st-bernard", to: "taco-triangle-habanero", kind: "thread", label: "Riverdale Latino heart", why: "St. Bernard of Clairvaux sits blocks from Riverdale’s Puebla tortillerías and Salvadoran pupuserías, anchoring Sunday community life." },
+  { from: "st-mark-st-bernard", to: "langley-park-diaspora", kind: "thread", label: "Adelphi & Langley parishes", why: "St. Mark the Evangelist on Adelphi Road anchors thousands of Salvadoran, Mexican, and Guatemalan parishioners from Hyattsville and Langley Park." },
+  { from: "peruvian-pollo-corridor", to: "edmonston-taco-row", kind: "thread", label: "PG County Latino kitchens", why: "Peruvian pollo a la brasa rotisseries along Kenilworth Ave and Route 1 sit minutes from Edmonston Road’s beloved Mexican taco row." },
+  { from: "peruvian-pollo-corridor", to: "taco-triangle-habanero", kind: "thread", label: "Riverdale culinary crossroads", why: "Riverdale and East Riverdale bring together Peruvian charcoal chicken, Puebla tacos, and Salvadoran pupusas within a single mile." },
+  { from: "pupuseria-la-familiar", to: "taco-triangle-habanero", kind: "thread", label: "Corridor pupusería chain", why: "From College Park’s Pupusería La Familiar (2007) to Riverdale Park’s El Comalito and Langley Park, handmade pupusas link the entire Route 1 corridor." },
+  { from: "pupuseria-la-familiar", to: "may-1970-route1", kind: "thread", label: "Baltimore Ave College Park", why: "Pupusería La Familiar sits right on Baltimore Avenue in downtown College Park, serving UMD students and corridor workers side by side." },
+  { from: "tacos-a-la-madre", to: "edmonston-taco-row", kind: "thread", label: "Corridor taco craft", why: "From old-school Edmonston Road taco counters to Tacos a la Madre’s pandemic-born birria and crab-cake tacos in College Park." },
+  { from: "tacos-a-la-madre", to: "cp-trolley-food-forest", kind: "thread", label: "Berwyn & North CP neighbors", why: "Tacos a la Madre’s Berwyn Road shop sits minutes from north College Park’s Trolley Trail and Berwyn neighborhood." }
 ];
