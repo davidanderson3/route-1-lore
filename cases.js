@@ -1796,22 +1796,6 @@ const loreEntries = [
     ]
   },
   {
-    id: "casa-mansion", place: "Hyattsville", year: "2010–2011", theme: "Buildings",
-    title: "CASA turns a crumbling mansion into Maryland’s immigrant hub", label: "CASA Multicultural Ctr",
-    intro: "In 2010–2011, immigrant-advocacy group CASA restored the vacant McCormick-Goodhart Mansion at 8151 15th Avenue into a LEED Gold community headquarters.",
-    story: "Sitting vacant and crumbling near the Hyattsville–Langley Park border, the historic McCormick-Goodhart Mansion found an unexpected second life when CASA de Maryland led a multi-million-dollar historic tax-credit restoration in 2010–2011. Reopened as the LEED Gold CASA Multicultural Center at 8151 15th Avenue, the former estate now serves thousands of Latino and working-class immigrant families across Prince George’s County with legal aid, worker organizing, language classes, and community halls.",
-    media: {
-      wiki: "Langley_Park_(Langley_Park,_Maryland)",
-      fallbackWiki: "Georgian_Revival_architecture",
-      commonsQuery: "Langley Park Mansion McCormick-Goodhart Maryland",
-      caption: "The 1924 Georgian Revival McCormick-Goodhart Mansion (Langley Park), restored by CASA as its Multicultural Center."
-    },
-    sources: [
-      ["CASA", "https://wearecasa.org/"],
-      ["Encore Sustainable Architects", "https://encoresustainablearchitects.com/"]
-    ]
-  },
-  {
     id: "hispanic-festival", place: "Hyattsville", year: "1980–present", theme: "Civic & Arts",
     title: "Lane Manor Park’s Hispanic Festival since 1980", label: "PG Hispanic Festival",
     intro: "Every September since 1980, Prince George’s County’s Hispanic Festival has packed Hyattsville’s Lane Manor Park with live Latin music, folkloric dance, crafts, and food.",
@@ -2222,22 +2206,6 @@ const loreEntries = [
     ]
   },
   {
-    id: "adelphi-mill", place: "Hyattsville", year: "1796–present", theme: "Buildings",
-    title: "Adelphi Mill, Prince George’s County’s 1796 survivor on Northwest Branch", label: "Adelphi Mill (1796)",
-    intro: "Built by the Scholfield brothers along the Northwest Branch in 1796, a whitewashed stone-and-frame grist mill outlasted every other historic watermill in Prince George’s County.",
-    story: "Constructed in 1796 by brothers Issachar and Mahlon Scholfield along the rushing waters of the Northwest Branch of the Anacostia, Adelphi Mill ground grain and carded wool for northern Prince George’s County farms for more than a century. Later acquired by Frederick McCormick-Goodhart as part of his sprawling Langley Park estate before passing to M-NCPPC in 1950, it stands today along the Northwest Branch Trail as the county’s oldest and only surviving historic mill.",
-    media: {
-      wiki: "Adelphi_Mill",
-      fallbackWiki: "Gristmill",
-      commonsQuery: "Adelphi Mill Maryland Northwest Branch",
-      caption: "Historic 1796 Adelphi Mill on the Northwest Branch of the Anacostia, Prince George’s County’s last surviving watermill."
-    },
-    sources: [
-      ["Adelphi Mill (Wikipedia)", "https://en.wikipedia.org/wiki/Adelphi_Mill"],
-      ["M-NCPPC: Adelphi Mill", "https://www.pgparks.com/"]
-    ]
-  },
-  {
     id: "northwestern-hs", place: "Hyattsville", year: "1951–present", theme: "People",
     title: "Northwestern High School and Jim Henson’s first TV puppets", label: "Northwestern High",
     intro: "Before Kermit ever reached the University of Maryland, teenager Jim Henson was already sewing puppets at Hyattsville’s Northwestern High School—Class of 1954.",
@@ -2429,37 +2397,6 @@ const loreEntries = [
   },
 
   // --- EXPANDED LATINO HERITAGE ACROSS THE CORRIDOR ---
-  {
-    id: "langley-park-diaspora", place: "Hyattsville", year: "1980s–present", theme: "People",
-    title: "Langley Park’s Salvadoran and Central American Crossroads", label: "Langley Park Crossroads",
-    intro: "Postwar brick garden apartments carved from a 1923 estate transformed in the 1980s into the cultural heart of the Washington region’s Salvadoran and Central American diaspora.",
-    story: "When Central American families—predominantly Salvadorans fleeing civil war—arrived in the D.C. suburbs during the 1980s and 1990s, the postwar apartment courts of Langley Park and the Takoma/Langley Crossroads became their northern Prince George’s County anchor. Along University Boulevard and New Hampshire Avenue, immigrant entrepreneurs built a dense commercial corridor of panaderías, pupuserías, travel agencies, soccer leagues, and bilingual grocers directly beside CASA’s Multicultural Center.",
-    media: {
-      wiki: "Salvadoran_Americans",
-      fallbackWiki: "Langley_Park,_Maryland",
-      commonsQuery: "Salvadoran community mural Langley Park Maryland",
-      caption: "Salvadoran-American heritage; since the 1980s, Langley Park and the Takoma/Langley Crossroads have anchored the D.C. region’s Central American diaspora."
-    },
-    sources: [
-      ["Langley Park, Maryland (Wikipedia)", "https://en.wikipedia.org/wiki/Langley_Park,_Maryland"],
-      ["Takoma/Langley Crossroads CDA", "https://takomalangley.org/"]
-    ]
-  },
-  {
-    id: "crossroads-farmers-market", place: "Hyattsville", year: "2007–present", theme: "Civic & Arts",
-    title: "Crossroads Farmers Market’s pioneering double-dollar SNAP model", label: "Crossroads Market",
-    intro: "Launched at the Takoma/Langley Crossroads in 2007, this bilingual neighborhood market became a national pioneer in doubling federal SNAP dollars for fresh local produce.",
-    story: "Founded in 2007 by the Crossroads Community Food Network at the Takoma/Langley Crossroads, Crossroads Farmers Market was the first farmers market in the country to launch a choice-based nutrition incentive matching federal SNAP benefits dollar-for-dollar. Pairing bilingual nutrition educators with regional and immigrant growers, the market turned an asphalt parking lot in Langley Park into a celebrated model for equitable urban food access.",
-    media: {
-      wiki: "Local_food",
-      fallbackWiki: "Organic_farming",
-      commonsQuery: "farmers market fresh vegetables baskets produce",
-      caption: "Fresh local produce; launched in 2007 at the Takoma/Langley Crossroads, Crossroads Farmers Market pioneered double-dollar SNAP matching."
-    },
-    sources: [
-      ["Crossroads Community Food Network", "https://www.crossroadscommunityfoodnetwork.org/"]
-    ]
-  },
   {
     id: "deni-taveras-milestone", place: "Hyattsville", year: "2014–present", theme: "People",
     title: "Deni Taveras breaks the Prince George’s County Council barrier", label: "Deni Taveras (2014)",
@@ -3014,9 +2951,6 @@ const loreConnections = [
   { from: "edmonston-taco-row", to: "place:Hyattsville", kind: "place-link", label: "Edmonston Rd border", why: "La Sirenita (4911) and Taqueria La Placita (5020) sit right along the Edmonston Road border linking Edmonston and Hyattsville." },
   { from: "edmonston-taco-row", to: "taco-triangle-habanero", kind: "thread", label: "PG County Taco Triangle", why: "Together, Edmonston Road’s Mexican mainstays and Riverdale–College Park’s Puebla and Salvadoran kitchens anchor Prince George’s County’s Latin American food corridor." },
   { from: "edmonston-taco-row", to: "potomac-fish-house", kind: "thread", label: "Beloved no-frills counters", why: "Two fiercely loyal Prince George’s County neighborhood food stops—Mount Rainier’s Potomac Fish House and Edmonston Road’s La Sirenita and Taqueria La Placita." },
-  { from: "casa-mansion", to: "hispanic-festival", kind: "thread", label: "Hyattsville Latino hubs", why: "Both anchor Hyattsville’s Latino community—year-round legal aid and organizing at CASA’s 15th Avenue mansion and the annual Hispanic Festival at Lane Manor Park." },
-  { from: "casa-mansion", to: "taco-triangle-habanero", kind: "thread", label: "Immigrant corridor", why: "CASA’s Multicultural Center serves the same vibrant Central American and Mexican immigrant corridor stretching across Hyattsville, Langley Park, and Riverdale." },
-  { from: "casa-mansion", to: "vote-16", kind: "thread", label: "Civic inclusion", why: "Both reflect Hyattsville’s grassroots organizing to expand voice and representation for underrepresented residents." },
   { from: "hispanic-festival", to: "festival-del-rio", kind: "thread", label: "Latino cultural festivals", why: "Two signature Prince George’s County Latino celebrations—the 1980-founded Hispanic Festival in Hyattsville and the bilingual Festival del Río on Bladensburg’s waterfront." },
   { from: "hispanic-festival", to: "driskell-park", kind: "thread", label: "Hyattsville park traditions", why: "Two flagship public parks in the City of Hyattsville hosting major cultural gatherings—Driskell Park and Lane Manor Park." },
   { from: "festival-del-rio", to: "anacostia-trails", kind: "thread", label: "Waterfront Park hub", why: "Festival del Río Anacostia brings bilingual boat rides, music, and ecology directly to the Bladensburg Waterfront Park trailhead." },
@@ -3110,8 +3044,6 @@ const loreConnections = [
   { from: "kenilworth-gardens", to: "mussel-power", kind: "thread", label: "Restoring tidal marshes", why: "Both anchor the ecological comeback of the tidal Anacostia—mussel propagation at Bladensburg and restored aquatic marshes at Kenilworth." },
   { from: "cheverly-garden-suburb", to: "hospital-hill-annexation", kind: "thread", label: "Cheverly vs. Bladensburg", why: "The Town of Cheverly fought neighboring Bladensburg in court over the annexation and redevelopment of Hospital Hill on Cheverly’s western edge." },
   { from: "cheverly-garden-suburb", to: "driskell-park", kind: "thread", label: "Magruder family land", why: "Cheverly’s 1918 site was carved from historic Magruder family farmland, echoing Hyattsville’s former Magruder Park (now Driskell Park)." },
-  { from: "adelphi-mill", to: "casa-mansion", kind: "thread", label: "McCormick-Goodhart estate", why: "Frederick McCormick-Goodhart owned both the 1796 Adelphi Mill and the nearby 1924 Langley Park Mansion (now CASA’s Multicultural Center)." },
-  { from: "adelphi-mill", to: "crossing", kind: "thread", label: "Same Northwest Branch", why: "Adelphi Mill’s 1796 millrace drew power from the same Northwest Branch that flows south through West Hyattsville to the Route 1 bridge." },
   { from: "northwestern-hs", to: "henson", kind: "thread", label: "Jim Henson (Class of ’54)", why: "Jim Henson honed his earliest television puppets as a student at Hyattsville’s Northwestern High School before heading to the University of Maryland." },
   { from: "northwestern-hs", to: "hyattsville-crossing", kind: "thread", label: "Adelphi Rd neighbors", why: "Northwestern High School sits on Adelphi Road just uphill from Hyattsville Crossing Metro station." },
   { from: "mr-nature-center", to: "mr-food-forests", kind: "thread", label: "Mount Rainier green space", why: "Mount Rainier’s wooded Nature Center on 31st Place pairs wildlife education with the city’s nearby 31st and 37th Street food forests." },
@@ -3141,19 +3073,11 @@ const loreConnections = [
   { from: "rhode-island-metro-brentwood", to: "north-central-freeway", kind: "thread", label: "Metro won over the freeway", why: "Northeast D.C.’s freeway revolt redirected federal transit dollars into building Metro—starting with the 1976 Red Line to Rhode Island Ave–Brentwood." },
 
   // Expanded Latino heritage threads
-  { from: "langley-park-diaspora", to: "casa-mansion", kind: "thread", label: "Same Langley Park hub", why: "CASA’s restored McCormick-Goodhart Mansion sits right in the heart of Langley Park’s Salvadoran and Central American community." },
-  { from: "langley-park-diaspora", to: "hispanic-festival", kind: "thread", label: "University Blvd corridor", why: "Launched in 1980 at nearby Lane Manor Park, Prince George’s annual Hispanic Festival grew alongside Langley Park’s Salvadoran diaspora." },
-  { from: "langley-park-diaspora", to: "crossroads-farmers-market", kind: "thread", label: "Takoma/Langley Crossroads", why: "Crossroads Farmers Market anchors the commercial intersection at the heart of Langley Park’s Central American neighborhood." },
-  { from: "crossroads-farmers-market", to: "gateway-farmers-market", kind: "thread", label: "Corridor farmers markets", why: "Two community-first Route 1–area markets—Crossroads’ pioneering SNAP-matching market in Langley Park and Mount Rainier’s Saturday Gateway Farmers Market." },
-  { from: "crossroads-farmers-market", to: "eco-city-farms", kind: "thread", label: "Equitable local food", why: "Both pioneer urban food equity in Prince George’s County—Crossroads Farmers Market through double-dollar SNAP incentives and ECO City Farms through local urban agriculture." },
   { from: "deni-taveras-milestone", to: "latina-mayors", kind: "thread", label: "2014 Latina political wave", why: "In 2014, Deni Taveras became the first Latina elected to the Prince George’s County Council representing District 2 at the same moment Rocio Treminio-Lopez stepped in as Brentwood’s pioneering Latina mayor." },
-  { from: "deni-taveras-milestone", to: "casa-mansion", kind: "thread", label: "District 2 & Langley Park", why: "Taveras’s District 2 Council seat encompassed Langley Park, Hyattsville, Brentwood, and Mount Rainier—the heart of CASA’s Prince George’s organizing base." },
-  { from: "la-clinica-del-pueblo", to: "langley-park-diaspora", kind: "thread", label: "Serving Central American PG", why: "Founded by Salvadoran refugees in D.C., La Clínica del Pueblo expanded into Hyattsville and Langley Park to serve northern Prince George’s County’s Latino families." },
   { from: "la-clinica-del-pueblo", to: "northwestern-hs", kind: "thread", label: "Adelphi Rd neighbors", why: "La Clínica del Pueblo’s Prince George’s County hub sits along Adelphi Road near Northwestern High School and Hyattsville Crossing." },
   { from: "quique-aviles-gateway", to: "joes-movement", kind: "thread", label: "Gateway stage & poetry", why: "Salvadoran-American poet Quique Avilés performed and collaborated across Mount Rainier’s Joe’s Movement Emporium and Gateway Arts District venues." },
   { from: "quique-aviles-gateway", to: "brentwood-arts-exchange", kind: "thread", label: "Gateway Arts District", why: "Avilés’s bilingual theater and spoken word helped shape the multicultural arts voice of Mount Rainier and neighboring Brentwood." },
   { from: "st-mark-st-bernard", to: "taco-triangle-habanero", kind: "thread", label: "Riverdale Latino heart", why: "St. Bernard of Clairvaux sits blocks from Riverdale’s Puebla tortillerías and Salvadoran pupuserías, anchoring Sunday community life." },
-  { from: "st-mark-st-bernard", to: "langley-park-diaspora", kind: "thread", label: "Adelphi & Langley parishes", why: "St. Mark the Evangelist on Adelphi Road anchors thousands of Salvadoran, Mexican, and Guatemalan parishioners from Hyattsville and Langley Park." },
   { from: "peruvian-pollo-corridor", to: "edmonston-taco-row", kind: "thread", label: "PG County Latino kitchens", why: "Peruvian pollo a la brasa rotisseries along Kenilworth Ave and Route 1 sit minutes from Edmonston Road’s beloved Mexican taco row." },
   { from: "peruvian-pollo-corridor", to: "taco-triangle-habanero", kind: "thread", label: "Riverdale culinary crossroads", why: "Riverdale and East Riverdale bring together Peruvian charcoal chicken, Puebla tacos, and Salvadoran pupusas within a single mile." },
   { from: "pupuseria-la-familiar", to: "taco-triangle-habanero", kind: "thread", label: "Corridor pupusería chain", why: "From College Park’s Pupusería La Familiar (2007) to Riverdale Park’s El Comalito and Langley Park, handmade pupusas link the entire Route 1 corridor." },

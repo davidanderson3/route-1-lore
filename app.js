@@ -26,7 +26,7 @@ const TOPIC_COLLECTIONS = {
     "glut-coop", "whole-foods-lawsuit", "subbs-by-carl", "manifest-bread",
     "rfm-marc", "potomac-fish-house", "edmonston-taco-row", "taco-triangle-habanero",
     "gateway-farmers-market", "mixt-food-hall", "hollywood-cp", "mess-hall-edgewood",
-    "crossroads-farmers-market", "peruvian-pollo-corridor", "pupuseria-la-familiar",
+    "peruvian-pollo-corridor", "pupuseria-la-familiar",
     "tacos-a-la-madre", "pennyroyal-station", "franklins"
   ]),
   "Bars & Breweries": new Set([
@@ -78,8 +78,8 @@ const TOPIC_COLLECTIONS = {
     "two-riverdales", "browning-baines", "matsudaira", "mount-rose", "bloomfield",
     "no-storefronts", "great-fire", "rossborough", "boys-reformatory",
     "rosenwald-school", "odea-tower", "charlton-heights", "howard-divinity",
-    "nb-historic-churches", "lakeland-high-school", "casa-mansion", "tornado-2001",
-    "cheverly-garden-suburb", "adelphi-mill", "edgewood-chase-mansion",
+    "nb-historic-churches", "lakeland-high-school", "tornado-2001",
+    "cheverly-garden-suburb", "edgewood-chase-mansion",
     "brentwood-mansion-latrobe", "brentwood-village-1938", "st-mark-st-bernard",
     "exorcist-lore", "randalls", "bartlett-usct"
   ]),
@@ -98,9 +98,9 @@ const TOPIC_COLLECTIONS = {
     "brentwood-postal-2001"
   ]),
   "Latino Heritage": new Set([
-    "edmonston-taco-row", "casa-mansion", "hispanic-festival",
+    "edmonston-taco-row", "hispanic-festival",
     "festival-del-rio", "latina-mayors", "taco-triangle-habanero",
-    "langley-park-diaspora", "crossroads-farmers-market", "deni-taveras-milestone",
+    "deni-taveras-milestone",
     "la-clinica-del-pueblo", "quique-aviles-gateway", "st-mark-st-bernard",
     "peruvian-pollo-corridor", "pupuseria-la-familiar", "tacos-a-la-madre"
   ]),
@@ -1391,10 +1391,6 @@ const CORRIDOR_GEO = {
   "la-clinica-del-pueblo":    [38.9695, -76.9685], // Adelphi Rd / Hyattsville Latino health hub
   "northwestern-hs":          [38.9735, -76.9598], // 7000 Adelphi Rd (Northwestern High School)
   "hispanic-festival":        [38.9746, -76.9748], // Lane Manor Park
-  "crossroads-farmers-market":[38.9874, -76.9862], // Takoma/Langley Crossroads Farmers Market
-  "langley-park-diaspora":    [38.9885, -76.9815], // Langley Park / University Blvd Crossroads
-  "casa-mansion":             [38.9907, -76.9826], // 8151 15th Ave (McCormick-Goodhart Mansion)
-  "adelphi-mill":             [38.9990, -76.9708], // 8402 Riggs Rd (1796 Adelphi Mill)
 
   // Edmonston lore
   "community-forklift": [38.9482, -76.9293], // 4671 Tanglewood Dr
