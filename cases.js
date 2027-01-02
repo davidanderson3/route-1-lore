@@ -2388,6 +2388,69 @@ const loreEntries = [
       ["The Diamondback", "https://dbknews.com/"],
       ["Trains Magazine", "https://www.trains.com/"]
     ]
+  },
+  {
+    id: "monastery-garden-guild", place: "Brookland", year: "1990s–present", theme: "Civic & Arts",
+    title: "The Franciscan Monastery’s 15-acre vegetable farm and herb guild", label: "Monastery Garden Guild",
+    intro: "Behind the famous Brookland catacombs and rose gardens, an all-volunteer guild works a historic hillside farm, century-old greenhouse, and bee apiary to grow thousands of pounds of free produce.",
+    story: "On the quieter back slope of the Franciscan Monastery of the Holy Land at 1400 Quincy Street NE, volunteers of the Franciscan Monastery Garden Guild cultivate a 15-acre urban farm, historic greenhouse, herb plots, and honeybee hives. Each year the guild harvests thousands of pounds of organic vegetables donated directly to D.C. food pantries and soup kitchens—while funding the effort with Brookland’s beloved spring herb and plant sale.",
+    media: {
+      wiki: "Monastic_garden",
+      fallbackWiki: "Herb_garden",
+      commonsQuery: "monastic herb vegetable garden greenhouse",
+      caption: "Monastic herb and vegetable beds; volunteers at Brookland’s Franciscan Monastery Garden Guild grow thousands of pounds of donated produce each year."
+    },
+    sources: [
+      ["Franciscan Monastery Garden Guild", "https://fmgg.org/"]
+    ]
+  },
+  {
+    id: "mr-food-forests", place: "Mount Rainier", year: "2010s–present", theme: "Civic & Arts",
+    title: "31st & 37th Street food forests and Mount Rainier’s community plots", label: "Mount Rainier Gardens",
+    intro: "Mushroom-inoculated logs, perennial berry bushes, and neighborhood plots turned pocket parks on 31st and 37th Streets into edible public commons.",
+    story: "Building on Mount Rainier’s longtime 31st Street Community Garden, city volunteers and urban forestry crews converted public park parcels at 31st Street and 37th Street into multi-layered public food forests. Stocked with fruit and nut trees, perennial herbs, native pollinators, and shiitake-inoculated logs, the small parks let Mount Rainier neighbors forage fresh greens, berries, and herbs just blocks off Rhode Island Avenue.",
+    media: {
+      wiki: "Permaculture",
+      fallbackWiki: "Community_gardening",
+      commonsQuery: "permaculture food forest berry bushes urban park",
+      caption: "Permaculture food forest plantings; Mount Rainier’s 31st and 37th Street parks pair community garden plots with free-to-forage perennial food forests."
+    },
+    sources: [
+      ["City of Mount Rainier", "https://www.mountrainiermd.org/"],
+      ["Hyattsville Wire: Route 1 Food Forests", "https://www.hyattsvillewire.com/"]
+    ]
+  },
+  {
+    id: "cp-trolley-food-forest", place: "College Park", year: "2010s–present", theme: "Civic & Arts",
+    title: "An edible food forest planted beside the Trolley Trail", label: "Trolley Trail Food Forest",
+    intro: "Cyclists riding the old Line 82 streetcar path in north College Park pass a public edible forest tucked between Greenbelt Road and Tecumseh Street.",
+    story: "Joining the corridor-wide wave of municipal edible landscaping sparked by Hyattsville’s Emerson Street lot, the City of College Park established a public food forest directly along the Rhode Island Avenue Trolley Trail between Greenbelt Road and Tecumseh Street. Planted with native fruit trees, berry shrubs, and perennial herbs maintained by local volunteers, it turns a stretch of historic streetcar right-of-way into a trailside foraging garden.",
+    media: {
+      wiki: "Community_gardening",
+      fallbackWiki: "Orchard",
+      commonsQuery: "community garden fruit trees trailside edible landscape",
+      caption: "Trailside edible garden; College Park’s food forest lines the Rhode Island Avenue Trolley Trail between Greenbelt Road and Tecumseh Street."
+    },
+    sources: [
+      ["City of College Park", "https://www.collegeparkmd.gov/"],
+      ["Hyattsville Wire: Route 1 Food Forests", "https://www.hyattsvillewire.com/"]
+    ]
+  },
+  {
+    id: "greenbelt-three-sisters", place: "Greenbelt", year: "2008–present", theme: "Civic & Arts",
+    title: "CHEARS Food Forest and Greenbelt’s Three Sisters Gardens", label: "Greenbelt Food Forest",
+    intro: "From a quarter-acre edible forest at Springhill Lake to Indigenous corn-beans-squash demonstration gardens at Schrom Hills Park, Greenbelt’s CHEARS turned public lawns into living classrooms.",
+    story: "Working with permaculture designer Lincoln Smith—the same designer behind Hyattsville’s Emerson Street Food Forest—the Chesapeake Education, Arts and Research Society (CHEARS) planted Greenbelt’s quarter-acre Food Forest beside the Springhill Lake Recreation Center on Cherrywood Lane to pair fruit and nut trees with natural stormwater capture. Across town at Schrom Hills Park and other municipal plots, CHEARS’s Three Sisters Demonstration Gardens teach traditional Haudenosaunee corn, beans, and squash companion planting alongside Greenbelt’s historic 1937 allotment garden tradition.",
+    media: {
+      wiki: "Three_Sisters_(agriculture)",
+      fallbackWiki: "Companion_planting",
+      commonsQuery: "Three Sisters garden corn beans squash permaculture",
+      caption: "Three Sisters companion planting (corn, beans, and squash), taught at Greenbelt’s CHEARS demonstration gardens alongside the Springhill Lake Food Forest."
+    },
+    sources: [
+      ["CHEARS: Earth Squad & Gardens", "https://chears.org/"],
+      ["Greenbelt News Review", "https://www.greenbeltnewsreview.com/"]
+    ]
   }
 ];
 
@@ -2952,5 +3015,18 @@ const loreConnections = [
   { from: "purple-line-campus", to: "rossborough", kind: "thread", label: "Tracks past Rossborough Ln", why: "Purple Line test trains roll down Campus Drive directly past Rossborough Lane and UMD’s historic 1798–1812 Rossborough Inn." },
   { from: "purple-line-campus", to: "henson", kind: "thread", label: "Past Stamp Student Union", why: "The Campus Drive tracks run right beside Stamp Student Union and the Jim Henson and Kermit bronze statue." },
   { from: "purple-line-campus", to: "line-82", kind: "thread", label: "Streetcars return to Route 1", why: "Nearly 70 years after Route 82 streetcars stopped running in 1958, overhead-wire light rail returns to College Park and Riverdale." },
-  { from: "purple-line-campus", to: "place:Riverdale Park", kind: "place-link", label: "Riverdale Park North stop", why: "East of College Park Metro, the Purple Line curves south into Riverdale Park’s Discovery District and Kenilworth stations." }
+  { from: "purple-line-campus", to: "place:Riverdale Park", kind: "place-link", label: "Riverdale Park North stop", why: "East of College Park Metro, the Purple Line curves south into Riverdale Park’s Discovery District and Kenilworth stations." },
+
+  // Food forests & community gardens threads
+  { from: "monastery-garden-guild", to: "catacombs", kind: "thread", label: "Same 1899 monastery grounds", why: "The volunteer Garden Guild tends the 15-acre back vegetable farm and historic greenhouse right behind the Franciscan Monastery’s famous catacombs." },
+  { from: "monastery-garden-guild", to: "eco-city-farms", kind: "thread", label: "Corridor urban farms", why: "Two volunteer-powered urban agriculture anchors minutes apart—Brookland’s Franciscan Monastery farm and Edmonston’s ECO City Farms." },
+  { from: "mr-food-forests", to: "food-forests", kind: "thread", label: "Corridor food forest chain", why: "Inspired by Hyattsville’s 2014 Emerson Street Food Forest, Mount Rainier planted public edible food forests at 31st and 37th Street parks." },
+  { from: "mr-food-forests", to: "glut-coop", kind: "thread", label: "Mount Rainier food commons", why: "Both reflect Mount Rainier’s decades-long grassroots food culture—from 1969’s Glut Food Co-op to free-to-forage neighborhood food forests." },
+  { from: "mr-food-forests", to: "backyard-wood-kiln", kind: "thread", label: "Same 37th Street corridor", why: "Mount Rainier’s 37th Street park food forest sits just down the street from the neighborhood’s backyard wood-fired pottery kiln." },
+  { from: "cp-trolley-food-forest", to: "trolley-trail", kind: "thread", label: "Planted along Trolley Trail", why: "College Park’s public food forest sits right alongside the Rhode Island Avenue Trolley Trail between Greenbelt Road and Tecumseh Street." },
+  { from: "cp-trolley-food-forest", to: "food-forests", kind: "thread", label: "Route 1 food forest wave", why: "Part of the municipal food-forest network linking Hyattsville’s Emerson Street lot, Mount Rainier, College Park, and Greenbelt." },
+  { from: "greenbelt-three-sisters", to: "food-forests", kind: "thread", label: "Same permaculture designer", why: "Permaculturist Lincoln Smith helped design both Hyattsville’s Emerson Street Food Forest and Greenbelt’s Springhill Lake Food Forest." },
+  { from: "greenbelt-three-sisters", to: "new-deal-town", kind: "thread", label: "1937 allotment garden roots", why: "CHEARS’s food forest and Three Sisters gardens continue Greenbelt’s original 1937 New Deal tradition of resident allotment gardens." },
+  { from: "greenbelt-three-sisters", to: "green-street", kind: "thread", label: "Stormwater & edible beds", why: "Both pair neighborhood plantings with stormwater capture—Edmonston’s Decatur Street rain gardens and Greenbelt’s Springhill Lake Food Forest." },
+  { from: "greenbelt-three-sisters", to: "beltway-plaza-saga", kind: "thread", label: "Greenbelt West neighbors", why: "CHEARS’s Springhill Lake Food Forest on Cherrywood Lane sits minutes from Greenbelt West’s Beltway Plaza." }
 ];
