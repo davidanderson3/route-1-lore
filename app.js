@@ -1267,12 +1267,12 @@ const CORRIDOR_GEO = {
   "place:Edgewood":        [38.9265, -77.0012],
   "place:Brentwood, D.C.": [38.9182, -76.9885],
   "place:Brookland":       [38.9333, -76.9936],
-  "place:Woodridge":       [38.9285, -76.9735],
-  "place:Mount Rainier":   [38.9415, -76.9649],
-  "place:Brentwood":       [38.9428, -76.9554],
-  "place:North Brentwood": [38.9467, -76.9532],
+  "place:Woodridge":       [38.9295, -76.9745],
+  "place:Mount Rainier":   [38.9378, -76.9625],
+  "place:Brentwood":       [38.9395, -76.9552],
+  "place:North Brentwood": [38.9442, -76.9498],
   "place:Bladensburg":     [38.9393, -76.9338],
-  "place:Hyattsville":     [38.9559, -76.9435],
+  "place:Hyattsville":     [38.9550, -76.9435],
   "place:Edmonston":       [38.9534, -76.9317],
   "place:University Park": [38.9690, -76.9415],
   "place:Riverdale Park":  [38.9636, -76.9310],
@@ -1311,52 +1311,52 @@ const CORRIDOR_GEO = {
   "district-clay":         [38.9188, -76.9718], // 2414 Douglas St NE (Langdon)
   "chuck-brown":           [38.9255, -76.9756], // 2901 20th St NE (Langdon Park)
   "library":               [38.9265, -76.9794], // 1801 Hamlin St NE
-  "subbs-by-carl":         [38.9284, -76.9739], // 2208 Rhode Island Ave NE
-  "line-82":               [38.9324, -76.9698], // Rhode Island Ave NE streetcar run
-  "boys-reformatory":          [38.9225, -76.9555], // Fort Lincoln New Town / South Dakota & Bladensburg
-  "fort-lincoln":              [38.9284, -76.9518], // 3401 Bladensburg Rd (Fort Lincoln Cemetery)
-  "fort-lincoln-spring-house": [38.9272, -76.9493], // 1683 Old Spring House inside Fort Lincoln Cemetery
+  "subbs-by-carl":         [38.9305, -76.9737], // 2208 Rhode Island Ave NE
+  "line-82":               [38.9326, -76.9695], // Rhode Island Ave NE streetcar run
+  "boys-reformatory":          [38.9225, -76.9565], // Fort Lincoln New Town / South Dakota & Bladensburg
+  "fort-lincoln":              [38.9265, -76.9522], // 3401 Bladensburg Rd (Fort Lincoln Cemetery)
+  "fort-lincoln-spring-house": [38.9258, -76.9495], // 1683 Old Spring House inside Fort Lincoln Cemetery
 
-  // Mount Rainier lore
-  "boundary-stone":        [38.9390, -76.9665], // NE Boundary Stone #6 (34th & Eastern Ave)
-  "bass-liquors-feud":     [38.9394, -76.9658], // 3101 Rhode Island Ave at D.C. line
-  "potomac-fish-house":    [38.9405, -76.9655], // 3221 Rhode Island Ave
-  "pennyroyal-station":    [38.9412, -76.9647], // 3310 Rhode Island Ave
-  "terminal":              [38.9415, -76.9645], // 34th St & Rhode Island Ave circle
-  "cameo-theater":         [38.9416, -76.9639], // 3820 34th St
-  "joes-movement":         [38.9420, -76.9642], // 3309 Bunker Hill Rd
-  "bunker-hill-murals":    [38.9422, -76.9646], // Bunker Hill Rd & 4000 34th St
-  "mr-censure-drama":      [38.9418, -76.9652], // 1 Municipal Pl (Mount Rainier City Hall)
-  "glut-coop":             [38.9436, -76.9639], // 4005 34th St
-  "sears-houses":          [38.9438, -76.9672], // Mount Rainier residential bungalow streets
-  "mr-31st-food-forest":   [38.9432, -76.9685], // 31st Street Park Food Forest
-  "mr-community-garden":   [38.9464, -76.9682], // 31st St between Windom Rd & Arundel Rd
-  "mr-nature-center":      [38.9482, -76.9688], // 4701 31st Pl (Mount Rainier Nature Center)
-  "bike-coop":             [38.9442, -76.9628], // Mount Rainier Bike Co-op
-  "quique-aviles-gateway": [38.9432, -76.9612], // Mount Rainier / Gateway Arts District stages
-  "clay-and-glass":        [38.9454, -76.9603], // 4051 34th St & 3706 Otis St
-  "washington-glass-school":[38.9459, -76.9598], // 3700 Otis St
-  "mr-37th-food-forest":   [38.9451, -76.9589], // 37th Street Park Food Forest (near 37th & Otis)
-  "backyard-wood-kiln":     [38.9445, -76.9585], // 3709 37th St
-  "gateway-farmers-market":  [38.9438, -76.9567], // 3716 Rhode Island Ave (Bunker Hill Fire Station)
-  "mixt-food-hall":          [38.9439, -76.9556], // 3809 Rhode Island Ave (Studio 3807)
-  "brentwood-arts-exchange": [38.9445, -76.9547], // 3901 Rhode Island Ave (Gateway Arts Center)
-  "latina-mayors":           [38.9425, -76.9559], // Town of Brentwood / Mount Rainier border
-  "exorcist-lore":         [38.9372, -76.9498], // Town of Cottage City / Bunker Hill Rd
+  // Mount Rainier lore (true street-level GPS aligned to Rhode Island Ave / US 1)
+  "boundary-stone":        [38.9352, -76.9664], // NE Boundary Stone #6 (34th & Eastern Ave)
+  "bass-liquors-feud":     [38.9350, -76.9644], // 3101 Rhode Island Ave at D.C. line
+  "potomac-fish-house":    [38.9358, -76.9628], // 3221 Rhode Island Ave
+  "pennyroyal-station":    [38.9364, -76.9615], // 3310 Rhode Island Ave
+  "terminal":              [38.9368, -76.9606], // 34th St & Rhode Island Ave circle
+  "cameo-theater":         [38.9376, -76.9610], // 3820 34th St
+  "joes-movement":         [38.9382, -76.9618], // 3309 Bunker Hill Rd
+  "bunker-hill-murals":    [38.9385, -76.9608], // Bunker Hill Rd & 34th St
+  "mr-censure-drama":      [38.9372, -76.9620], // 1 Municipal Pl (Mount Rainier City Hall)
+  "glut-coop":             [38.9408, -76.9604], // 4005 34th St
+  "sears-houses":          [38.9402, -76.9655], // Mount Rainier residential bungalow streets
+  "mr-31st-food-forest":   [38.9396, -76.9672], // 31st Street Park Food Forest
+  "mr-community-garden":   [38.9435, -76.9670], // 31st St between Windom Rd & Arundel Rd
+  "mr-nature-center":      [38.9465, -76.9678], // 4701 31st Pl (Mount Rainier Nature Center)
+  "bike-coop":             [38.9398, -76.9622], // Mount Rainier Bike Co-op
+  "quique-aviles-gateway": [38.9388, -76.9592], // Mount Rainier / Gateway Arts District stages
+  "clay-and-glass":        [38.9412, -76.9588], // 4051 34th St & 3706 Otis St
+  "washington-glass-school":[38.9418, -76.9582], // 3700 Otis St
+  "mr-37th-food-forest":   [38.9410, -76.9574], // 37th Street Park Food Forest (near 37th & Otis)
+  "backyard-wood-kiln":     [38.9404, -76.9568], // 3709 37th St
+  "gateway-farmers-market":  [38.9386, -76.9566], // 3716 Rhode Island Ave (Bunker Hill Fire Station)
+  "mixt-food-hall":          [38.9391, -76.9551], // 3809 Rhode Island Ave (Studio 3807)
+  "brentwood-arts-exchange": [38.9398, -76.9538], // 3901 Rhode Island Ave (Gateway Arts Center)
+  "latina-mayors":           [38.9405, -76.9552], // Town of Brentwood Hall / Mount Rainier border
+  "exorcist-lore":         [38.9362, -76.9498], // Town of Cottage City / Bunker Hill Rd
 
-  // North Brentwood lore
-  "windom-barrier":        [38.9454, -76.9535], // Windom Rd dividing line
-  "windom-monument":       [38.9456, -76.9530], // Windom Rd Historic Barrier Park
-  "siss-tavern":           [38.9462, -76.9511], // 4516 41st Ave
-  "pgaamcc":               [38.9466, -76.9502], // 4519 Rhode Island Ave
-  "nb-historic-churches":  [38.9472, -76.9518], // 4037 Webster St (AME Zion & First Baptist)
-  "rosenwald-school":      [38.9476, -76.9536], // Former North Brentwood Colored School site
-  "randalls":              [38.9481, -76.9522], // North Brentwood core
-  "bartlett-usct":         [38.9487, -76.9542], // Capt. Bartlett’s 1887 subdivision
+  // North Brentwood lore (true street-level GPS aligned to Rhode Island Ave / US 1)
+  "windom-barrier":        [38.9422, -76.9522], // Windom Rd dividing line
+  "windom-monument":       [38.9426, -76.9516], // Windom Rd Historic Barrier Park
+  "siss-tavern":           [38.9435, -76.9498], // 4516 41st Ave
+  "pgaamcc":               [38.9433, -76.9486], // 4519 Rhode Island Ave
+  "nb-historic-churches":  [38.9446, -76.9504], // 4037 Webster St (AME Zion & First Baptist)
+  "rosenwald-school":      [38.9450, -76.9520], // Former North Brentwood Colored School site
+  "randalls":              [38.9454, -76.9506], // North Brentwood core
+  "bartlett-usct":         [38.9458, -76.9526], // Capt. Bartlett’s 1887 subdivision
 
   // Bladensburg lore
   "kenilworth-gardens":       [38.9135, -76.9428], // 1550 Anacostia Ave NE (Kenilworth Aquatic Gardens)
-  "jimmys-place":             [38.9277, -76.9537], // Eastern Ave & Bladensburg Rd
+  "jimmys-place":             [38.9260, -76.9550], // Eastern Ave & Bladensburg Rd
   "dueling-grounds":          [38.9333, -76.9477], // 38th Ave & Bladensburg Rd (Colmar Manor)
   "anacostia-trails":         [38.9344, -76.9408], // 4601 Annapolis Rd (Waterfront Park)
   "festival-del-rio":         [38.9340, -76.9400], // Bladensburg Waterfront Park
@@ -1372,18 +1372,18 @@ const CORRIDOR_GEO = {
   "cheverly-garden-suburb":   [38.9282, -76.9145], // Town of Cheverly (1918 hillside garden suburb)
 
   // Hyattsville lore
-  "crossing":                 [38.9462, -76.9422], // US 1 bridge over Northwest Branch
-  "streetcar-82":             [38.9485, -76.9408], // 4824 Rhode Island Ave
-  "franklins":                [38.9522, -76.9403], // 5123 Baltimore Ave
+  "crossing":                 [38.9466, -76.9442], // US 1 bridge over Northwest Branch
+  "streetcar-82":             [38.9488, -76.9434], // 4824 Rhode Island Ave
+  "franklins":                [38.9520, -76.9429], // 5123 Baltimore Ave
   "food-forests":             [38.9537, -76.9410], // 4515 Emerson St
-  "vigilante-meadworks":      [38.9541, -76.9432], // 4327 Gallatin St
-  "pyramid-atlantic":         [38.9545, -76.9437], // 4318 Gallatin St (Arcade Building)
-  "armory":                   [38.9544, -76.9401], // 5340 Baltimore Ave
-  "postmaster":               [38.9532, -76.9385], // Original B&O station & post office
-  "trolley-trail-day":        [38.9527, -76.9422], // Hyattsville Arts District trail hub
-  "single-tax":               [38.9554, -76.9445], // Historic downtown Hyattsville
-  "vote-16":                  [38.9559, -76.9438], // 4310 Gallatin St (Hyattsville City Bldg)
-  "lustine-glass":            [38.9566, -76.9403], // 5710 Baltimore Ave (former Lustine showroom)
+  "vigilante-meadworks":      [38.9541, -76.9438], // 4327 Gallatin St
+  "pyramid-atlantic":         [38.9545, -76.9443], // 4318 Gallatin St (Arcade Building)
+  "armory":                   [38.9547, -76.9411], // 5340 Baltimore Ave
+  "postmaster":               [38.9532, -76.9395], // Original B&O station & post office
+  "trolley-trail-day":        [38.9528, -76.9418], // Hyattsville Arts District trail hub
+  "single-tax":               [38.9554, -76.9450], // Historic downtown Hyattsville
+  "vote-16":                  [38.9559, -76.9442], // 4310 Gallatin St (Hyattsville City Bldg)
+  "lustine-glass":            [38.9585, -76.9395], // 5710 Baltimore Ave (former Lustine showroom)
   "morgan-wootten":           [38.9574, -76.9439], // 4313 Madison St (DeMatha)
   "driskell-park":            [38.9512, -76.9515], // 3911 Hamilton St
   "west-hyattsville-metro":   [38.9549, -76.9698], // 2700 Hamilton St (West Hyattsville Metro)
@@ -1480,7 +1480,7 @@ const MAJOR_ROADS = [
     labelAt: 0.44,
     pts: [[38.9180, -76.9355], [38.9325, -76.9240], [38.9480, -76.9125], [38.9650, -76.9000], [38.9820, -76.8890], [38.9970, -76.8790], [39.0160, -76.8665]]
   },
-  // Primary Spine — U.S. Route 1 (straight Rhode Island Ave NE diagonal -> smooth sweep at NW Branch -> straight Baltimore Ave NNE)
+  // Primary Spine — U.S. Route 1 (true GPS Rhode Island Ave NE -> smooth NW Branch sweep -> Baltimore Ave NNE)
   {
     tier: "us1",
     name: "ROUTE 1 · RHODE ISLAND AVE",
@@ -1491,9 +1491,10 @@ const MAJOR_ROADS = [
     label3At: 0.90,
     pts: [
       [38.9145, -77.0075], [38.9209, -76.9958], [38.9267, -76.9793],
-      [38.9375, -76.9595], [38.9433, -76.9486], [38.9464, -76.9435],
-      [38.9502, -76.9406], [38.9550, -76.9396], [38.9687, -76.9374],
-      [38.9835, -76.9352], [39.0003, -76.9305], [39.0175, -76.9265],
+      [38.9305, -76.9737], [38.9348, -76.9647], [38.9364, -76.9615],
+      [38.9391, -76.9551], [38.9433, -76.9486], [38.9468, -76.9442],
+      [38.9520, -76.9429], [38.9547, -76.9411], [38.9692, -76.9382],
+      [38.9855, -76.9366], [39.0003, -76.9305], [39.0175, -76.9265],
       [39.0265, -76.9245]
     ]
   },
@@ -1567,7 +1568,7 @@ const MAJOR_ROADS = [
     tier: "local",
     name: "BUNKER HILL RD",
     labelAt: 0.45,
-    pts: [[38.9366, -76.9854], [38.9380, -76.9740], [38.9420, -76.9642], [38.9405, -76.9550], [38.9372, -76.9498]]
+    pts: [[38.9366, -76.9854], [38.9378, -76.9735], [38.9384, -76.9612], [38.9374, -76.9545], [38.9360, -76.9498]]
   },
   {
     tier: "local",
@@ -1993,8 +1994,8 @@ function computeCorridorLayout() {
   });
 
   // Eastern Avenue 1791 border line normal (points NE into Maryland) so D.C. & MD nodes stay on their true side
-  const bp1 = geoToWorld(38.9665, -76.9999);
-  const bp2 = geoToWorld(38.9120, -76.9325);
+  const bp1 = geoToWorld(38.9665, -77.0048);
+  const bp2 = geoToWorld(38.9120, -76.9378);
   const bdx = bp2.x - bp1.x;
   const bdy = bp2.y - bp1.y;
   const blen = Math.hypot(bdx, bdy) || 1;
@@ -2812,9 +2813,9 @@ function drawCanvas(now) {
     placeGeoLbl(38.9615, -76.8980, "PURPLE LINE");
     ctx.restore();
 
-    // True 1791 D.C. – Maryland diagonal border (Eastern Avenue, NE #1 -> NE #6 -> NE #7 -> Eastern Corner)
-    const bp1 = geoToWorld(38.9665, -76.9999);
-    const bp2 = geoToWorld(38.9120, -76.9325);
+    // True 1791 D.C. – Maryland diagonal border (Eastern Avenue, NE #1 -> NE #5 -> NE #6 -> NE #7 -> East Corner)
+    const bp1 = geoToWorld(38.9665, -77.0048);
+    const bp2 = geoToWorld(38.9120, -76.9378);
     const b1 = worldToScreen(bp1.x, bp1.y);
     const b2 = worldToScreen(bp2.x, bp2.y);
     ctx.strokeStyle = "rgba(222,199,148,0.42)";
@@ -2826,7 +2827,7 @@ function drawCanvas(now) {
     ctx.stroke();
 
     // Angled D.C. / Maryland border labels along Eastern Ave
-    const bmp = geoToWorld(38.9430, -76.9706);
+    const bmp = geoToWorld(38.9435, -76.9765);
     const bm = worldToScreen(bmp.x, bmp.y);
     const angle = Math.atan2(b2.y - b1.y, b2.x - b1.x);
     ctx.save();
