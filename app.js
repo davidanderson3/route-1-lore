@@ -695,7 +695,7 @@ function applyUrlState(isInitial = false) {
     const ratio = clamp(Number(rawZ), 0.5, 8.0);
     const ov = getOverviewCamera();
     const n = nodeMap.get(focusId);
-    const scale = clamp(ov.scale * ratio, 0.11, 2.2);
+    const scale = clamp(ov.scale * ratio, 0.04, 2.6);
     const w = viewport.clientWidth || 720;
     const h = viewport.clientHeight || 560;
     const target = hasExplicitNode && n
@@ -1211,7 +1211,7 @@ function stepBack() {
 // --- Geographic Corridor Layout (real WGS84 lat/lng projected North-up, 1:1 km aspect) ---
 const GEO_LAT0 = 38.9640;
 const GEO_LNG0 = -76.9350;
-const GEO_LAT_SCALE = 44000;
+const GEO_LAT_SCALE = 88000;
 const GEO_LNG_SCALE = GEO_LAT_SCALE * Math.cos(GEO_LAT0 * Math.PI / 180);
 
 function geoToWorld(lat, lng) {
@@ -1222,19 +1222,19 @@ function geoToWorld(lat, lng) {
 }
 
 const CORRIDOR_GEO = {
-  // 13 Places (real town/neighborhood centers)
+  // 14 Places (real town/neighborhood centers)
   "place:Brookland":       [38.9333, -76.9936],
   "place:Woodridge":       [38.9285, -76.9735],
   "place:Mount Rainier":   [38.9415, -76.9649],
   "place:Brentwood":       [38.9428, -76.9554],
   "place:North Brentwood": [38.9467, -76.9532],
   "place:Bladensburg":     [38.9393, -76.9338],
-  "place:Hyattsville":     [38.9559, -76.9455],
+  "place:Hyattsville":     [38.9559, -76.9435],
   "place:Edmonston":       [38.9534, -76.9317],
   "place:University Park": [38.9690, -76.9415],
   "place:Riverdale Park":  [38.9636, -76.9310],
   "place:Riverdale":       [38.9640, -76.9155],
-  "place:College Park":    [38.9897, -76.9378],
+  "place:College Park":    [38.9845, -76.9378],
   "place:Berwyn Heights":  [38.9942, -76.9114],
   "place:Greenbelt":       [39.0046, -76.8755],
 
@@ -1255,24 +1255,24 @@ const CORRIDOR_GEO = {
   // Woodridge lore
   "district-clay":         [38.9188, -76.9718], // 2414 Douglas St NE (Langdon)
   "chuck-brown":           [38.9255, -76.9756], // 2901 20th St NE (Langdon Park)
-  "library":               [38.9281, -76.9791], // 1801 Hamlin St NE
+  "library":               [38.9265, -76.9794], // 1801 Hamlin St NE
   "subbs-by-carl":         [38.9284, -76.9739], // 2208 Rhode Island Ave NE
   "line-82":               [38.9324, -76.9698], // Rhode Island Ave NE streetcar run
   "boys-reformatory":          [38.9225, -76.9555], // Fort Lincoln New Town / South Dakota & Bladensburg
-  "fort-lincoln":              [38.9287, -76.9532], // 3401 Bladensburg Rd (Fort Lincoln Cemetery)
-  "fort-lincoln-spring-house": [38.9278, -76.9508], // 1683 Old Spring House inside Fort Lincoln Cemetery
+  "fort-lincoln":              [38.9284, -76.9518], // 3401 Bladensburg Rd (Fort Lincoln Cemetery)
+  "fort-lincoln-spring-house": [38.9272, -76.9493], // 1683 Old Spring House inside Fort Lincoln Cemetery
 
   // Mount Rainier lore
-  "boundary-stone":        [38.9384, -76.9649], // NE Boundary Stone #6 (34th & Eastern Ave)
-  "bass-liquors-feud":     [38.9396, -76.9665], // Rhode Island Ave at D.C. line
+  "boundary-stone":        [38.9390, -76.9665], // NE Boundary Stone #6 (34th & Eastern Ave)
+  "bass-liquors-feud":     [38.9394, -76.9658], // 3101 Rhode Island Ave at D.C. line
   "potomac-fish-house":    [38.9405, -76.9655], // 3221 Rhode Island Ave
   "pennyroyal-station":    [38.9412, -76.9647], // 3310 Rhode Island Ave
-  "terminal":              [38.9414, -76.9641], // 34th St & Rhode Island Ave circle
+  "terminal":              [38.9415, -76.9645], // 34th St & Rhode Island Ave circle
   "cameo-theater":         [38.9416, -76.9639], // 3820 34th St
   "joes-movement":         [38.9420, -76.9642], // 3309 Bunker Hill Rd
   "bunker-hill-murals":    [38.9422, -76.9646], // Bunker Hill Rd & 4000 34th St
   "mr-censure-drama":      [38.9418, -76.9652], // 1 Municipal Pl (Mount Rainier City Hall)
-  "glut-coop":             [38.9425, -76.9635], // 4005 34th St
+  "glut-coop":             [38.9436, -76.9639], // 4005 34th St
   "sears-houses":          [38.9438, -76.9672], // Mount Rainier residential bungalow streets
   "bike-coop":             [38.9442, -76.9628], // Mount Rainier Bike Co-op
   "clay-and-glass":        [38.9454, -76.9603], // 4051 34th St & 3706 Otis St
@@ -1295,15 +1295,15 @@ const CORRIDOR_GEO = {
   "bartlett-usct":         [38.9487, -76.9542], // Capt. Bartlett’s 1887 subdivision
 
   // Bladensburg lore
-  "jimmys-place":             [38.9286, -76.9519], // Eastern Ave & Bladensburg Rd
+  "jimmys-place":             [38.9277, -76.9537], // Eastern Ave & Bladensburg Rd
   "dueling-grounds":          [38.9333, -76.9477], // 38th Ave & Bladensburg Rd (Colmar Manor)
   "anacostia-trails":         [38.9344, -76.9408], // 4601 Annapolis Rd (Waterfront Park)
   "festival-del-rio":         [38.9340, -76.9400], // Bladensburg Waterfront Park
   "mussel-power":             [38.9351, -76.9416], // Anacostia River mussel beds at Waterfront Park
   "silted-port":              [38.9368, -76.9389], // Historic colonial harbor / confluence
-  "peace-cross":              [38.9393, -76.9391], // Baltimore Ave & Bladensburg Rd fork
+  "peace-cross":              [38.9393, -76.9392], // Baltimore Ave & Bladensburg Rd fork
   "carnes-balloon":           [38.9396, -76.9362], // George Washington House / Indian Queen Tavern
-  "bostwick":                 [38.9389, -76.9329], // 3901 48th St (Bostwick ridge)
+  "bostwick":                 [38.9391, -76.9333], // 3901 48th St (Bostwick ridge)
   "bladensburg-1814":         [38.9408, -76.9346], // 1814 Battle of Bladensburg crossing
   "battlefield-landmark":     [38.9415, -76.9310], // Annapolis Rd battlefield district
   "evergreen-cemetery-1725":  [38.9418, -76.9278], // Newton & 52nd St (1725 Evergreen Cemetery)
@@ -1312,24 +1312,24 @@ const CORRIDOR_GEO = {
   // Hyattsville lore
   "crossing":                 [38.9462, -76.9422], // US 1 bridge over Northwest Branch
   "streetcar-82":             [38.9485, -76.9408], // 4824 Rhode Island Ave
-  "franklins":                [38.9519, -76.9403], // 5123 Baltimore Ave
+  "franklins":                [38.9522, -76.9403], // 5123 Baltimore Ave
   "food-forests":             [38.9537, -76.9410], // 4515 Emerson St
   "vigilante-meadworks":      [38.9541, -76.9432], // 4327 Gallatin St
   "pyramid-atlantic":         [38.9545, -76.9437], // 4318 Gallatin St (Arcade Building)
-  "armory":                   [38.9546, -76.9401], // 5340 Baltimore Ave
+  "armory":                   [38.9544, -76.9401], // 5340 Baltimore Ave
   "postmaster":               [38.9532, -76.9385], // Original B&O station & post office
   "trolley-trail-day":        [38.9527, -76.9422], // Hyattsville Arts District trail hub
   "single-tax":               [38.9554, -76.9445], // Historic downtown Hyattsville
   "vote-16":                  [38.9559, -76.9438], // 4310 Gallatin St (Hyattsville City Bldg)
   "lustine-glass":            [38.9566, -76.9403], // 5710 Baltimore Ave (former Lustine showroom)
   "morgan-wootten":           [38.9574, -76.9439], // 4313 Madison St (DeMatha)
-  "driskell-park":            [38.9522, -76.9488], // 3911 Hamilton St
-  "west-hyattsville-metro":   [38.9551, -76.9562], // 2700 Hamilton St
-  "vanadu-house":             [38.9574, -76.9547], // 3810 Nicholson St
+  "driskell-park":            [38.9512, -76.9515], // 3911 Hamilton St
+  "west-hyattsville-metro":   [38.9549, -76.9698], // 2700 Hamilton St (West Hyattsville Metro)
+  "vanadu-house":             [38.9577, -76.9554], // 3810 Nicholson St
   "leaf-blower-chicken-wars": [38.9585, -76.9495], // Hyattsville residential blocks
-  "hyattsville-crossing":     [38.9653, -76.9561], // 3575 East-West Hwy (Metro)
+  "hyattsville-crossing":     [38.9653, -76.9562], // 3575 East-West Hwy (Metro)
   "hispanic-festival":        [38.9746, -76.9748], // Lane Manor Park
-  "casa-mansion":             [38.9905, -76.9825], // 8151 15th Ave (McCormick-Goodhart Mansion)
+  "casa-mansion":             [38.9907, -76.9826], // 8151 15th Ave (McCormick-Goodhart Mansion)
 
   // Edmonston lore
   "community-forklift": [38.9482, -76.9293], // 4671 Tanglewood Dr
@@ -1341,20 +1341,20 @@ const CORRIDOR_GEO = {
 
   // University Park lore
   "queens-chapel-barricade": [38.9681, -76.9502], // Queens Chapel Rd cul-de-sac
-  "bloomfield":              [38.9692, -76.9412], // 4407 Van Buren St
+  "bloomfield":              [38.9675, -76.9478], // 6404 Queens Chapel Rd (Bloomfield / Deakins House)
   "no-storefronts":          [38.9708, -76.9390], // 6724 Baltimore Ave (Town Hall)
   "up-porchfest":            [38.9722, -76.9445], // University Park residential streets
 
   // Riverdale Park lore
   "trolley-trail":       [38.9585, -76.9370], // Rhode Island Ave Trolley Trail
   "plummer-diary":       [38.9602, -76.9322], // Riversdale estate grounds
-  "missing-s":           [38.9606, -76.9318], // 4811 Riverdale Rd (Riversdale House)
+  "missing-s":           [38.9609, -76.9317], // 4811 Riverdale Rd (Riversdale House)
   "rosalie-letters":     [38.9610, -76.9312], // Riversdale House Museum
-  "rfm-marc":                [38.9633, -76.9340], // 4650 Queensbury Rd (MARC station)
+  "rfm-marc":                [38.9633, -76.9347], // 4650 Queensbury Rd (MARC station)
   "calvert-family-cemetery": [38.9642, -76.9348], // 6220 Rhode Island Ave (across from MARC lot)
   "manifest-bread":          [38.9636, -76.9344], // 6208 Rhode Island Ave
   "leland-hospital":     [38.9647, -76.9396], // 4408 Queensbury Rd (West Riverdale)
-  "whole-foods-lawsuit":     [38.9693, -76.9371], // 6621 Baltimore Ave (Riverdale Park Station)
+  "whole-foods-lawsuit":     [38.9687, -76.9378], // 6621 Baltimore Ave (Riverdale Park Station)
   "rinaldis-riverdale-bowl": [38.9670, -76.9212], // 6322 Kenilworth Ave (1962 bowling alley)
   "ercoupe":                 [38.9695, -76.9245], // ERCO plant near Kenilworth & Paint Branch
 
@@ -1382,10 +1382,10 @@ const CORRIDOR_GEO = {
   "boondocks-dbk":         [38.9890, -76.9432], // South Campus / Diamondback newsroom
   "tornado-2001":          [38.9905, -76.9412], // North UMD campus tornado track
   "town-hall-demolition":  [38.9912, -76.9333], // 8135 Baltimore Ave
-  "college-park-duckpins": [39.0022, -76.9312], // 9021 Baltimore Ave (College Park Lanes / Lucky Strike)
+  "college-park-duckpins": [39.0029, -76.9315], // 9021 Baltimore Ave (College Park Lanes / Lucky Strike)
   "lakeland-high-school":  [38.9888, -76.9292], // Historic Lakeland school site
   "lakeland-reparations":  [38.9902, -76.9278], // Historic Lakeland community
-  "lakeland-lake":         [38.9915, -76.9235], // Lake Artemesia
+  "lakeland-lake":         [38.9896, -76.9219], // Lake Artemesia
 
   // Berwyn Heights lore
   "indian-creek-trail":    [38.9922, -76.9182], // Indian Creek Trail & Sports Park
@@ -1409,8 +1409,118 @@ const CORRIDOR_GEO = {
   "chasanow-red-scare":    [39.0048, -76.8778], // Old Greenbelt co-op courts
   "greenbelt-reparations":       [39.0052, -76.8732], // 25 Crescent Rd (Greenbelt Municipal Bldg)
   "greenbelt-hidden-cemeteries": [39.0044, -76.8818], // 1 Hamilton Pl (Hamilton, Walker & Turner graves)
-  "goddard-space":               [38.9955, -76.8525]  // 8800 Greenbelt Rd (NASA Goddard)
+  "goddard-space":               [38.9958, -76.8527]  // 8800 Greenbelt Rd (NASA Goddard)
 };
+
+// Real WGS84 major roads projected onto the corridor map
+const MAJOR_ROADS = [
+  // Expressways & Interstates
+  {
+    tier: "highway",
+    name: "I-495 · CAPITAL BELTWAY",
+    labelAt: 0.48,
+    pts: [[39.0205, -76.9960], [39.0175, -76.9600], [39.0165, -76.9330], [39.0145, -76.9120], [39.0075, -76.8900], [38.9990, -76.8720], [38.9850, -76.8540]]
+  },
+  {
+    tier: "highway",
+    name: "BW PKWY · MD 295",
+    labelAt: 0.44,
+    pts: [[38.9180, -76.9355], [38.9325, -76.9240], [38.9480, -76.9125], [38.9650, -76.9000], [38.9820, -76.8890], [38.9970, -76.8790], [39.0160, -76.8665]]
+  },
+  // Primary Spine — U.S. Route 1 (Rhode Island Ave NE -> Baltimore Ave)
+  {
+    tier: "us1",
+    name: "US 1 · RHODE ISLAND AVE",
+    labelAt: 0.24,
+    label2: "US 1 · BALTIMORE AVE",
+    label2At: 0.72,
+    pts: [
+      [38.9155, -76.9960], [38.9225, -76.9850], [38.9284, -76.9739], [38.9355, -76.9675],
+      [38.9394, -76.9658], [38.9415, -76.9645], [38.9438, -76.9565], [38.9465, -76.9500],
+      [38.9485, -76.9410], [38.9522, -76.9403], [38.9566, -76.9403], [38.9640, -76.9388],
+      [38.9693, -76.9376], [38.9815, -76.9375], [38.9860, -76.9366], [38.9920, -76.9333],
+      [39.0030, -76.9315], [39.0170, -76.9300]
+    ]
+  },
+  // Major State Routes & Arterials
+  {
+    tier: "arterial",
+    name: "US 1 ALT · BLADENSBURG RD",
+    labelAt: 0.36,
+    pts: [[38.9120, -76.9730], [38.9200, -76.9630], [38.9277, -76.9537], [38.9333, -76.9477], [38.9393, -76.9392], [38.9462, -76.9418], [38.9485, -76.9410]]
+  },
+  {
+    tier: "arterial",
+    name: "MD 450 · ANNAPOLIS RD",
+    labelAt: 0.56,
+    pts: [[38.9393, -76.9392], [38.9408, -76.9346], [38.9418, -76.9278], [38.9445, -76.9150], [38.9470, -76.8950]]
+  },
+  {
+    tier: "arterial",
+    name: "MD 201 · KENILWORTH AVE",
+    labelAt: 0.62,
+    pts: [[38.9220, -76.9390], [38.9340, -76.9370], [38.9410, -76.9350], [38.9530, -76.9280], [38.9640, -76.9210], [38.9780, -76.9180], [38.9950, -76.9150], [39.0145, -76.9120]]
+  },
+  {
+    tier: "arterial",
+    name: "MD 410 · EAST-WEST HWY",
+    labelAt: 0.24,
+    label2: "MD 410 · RIVERDALE RD",
+    label2At: 0.78,
+    pts: [[38.9650, -76.9860], [38.9653, -76.9562], [38.9660, -76.9440], [38.9658, -76.9385], [38.9625, -76.9330], [38.9638, -76.9210], [38.9648, -76.9165], [38.9635, -76.9000], [38.9610, -76.8850]]
+  },
+  {
+    tier: "arterial",
+    name: "MD 193 · UNIVERSITY BLVD",
+    labelAt: 0.22,
+    label2: "MD 193 · GREENBELT RD",
+    label2At: 0.78,
+    pts: [[38.9905, -76.9860], [38.9912, -76.9600], [38.9932, -76.9400], [38.9952, -76.9330], [38.9980, -76.9150], [38.9985, -76.9045], [38.9970, -76.8800], [38.9958, -76.8520]]
+  },
+  {
+    tier: "arterial",
+    name: "MD 500 · QUEENS CHAPEL RD",
+    labelAt: 0.45,
+    pts: [[38.9460, -76.9790], [38.9549, -76.9698], [38.9630, -76.9590], [38.9675, -76.9495], [38.9740, -76.9450], [38.9850, -76.9480]]
+  },
+  {
+    tier: "arterial",
+    name: "SOUTH DAKOTA AVE NE",
+    labelAt: 0.48,
+    pts: [[38.9530, -76.9960], [38.9400, -76.9810], [38.9284, -76.9700], [38.9210, -76.9570]]
+  },
+  {
+    tier: "arterial",
+    name: "MICHIGAN AVE NE",
+    labelAt: 0.50,
+    pts: [[38.9325, -77.0040], [38.9340, -76.9940], [38.9420, -76.9840], [38.9475, -76.9775]]
+  },
+  // Key Corridor Connectors (visible as you zoom in)
+  {
+    tier: "local",
+    name: "BUNKER HILL RD",
+    labelAt: 0.45,
+    pts: [[38.9366, -76.9854], [38.9380, -76.9740], [38.9420, -76.9642], [38.9405, -76.9550], [38.9372, -76.9498]]
+  },
+  {
+    tier: "local",
+    name: "HAMILTON ST · MD 208",
+    labelAt: 0.48,
+    pts: [[38.9549, -76.9698], [38.9512, -76.9515], [38.9522, -76.9403]]
+  },
+  {
+    tier: "local",
+    name: "CAMPUS DR · PAINT BRANCH PKWY",
+    labelAt: 0.55,
+    pts: [[38.9866, -76.9475], [38.9866, -76.9370], [38.9820, -76.9270], [38.9800, -76.9180]]
+  },
+  {
+    tier: "local",
+    name: "CRESCENT RD",
+    labelAt: 0.48,
+    pts: [[38.9972, -76.8825], [39.0014, -76.8792], [39.0052, -76.8750], [39.0020, -76.8712], [38.9980, -76.8750]]
+  }
+];
 
 const CORRIDOR_POS = Object.fromEntries(
   Object.entries(CORRIDOR_GEO).map(([id, [lat, lng]]) => [id, geoToWorld(lat, lng)])
@@ -1815,26 +1925,41 @@ function computeCorridorLayout() {
   computeHops(focusId);
   if (cachedCorridorPositions) return cachedCorridorPositions;
 
-  // Deterministic 2-stage anti-overlap relaxation around true projected lat/lng coordinates
+  // High-fidelity anti-overlap relaxation tightly anchored to true projected lat/lng coordinates
   const pos = nodes.map(n => {
     const p = CORRIDOR_POS[n.id] || { x: 0, y: 0 };
     return { id: n.id, isPlace: n.type === "place", x: p.x, y: p.y, ax: p.x, ay: p.y };
   });
 
-  for (let iter = 0; iter < 65; iter++) {
-    const settling = iter >= 45;
+  // Eastern Avenue 1791 border line normal (points NE into Maryland) so D.C. & MD nodes stay on their true side
+  const bp1 = geoToWorld(38.9665, -76.9999);
+  const bp2 = geoToWorld(38.9120, -76.9325);
+  const bdx = bp2.x - bp1.x;
+  const bdy = bp2.y - bp1.y;
+  const blen = Math.hypot(bdx, bdy) || 1;
+  const bnx = bdy / blen;
+  const bny = -bdx / blen;
+  const sideOfBorder = (x, y) => (x - bp1.x) * bnx + (y - bp1.y) * bny;
+  for (const p of pos) {
+    const s = sideOfBorder(p.ax, p.ay);
+    p.borderSign = s >= 0 ? 1 : -1;
+    p.awayFromBorder = Math.abs(s) > 28;
+  }
+
+  for (let iter = 0; iter < 75; iter++) {
+    const settling = iter >= 57;
     for (let i = 0; i < pos.length; i++) {
       for (let j = i + 1; j < pos.length; j++) {
         const a = pos[i], b = pos[j];
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const dist = Math.hypot(dx, dy) || 0.01;
-        const minDist = (a.isPlace || b.isPlace) ? 156 : 138;
+        const minDist = (a.isPlace || b.isPlace) ? 88 : 76;
         if (dist < minDist) {
           const overlap = (minDist - dist) * 0.48;
           const ux = dx / dist, uy = dy / dist;
-          const wa = a.isPlace ? 0.08 : 0.56;
-          const wb = b.isPlace ? 0.08 : 0.56;
+          const wa = a.isPlace ? 0.12 : 0.52;
+          const wb = b.isPlace ? 0.12 : 0.52;
           a.x -= ux * overlap * wa;
           a.y -= uy * overlap * wa;
           b.x += ux * overlap * wb;
@@ -1843,10 +1968,22 @@ function computeCorridorLayout() {
       }
     }
     for (const p of pos) {
-      const pull = p.isPlace ? (settling ? 0.30 : 0.50) : (settling ? 0 : 0.045);
-      if (pull > 0) {
-        p.x += (p.ax - p.x) * pull;
-        p.y += (p.ay - p.y) * pull;
+      const pull = p.isPlace ? 0.50 : (settling ? 0.065 : 0.18);
+      p.x += (p.ax - p.x) * pull;
+      p.y += (p.ay - p.y) * pull;
+      const ox = p.x - p.ax, oy = p.y - p.ay;
+      const od = Math.hypot(ox, oy);
+      if (od > 180) {
+        p.x = p.ax + (ox / od) * 180;
+        p.y = p.ay + (oy / od) * 180;
+      }
+      if (p.awayFromBorder) {
+        const s = sideOfBorder(p.x, p.y);
+        if (s * p.borderSign < 16) {
+          const push = (16 - s * p.borderSign) * p.borderSign;
+          p.x += bnx * push;
+          p.y += bny * push;
+        }
       }
     }
   }
@@ -1882,12 +2019,12 @@ function getOverviewCamera(targetPositions) {
     minY = Math.min(minY, p.y);
     maxY = Math.max(maxY, p.y);
   }
-  const padX = w < 560 ? 200 : 140;
-  const padY = w < 560 ? 180 : 110;
+  const padX = w < 560 ? 220 : 180;
+  const padY = w < 560 ? 200 : 150;
   const bottomInset = w < 560 ? 52 : 36;
   const bw = (maxX - minX) + padX * 2;
   const bh = (maxY - minY) + padY * 2;
-  const s = Math.max(0.075, Math.min(0.92, Math.min(w / bw, (h - bottomInset) / bh)));
+  const s = Math.max(0.04, Math.min(0.92, Math.min(w / bw, (h - bottomInset) / bh)));
   const cx = (minX + maxX) / 2;
   const cy = (minY + maxY) / 2;
   return { x: w / 2 - cx * s, y: (h - bottomInset * 0.4) / 2 - cy * s, scale: s };
@@ -1897,8 +2034,8 @@ function getNodeFocusCamera(id, targetPositions) {
   const w = viewport.clientWidth || 720;
   const h = viewport.clientHeight || 560;
   const p = targetPositions ? targetPositions.get(id) : { x: nodeMap.get(id)?.tx || 0, y: nodeMap.get(id)?.ty || 0 };
-  const minReadable = w < 560 ? 0.58 : 0.74;
-  const scale = clamp(Math.max(cam.scale, minReadable), minReadable, 1.25);
+  const minReadable = w < 560 ? 0.52 : 0.68;
+  const scale = clamp(Math.max(cam.scale, minReadable), minReadable, 1.35);
   return { x: w / 2 - p.x * scale, y: h * 0.5 - p.y * scale, scale };
 }
 
@@ -2283,6 +2420,146 @@ function drawCanvas(now) {
     placeGeoLbl(39.004, -76.917, "INDIAN CREEK");
     placeGeoLbl(38.923, -76.948, "ANACOSTIA RIVER");
 
+    // Real-geography Major Roads (US 1, I-495, BW Pkwy, state routes & neighborhood arterials)
+    const samplePolyline = (sp, t) => {
+      let total = 0;
+      const segs = [];
+      for (let i = 0; i < sp.length - 1; i++) {
+        const len = Math.hypot(sp[i + 1].x - sp[i].x, sp[i + 1].y - sp[i].y);
+        segs.push(len);
+        total += len;
+      }
+      let target = total * clamp(t, 0.05, 0.95);
+      for (let i = 0; i < segs.length; i++) {
+        if (target <= segs[i] || i === segs.length - 1) {
+          const r = segs[i] ? target / segs[i] : 0;
+          const a = sp[i], b = sp[i + 1];
+          let ang = Math.atan2(b.y - a.y, b.x - a.x);
+          if (ang > Math.PI / 2) ang -= Math.PI;
+          if (ang < -Math.PI / 2) ang += Math.PI;
+          return { x: a.x + (b.x - a.x) * r, y: a.y + (b.y - a.y) * r, ang };
+        }
+        target -= segs[i];
+      }
+      return { x: sp[0].x, y: sp[0].y, ang: 0 };
+    };
+
+    const drawRoadLabel = (sp, t, text, isUs1 = false, isHighway = false) => {
+      const pt = samplePolyline(sp, t);
+      if (pt.x < -80 || pt.x > w + 80 || pt.y < -40 || pt.y > h + 40) return;
+      ctx.save();
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate(pt.ang);
+      ctx.font = isUs1 || isHighway
+        ? "700 9.5px 'Courier New', monospace"
+        : "600 8.5px 'Courier New', monospace";
+      const tw = ctx.measureText(text).width + 10;
+      ctx.fillStyle = "rgba(21,36,31,0.82)";
+      ctx.beginPath();
+      ctx.roundRect(-tw / 2, -7.5, tw, 15, 3);
+      ctx.fill();
+      ctx.strokeStyle = isUs1
+        ? "rgba(222,191,122,0.45)"
+        : (isHighway ? "rgba(182,196,184,0.38)" : "rgba(155,176,162,0.26)");
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+      ctx.fillStyle = isUs1
+        ? "rgba(241,218,158,0.92)"
+        : (isHighway ? "rgba(220,231,219,0.86)" : "rgba(188,205,193,0.78)");
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, 0, 0.5);
+      ctx.restore();
+    };
+
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.setLineDash([]);
+    const showLocalRoads = cam.scale >= 0.22;
+    const showArterialLabels = cam.scale >= 0.14;
+    const showLocalLabels = cam.scale >= 0.36;
+
+    for (const road of MAJOR_ROADS) {
+      if (road.tier === "local" && !showLocalRoads) continue;
+      const sp = road.pts.map(([lat, lng]) => {
+        const wpt = geoToWorld(lat, lng);
+        return worldToScreen(wpt.x, wpt.y);
+      });
+      const drawPath = () => {
+        ctx.beginPath();
+        ctx.moveTo(sp[0].x, sp[0].y);
+        for (let i = 1; i < sp.length; i++) ctx.lineTo(sp[i].x, sp[i].y);
+        ctx.stroke();
+      };
+
+      const baseWidth = road.tier === "highway"
+        ? Math.max(2.6, 10.5 * cam.scale)
+        : road.tier === "us1"
+          ? Math.max(2.4, 9.2 * cam.scale)
+          : road.tier === "arterial"
+            ? Math.max(1.5, 5.8 * cam.scale)
+            : Math.max(1.1, 3.6 * cam.scale);
+
+      // Subtle dark road casing for crisp legibility over rivers & grid
+      ctx.strokeStyle = "rgba(12,24,20,0.58)";
+      ctx.lineWidth = baseWidth + 2.2;
+      drawPath();
+
+      // Road fill stroke
+      if (road.tier === "us1") {
+        ctx.strokeStyle = "rgba(218,187,118,0.44)";
+      } else if (road.tier === "highway") {
+        ctx.strokeStyle = "rgba(168,186,174,0.34)";
+      } else if (road.tier === "arterial") {
+        ctx.strokeStyle = "rgba(154,174,163,0.28)";
+      } else {
+        ctx.strokeStyle = "rgba(148,168,158,0.22)";
+      }
+      ctx.lineWidth = baseWidth;
+      drawPath();
+
+      // Crisp road labels scaled cleanly by zoom tier
+      const shouldLabel =
+        road.tier === "us1" ||
+        road.tier === "highway" ||
+        (road.tier === "arterial" && showArterialLabels) ||
+        (road.tier === "local" && showLocalLabels);
+      if (shouldLabel) {
+        drawRoadLabel(sp, road.labelAt, road.name, road.tier === "us1", road.tier === "highway");
+        if (road.label2 && cam.scale >= 0.16) {
+          drawRoadLabel(sp, road.label2At, road.label2, road.tier === "us1", road.tier === "highway");
+        }
+      }
+    }
+    ctx.restore();
+
+    // Subtle true-coordinate street pin tethers when zoomed in on tightly clustered blocks
+    if (cam.scale >= 0.45) {
+      ctx.save();
+      ctx.setLineDash([2, 3]);
+      ctx.lineWidth = 1;
+      for (const n of nodes) {
+        const anchor = CORRIDOR_POS[n.id];
+        if (!anchor) continue;
+        const dWorld = Math.hypot(n.x - anchor.x, n.y - anchor.y);
+        if (dWorld < 26) continue;
+        const sn = worldToScreen(n.x, n.y);
+        const sa = worldToScreen(anchor.x, anchor.y);
+        if (sa.x < -40 || sa.x > w + 40 || sa.y < -40 || sa.y > h + 40) continue;
+        ctx.strokeStyle = "rgba(222,202,152,0.30)";
+        ctx.beginPath();
+        ctx.moveTo(sn.x, sn.y);
+        ctx.lineTo(sa.x, sa.y);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(222,202,152,0.58)";
+        ctx.beginPath();
+        ctx.arc(sa.x, sa.y, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
     // Real-geography Purple Line light-rail route (Adelphi -> UMD Campus Drive -> College Park Metro -> Riverdale Rd -> East Riverdale)
     ctx.save();
     ctx.strokeStyle = "rgba(176,136,214,0.48)";
@@ -2325,7 +2602,7 @@ function drawCanvas(now) {
     ctx.fillStyle = "rgba(224,205,158,0.56)";
     ctx.textAlign = "center";
     ctx.fillText("MARYLAND", 0, -9);
-    ctx.fillText("WASHINGTON, D.C.", 0, 16);
+    ctx.fillText("EASTERN AVE · D.C. LINE", 0, 16);
     ctx.restore();
 
     // Crisp North compass indicator (top-right of viewport)
@@ -2489,13 +2766,13 @@ function drawCanvas(now) {
 
 function updateNodeDOM() {
   const baseOverview = getOverviewCamera().scale;
-  const isCompactCorridor = cam.scale < 0.36;
+  const isCompactCorridor = cam.scale < 0.24;
   const zoomVisualScale = clamp(
-    Math.pow(cam.scale / 0.72, 0.44),
+    Math.pow(cam.scale / 0.56, 0.40),
     isCompactCorridor ? 0.52 : 0.66,
     1.12
   );
-  const showRelBadges = cam.scale >= 0.48;
+  const showRelBadges = cam.scale >= 0.34;
 
   for (const n of nodes) {
     const el = n.el;
@@ -2576,7 +2853,7 @@ function requestFrame() {
 // --- Pan, Wheel Zoom, & Touch Pinch ---
 function zoomAt(factor, cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2) {
   camAnim = null;
-  const next = clamp(cam.scale * factor, 0.075, 2.2);
+  const next = clamp(cam.scale * factor, 0.04, 2.6);
   cam.x = cx - (cx - cam.x) * (next / cam.scale);
   cam.y = cy - (cy - cam.y) * (next / cam.scale);
   cam.scale = next;
@@ -2587,7 +2864,7 @@ function zoomAt(factor, cx = viewport.clientWidth / 2, cy = viewport.clientHeigh
 function smoothZoom(factor) {
   const cx = viewport.clientWidth / 2;
   const cy = viewport.clientHeight / 2;
-  const next = clamp(cam.scale * factor, 0.075, 2.2);
+  const next = clamp(cam.scale * factor, 0.04, 2.6);
   animateCameraTo({
     x: cx - (cx - cam.x) * (next / cam.scale),
     y: cy - (cy - cam.y) * (next / cam.scale),
@@ -2655,7 +2932,7 @@ viewport.addEventListener("pointermove", event => {
     const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
     const curCx = (p1.x + p2.x) / 2 - rect.left;
     const curCy = (p1.y + p2.y) / 2 - rect.top;
-    const nextScale = clamp(pinchState.scale * (dist / pinchState.dist), 0.11, 2.2);
+    const nextScale = clamp(pinchState.scale * (dist / pinchState.dist), 0.04, 2.6);
     cam.scale = nextScale;
     cam.x = curCx - (pinchState.cx - pinchState.camX) * (nextScale / pinchState.scale);
     cam.y = curCy - (pinchState.cy - pinchState.camY) * (nextScale / pinchState.scale);
@@ -2959,7 +3236,8 @@ $("legend").innerHTML =
   Object.entries(themes).map(([theme, color]) =>
     `<span><i style="--node:${color}"></i>${theme}</span>`).join("") +
   '<span><i class="place-icon"></i>Place</span>' +
-  '<span><i class="corridor-line"></i>Route 1</span>' +
+  '<span><i class="corridor-line"></i>US Route 1</span>' +
+  '<span><i class="road-line"></i>Major roads</span>' +
   '<span><i class="dashed"></i>Historical thread</span>';
 
 $("search").oninput = () => {

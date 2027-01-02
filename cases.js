@@ -2812,7 +2812,7 @@ const loreConnections = [
   { from: "indian-creek-trail", to: "place:Greenbelt", kind: "place-link", label: "Trail north to Greenbelt", why: "The Indian Creek Trail heads north from Berwyn Heights straight along the edge of Greenbelt." },
 
   // Local gossip, feuds & scandals threads
-  { from: "jimmys-place", to: "boundary-stone", kind: "thread", label: "Straddled 1791 border", why: "Jimmy LaFontaine deliberately placed his casino on Eastern Avenue so its driveway sat in D.C. and its gaming tables sat across the 1791 line in Maryland." },
+  { from: "jimmys-place", to: "boundary-stone", kind: "thread", label: "Straddled 1791 border", why: "The 1791 boundary stones (including NE #7 inside nearby Fort Lincoln Cemetery) marked the exact Eastern Avenue D.C.–Maryland line that Jimmy’s Place straddled." },
   { from: "jimmys-place", to: "dueling-grounds", kind: "thread", label: "Border-line loopholes", why: "A century after duelists stepped across the D.C. line into Bladensburg to dodge District law, Washington gamblers used the exact same jurisdictional loophole at Jimmy’s Place." },
   { from: "jimmys-place", to: "siss-tavern", kind: "thread", label: "Mid-century border nightlife", why: "Both drew D.C. night-owls just over the Maryland line in the mid-20th century—gamblers to Jimmy’s Place on Bladensburg Road and jazz crowds to Sis’s Tavern in North Brentwood." },
   { from: "jimmys-place", to: "fort-lincoln", kind: "thread", label: "Eastern & Bladensburg Rd", why: "Jimmy’s Place stood right at the Eastern Avenue and Bladensburg Road border just down the slope from Fort Lincoln." },
