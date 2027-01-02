@@ -21,10 +21,8 @@ const loreEntries = [
     intro: "A one-block Northeast D.C. park hides the site of a 13-gun Union earthwork—and explains why Bunker Hill Road crosses into Maryland.",
     story: "In the fall of 1861, soldiers of the 11th Massachusetts Volunteer Infantry built an earthen fortification on high ground carved from the Queen and Brooks estates, naming it after their home state’s Revolutionary War battle. Part of the Civil War Defenses of Washington, it mounted 13 heavy guns and mortars but never saw combat. Bounded today by 13th, 14th, Otis, and Perry Streets NE, the earthworks vanished after 1865, while the military supply road stayed behind as Bunker Hill Road.",
     media: {
-      wiki: "Fort_Bunker_Hill_(Washington,_D.C.)",
-      commonsCategory: "Category:Fort_Bunker_Hill_(Washington,_D.C.)",
-      commonsQuery: "Fort Bunker Hill Washington DC",
-      caption: "Fort Bunker Hill site in Northeast Washington, D.C."
+      plateOnly: true,
+      caption: "Fort Bunker Hill site (1861–1865) bounded by 13th, 14th, Otis, and Perry Streets NE in Brookland."
     },
     sources: [
       ["Fort Bunker Hill (Washington, D.C.)", "https://en.wikipedia.org/wiki/Fort_Bunker_Hill_(Washington,_D.C.)"],
@@ -83,10 +81,8 @@ const loreEntries = [
     intro: "For 32 years, Colonel Brooks’ Tavern was Brookland’s gritty living room—until a quiet developer sale and a $200 million boom next door ignited a neighborhood tug-of-war.",
     story: "Opened in 1980 at 901 Monroe Street NE (named for Brookland founder Col. Jehiel Brooks), the brick corner bar hosted regulars, Catholic University students, and weekend jazz bands for three decades. Business never fully recovered after a tragic April 2003 robbery and triple murder of three staff members, and in 2012 longtime owner Jim Stiegman sold the corner to developers right as the massive Monroe Street Market rose next door. Its September 2012 closing and demolition set off fierce Brookland debates over whether big apartment blocks were erasing the quiet small-town feel of “Little Rome.”",
     media: {
-      wiki: "Tavern",
-      fallbackWiki: "Pub",
-      commonsQuery: "historic brick neighborhood tavern pub interior",
-      caption: "Classic neighborhood tavern setting; Brookland’s beloved Colonel Brooks’ Tavern (1979–2011) gave way to Monroe Street Market."
+      plateOnly: true,
+      caption: "Colonel Brooks’ Tavern (1979–2011) near 9th and Monroe Streets NE in Brookland."
     },
     sources: [
       ["Washington Post: Colonel Brooks’ Tavern was the heart of Brookland", "https://www.washingtonpost.com/opinions/colonel-brooks-tavern-was-the-heart-of-brookland/2017/06/28/969d1ede-5aa4-11e7-aa69-3964a7d55207_story.html"],
@@ -195,10 +191,8 @@ const loreEntries = [
     intro: "For decades, local legend pinned the real-life inspiration for The Exorcist to Bunker Hill Road in the City of Mount Rainier—just across the border from the actual house in the Town of Cottage City.",
     story: "In January 1949, unexplained knockings and shaking furniture were reported around a 14-year-old boy long known only as “Roland Doe,” setting off a series of Jesuit exorcisms in St. Louis that inspired Georgetown student William Peter Blatty’s 1971 novel. Rumor placed the house on Bunker Hill Road in Mount Rainier, but records later confirmed the family lived in the neighboring Town of Cottage City—and that the boy, Ronald Hunkeler, grew up to become a NASA engineer on the Apollo program.",
     media: {
-      wiki: "Exorcism_of_Roland_Doe",
-      fallbackWiki: "Ouija",
-      commonsQuery: "vintage Ouija board 1940s",
-      caption: "The 1949 Roland Doe case in Cottage City and Mount Rainier inspired William Peter Blatty’s The Exorcist."
+      plateOnly: true,
+      caption: "Cottage City and Mount Rainier, real-life setting of the 1949 Roland Doe case."
     },
     sources: [
       ["Exorcism of Roland Doe", "https://en.wikipedia.org/wiki/Exorcism_of_Roland_Doe"],
@@ -279,10 +273,8 @@ const loreEntries = [
     intro: "In 1957, a physical metal barricade went up on Windom Road to wall off Black North Brentwood from white Brentwood next door.",
     story: "Just blocks from Sis’s Tavern and the Northwest Branch, the Windom Road barrier physically severed through-traffic between Prince George’s County’s first incorporated Black town and its white neighbor to the south. Decades later, the two towns reimagined the dividing line as Windom Road Historic Barrier Park, preserving the site as a public marker of segregation and reconciliation.",
     media: {
-      wiki: "Roadblock",
-      fallbackWiki: "Traffic_barrier",
-      commonsQuery: "street barricade road barrier dead end",
-      caption: "A street barricade; Brentwood erected a physical barrier across Windom Road in 1966 to sever traffic with historically Black North Brentwood."
+      plateOnly: true,
+      caption: "The 1957 Windom Road metal barrier between Brentwood and North Brentwood."
     },
     sources: [
       ["Town of North Brentwood: History", "https://www.northbrentwood.com/"]
@@ -470,10 +462,8 @@ const loreEntries = [
     intro: "One brick building on Baltimore Avenue has built horse carriages, parked fire engines, sold nails for eighty years, and brewed beer.",
     story: "Constructed around 1894 as a carriage factory during Hyattsville’s early railroad boom, 5121 Baltimore Avenue served briefly as a local firehouse around 1910 before opening as the Hyattsville Hardware Co. For roughly eight decades it outfitted neighborhood homes and workshops until closing in 1992. Reopened by Mike and Debra Franklin as a general store, restaurant, and brewery, the shop still uses the hardware store’s original sliding ladders and metal nail bins.",
     media: {
-      wiki: "Brewpub",
-      fallbackWiki: "General_store",
-      commonsQuery: "brewpub craft beer wooden bar general store",
-      caption: "Brewpub taproom; Franklins turned Hyattsville’s historic 5121 Baltimore Avenue hardware store into Prince George’s County’s first microbrewery."
+      plateOnly: true,
+      caption: "Franklins Restaurant, Brewery & General Store at 5121–5123 Baltimore Avenue in Hyattsville."
     },
     sources: [
       ["Hyattsville Historic District", "https://en.wikipedia.org/wiki/Hyattsville_Historic_District"]
@@ -501,10 +491,8 @@ const loreEntries = [
     intro: "Using a quirk in Maryland municipal charter law, Hyattsville became the second city in America to give 16- and 17-year-olds the ballot—sparking a corridor-wide debate.",
     story: "Following nearby Takoma Park’s 2013 experiment, the Hyattsville City Council voted in January 2015 to lower its municipal voting age to 16, drawing national headlines and spirited local arguments over whether high schoolers belonged in city elections. Rather than fizzling out, the idea hopped straight up and down Route 1: Greenbelt, Riverdale Park, Mount Rainier, and College Park all went on to adopt youth voting in local races, turning Prince George’s County into America’s unlikely test lab for teen ballots.",
     media: {
-      wiki: "Voting_age",
-      fallbackWiki: "Hyattsville,_Maryland",
-      commonsQuery: "voting booth ballot election",
-      caption: "Hyattsville became the second U.S. municipality to let 16- and 17-year-olds vote in local elections in 2015."
+      plateOnly: true,
+      caption: "Hyattsville’s pioneering 2015 ordinance lowering the municipal voting age to 16."
     },
     sources: [
       ["Youth vote in the United States", "https://en.wikipedia.org/wiki/Youth_vote_in_the_United_States"],
@@ -550,10 +538,8 @@ const loreEntries = [
     intro: "Enslaved at Riversdale plantation, Adam Francis Plummer learned to read in secret and kept a rare 60-year journal now preserved by the Smithsonian.",
     story: "Born into slavery in 1819 and serving as foreman at the Calvert family’s Riversdale estate, Adam Francis Plummer was secretly taught to read and write by a Black preacher named John Bowser. Beginning in 1841—the year he married Emily Saunders—Plummer chronicled six decades of family life, the forced sale and separation of his wife and children, the Civil War, and emancipation, when he bought a 10-acre homestead nearby called Mount Rose. Preserved by his daughter, author Nellie Arnold Plummer, it is one of the rarest surviving diaries begun by an enslaved American and now resides at the Smithsonian’s Anacostia Community Museum.",
     media: {
-      wiki: "Adam_Francis_Plummer",
-      fallbackWiki: "Riversdale_(Riverdale_Park,_Maryland)",
-      commonsQuery: "Riversdale House Maryland",
-      caption: "Adam Francis Plummer and the Riversdale estate where he began his 60-year diary in 1841."
+      plateOnly: true,
+      caption: "Adam Francis Plummer’s secret 60-year family diary begun while enslaved at Riversdale."
     },
     sources: [
       ["Smithsonian Magazine: Adam Francis Plummer’s diary", "https://www.smithsonianmag.com/history/diary-enslaved-man-shows-his-struggle-keep-his-family-together-180970276/"],
@@ -626,10 +612,8 @@ const loreEntries = [
     intro: "Opened in West Riverdale in 1941 beside the Route 1 corridor, Eugene Leland Memorial Hospital became the county’s first modern hospital.",
     story: "Built in the West Riverdale section platted west of Baltimore Avenue, Eugene Leland Memorial Hospital opened in 1941–1942 as Prince George’s County’s first hospital, anchoring a neighborhood of early-20th-century bungalows, Cape Cods, and revival homes. Listed at the heart of the West Riverdale Historic District on the National Register of Historic Places, the landmark brick building served generations across Route 1—including the tragic 1986 night doctors fought to save Maryland basketball star Len Bias—before its conversion into a senior care center.",
     media: {
-      wiki: "Hospital",
-      fallbackWiki: "Seventh-day_Adventist_Church",
-      commonsQuery: "mid century brick community hospital building",
-      caption: "Mid-century community hospital; Leland Memorial Hospital served Riverdale Park from 1942 to 1993 before its site was redeveloped as townhomes."
+      plateOnly: true,
+      caption: "Former site of Eugene Leland Memorial Hospital (1942–1993) in West Riverdale."
     },
     sources: [
       ["West Riverdale Historic District", "https://en.wikipedia.org/wiki/West_Riverdale_Historic_District"],
@@ -643,10 +627,8 @@ const loreEntries = [
     intro: "Bringing Prince George’s County’s first Whole Foods to the wooded Cafritz tract triggered six years of neighborhood battles and a high-court fight to unseal the lease.",
     story: "When developers proposed clearing 37 acres of mature woods along Route 1 for Riverdale Park Station—anchored by the county’s first Whole Foods Market—neighbors across Riverdale Park, University Park, and Hyattsville split fiercely over deforestation, zoning tweaks, and cut-through traffic. The drama escalated into a Maryland Public Information Act lawsuit, Amster v. Baker, after a resident sued County Executive Rushern Baker and the developer to inspect the redacted Whole Foods lease. Maryland’s Court of Appeals ruled in May 2017 that officials had to justify keeping those terms secret—just weeks after the long-awaited grocery finally opened its doors.",
     media: {
-      wiki: "Whole_Foods_Market",
-      fallbackWiki: "Supermarket",
-      commonsQuery: "Whole Foods Market storefront produce",
-      caption: "Whole Foods Market; the 2017 Riverdale Park Station opening followed a four-year zoning and environmental court fight."
+      plateOnly: true,
+      caption: "Riverdale Park Station at 6621 Baltimore Avenue, home to Prince George’s County’s first Whole Foods."
     },
     sources: [
       ["Washington Post: Whole Foods project stalls in Prince George’s (2011)", "https://www.washingtonpost.com/local/commuting/whole-foods-project-stalls-in-prince-georges/2011/12/13/gIQAnW0fuO_story.html"],
@@ -661,10 +643,8 @@ const loreEntries = [
     intro: "Cross Kenilworth Avenue and your mailing address still says Riverdale, MD 20737—even though you’ve left the incorporated Town of Riverdale Park.",
     story: "After the incorporated Town of Riverdale officially restored the name Riverdale Park in 1998, the much larger unincorporated community stretching east of Kenilworth Avenue toward the Baltimore–Washington Parkway—Eastpines, Riverdale Heights, Templeton Knolls, and Riverdale Hills—remained simply Riverdale (tracked by the Census as East Riverdale, population 18,459). Both sides share the 20737 post office and Riverdale Road, even though only Riverdale Park has a town charter and mayor.",
     media: {
-      wiki: "Maryland_Route_201",
-      fallbackWiki: "Unincorporated_area",
-      commonsQuery: "Maryland Route 201 Kenilworth Avenue Riverdale",
-      caption: "Kenilworth Avenue (MD 201), the corridor dividing incorporated Riverdale Park from unincorporated East Riverdale under the same 20737 ZIP."
+      plateOnly: true,
+      caption: "Kenilworth Avenue dividing the Town of Riverdale Park from unincorporated East Riverdale."
     },
     sources: [
       ["East Riverdale, Maryland", "https://en.wikipedia.org/wiki/East_Riverdale,_Maryland"],
@@ -693,10 +673,8 @@ const loreEntries = [
     intro: "Before mid-century brick neighborhoods covered the hills east of Kenilworth Avenue, country houses and a 19th-century cemetery marked rural Riverdale.",
     story: "While Riverdale Park grew as a Victorian commuter village beside the B&O tracks, the rolling ground east of the Northeast Branch stayed largely rural through the late 1800s. Prince George’s County preservation surveys still flag rare surviving landmarks from that era inside East Riverdale—including the 1896 Browning-Baines House on 57th Avenue and the historic Cherry Hill Cemetery (1884–1940) on Ingraham Street—tucked amid neighborhoods built in the 1950s and 1960s.",
     media: {
-      wiki: "Victorian_house",
-      fallbackWiki: "Queen_Anne_style_architecture_in_the_United_States",
-      commonsQuery: "1890s Victorian frame house wraparound porch Maryland",
-      caption: "Late-Victorian frame house architecture; the 1896 Browning-Baines House in East Riverdale preserves the estate of D.C.’s historic coffee-roasting family."
+      plateOnly: true,
+      caption: "The 1896 Victorian Browning-Baines House in East Riverdale."
     },
     sources: [
       ["East Riverdale, Maryland", "https://en.wikipedia.org/wiki/East_Riverdale,_Maryland"],
@@ -761,10 +739,8 @@ const loreEntries = [
     intro: "After emancipation, enslaved diarist Adam Francis Plummer bought land carved from his former plantation—on ground that is now part of Edmonston.",
     story: "After keeping his secret journal at Riversdale for more than two decades, Adam Francis Plummer purchased a 10-acre tract east of the Calvert estate following emancipation and named the homestead Mount Rose for his love of cultivating roses. The property—now inside Edmonston—became the gathering place where Plummer finally reunited surviving members of his separated family, remembered today in an Edmonston town mural.",
     media: {
-      wiki: "Farmhouse",
-      fallbackWiki: "Homestead_(buildings)",
-      commonsQuery: "19th century Maryland rural farmhouse homestead",
-      caption: "19th-century rural farmstead; after emancipation, Adam Francis Plummer bought ten acres in today’s Edmonston and built the family home Mount Rose."
+      plateOnly: true,
+      caption: "Mount Rose, the post-emancipation homestead built by Adam Francis Plummer in Edmonston."
     },
     sources: [
       ["Town of Edmonston: Historic Murals", "https://edmonstonmd.gov/historic-murals/"],
@@ -779,10 +755,8 @@ const loreEntries = [
     intro: "Long before winding suburban lanes covered the hill west of Route 1, the Deakins family’s circa-1830 farmhouse and cemetery anchored the tract.",
     story: "When developer J. Frank Rushe laid out University Park in the 1920s as an automobile suburb of Tudor, Craftsman, and Colonial Revival homes, he built around the estate’s original residence—Bloomfield (the Deakins House) at 6404 Queens Chapel Road, built around 1830 by William F. Deakins and given a monumental Classical Revival portico in 1923—along with the nearby Deakins family cemetery. Today more than 1,100 houses surrounding it form the National Register–listed University Park Historic District.",
     media: {
-      wiki: "Neoclassical_architecture",
-      fallbackWiki: "Greek_Revival_architecture",
-      commonsQuery: "Classical Revival brick mansion portico Maryland",
-      caption: "Classical Revival portico architecture; University Park’s 1920s streets were laid out around the 1830 Bloomfield (Deakins) estate house."
+      plateOnly: true,
+      caption: "Bloomfield (the Deakins House, c. 1830) at 6404 Queens Chapel Road in University Park."
     },
     sources: [
       ["University Park Historic District", "https://en.wikipedia.org/wiki/University_Park_Historic_District_(University_Park,_Maryland)"],
@@ -795,10 +769,8 @@ const loreEntries = [
     intro: "Incorporated in 1936 along busy Baltimore Avenue, University Park still has no commercial properties—and runs Town Hall out of a former house.",
     story: "Designed in the 1920s around curved, tree-lined streets and the Wells Run stream valley rather than a streetcar commercial strip, University Park was deliberately kept residential. Its only non-residential buildings are two churches, an elementary school (which replaced a two-room company schoolhouse later converted into a private home), and Town Hall itself—housed inside a former residence—while its stream-valley park, purchased in 1941, opened in the 1950s with a sunken garden and trails.",
     media: {
-      wiki: "Suburb",
-      fallbackWiki: "Residential_area",
-      commonsQuery: "1920s tree lined suburban residential street brick houses",
-      caption: "Tree-lined residential streetscape; University Park’s 1920s deed covenants and zoning kept the town residential with zero Route 1 storefronts."
+      commonsFile: "File:University Park MD Nov 08.JPG",
+      caption: "Tree-lined residential streetscape in University Park, kept commercial-free since its 1920s covenants."
     },
     sources: [
       ["University Park, Maryland", "https://en.wikipedia.org/wiki/University_Park,_Maryland"],
@@ -812,10 +784,8 @@ const loreEntries = [
     intro: "When Metro construction closed Queens Chapel Road in 1988, University Park liked the peace and quiet so much that voters barricaded the shortcut for good.",
     story: "Before the Green Line was tunneled beneath town, commuters routinely blasted down Queens Chapel Road (MD 500) through University Park as a bypass between East-West Highway and Route 1. After the state handed maintenance of that stretch to the town in 1988 and closed it for subway work, a 1991 traffic study confirmed most cars had simply been cutting through. When construction wrapped in 1992, the Town Council refused to reopen the road—and residents locked in a permanent cul-de-sac by referendum in January 1993, forcing neighboring drivers onto Route 1 ever since.",
     media: {
-      wiki: "Dead_end_(street)",
-      fallbackWiki: "Traffic_calming",
-      commonsQuery: "dead end street cul de sac barrier sign",
-      caption: "Residential street closure; University Park sealed off Queens Chapel Road (MD 500) to through traffic by referendum in 1993."
+      plateOnly: true,
+      caption: "The permanent Queens Chapel Road (MD 500) cul-de-sac in University Park."
     },
     sources: [
       ["Maryland Route 500: University Park closure", "https://en.wikipedia.org/wiki/Maryland_Route_500"],
@@ -935,10 +905,8 @@ const loreEntries = [
     intro: "Locals joked that 7416 Baltimore Avenue was cursed after one megabar after another—Terrapin Station, Lupo’s, the Thirsty Turtle, Barking Dog, and MilkBoy ArtHouse—crashed out.",
     story: "Too cavernous to survive without huge crowds, the landmark College Park venue at 7416 Baltimore Avenue chewed through decades of Route 1 nightlife drama. Heavy-metal hangout the Paragon morphed into Terrapin Station—which lost its liquor license in 1999 over fire-code and food-ratio violations—before Lupo’s and the wildly popular Thirsty Turtle moved in. Turtle’s era ended abruptly in 2010 when the county liquor board permanently revoked its license after a bouncer waved in two underage police aides, followed by short-lived runs as the Barking Dog and MilkBoy ArtHouse (closed in 2019).",
     media: {
-      wiki: "Dive_bar",
-      fallbackWiki: "Bar_(establishment)",
-      commonsQuery: "college town bar neon beer signs",
-      caption: "College bar interior; 7416 Baltimore Avenue cycled through generations of UMD nightlife before the Thirsty Turtle’s 2010 liquor-license revocation."
+      plateOnly: true,
+      caption: "7416 Baltimore Avenue in downtown College Park."
     },
     sources: [
       ["The Diamondback: If those walls could talk (2010)", "https://dbknews.com/2010/11/26/article_103c2e74-f124-55c5-b45c-bfd7073511e2-html/"],
@@ -951,10 +919,8 @@ const loreEntries = [
     intro: "Police swore a horse kicked a UMD student during a wild Route 1 celebration—until a bystander’s leaked video showed riot officers beating him on the sidewalk.",
     story: "After Maryland upset rival Duke on March 3, 2010, chaotic celebrations poured onto Baltimore Avenue and led to 28 arrests. In sworn charging papers, Prince George’s County officers claimed 19-year-old student John “Jack” McKenna had struck officers and their horses and been injured by a horse kick. A month later, grainy bystander footage filmed from an apartment window went viral nationwide, showing McKenna skipping down the sidewalk before riot-gear officers slammed him against a wall and struck him with batons. Charges against McKenna were dropped; a jury convicted one officer of second-degree assault in 2012 while acquitting another, though a judge controversially granted probation before judgment in 2014.",
     media: {
-      wiki: "Riot_police",
-      fallbackWiki: "Police_brutality",
-      commonsQuery: "riot police gear crowd control street",
-      caption: "Riot police line; viral video of a March 2010 Route 1 beating after a UMD basketball win led to federal civil-rights convictions and police reforms."
+      plateOnly: true,
+      caption: "Baltimore Avenue (Route 1) in College Park following the March 2010 UMD–Duke game."
     },
     sources: [
       ["CBS News: Video of student beating leads to suspension (2010)", "https://www.cbsnews.com/news/video-of-student-beating-leads-to-cop-suspension/"],
@@ -1017,10 +983,8 @@ const loreEntries = [
     intro: "Founded by Brooke Kidd and Ajax “Joe” Drayton in 1995, a Mount Rainier arts collective turned a 20,000-square-foot brick warehouse at 3309 Bunker Hill Road into Prince George’s County’s largest independent performing arts center.",
     story: "Growing out of World Arts Focus—launched by Brooke Kidd in 1992—Kidd teamed up with dancer Ajax “Joe” Drayton in 1995 to open Joe’s Movement Emporium in a modest Mount Rainier storefront so any everyday “Joe” had a place to move. After a $3.2 million capital campaign, the organization transformed an abandoned 20,000-square-foot industrial warehouse at 3309 Bunker Hill Road into modern theaters and dance studios that opened in 2007—anchoring the Gateway Arts District with live performances, after-school youth classes, and the CreativeWorks technical-production job-training program.",
     media: {
-      wiki: "Contemporary_dance",
-      fallbackWiki: "Mount_Rainier_Historic_District",
-      commonsQuery: "contemporary dance theater stage performance",
-      caption: "Dance, theater, and youth arts education anchor Joe’s Movement Emporium at 3309 Bunker Hill Road in Mount Rainier."
+      plateOnly: true,
+      caption: "Joe’s Movement Emporium at 3309 Bunker Hill Road in Mount Rainier."
     },
     sources: [
       ["Joe’s Movement Emporium", "https://www.joesmovement.org/"]
@@ -1049,10 +1013,8 @@ const loreEntries = [
     intro: "Instead of dropping a broken bicycle at a counter, neighbors bring it to a volunteer-run Mount Rainier shop that teaches them how to fix it themselves.",
     story: "Operating as a grassroots community bike collective in Mount Rainier, the Mount Rainier Bike Co-op opens its stands, specialty tools, and spare parts to local riders alongside volunteer mechanics. It sits inside a dense local do-it-yourself culture alongside Glut Food Co-op, keeping commuter bicycles rolling between D.C. and the Maryland trails without shop labor costs.",
     media: {
-      wiki: "Bicycle_cooperative",
-      fallbackWiki: "Mount_Rainier,_Maryland",
-      commonsQuery: "community bicycle repair workshop",
-      caption: "Community bike cooperative workshops put stands, tools, and repair skills directly in riders’ hands."
+      plateOnly: true,
+      caption: "Mount Rainier Bike Co-op, the volunteer-run community bike repair workshop."
     },
     sources: [
       ["Mount Rainier Bike Co-op (Bike Collectives)", "https://www.bikecollectives.org/"]
@@ -1064,10 +1026,8 @@ const loreEntries = [
     intro: "Bring a basket and kitchen scissors: an empty residential lot in Hyattsville became an 8,600-square-foot pesticide-free public food forest—part of a whole chain of free foraging parks.",
     story: "Planted around 2014 on a former vacant lot at 4515 Emerson Street from a design by permaculturist Lincoln Smith, Hyattsville’s Emerson Street Food Forest layers pecan and pomegranate trees over perennial berries, herbs, and greens—free for anyone to harvest. The idea spread quickly across neighboring cities: Hyattsville added the McClanahan Food Forest near Oliver Street, Mount Rainier planted community food forests with mushroom-inoculated logs at 31st and 37th Street parks, College Park planted a food forest right beside the Trolley Trail, and Greenbelt added one at Springhill Lake.",
     media: {
-      wiki: "Forest_gardening",
-      fallbackWiki: "Hyattsville,_Maryland",
-      commonsQuery: "urban food forest community garden",
-      caption: "Layered perennial food forests in Hyattsville, Mount Rainier, College Park, and Greenbelt are open for free public foraging."
+      plateOnly: true,
+      caption: "Emerson Street Food Forest at 4515 Emerson Street in Hyattsville."
     },
     sources: [
       ["City of Hyattsville: Food Forests", "https://www.hyattsville.org/"],
@@ -1096,10 +1056,8 @@ const loreEntries = [
     intro: "An Edmonston warehouse rescues stained glass, vintage radiators, and building materials from D.C.-area demolitions—and gives essentials away to neighbors in need.",
     story: "Founded in late 2005 by architect Jim Schulman to stop reusable lumber, cabinets, and historic hardware from heading straight to landfills, Community Forklift runs a sprawling nonprofit architectural salvage warehouse off Tanglewood Drive in Edmonston. Part museum of vanished D.C. rowhouses and part discount hardware store, its sales fund green-collar jobs and a Home Essentials Program supplying free appliances and building materials to low-income households and local nonprofits.",
     media: {
-      wiki: "Architectural_salvage",
-      fallbackWiki: "Edmonston,_Maryland",
-      commonsQuery: "architectural salvage warehouse vintage doors",
-      caption: "Community Forklift in Edmonston salvages historic doors, fixtures, and building materials from local renovations."
+      plateOnly: true,
+      caption: "Community Forklift’s architectural salvage warehouse at 4671 Tanglewood Drive in Edmonston."
     },
     sources: [
       ["Community Forklift", "https://communityforklift.org/"]
@@ -1111,10 +1069,8 @@ const loreEntries = [
     intro: "Tucked into Edmonston and Bladensburg, nonprofit urban farms turn small town plots into year-round hoop houses and training grounds for new farmers.",
     story: "Operating educational urban farms in Edmonston and neighboring Bladensburg, ECO City Farms builds rich composted growing beds, solar-heated hoop houses, and native edible plantings on compact municipal parcels. Alongside selling fresh produce locally, the farms train aspiring urban growers in soil restoration, beekeeping, and sustainable small-plot agriculture.",
     media: {
-      wiki: "Urban_agriculture",
-      fallbackWiki: "Edmonston,_Maryland",
-      commonsQuery: "urban farm hoop house greenhouse",
-      caption: "ECO City Farms operates year-round educational urban farms in Edmonston and Bladensburg."
+      plateOnly: true,
+      caption: "ECO City Farms’ urban agriculture plots in Edmonston and Bladensburg."
     },
     sources: [
       ["ECO City Farms", "https://www.ecoffshoots.org/"]
@@ -1144,10 +1100,8 @@ const loreEntries = [
     intro: "After Brookland Pint closed on Monroe Street in May 2025, D.C. craft brewer Right Proper moved its restaurant kitchen out of Shaw to reopen the corner.",
     story: "For more than a decade, Brookland Pint anchored the corner of 716 Monroe Street NE beside the Brookland Arts Walk studios until closing its doors in May 2025. Rather than leaving the brick patio empty, Right Proper Brewing Company—which already brewed and poured nearby on Girard Street NE—relocated its full kitchen operations from Shaw and opened Right Proper Kitchen in the Monroe Street space in April 2026.",
     media: {
-      wiki: "Craft_brewery",
-      fallbackWiki: "Brewery",
-      commonsQuery: "craft brewery stainless fermentation tanks taproom",
-      caption: "Craft brewery fermentation tanks and taproom; Right Proper opened its Brookland production house on Girard Street NE in 2015."
+      plateOnly: true,
+      caption: "Right Proper Brewing’s Brookland production house and taproom on Girard Street NE."
     },
     sources: [
       ["DC Beer", "https://www.dcbeer.com/"],
@@ -1176,10 +1130,8 @@ const loreEntries = [
     intro: "Mount Rainier turned street asphalt and brick walls into public art—painting a native-plant mural to slow cars in 2025 and a voter-picked Muhammad Ali portrait in 2026.",
     story: "In October 2025, D.C. muralists Chalk Riot completed “Solstice Glow,” a sprawling native-flower street mural painted directly onto Bunker Hill Road outside Joe’s Movement Emporium to calm traffic and frame pedestrian crossings. Less than a year later, following a late-2025 community vote, local artist Jay F. Coleman painted a towering portrait of Muhammad Ali on the brick wall of Pizza D’Oro at 4000 34th Street during summer 2026.",
     media: {
-      wiki: "Street_art",
-      fallbackWiki: "Mount_Rainier_Historic_District",
-      commonsQuery: "colorful street mural pavement art",
-      caption: "Vibrant street and wall murals—like Mount Rainier’s 2025 Bunker Hill asphalt mural and 2026 Muhammad Ali portrait."
+      plateOnly: true,
+      caption: "Community asphalt murals along Bunker Hill Road and 34th Street in Mount Rainier."
     },
     sources: [
       ["City of Mount Rainier", "https://www.mountrainiermd.org/"],
@@ -1192,10 +1144,8 @@ const loreEntries = [
     intro: "In June 2024, North Brentwood and Brentwood dismantled their 1957 metal crash barrier and hoisted the original steel beam into a permanent reconciliation monument.",
     story: "After nearly a decade of joint planning between North Brentwood, Brentwood, and the Neighborhood Design Center, the two towns unveiled Windom Road Historic Barrier Park on June 29, 2024. Instead of scrapping the segregation-era corrugated guardrail, local artists Nehemiah Dixon III and Wesley Clark preserved the actual steel beam—lifting it diagonally skyward inside two massive sculpted hands alongside new bike paths, rain gardens, and historical markers.",
     media: {
-      wiki: "Public_art",
-      fallbackWiki: "North_Brentwood,_Maryland",
-      commonsQuery: "outdoor memorial sculpture park",
-      caption: "Reconciliation public art—like the June 2024 Windom Road Historic Barrier Park sculpture between North Brentwood and Brentwood."
+      plateOnly: true,
+      caption: "Windom Road Historic Barrier Park, dedicated June 29, 2024 between Brentwood and North Brentwood."
     },
     sources: [
       ["Town of North Brentwood", "https://www.northbrentwood.com/"],
@@ -1224,10 +1174,8 @@ const loreEntries = [
     intro: "Chris Vigilante converted a 4327 Gallatin Street garage into a coffee roastery in 2014, and Ken Carter followed in 2018 with Prince George’s County’s own urban honey meadery.",
     story: "After years of D.C. pop-ups, Chris Vigilante opened his first permanent roastery and surf-themed cafe inside an old auto repair garage at 4327 Gallatin Street in 2014, turning a quiet side street into an all-day neighborhood living room. Four years later, Ken Carter launched Maryland Meadworks nearby in Southern Hyattsville, fermenting local honey into small-batch meads and hosting live music and game nights.",
     media: {
-      wiki: "Coffee_roasting",
-      fallbackWiki: "Mead",
-      commonsQuery: "coffee roastery cafe",
-      caption: "Small-batch coffee roasting and honey meadmaking anchor downtown Hyattsville’s Vigilante Coffee and Maryland Meadworks."
+      plateOnly: true,
+      caption: "Vigilante Coffee and Maryland Meadworks on Gallatin Street in downtown Hyattsville."
     },
     sources: [
       ["Vigilante Coffee", "https://www.vigilantecoffee.com/"],
@@ -1256,10 +1204,8 @@ const loreEntries = [
     intro: "With commercial venues banned since 1936, University Park neighbors turned their residential front porches into an annual springtime walking music festival.",
     story: "Organized by the University Park Civic Association, UP Porchfest invites bands, choirs, and soloists to plug in on front stoops and shaded lawns across the tree-lined town each May—returning in 2023, 2024, and 2025. Without a single commercial music hall inside municipal borders, residents wander street by street with lawn chairs, turning the town’s famously strict residential layout into an open-air concert map.",
     media: {
-      wiki: "Porchfest",
-      fallbackWiki: "Acoustic_music",
-      commonsQuery: "porchfest live musicians front porch neighborhood",
-      caption: "Live musicians performing on a neighborhood front porch during Porchfest; University Park hosts dozens of local acts across porches each spring."
+      plateOnly: true,
+      caption: "University Park Porchfest, turning residential front porches into neighborhood music stages."
     },
     sources: [
       ["Town of University Park", "https://www.upmd.org/"],
@@ -1288,10 +1234,8 @@ const loreEntries = [
     intro: "For 75 years at 8135 Baltimore Avenue, Town Hall Bar & Liquor Store was College Park’s wood-paneled dive bar—until a March 2024 last call ahead of a $150 million housing tower.",
     story: "Opened in 1949, Town Hall paired a front liquor store with a low-ceilinged, neon-lit back bar that outlasted decades of shifting student hangouts along Baltimore Avenue. On Friday, March 22, 2024, alumni and longtime regulars packed in for one final last call before Austin-based developer LV Collective demolished the strip plaza to build a massive mixed-use student apartment complex—part of the rapid high-rise wave reshaping Route 1.",
     media: {
-      wiki: "Pub",
-      fallbackWiki: "Demolition",
-      commonsQuery: "vintage wood paneled tavern bar counter neon",
-      caption: "Classic wood-paneled neighborhood bar; College Park’s Town Hall Liquors (1949–2020) was demolished for Route 1 student apartments."
+      plateOnly: true,
+      caption: "Former site of Town Hall Liquors (1949–2020) at 8135 Baltimore Avenue in College Park."
     },
     sources: [
       ["The Diamondback", "https://dbknews.com/"],
@@ -1304,10 +1248,8 @@ const loreEntries = [
     intro: "After apologizing in 2020 for the urban-renewal demolition of historic Black Lakeland, College Park’s Restorative Justice Commission delivered a formal reparations framework in 2025.",
     story: "In 2020, College Park’s mayor and council unanimously passed a resolution apologizing for 1960s–1980s urban renewal policies that razed a majority of homes and displaced roughly two-thirds of households in historically Black Lakeland. Working alongside the Lakeland Community Heritage Project and the African-American Redress Network, the College Park Restorative Justice Commission published a comprehensive 2025 harm report and presented a UN-aligned redress framework to the City Council covering legacy designations, memorialization, and housing and financial restitution.",
     media: {
-      wiki: "Lakeland,_College_Park,_Maryland",
-      fallbackWiki: "Lake_Artemesia",
-      commonsQuery: "Lakeland College Park Maryland",
-      caption: "Historic Lakeland in College Park, focus of the city’s 2020 apology and 2025 restorative justice framework."
+      plateOnly: true,
+      caption: "Historic Lakeland in College Park and the city’s restorative-justice commission."
     },
     sources: [
       ["City of College Park — Restorative Justice", "https://www.collegeparkmd.gov/"],
@@ -1322,10 +1264,8 @@ const loreEntries = [
     intro: "Planned to slice straight through Brookland, Michigan Park, and Takoma, the 10-lane North Central Freeway was defeated by neighborhood activists—funneling federal funds into Metro instead.",
     story: "During Washington’s 1960s Freeway Revolts, highway planners mapped out a 10-lane expressway connecting Union Station to the Beltway right through residential Northeast D.C. Organizers including Sammie Abbott and Reginald Booker rallied neighbors and hung banners reading “White Man’s Roads Through Black Man’s Homes” across already-condemned houses. After years of marches and court fights, the North Central Freeway was officially canceled in 1977, redirecting federal highway dollars into the Washington Metro.",
     media: {
-      wiki: "Freeway_revolts_in_Washington,_D.C.",
-      fallbackWiki: "Highway_revolt",
-      commonsQuery: "freeway protest highway revolt 1960s Washington DC",
-      caption: "Brookland and Northeast D.C. residents organized in the 1960s to defeat the proposed North Central Freeway."
+      plateOnly: true,
+      caption: "Brookland’s 1960s–1970s citizen revolt against the proposed North Central Freeway."
     },
     sources: [
       ["Freeway revolts in Washington, D.C.", "https://en.wikipedia.org/wiki/Freeway_revolts_in_Washington,_D.C."],
@@ -1354,10 +1294,8 @@ const loreEntries = [
     intro: "For nearly a century, a 300-acre federal juvenile prison stood off Bladensburg Road and South Dakota Avenue NE—before closing in 1968 to become Fort Lincoln New Town.",
     story: "Established in the late 1860s and occupying roughly 300 acres in Northeast D.C. from 1872 onward, the National Training School for Boys operated under the Federal Bureau of Prisons housing male offenders under 17—including a teenage Charles Manson in the 1950s. When the federal government closed the reformatory on May 15, 1968 and moved operations to West Virginia, the cleared hilltop tract became the showcase site for Fort Lincoln New Town, an ambitious Johnson- and Nixon-era planned residential community.",
     media: {
-      wiki: "National_Training_School_for_Boys",
-      fallbackWiki: "Reformatory",
-      commonsQuery: "National Training School for Boys Washington DC",
-      caption: "The National Training School for Boys operated for nearly a century on the hilltop above Fort Lincoln in Woodridge."
+      plateOnly: true,
+      caption: "Former hilltop grounds of the National Training School for Boys (1872–1970s) above Fort Lincoln."
     },
     sources: [
       ["National Training School for Boys", "https://en.wikipedia.org/wiki/National_Training_School_for_Boys"],
@@ -1370,10 +1308,8 @@ const loreEntries = [
     intro: "Part of regional movie impresario Sidney Lust’s theater circuit, the Cameo Theatre at 3820 34th Street anchored Mount Rainier’s streetcar-era nightlife before becoming a church.",
     story: "Long before Mount Rainier’s commercial strip filled with arts studios and food co-ops, residents walked a few doors from the 34th Street streetcar terminal to catch double features at the Cameo Theatre. Operated by prominent D.C.-area exhibitor Sidney Lust at 3820 34th Street, the neighborhood movie house survived the decline of single-screen cinemas by adapting into a church—its marquee-era building still standing along the city’s main commercial street.",
     media: {
-      wiki: "Movie_theater",
-      fallbackWiki: "Mount_Rainier_Historic_District",
-      commonsQuery: "historic 1930s movie theater marquee",
-      caption: "Neighborhood 1930s movie-house heritage like Sidney Lust’s Cameo Theatre at 3820 34th Street in Mount Rainier."
+      plateOnly: true,
+      caption: "Sidney Lust’s Cameo Theatre on 34th Street in Mount Rainier, Maryland."
     },
     sources: [
       ["Cinema Treasures — Cameo Theatre", "https://cinematreasures.org/"],
@@ -1386,10 +1322,8 @@ const loreEntries = [
     intro: "Built the same year North Brentwood incorporated, the town’s segregated school was funded through Booker T. Washington and Sears executive Julius Rosenwald’s nationwide program.",
     story: "In 1924—the very year North Brentwood incorporated as Prince George’s County’s first Black municipality—the community opened the North Brentwood Colored School with support from the Rosenwald Fund, the landmark partnership between Booker T. Washington and Sears, Roebuck co-owner Julius Rosenwald that helped build thousands of rural Black schools across the Jim Crow South. Though the schoolhouse was later demolished, its grounds live on as a North Brentwood community park.",
     media: {
-      wiki: "Rosenwald_School",
-      fallbackWiki: "One-room_school",
-      commonsQuery: "Rosenwald School historic schoolhouse Maryland",
-      caption: "Historic Rosenwald schoolhouse design; North Brentwood opened its Rosenwald-funded school in 1924 on what is now a town park."
+      plateOnly: true,
+      caption: "Former site of North Brentwood’s 1924 Rosenwald-funded schoolhouse."
     },
     sources: [
       ["Rosenwald Schools", "https://en.wikipedia.org/wiki/Rosenwald_School"],
@@ -1402,10 +1336,8 @@ const loreEntries = [
     intro: "On June 17, 1784—125 years before the Wright brothers flew in College Park—former Indian Queen Tavern innkeeper Peter Carnes launched a 35-foot hot-air balloon from a Bladensburg field.",
     story: "Inspired by the Montgolfier brothers’ flights in France, lawyer and former Indian Queen Tavern innkeeper Peter Carnes built his 35-foot “American Aerostatic Balloon” in Bladensburg—where he had run the landmark stagecoach tavern (popularly known as the George Washington House) from 1774 to 1783. On June 17, 1784, wind damaged the passenger basket en route, forcing Carnes to launch an unmanned tethered flight—still the first documented balloon ascension in America. A week later in Baltimore, Carnes sent up 13-year-old Edward Warren as the nation’s first aviation passenger.",
     media: {
-      wiki: "Montgolfier_brothers",
-      fallbackWiki: "Hot_air_balloon",
-      commonsQuery: "1784 hot air balloon Montgolfier engraving",
-      caption: "1784 Montgolfier-style hot-air balloon; Bladensburg tavern-keeper Peter Carnes launched America’s first successful hot-air balloon ascent in June 1784."
+      plateOnly: true,
+      caption: "Bladensburg’s June 1784 hot-air balloon launches by tavern-keeper Peter Carnes."
     },
     sources: [
       ["George Washington House (Bladensburg)", "https://en.wikipedia.org/wiki/George_Washington_House_(Bladensburg,_Maryland)"],
@@ -1450,10 +1382,8 @@ const loreEntries = [
     intro: "Every Thursday evening year-round at 4650 Queensbury Road, the Riverdale Park Farmers Market turns the commuter-rail station plaza into a bustling town square.",
     story: "Unlike seasonal weekend-only markets, the Riverdale Park Farmers Market sets up rain or shine every Thursday evening right beside the Riverdale MARC commuter rail tracks at 4650 Queensbury Road. Commuters stepping off trains, cyclists rolling in off the Trolley Trail, and neighbors from both sides of Route 1 mingle around Maryland produce stalls, bakers, hot-food tents, and live acoustic sets—anchoring historic Riverdale Park Town Center.",
     media: {
-      wiki: "Market_stall",
-      fallbackWiki: "Farmers'_market",
-      commonsQuery: "outdoor farmers market produce tents stalls",
-      caption: "Outdoor farmers market stalls; every Thursday evening year-round, Riverdale Park’s market fills the plaza beside the MARC tracks."
+      plateOnly: true,
+      caption: "The year-round Thursday Riverdale Park Farmers Market at 4650 Queensbury Road."
     },
     sources: [
       ["Town of Riverdale Park", "https://www.riverdaleparkmd.gov/"],
@@ -1482,10 +1412,8 @@ const loreEntries = [
     intro: "On September 24, 2001, a rare F3 tornado cut directly across College Park and the University of Maryland—causing roughly $100 million in damage and killing two student sisters.",
     story: "Less than two weeks after September 11, an unusually violent F3 tornado touched down near the D.C.–Maryland line and carved straight through College Park and the University of Maryland campus on September 24, 2001. Winds shredded roofs, snapped century-old campus oaks, damaged research buildings and trailers to the tune of roughly $100 million, and tragically killed UMD student sisters Colleen and Erin Marlatt when the vortex hurled their vehicle.",
     media: {
-      wiki: "2001_College_Park,_Maryland_tornado",
-      fallbackWiki: "Tornado",
-      commonsQuery: "tornado funnel cloud storm Maryland",
-      caption: "The September 24, 2001 F3 tornado tore across the University of Maryland campus and Route 1 in College Park."
+      commonsFile: "File:FEMA - 5137 - Photograph by Jocelyn Augustino taken on 09-25-2001 in Maryland.jpg",
+      caption: "FEMA damage photograph taken September 25, 2001, the morning after the F3 tornado tore across College Park and UMD."
     },
     sources: [
       ["2001 College Park, Maryland tornado", "https://en.wikipedia.org/wiki/2001_College_Park,_Maryland_tornado"],
@@ -1515,10 +1443,8 @@ const loreEntries = [
     intro: "When a half-billion-dollar redevelopment took shape on the 44-acre former Prince George’s Hospital Center hilltop, Bladensburg stunned neighboring Cheverly with a 2024 annexation vote.",
     story: "Plans by Prince George’s County and developer UrbanAtlantic to remake the 44-acre former Prince George’s Hospital Center site (“Hospital Hill”) into 1,300+ apartments and townhomes, a 71-room hotel, 40,000 square feet of retail, and 70,000 square feet of medical offices triggered an explosive border fight in October 2024, when Bladensburg’s council voted to annex the parcel and parts of the B–W Parkway. Blindsided officials in neighboring Cheverly and the county Redevelopment Authority filed competing lawsuits; facing unified pushback, Bladensburg dropped its bid in 2025 so the site could join Cheverly, while pivoting to its own 2026 Port Towns Sector Plan, new municipal center plans, and the 59-unit Towns at Hamlet Woods.",
     media: {
-      wiki: "Prince_George's_Hospital_Center",
-      fallbackWiki: "Hospital",
-      commonsQuery: "Prince George's Hospital Center Cheverly Maryland",
-      caption: "The former Prince George’s Hospital Center on Hospital Hill, focus of the 2022–2024 Bladensburg–Cheverly annexation dispute."
+      plateOnly: true,
+      caption: "Hospital Hill (former Prince George’s Hospital Center) on the Bladensburg–Cheverly border."
     },
     sources: [
       ["WUSA9", "https://www.wusa9.com/"],
@@ -1566,10 +1492,8 @@ const loreEntries = [
     intro: "Platted in 1888 as a Victorian hilltop getaway called Charlton Heights—complete with clear-day views of the U.S. Capitol—the suburb foreclosed in the 1890s and reborn as Berwyn Heights in 1896.",
     story: "In 1888, Washington investors Edward Graves, James Waugh, and Benjamin Charlton bought roughly 400 acres rising 150 feet above the Indian Creek valley to market Charlton Heights to B&O Railroad commuters escaping city summer heat. When the 1891–1893 real estate slump bankrupted the Charlton Heights Improvement Company and sent tracts into foreclosure with Maryland banker Jacob Tome, residents regrouped and incorporated on April 2, 1896 as Berwyn Heights—borrowing the name from nearby Berwyn station and Berwyn Memorial Chapel, which a Pennsylvania donor had named in memory of his late young son.",
     media: {
-      wiki: "Baltimore_and_Ohio_Railroad",
-      fallbackWiki: "Streetcar_suburb",
-      commonsQuery: "Baltimore and Ohio Railroad station Maryland 1890s",
-      caption: "The Baltimore & Ohio Railroad, whose Washington Branch trains fueled the 1888 Charlton Heights real-estate boom before its 1896 renaming as Berwyn Heights."
+      plateOnly: true,
+      caption: "Berwyn Heights (platted 1888 as Charlton Heights, incorporated April 2, 1896)."
     },
     sources: [
       ["Town of Berwyn Heights — History", "https://www.berwynheightsmd.gov/"],
@@ -1599,10 +1523,8 @@ const loreEntries = [
     intro: "In July 2008, a Prince George’s County SWAT team burst unannounced into sitting Mayor Cheye Calvo’s home over a drug-drop package he knew nothing about—turning the quiet town into a national flashpoint.",
     story: "On July 29, 2008, Prince George’s County narcotics officers executed a dynamic-entry SWAT raid on the home of Berwyn Heights Mayor Cheye Calvo after drug traffickers mailed a 32-pound box of marijuana to his doorstep to use his address as an unwitting drop. Officers fatally shot the family’s two Black Labrador retrievers and held Calvo and his mother-in-law at gunpoint before investigators completely cleared the mayor of any wrongdoing. The botched raid sparked federal scrutiny, lawsuits, and national debate over police militarization and no-knock warrants.",
     media: {
-      wiki: "SWAT",
-      fallbackWiki: "No-knock_warrant",
-      commonsQuery: "SWAT tactical police team",
-      caption: "Tactical SWAT unit; the mistaken 2008 no-knock raid on Berwyn Heights Mayor Cheye Calvo’s home sparked Maryland’s statewide SWAT transparency law."
+      plateOnly: true,
+      caption: "Berwyn Heights, site of the July 2008 no-knock SWAT raid that prompted Maryland’s transparency law."
     },
     sources: [
       ["Berwyn Heights, Maryland", "https://en.wikipedia.org/wiki/Berwyn_Heights,_Maryland"],
@@ -1633,10 +1555,8 @@ const loreEntries = [
     intro: "Straddling Eastern Avenue and Bladensburg Road so its driveway sat in D.C. and its roulette tables sat in Maryland, the “Gentleman Gambler’s” illegal mansion casino ran free limos for Washington’s elite.",
     story: "Formally called the Maryland Athletic Club—and known to everyone as Jimmy’s Place—James “Jimmy” LaFontaine’s plush casino beside the Bladensburg Road line grew into the biggest illegal gambling house between the East Coast resort-gambling capitals of Saratoga Springs, New York, and Palm Beach, Florida during the 1930s and 1940s. LaFontaine sent free limousines to pick up politicians and lobbyists downtown, shut down whenever grand juries sat, donated to local firehouses, and even refunded locals who gambled away rent money. Lawsuits like Ugast v. LaFontaine (1947) finally closed the doors, and his 1949 death fueled decades of border rumors over hidden cash millions.",
     media: {
-      wiki: "Roulette",
-      fallbackWiki: "Casino",
-      commonsQuery: "vintage roulette wheel gambling table casino",
-      caption: "Roulette table; Jimmy LaFontaine’s ‘Jimmy’s Place’ on Bladensburg Road operated as an open-secret high-stakes gambling palace across the D.C. line."
+      plateOnly: true,
+      caption: "Former site of Jimmy LaFontaine’s Maryland Athletic Club (“Jimmy’s Place”) at Eastern Avenue and Bladensburg Road."
     },
     sources: [
       ["WETA Boundary Stones", "https://boundarystones.weta.org/"],
@@ -1649,10 +1569,8 @@ const loreEntries = [
     intro: "Sitting right on Rhode Island Avenue at the D.C. line, Bass’ Liquors divided Mount Rainier for years—blamed for late-night blight by city leaders while defenders called it a neighborhood bank.",
     story: "For decades, few topics sparked sharper arguments in Mount Rainier than Bass’ Liquors right at the Maryland gateway. City mayors, councils, and nearby homeowners waged a drawn-out campaign before the county liquor board, arguing the late-night corner attracted loitering, public urination, and crime. Longtime patrons pushed back just as fiercely, noting the shop doubled as an informal check-cashing counter and convenience hub in an area short on traditional banks—before regulatory and licensing battles finally forced it to close.",
     media: {
-      wiki: "Liquor_store",
-      fallbackWiki: "Eminent_domain",
-      commonsQuery: "corner liquor store storefront neon sign",
-      caption: "Neighborhood liquor store; the long-running Mount Rainier dispute over Bass’ Liquors at Rhode Island Avenue and 34th Street reshaped city redevelopment politics."
+      plateOnly: true,
+      caption: "Bass’ Liquors at Rhode Island Avenue and 34th Street near the Mount Rainier–D.C. border."
     },
     sources: [
       ["The Washington Post", "https://www.washingtonpost.com/"],
@@ -1665,10 +1583,8 @@ const loreEntries = [
     intro: "City Hall politics boiled over in June 2026 when Mount Rainier’s council floated a censure resolution against Mayor Celina Benitez—only to yank it off the agenda under public pressure.",
     story: "Following 16 years under longtime Mayor Malinda Miles (2005–2021), Mount Rainier elected its first Latina mayor, Celina Benitez, in 2021—and municipal governance soon became gripping local theater. Alongside a police-union no-confidence vote aimed at city management, council tensions peaked with Resolution No. 09-2026 seeking to formally censure Benitez over council rules and presiding authority. At a closely watched June 2026 legislative session, the resolution was pulled from the agenda as fed-up residents urged officials to stop feuding and focus on city business.",
     media: {
-      wiki: "City_council",
-      fallbackWiki: "Mount_Rainier_Historic_District",
-      commonsQuery: "city council chamber meeting",
-      caption: "Local council governance — focal point of Mount Rainier’s June 2026 City Hall censure showdown."
+      plateOnly: true,
+      caption: "Mount Rainier City Hall at 1 Municipal Place."
     },
     sources: [
       ["The Baltimore Banner", "https://www.thebaltimorebanner.com/"],
@@ -1698,10 +1614,8 @@ const loreEntries = [
     intro: "After UMD’s 2002 NCAA basketball title turned Route 1 into a sea of burning couches and riot police, officials imposed expulsion rules and bulldozed the infamous Knox Boxes apartments.",
     story: "When Juan Dixon and Coach Gary Williams won Maryland’s first NCAA men’s basketball title on April 1, 2002, thousands of students poured onto Route 1—dragging couches off porches to feed bonfires while mounted police fired pepper spray through flying bottles. Determined to kill UMD’s “riot school” reputation, university leaders rolled out strict zero-tolerance expulsion rules and targeted the legendary low-rent student apartments known as the Knox Boxes off Knox Road—bulldozing the open-air party enclave for keycard-secured high-rises like Terrapin Row (2016).",
     media: {
-      wiki: "2002_NCAA_Division_I_men's_basketball_tournament",
-      fallbackWiki: "Maryland_Terrapins_men's_basketball",
-      commonsQuery: "Maryland Terrapins basketball College Park",
-      caption: "Maryland’s 2002 NCAA championship sparked Route 1 riots and led to the clearing of College Park’s Knox Boxes."
+      commonsFile: "File:Baltimore Ave Knox Rd College Park MD.jpg",
+      caption: "Baltimore Avenue and Knox Road in College Park, epicenter of the 2002 NCAA championship celebrations and former Knox Boxes corridor."
     },
     sources: [
       ["The Diamondback", "https://dbknews.com/"],
@@ -1733,10 +1647,8 @@ const loreEntries = [
     intro: "Starting in 2,000 square feet off Rhode Island Avenue NE in 2014, Cass Johnson’s District Clay Center quadrupled in 2016 into one of D.C.’s largest community pottery and kiln hubs.",
     story: "Founded by Cass Johnson in February 2014 inside a renovated industrial building at 2414 Douglas Street NE near the Woodridge–Langdon border, District Clay Center grew so quickly that in August 2016 it took over an extra 6,400 square feet downstairs via community support. Packed with wheels, glazing stations, communal kilns, and resident ceramicists, it anchors the D.C. end of an active cross-border pottery community stretching straight up into Mount Rainier and Greenbelt.",
     media: {
-      wiki: "Pottery",
-      fallbackWiki: "Woodridge,_Washington,_D.C.",
-      commonsQuery: "pottery wheel studio ceramics",
-      caption: "District Clay Center at 2414 Douglas Street NE anchors Northeast D.C.’s community pottery scene."
+      plateOnly: true,
+      caption: "District Clay Center at 2414 Douglas Street NE in Langdon / Woodridge."
     },
     sources: [
       ["District Clay Center", "https://www.districtclaycenter.com/"],
@@ -1749,10 +1661,8 @@ const loreEntries = [
     intro: "Behind a residential Mount Rainier house at 3709 37th Street, ceramicist Joe Hicks built a custom brick wood-fired kiln capable of blazing past 2,000 degrees for Shino-glazed pottery.",
     story: "In 2017, potter and Marymount University art professor Joe Hicks erected a hand-built brick-and-wood kiln on a concrete pad in his Mount Rainier yard at 3709 37th Street. Firing functional vessels above 2,000 degrees with American interpretations of Japanese Shino glazes, the atmospheric wood-burning process leaves every bowl and mug with unpredictable ash and flame patterns—making his studio a favorite stop during the Gateway Open Studios Tour alongside Mount Rainier’s wider cluster of ceramicists.",
     media: {
-      wiki: "Kiln",
-      fallbackWiki: "Mount_Rainier,_Maryland",
-      commonsQuery: "wood fired pottery kiln brick",
-      caption: "Mount Rainier’s residential studios include Joe Hicks’s custom brick wood-fired pottery kiln on 37th Street."
+      plateOnly: true,
+      caption: "The backyard wood-fired pottery kiln on 37th Street in Mount Rainier."
     },
     sources: [
       ["Joe Hicks Ceramics", "https://www.joehicksceramics.com/"],
@@ -1765,10 +1675,8 @@ const loreEntries = [
     intro: "Growing out of the 1991 North Brentwood Historical Society and a 1996 Smithsonian exhibition, Prince George’s County’s African American museum opened on Rhode Island Avenue in 2010.",
     story: "Launched in 1991 when local historians and former Mayor Lillian K. Beverly founded the North Brentwood Historical Society to gather oral histories and artifacts, the effort first reached regional audiences through the 1996–1997 “Footsteps from North Brentwood” exhibition at the Smithsonian’s Anacostia Community Museum. Opened in 2010 at 4519 Rhode Island Avenue in North Brentwood—the county’s first incorporated Black town—the Prince George’s African American Museum and Cultural Center (PGAAMCC) anchors the Gateway Arts District with rotating contemporary Black art exhibitions, county history archives, lectures, and youth workshops.",
     media: {
-      wiki: "Museum",
-      fallbackWiki: "Art_exhibition",
-      commonsQuery: "African American history museum exhibition gallery",
-      caption: "Museum exhibition gallery; the Prince George’s African American Museum & Cultural Center opened in North Brentwood in 2010 to preserve county Black history and art."
+      plateOnly: true,
+      caption: "Prince George’s African American Museum & Cultural Center at 4519 Rhode Island Avenue in North Brentwood."
     },
     sources: [
       ["Town of North Brentwood", "https://www.northbrentwood.com/"],
@@ -1832,10 +1740,8 @@ const loreEntries = [
     intro: "Along Route 1’s Gateway municipalities, Salvadoran-born Rocio Treminio-Lopez became Maryland’s first elected Latina mayor in the Town of Brentwood, joined next door by Mount Rainier’s Celina Benitez in 2021.",
     story: "Reflecting the rapid growth and civic leadership of the corridor’s Latino community, Salvadoran immigrant Rocio Treminio-Lopez stepped in as interim mayor of the Town of Brentwood in late 2014 before winning election as Maryland’s first elected Latina mayor—later partnering with North Brentwood’s mayor to dismantle the Windom Road segregation barrier. Right across the municipal border in 2021, the City of Mount Rainier elected Celina Benitez as its own first Latina mayor.",
     media: {
-      wiki: "Mayor",
-      fallbackWiki: "Town_hall",
-      commonsQuery: "municipal town hall council mayor gavel",
-      caption: "Municipal civic leadership; Brentwood’s Rocio Treminio-Lopez and Mount Rainier’s Celina Benitez made history as pioneering Salvadoran-born Latina mayors."
+      plateOnly: true,
+      caption: "Municipal leadership in the Town of Brentwood and City of Mount Rainier."
     },
     sources: [
       ["Town of Brentwood", "https://www.brentwoodmd.gov/"],
@@ -1880,10 +1786,8 @@ const loreEntries = [
     intro: "In 1986–1987, Howard University’s School of Divinity acquired Brookland’s historic Franciscan Holy Name College at 1400 Shepherd Street NE as its East Campus.",
     story: "For decades, Brookland’s “Little Rome” skyline belonged to Catholic monasteries and seminaries—including Holy Name College at 1400 Shepherd Street NE. In 1986–1987, Howard University purchased the grand stone campus to house its School of Divinity and Mays Hall, adding an institutional Black academic flagship right into the heart of the neighborhood where Howard professors like Ralph Bunche, Sterling Brown, and Loïs Mailou Jones had already made their homes.",
     media: {
-      wiki: "Howard_University_School_of_Divinity",
-      fallbackWiki: "Collegiate_Gothic",
-      commonsQuery: "Collegiate Gothic stone seminary building",
-      caption: "Collegiate Gothic seminary architecture; Howard University’s School of Divinity occupied the historic Holy Cross College campus in Brookland for decades."
+      commonsFile: "File:Howard University School of Divinity.jpg",
+      caption: "The former Holy Name College campus in Brookland, home to Howard University’s School of Divinity."
     },
     sources: [
       ["Howard University School of Divinity", "https://divinity.howard.edu/"],
@@ -1912,10 +1816,8 @@ const loreEntries = [
     intro: "Opened in 1928 with community backing and a Rosenwald Fund grant, Lakeland High School served for over two decades as the vital segregated high school for Black students in northern Prince George’s County.",
     story: "Before county schools desegregated, Black teenagers across northern Prince George’s County had nowhere close to attend high school until Lakeland families partnered with county funds and Julius Rosenwald’s school-building grant to open Lakeland High School in 1928. Operating as a high school until 1950 (before serving as a junior high and elementary school), the institution anchored generations of Lakeland and corridor-wide Black scholarship long before 1970s urban renewal reshaped the neighborhood.",
     media: {
-      wiki: "School_segregation_in_the_United_States",
-      fallbackWiki: "Rosenwald_School",
-      commonsQuery: "historic African American schoolhouse Maryland 1930s",
-      caption: "Segregated-era schoolhouse history; built with Rosenwald funds in 1928, Lakeland High School served Black students from across northern Prince George’s County."
+      plateOnly: true,
+      caption: "Former site of Lakeland High School (1928–1950), northern Prince George’s County’s Rosenwald high school."
     },
     sources: [
       ["Lakeland, College Park, Maryland", "https://en.wikipedia.org/wiki/Lakeland,_College_Park,_Maryland"],
@@ -1928,10 +1830,8 @@ const loreEntries = [
     intro: "Hiram Whittle desegregated UMD’s undergraduate classes in 1951, Elaine Johnson Coates became the first Black woman graduate in 1959, and student organizing founded Nyumburu Cultural Center in 1971.",
     story: "When Hiram Whittle entered the University of Maryland’s engineering college in 1951 as its first Black male undergraduate—followed by Elaine Johnson Coates arriving in 1955 and graduating in 1959 as UMD’s first Black woman bachelor’s recipient—they broke decades of segregation on the College Park campus (honored together in 2022’s Johnson-Whittle Hall). A dozen years later in 1971, Black student activism established the Nyumburu Cultural Center—named from the Swahili word for “freedom house”—as a permanent home for Black scholarship, arts, and community at UMD.",
     media: {
-      wiki: "Elaine_Johnson_Coates",
-      fallbackWiki: "Civil_rights_movement",
-      commonsQuery: "civil rights college integration 1950s",
-      caption: "Elaine Johnson Coates and the 1950s Black pioneers who desegregated the University of Maryland, honored by the Nyumburu Cultural Center."
+      plateOnly: true,
+      caption: "Hiram Whittle, Elaine Johnson Coates, and the Nyumburu Cultural Center at UMD."
     },
     sources: [
       ["Elaine Johnson Coates (Wikipedia)", "https://en.wikipedia.org/wiki/Elaine_Johnson_Coates"],
@@ -1944,10 +1844,8 @@ const loreEntries = [
     intro: "After 23 years conserving modern masters at the Hirshhorn Museum, A. Clarke Bedford wrapped his 1918 Hyattsville bungalow—and his daily commuter vans—in salvaged metal, appliances, and spires.",
     story: "Before he covered a single wall at 3810 Nicholson Street in Hyattsville, A. Clarke Bedford’s art cars came first—culminating in “Vanadu,” a 1988 Ford Econoline hi-top van encrusted with horns, scrap metal, and spires (a pun on Xanadu) that he famously drove to work as an art conservator at the Smithsonian’s Hirshhorn Museum. Starting in the early 2000s, Bedford’s folk-art compulsion spilled onto the 1918 house itself—dubbed the “Assemblage Cottage”—coating its fences, facade, yard, and interior inch-by-inch with salvaged tools, statues, washing-machine parts, and metallic mosaics.",
     media: {
-      wiki: "Art_car",
-      fallbackWiki: "Hyattsville,_Maryland",
-      commonsQuery: "art car sculpture metal",
-      caption: "Art-car assemblage like Clarke Bedford’s Vanadu van, which sparked his folk-art house at 3810 Nicholson Street in Hyattsville."
+      plateOnly: true,
+      caption: "Vanadu Art House at 3810 Nicholson Street in Hyattsville."
     },
     sources: [
       ["Vanadu Art House", "https://vanaduarthouse.org/"],
@@ -1961,10 +1859,8 @@ const loreEntries = [
     intro: "Launched by residents Megan Abbott and Gary Hall on May 4, 2024, Saturday mornings in the Bunker Hill Fire Station parking lot at 3716 Rhode Island Avenue brought a dedicated farmers market to Mount Rainier and Brentwood.",
     story: "Filling a longtime gap for weekend farm-stand produce along the Mount Rainier–Brentwood border, local residents Megan Abbott and Gary Hall launched the Gateway Farmers Market on May 4, 2024 in the parking lot of the Bunker Hill Fire Station at 3716 Rhode Island Avenue. Running rain or shine on Saturday mornings from May through November, the market brings together regional growers (including neighboring ECO City Farms), bakers, flower stands, coffee pop-ups, craft makers, and live musicians right on Route 1.",
     media: {
-      wiki: "Farmers'_market",
-      fallbackWiki: "Mount_Rainier_Historic_District",
-      commonsQuery: "farmers market fresh produce stand",
-      caption: "Saturday farm stands, bakers, and live music anchor the Gateway Farmers Market at 3716 Rhode Island Avenue."
+      plateOnly: true,
+      caption: "Saturday Gateway Farmers Market at the Bunker Hill Fire Station lot on Rhode Island Avenue."
     },
     sources: [
       ["Hyattsville Wire", "https://www.hyattsvillewire.com/"],
@@ -1998,10 +1894,8 @@ const loreEntries = [
     intro: "Predating Bladensburg’s 1742 town charter by 17 years, Evergreen Cemetery near Newton and 52nd Streets traces its origins to an August 25, 1725 deed from colonist Archibald Edmonston.",
     story: "Tucked into a quiet residential block near Newton and 52nd Streets in Bladensburg, Evergreen Cemetery began as a colonial Presbyterian burying ground established by a deed granted by Scottish colonist Archibald Edmonston on August 25, 1725—the same pioneering family whose name lives on in neighboring Edmonston just across the river. Older than both Bladensburg’s 1742 port charter and Washington, D.C. itself, the hillside graveyard preserves nearly three centuries of local burials.",
     media: {
-      wiki: "Cemetery",
-      fallbackWiki: "Bladensburg,_Maryland",
-      commonsQuery: "historic colonial graveyard headstones Maryland",
-      caption: "Colonial burying ground heritage—Bladensburg’s Evergreen Cemetery dates to a 1725 deed from Archibald Edmonston."
+      plateOnly: true,
+      caption: "Evergreen Cemetery (1725) at Newton and 52nd Streets in Bladensburg."
     },
     sources: [
       ["Town of Bladensburg", "https://www.bladensburgmd.gov/"]
@@ -2032,10 +1926,8 @@ const loreEntries = [
     intro: "At 3901 Rhode Island Avenue, M-NCPPC’s Brentwood Arts Exchange pairs a contemporary gallery, local craft shop, and live-music listening room beneath working artist studios upstairs.",
     story: "Anchored in the Gateway Arts Center at 3901 Rhode Island Avenue—a public-private hub co-managed by the Gateway Community Development Corporation and M-NCPPC—the Brentwood Arts Exchange serves as Brentwood’s cultural living room. Downstairs, free contemporary exhibitions, a fine-craft boutique featuring local makers, and intimate live-music “listening room” shows draw neighbors right off Route 1, while upper-floor studio spaces house working artists across the Gateway Arts District.",
     media: {
-      wiki: "Art_gallery",
-      fallbackWiki: "Brentwood,_Maryland",
-      commonsQuery: "contemporary art gallery craft exhibition",
-      caption: "Contemporary exhibitions, fine crafts, and listening-room concerts anchor the Brentwood Arts Exchange at 3901 Rhode Island Avenue."
+      plateOnly: true,
+      caption: "Brentwood Arts Exchange at 3901 Rhode Island Avenue in Brentwood."
     },
     sources: [
       ["Town of Brentwood", "https://www.brentwoodmd.gov/"],
@@ -2048,10 +1940,8 @@ const loreEntries = [
     intro: "Opened in October 2019 on the ground floor of Studio 3807 at 3809 Rhode Island Avenue, miXt Food Hall debuted as Prince George’s County’s first food hall—pairing indie chefs with rotating art walls.",
     story: "Originally launching in October 2019 as Savor at Studio 3807 inside Landex Development’s art-focused mixed-use apartment building at 3809 Rhode Island Avenue, miXt Food Hall brought Prince George’s County its very first chef-incubator food hall. Combining independent local kitchens, an in-house coffee bar, craft drinks, and rotating visual art exhibitions along Brentwood’s “Artists Row,” it turned a Route 1 block between Mount Rainier and North Brentwood into a neighborhood dining hub.",
     media: {
-      wiki: "Food_hall",
-      fallbackWiki: "Brentwood,_Maryland",
-      commonsQuery: "modern food hall dining tables",
-      caption: "Opened in October 2019 at 3809 Rhode Island Avenue, miXt Food Hall was Prince George’s County’s first food hall."
+      plateOnly: true,
+      caption: "miXt Food Hall at 3809 Rhode Island Avenue in Brentwood."
     },
     sources: [
       ["miXt Food Hall", "https://www.mixtfoodhall.com/"],
@@ -2066,10 +1956,8 @@ const loreEntries = [
     intro: "Opened in October 1962 at 6322 Kenilworth Avenue by suburban bowling impresario Nick Rinaldi, Rinaldi’s Riverdale Bowl still rolls 32 league lanes right on the Riverdale dividing line.",
     story: "Before national entertainment chains took over the lanes, independent proprietor Nick Rinaldi built a Prince George’s and Montgomery County bowling empire—running neighborhood houses from Hyattsville’s Queenstown Bowl and Riggs Bowl to Nick Rinaldi Bowling Lanes on Kenilworth Avenue, which opened in October 1962. Surviving decades of suburban turnover as Rinaldi’s Riverdale Bowl, the renovated 32-lane house at 6322 Kenilworth Avenue remains a fiercely loyal home for league nights, tournaments, and the 11th Frame bar.",
     media: {
-      wiki: "Bowling_alley",
-      fallbackWiki: "Riverdale_Park,_Maryland",
-      commonsQuery: "bowling alley lanes pins retro",
-      caption: "Opened in October 1962 at 6322 Kenilworth Avenue, Rinaldi’s Riverdale Bowl carries on Prince George’s County’s league-bowling tradition."
+      plateOnly: true,
+      caption: "Rinaldi’s Riverdale Bowl (1962) at 6322 Kenilworth Avenue."
     },
     sources: [
       ["Rinaldi’s Riverdale Bowl", "https://www.rinaldilanes.com/"],
@@ -2116,10 +2004,8 @@ const loreEntries = [
     intro: "Behind the famous Brookland catacombs and rose gardens, an all-volunteer guild works a historic hillside farm, century-old greenhouse, and bee apiary to grow thousands of pounds of free produce.",
     story: "On the quieter back slope of the Franciscan Monastery of the Holy Land at 1400 Quincy Street NE, volunteers of the Franciscan Monastery Garden Guild cultivate a 15-acre urban farm, historic greenhouse, herb plots, and honeybee hives. Each year the guild harvests thousands of pounds of organic vegetables donated directly to D.C. food pantries and soup kitchens—while funding the effort with Brookland’s beloved spring herb and plant sale.",
     media: {
-      wiki: "Monastic_garden",
-      fallbackWiki: "Herb_garden",
-      commonsQuery: "monastic herb vegetable garden greenhouse",
-      caption: "Monastic herb and vegetable beds; volunteers at Brookland’s Franciscan Monastery Garden Guild grow thousands of pounds of donated produce each year."
+      commonsFile: "File:FranciscanMonasteryWashingtonDC.jpg",
+      caption: "The Franciscan Monastery grounds in Brookland, where the volunteer Garden Guild tends a 15-acre farm and greenhouse."
     },
     sources: [
       ["Franciscan Monastery Garden Guild", "https://fmgg.org/"]
@@ -2163,10 +2049,8 @@ const loreEntries = [
     intro: "Stretched along 31st Street between Windom and Arundel Roads, resident-tended garden beds turn city green space into a patchwork of tomatoes, greens, and neighborly tool-sharing.",
     story: "Operating along 31st Street between Windom Road and Arundel Road just downhill from the Mount Rainier Nature Center, the Mount Rainier Community Garden gives apartment dwellers and rowhouse residents sunny plots to grow vegetables, herbs, and cut flowers. Alongside seasonal workdays and compost sharing, the longtime plots laid the community-gardening roots that later sparked Mount Rainier’s public food forests.",
     media: {
-      wiki: "Raised-bed_gardening",
-      fallbackWiki: "Allotment_(gardening)",
-      commonsQuery: "community garden raised vegetable beds neighborhood plots",
-      caption: "Community garden beds; Mount Rainier’s resident plots sit along 31st Street between Windom Road and Arundel Road."
+      plateOnly: true,
+      caption: "Mount Rainier Community Garden along 31st Street between Windom and Arundel Roads."
     },
     sources: [
       ["City of Mount Rainier: Community Garden", "https://www.mountrainiermd.org/"]
@@ -2178,10 +2062,8 @@ const loreEntries = [
     intro: "Cyclists riding the old Line 82 streetcar path in north College Park pass a public edible forest tucked between Greenbelt Road and Tecumseh Street.",
     story: "Joining the corridor-wide wave of municipal edible landscaping sparked by Hyattsville’s Emerson Street lot, the City of College Park established a public food forest directly along the Rhode Island Avenue Trolley Trail between Greenbelt Road and Tecumseh Street. Planted with native fruit trees, berry shrubs, and perennial herbs maintained by local volunteers, it turns a stretch of historic streetcar right-of-way into a trailside foraging garden.",
     media: {
-      wiki: "Community_gardening",
-      fallbackWiki: "Orchard",
-      commonsQuery: "community garden fruit trees trailside edible landscape",
-      caption: "Trailside edible garden; College Park’s food forest lines the Rhode Island Avenue Trolley Trail between Greenbelt Road and Tecumseh Street."
+      plateOnly: true,
+      caption: "College Park’s public food forest beside the Rhode Island Avenue Trolley Trail."
     },
     sources: [
       ["City of College Park", "https://www.collegeparkmd.gov/"],
@@ -2226,10 +2108,8 @@ const loreEntries = [
     intro: "Ohio stockbroker Robert Marshall bought the historic Magruder estate east of Bladensburg in 1918 to carve out a winding, tree-shaded commuter suburb overlooking the Anacostia valley.",
     story: "Platted in 1918 by developer Robert Marshall on rolling farmland purchased from the Magruder family and incorporated as a town in 1931, Cheverly rejected flat urban grids in favor of curving hillside lanes, stone entrance pillars, and wooded parks. Decades later, its steep western flank—Hospital Hill, home to Prince George’s Hospital Center from 1944 to 2021—became the center of a high-stakes annexation and redevelopment tussle with neighboring Bladensburg.",
     media: {
-      wiki: "Cheverly,_Maryland",
-      fallbackWiki: "Garden_city_movement",
-      commonsQuery: "Cheverly Maryland historic suburb",
-      caption: "The Town of Cheverly, laid out in 1918 as a hillside commuter suburb east of Bladensburg."
+      plateOnly: true,
+      caption: "The Town of Cheverly, laid out in 1918 east of Bladensburg."
     },
     sources: [
       ["Town of Cheverly: History", "https://www.cheverly-md.gov/"],
@@ -2242,10 +2122,8 @@ const loreEntries = [
     intro: "Before Kermit ever reached the University of Maryland, teenager Jim Henson was already sewing puppets at Hyattsville’s Northwestern High School—Class of 1954.",
     story: "Opened in 1951 on Adelphi Road in Hyattsville, Northwestern High School became the launching pad for University Park teenager Jim Henson, who joined the school’s puppetry club and landed his first local Washington television puppet gig while still a senior in 1954. Today the school’s Visual and Performing Arts academy bears the Jim Henson name, linking Hyattsville’s public high school directly to College Park’s Muppets legacy.",
     media: {
-      wiki: "Northwestern_High_School_(Hyattsville,_Maryland)",
-      fallbackWiki: "Puppetry",
-      commonsQuery: "Northwestern High School Hyattsville Maryland",
-      caption: "Northwestern High School on Adelphi Road in Hyattsville, alma mater of Muppets creator Jim Henson (Class of 1954)."
+      plateOnly: true,
+      caption: "Northwestern High School at 7000 Adelphi Road in Hyattsville (Jim Henson, Class of 1954)."
     },
     sources: [
       ["Northwestern High School (Wikipedia)", "https://en.wikipedia.org/wiki/Northwestern_High_School_(Hyattsville,_Maryland)"],
@@ -2258,10 +2136,8 @@ const loreEntries = [
     intro: "Hidden on a wooded ridge at 4701 31st Place between Mount Rainier and Chillum, a neighborhood nature center houses native owls, turtles, and pollinator trails minutes from Route 1.",
     story: "Perched in a wooded pocket along 31st Place on Mount Rainier’s northern edge toward Chillum and West Hyattsville, the M-NCPPC Mount Rainier Nature Center & Recreation Park turns an inner-suburban hillside into a hands-on wildlife classroom. Families drop in for live native reptiles and raptors, pollinator gardens, creek walks, and seasonal nature programs right between the Route 1 arts corridor and Northwest Branch woods.",
     media: {
-      wiki: "Nature_center",
-      fallbackWiki: "Pollinator_garden",
-      commonsQuery: "nature center woodland pollinator garden trail Maryland",
-      caption: "Woodland nature center and pollinator garden; Mount Rainier Nature Center anchors a wooded hillside along 31st Place."
+      plateOnly: true,
+      caption: "Mount Rainier Nature Center & Recreation Park at 4701 31st Place."
     },
     sources: [
       ["M-NCPPC: Mount Rainier Nature Center", "https://www.pgparks.com/"]
@@ -2289,10 +2165,8 @@ const loreEntries = [
     intro: "Just below the Capital Beltway, North College Park’s Hollywood neighborhood built a quirky 1950s main street anchored by independent bike builders, bakeries, and a Saturday market.",
     story: "Developed in the postwar boom north of Paint Branch along Rhode Island Avenue and Baltimore Avenue, College Park’s Hollywood neighborhood grew its own neighborhood identity far from UMD’s fraternity row—centered on the mid-century Hollywood Shopping Center, longtime independent bike shop Proteus Bicycles, and the Saturday Hollywood Farmers Market just south of I-495.",
     media: {
-      wiki: "Bicycle_shop",
-      fallbackWiki: "Strip_mall",
-      commonsQuery: "independent neighborhood bicycle shop community market",
-      caption: "Independent neighborhood bicycle shop culture; North College Park’s Hollywood strip pairs Proteus Bicycles with its mid-century shopping center and Saturday market."
+      plateOnly: true,
+      caption: "Hollywood Shopping Center and North College Park along Rhode Island and Baltimore Avenues."
     },
     sources: [
       ["City of College Park: Hollywood", "https://www.collegeparkmd.gov/"]
@@ -2338,10 +2212,8 @@ const loreEntries = [
     intro: "Tucked inside a converted industrial building at 703 Edgewood Street NE, a shared commercial-kitchen incubator launched dozens of D.C.’s favorite local food brands and restaurants.",
     story: "Opened in 2014 at 703 Edgewood Street NE right beside the B&O / Metro tracks separating Edgewood from Brookland, Mess Hall became Washington’s flagship culinary incubator—giving upstart chefs, bakers, spice makers, and pop-up kitchens commercial prep space, mentorship, and public tasting events before they graduated to brick-and-mortar shops across the city and Route 1 corridor.",
     media: {
-      wiki: "Commercial_kitchen",
-      fallbackWiki: "Culinary_arts",
-      commonsQuery: "commercial stainless culinary incubator kitchen",
-      caption: "Commercial culinary kitchen; Edgewood’s Mess Hall at 703 Edgewood Street NE has launched dozens of D.C.-area food startups since 2014."
+      plateOnly: true,
+      caption: "Mess Hall culinary incubator at 703 Edgewood Street NE in Edgewood."
     },
     sources: [
       ["Mess Hall DC", "https://messhalldc.com/"]
@@ -2370,10 +2242,8 @@ const loreEntries = [
     intro: "Washington’s first mayor gifted his daughter a neoclassical estate with wings by Capitol architect Benjamin Henry Latrobe—giving D.C.’s Brentwood its name a century before Maryland’s Town of Brentwood.",
     story: "In 1817, Robert Brent—the very first mayor of the City of Washington—commissioned renowned Capitol architect Benjamin Henry Latrobe to design wings for Brentwood, the grand neoclassical wedding-gift mansion near today’s Florida Avenue and 6th Street NE for his daughter Eleanor and Congressman Joseph Pearson. The estate hosted presidents including Ulysses S. Grant before burning in 1917, leaving behind D.C.’s Brentwood neighborhood—just five miles down Rhode Island Avenue from the separate, later-chartered Town of Brentwood, Maryland (1922).",
     media: {
-      wiki: "Brentwood_Mansion",
-      fallbackWiki: "Benjamin_Henry_Latrobe",
-      commonsQuery: "Benjamin Henry Latrobe Brentwood Mansion Washington DC",
-      caption: "Architect Benjamin Henry Latrobe helped design Robert Brent’s 1817 Brentwood Mansion, which gave D.C.’s Brentwood neighborhood its name."
+      commonsFile: "File:Brentwood Mansion.png",
+      caption: "Historic view of Brentwood Mansion (1817), designed with wings by Benjamin Henry Latrobe for Mayor Robert Brent’s daughter."
     },
     sources: [
       ["Brentwood, Washington, D.C. (Wikipedia)", "https://en.wikipedia.org/wiki/Brentwood_(Washington,_D.C.)"],
@@ -2386,10 +2256,8 @@ const loreEntries = [
     intro: "Built along Rhode Island Avenue NE between 1938 and 1943, one of D.C.’s earliest FHA-backed apartment complexes paired red-brick garden courts with a whimsical Tudor drive-in shopping center.",
     story: "Developed between 1938 and 1943 along Rhode Island Avenue NE in Brentwood, D.C., Brentwood Village pioneered early Federal Housing Administration garden-apartment planning alongside a striking half-timbered Tudor Revival drive-in shopping center built for the automobile age. Renamed Brookland Manor in later decades, the 20-acre site became the center of a years-long D.C. housing and preservation battle over the massive mixed-use RIA redevelopment.",
     media: {
-      wiki: "Tudor_Revival_architecture",
-      fallbackWiki: "Garden_apartments",
-      commonsQuery: "Tudor Revival brick shopping center 1930s Washington DC",
-      caption: "Tudor Revival styling; Brentwood Village (1938–1943) paired garden apartments with an auto-era Tudor shopping court along Rhode Island Avenue NE."
+      plateOnly: true,
+      caption: "Brentwood Village (1938–1943), later Brookland Manor, along Rhode Island Avenue NE."
     },
     sources: [
       ["DC Historic Preservation Office", "https://planning.dc.gov/"],
@@ -2417,9 +2285,7 @@ const loreEntries = [
     intro: "When Washington Metro opened its very first 4.6-mile stretch on March 27, 1976, the elevated Rhode Island Ave–Brentwood platform marked the northern end of the entire rail system.",
     story: "Opening on March 27, 1976 as the northeastern terminus of Washington Metro’s inaugural Red Line segment from Farragut North, the elevated Rhode Island Ave–Brentwood station straddled the old B&O rail corridor between Brentwood and Edgewood. Decades later, its landmark pedestrian bridge and trailhead linked riders directly into the Metropolitan Branch Trail, Rhode Island Row, and Bryant Street.",
     media: {
-      wiki: "Rhode_Island_Ave–Brentwood_station",
-      fallbackWiki: "Red_Line_(Washington_Metro)",
-      commonsQuery: "Rhode Island Ave Brentwood Metro station Washington DC",
+      commonsFile: "File:Rhode Island Ave-Brentwood Station.jpg",
       caption: "Rhode Island Ave–Brentwood station, the original 1976 northeastern terminus of Washington Metro’s Red Line."
     },
     sources: [
@@ -2449,10 +2315,8 @@ const loreEntries = [
     intro: "Founded in 1983 in D.C.’s Mount Pleasant by Salvadoran refugees and volunteer doctors, the bilingual community health center expanded into Hyattsville to follow Latino families east.",
     story: "Born in 1983 as a one-room volunteer clinic for Central American refugees in Northwest D.C., La Clínica del Pueblo followed the regional shift of Latino families into northern Prince George’s County by opening clinical and community health hubs in Hyattsville along Adelphi Road and Langley Park. Anchored by bilingual doctors and neighborhood health promoters (promotoras), it provides primary care, mental health services, and health-equity advocacy across the corridor.",
     media: {
-      wiki: "Community_health_center",
-      fallbackWiki: "Clinic",
-      commonsQuery: "community health clinic bilingual healthcare center",
-      caption: "Community health clinic care; La Clínica del Pueblo expanded from D.C. into Hyattsville to provide bilingual medical care and promotoras outreach."
+      plateOnly: true,
+      caption: "La Clínica del Pueblo’s bilingual community health hub in Hyattsville."
     },
     sources: [
       ["La Clínica del Pueblo", "https://www.lcdp.org/"]
@@ -2464,10 +2328,8 @@ const loreEntries = [
     intro: "Salvadoran-born poet, playwright, and community organizer Quique Avilés brought bilingual theater and unvarnished stories of Central American Washington to Mount Rainier and Route 1.",
     story: "Arriving in Washington, D.C. from El Salvador as a teenager in 1980, poet and performance artist Quique Avilés spent decades chronicling immigrant working-class life through solo plays, spoken word, and youth arts groups like LatiNegro and Paso Nuevo. Performing and collaborating across Mount Rainier’s Joe’s Movement Emporium and Gateway Arts District venues, his work bridged Salvadoran, Black, and D.C. neighborhood histories along the Route 1 border.",
     media: {
-      wiki: "Spoken_word",
-      fallbackWiki: "Poetry_slam",
-      commonsQuery: "spoken word poet stage microphone performance",
-      caption: "Spoken-word performance; Salvadoran-American poet Quique Avilés brought bilingual theater and immigrant storytelling to Mount Rainier and the Gateway Arts District."
+      plateOnly: true,
+      caption: "Salvadoran-American poet and performer Quique Avilés in Mount Rainier and the Gateway Arts District."
     },
     sources: [
       ["Hola Cultura: Quique Avilés", "https://www.holacultura.com/"]

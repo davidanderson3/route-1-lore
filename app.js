@@ -215,7 +215,7 @@ for (const conn of loreConnections) {
 }
 
 // --- Live Wikimedia / Wikipedia Archival Photo Resolver ---
-const MEDIA_CACHE_PREFIX = "atlas.media.v5.";
+const MEDIA_CACHE_PREFIX = "atlas.media.v6.";
 const mediaCache = new Map();
 const mediaInFlight = new Map();
 const mediaQueue = [];
@@ -438,13 +438,14 @@ async function pickFirstWorkingCandidate(candidates, seenUrls) {
 }
 
 function resolveNodeMedia(nodeId, allowPlaceFallback = true) {
-  const cached = loadCachedMedia(nodeId);
-  if (cached) return Promise.resolve(cached);
-  if (mediaInFlight.has(nodeId)) return mediaInFlight.get(nodeId);
-
   const n = nodeMap.get(nodeId);
   if (!n) return Promise.resolve(null);
   const spec = n.data?.media || {};
+  if (spec.plateOnly) return Promise.resolve(buildArchivalPlate(n));
+
+  const cached = loadCachedMedia(nodeId);
+  if (cached) return Promise.resolve(cached);
+  if (mediaInFlight.has(nodeId)) return mediaInFlight.get(nodeId);
 
   const promise = enqueueMedia(async () => {
     const seen = new Set();
