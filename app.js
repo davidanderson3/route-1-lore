@@ -1312,7 +1312,7 @@ const CORRIDOR_GEO = {
   "district-clay":         [38.9188, -76.9718], // 2414 Douglas St NE (Langdon)
   "chuck-brown":           [38.9255, -76.9756], // 2901 20th St NE (Langdon Park)
   "library":               [38.9265, -76.9794], // 1801 Hamlin St NE
-  "subbs-by-carl":         [38.9305, -76.9737], // 2208 Rhode Island Ave NE
+  "subbs-by-carl":         [38.9309, -76.9742], // 2208 Rhode Island Ave NE (north side)
   "line-82":               [38.9326, -76.9695], // Rhode Island Ave NE streetcar run
   "boys-reformatory":          [38.9225, -76.9565], // Fort Lincoln New Town / South Dakota & Bladensburg
   "fort-lincoln":              [38.9265, -76.9522], // 3401 Bladensburg Rd (Fort Lincoln Cemetery)
@@ -1320,10 +1320,10 @@ const CORRIDOR_GEO = {
 
   // Mount Rainier lore (true street-level GPS aligned to Rhode Island Ave / US 1)
   "boundary-stone":        [38.9352, -76.9664], // NE Boundary Stone #6 (34th & Eastern Ave)
-  "bass-liquors-feud":     [38.9350, -76.9644], // 3101 Rhode Island Ave at D.C. line
-  "potomac-fish-house":    [38.9358, -76.9628], // 3221 Rhode Island Ave
-  "pennyroyal-station":    [38.9364, -76.9615], // 3310 Rhode Island Ave
-  "terminal":              [38.9368, -76.9606], // 34th St & Rhode Island Ave circle
+  "bass-liquors-feud":     [38.9356, -76.9647], // 3208 Rhode Island Ave (NW side, near D.C. line)
+  "potomac-fish-house":    [38.9353, -76.9621], // 3221 Rhode Island Ave (SE side)
+  "pennyroyal-station":    [38.9369, -76.9619], // 3310 Rhode Island Ave (NW side, Singer Bldg)
+  "terminal":              [38.9372, -76.9609], // 34th St & Rhode Island Ave circle (NW edge)
   "cameo-theater":         [38.9376, -76.9610], // 3820 34th St
   "joes-movement":         [38.9382, -76.9618], // 3309 Bunker Hill Rd
   "bunker-hill-murals":    [38.9385, -76.9608], // Bunker Hill Rd & 34th St
@@ -1339,9 +1339,9 @@ const CORRIDOR_GEO = {
   "washington-glass-school":[38.9418, -76.9582], // 3700 Otis St
   "mr-37th-food-forest":   [38.9410, -76.9574], // 37th Street Park Food Forest (near 37th & Otis)
   "backyard-wood-kiln":     [38.9404, -76.9568], // 3709 37th St
-  "gateway-farmers-market":  [38.9386, -76.9566], // 3716 Rhode Island Ave (Bunker Hill Fire Station)
-  "mixt-food-hall":          [38.9391, -76.9551], // 3809 Rhode Island Ave (Studio 3807)
-  "brentwood-arts-exchange": [38.9398, -76.9538], // 3901 Rhode Island Ave (Gateway Arts Center)
+  "gateway-farmers-market":  [38.9393, -76.9569], // 3716 Rhode Island Ave (NW side, Bunker Hill Fire Station)
+  "mixt-food-hall":          [38.9386, -76.9545], // 3809 Rhode Island Ave (SE side, Studio 3807)
+  "brentwood-arts-exchange": [38.9395, -76.9532], // 3901 Rhode Island Ave (SE side, Gateway Arts Center)
   "latina-mayors":           [38.9405, -76.9552], // Town of Brentwood Hall / Mount Rainier border
   "exorcist-lore":         [38.9362, -76.9498], // Town of Cottage City / Bunker Hill Rd
 
@@ -1349,7 +1349,7 @@ const CORRIDOR_GEO = {
   "windom-barrier":        [38.9422, -76.9522], // Windom Rd dividing line
   "windom-monument":       [38.9426, -76.9516], // Windom Rd Historic Barrier Park
   "siss-tavern":           [38.9435, -76.9498], // 4516 41st Ave
-  "pgaamcc":               [38.9433, -76.9486], // 4519 Rhode Island Ave
+  "pgaamcc":               [38.9437, -76.9492], // 4519 Rhode Island Ave (NW/west side)
   "nb-historic-churches":  [38.9446, -76.9504], // 4037 Webster St (AME Zion & First Baptist)
   "rosenwald-school":      [38.9450, -76.9520], // Former North Brentwood Colored School site
   "randalls":              [38.9454, -76.9506], // North Brentwood core
@@ -1375,11 +1375,11 @@ const CORRIDOR_GEO = {
   // Hyattsville lore
   "crossing":                 [38.9466, -76.9442], // US 1 bridge over Northwest Branch
   "streetcar-82":             [38.9488, -76.9434], // 4824 Rhode Island Ave
-  "franklins":                [38.9520, -76.9429], // 5123 Baltimore Ave
+  "franklins":                [38.9522, -76.9435], // 5123 Baltimore Ave (west side)
   "food-forests":             [38.9537, -76.9410], // 4515 Emerson St
   "vigilante-meadworks":      [38.9541, -76.9438], // 4327 Gallatin St
   "pyramid-atlantic":         [38.9545, -76.9443], // 4318 Gallatin St (Arcade Building)
-  "armory":                   [38.9547, -76.9411], // 5340 Baltimore Ave
+  "armory":                   [38.9546, -76.9403], // 5340 Baltimore Ave (east side)
   "postmaster":               [38.9532, -76.9395], // Original B&O station & post office
   "trolley-trail-day":        [38.9528, -76.9418], // Hyattsville Arts District trail hub
   "single-tax":               [38.9554, -76.9450], // Historic downtown Hyattsville
@@ -1438,9 +1438,9 @@ const CORRIDOR_GEO = {
   "airmail":               [38.9806, -76.9223], // 1909 Corporal Frank Scott Dr (Airport)
   "berliner":              [38.9815, -76.9212], // College Park Airport hangars
   "knox-boxes-riots":      [38.9810, -76.9385], // Knox Rd & Route 1
-  "thirsty-turtle":        [38.9815, -76.9375], // 7416 Baltimore Ave
-  "route-1-beating":       [38.9822, -76.9372], // Route 1 College Park strip
-  "may-1970-route1":       [38.9840, -76.9368], // Baltimore Ave at UMD main gate
+  "thirsty-turtle":        [38.9815, -76.9379], // 7416 Baltimore Ave (west side)
+  "route-1-beating":       [38.9822, -76.9376], // Route 1 College Park strip (west side)
+  "may-1970-route1":       [38.9842, -76.9376], // Baltimore Ave at UMD main gate (west side)
   "pupuseria-la-familiar": [38.9838, -76.9352], // Baltimore Ave, College Park (Pupuseria La Familiar)
   "tacos-a-la-madre":      [38.9942, -76.9318], // Berwyn Rd, College Park (Tacos a la Madre)
   "rossborough":           [38.9852, -76.9382], // Rossborough Inn
@@ -2009,6 +2009,44 @@ function computeCorridorLayout() {
     p.awayFromBorder = Math.abs(s) > 28;
   }
 
+  // U.S. Route 1 polyline side-of-street guard so anti-overlap never shoves landmarks across Route 1
+  const us1Road = MAJOR_ROADS.find(r => r.tier === "us1");
+  const us1Pts = us1Road ? us1Road.pts.map(([lat, lng]) => geoToWorld(lat, lng)) : [];
+  const us1OnRoadIds = new Set(["line-82", "crossing", "rhode-island-metro-brentwood"]);
+  const us1Nearest = (x, y) => {
+    let bestD = Infinity, bestS = 0, bestNx = 0, bestNy = 0;
+    for (let i = 0; i < us1Pts.length - 1; i++) {
+      const a = us1Pts[i], b = us1Pts[i + 1];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const len2 = dx * dx + dy * dy || 1;
+      const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / len2));
+      const px = a.x + t * dx, py = a.y + t * dy;
+      const d = Math.hypot(x - px, y - py);
+      if (d < bestD) {
+        const len = Math.sqrt(len2);
+        const nx = dy / len, ny = -dx / len; // + = W/NW (left heading N/NE), - = E/SE
+        bestD = d;
+        bestNx = nx;
+        bestNy = ny;
+        bestS = (x - px) * nx + (y - py) * ny;
+      }
+    }
+    return { dist: bestD, signed: bestS, nx: bestNx, ny: bestNy };
+  };
+  for (const p of pos) {
+    if (us1Pts.length < 2 || us1OnRoadIds.has(p.id)) {
+      p.lockUs1Side = false;
+      continue;
+    }
+    const u = us1Nearest(p.ax, p.ay);
+    if (u.dist < 380 && Math.abs(u.signed) >= 6) {
+      p.lockUs1Side = true;
+      p.us1Sign = u.signed >= 0 ? 1 : -1;
+    } else {
+      p.lockUs1Side = false;
+    }
+  }
+
   for (let iter = 0; iter < 85; iter++) {
     const settling = iter >= 62;
     for (let i = 0; i < pos.length; i++) {
@@ -2046,6 +2084,14 @@ function computeCorridorLayout() {
           const push = (18 - s * p.borderSign) * p.borderSign;
           p.x += bnx * push;
           p.y += bny * push;
+        }
+      }
+      if (p.lockUs1Side) {
+        const u = us1Nearest(p.x, p.y);
+        if (u.signed * p.us1Sign < 26) {
+          const push = (26 - u.signed * p.us1Sign) * p.us1Sign;
+          p.x += u.nx * push;
+          p.y += u.ny * push;
         }
       }
     }
