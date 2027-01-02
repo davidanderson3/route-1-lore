@@ -2126,19 +2126,50 @@ const loreEntries = [
     ]
   },
   {
-    id: "mr-food-forests", place: "Mount Rainier", year: "2010s–present", theme: "Civic & Arts",
-    title: "31st & 37th Street food forests and Mount Rainier’s community plots", label: "Mount Rainier Gardens",
-    intro: "Mushroom-inoculated logs, perennial berry bushes, and neighborhood plots turned pocket parks on 31st and 37th Streets into edible public commons.",
-    story: "Building on Mount Rainier’s longtime 31st Street Community Garden, city volunteers and urban forestry crews converted public park parcels at 31st Street and 37th Street into multi-layered public food forests. Stocked with fruit and nut trees, perennial herbs, native pollinators, and shiitake-inoculated logs, the small parks let Mount Rainier neighbors forage fresh greens, berries, and herbs just blocks off Rhode Island Avenue.",
+    id: "mr-31st-food-forest", place: "Mount Rainier", year: "2010s–present", theme: "Civic & Arts",
+    title: "31st Street Park’s public food forest", label: "31st St Food Forest",
+    intro: "City volunteers and Mount Rainier’s Green Team converted 31st Street Park into a layered perennial food forest open for free neighborhood foraging.",
+    story: "Inspired by Hyattsville’s Emerson Street lot, Mount Rainier’s Green Team and resident volunteers planted 31st Street Park with a multi-tiered edible ecosystem of fruit and nut trees, perennial berry bushes, culinary herbs, and native pollinators. Tended collaboratively without pesticides, the park lets neighbors walk over with a basket and harvest fresh greens and berries blocks off Rhode Island Avenue.",
     media: {
       wiki: "Permaculture",
-      fallbackWiki: "Community_gardening",
+      fallbackWiki: "Orchard",
       commonsQuery: "permaculture food forest berry bushes urban park",
-      caption: "Permaculture food forest plantings; Mount Rainier’s 31st and 37th Street parks pair community garden plots with free-to-forage perennial food forests."
+      caption: "Permaculture food forest plantings; volunteers transformed Mount Rainier’s 31st Street Park into a free-to-forage public orchard and herb garden."
     },
     sources: [
       ["City of Mount Rainier", "https://www.mountrainiermd.org/"],
       ["Hyattsville Wire: Route 1 Food Forests", "https://www.hyattsvillewire.com/"]
+    ]
+  },
+  {
+    id: "mr-37th-food-forest", place: "Mount Rainier", year: "2010s–present", theme: "Civic & Arts",
+    title: "37th Street Park’s food forest and mushroom logs", label: "37th St Food Forest",
+    intro: "Tucked near 37th and Otis Streets right beside the arts studios, Mount Rainier’s second public food forest pairs berry thickets and fruit trees with mushroom-inoculated logs.",
+    story: "Carved into 37th Street Park near Otis Street on Mount Rainier’s east side, this volunteer-run food forest layers shade-tolerant perennials, berries, fruit trees, and shiitake-inoculated logs into a compact neighborhood park. Sitting around the corner from the Otis Street arts studios and the 37th Street wood kiln, it extends Mount Rainier’s public foraging network to the Brentwood border.",
+    media: {
+      wiki: "Shiitake",
+      fallbackWiki: "Edible_mushroom",
+      commonsQuery: "shiitake mushrooms growing on inoculated oak logs",
+      caption: "Shiitake mushrooms grown on inoculated logs—one of the signature edible permaculture features at Mount Rainier’s 37th Street Park food forest."
+    },
+    sources: [
+      ["City of Mount Rainier", "https://www.mountrainiermd.org/"],
+      ["Hyattsville Wire: Route 1 Food Forests", "https://www.hyattsvillewire.com/"]
+    ]
+  },
+  {
+    id: "mr-community-garden", place: "Mount Rainier", year: "2000s–present", theme: "Civic & Arts",
+    title: "Mount Rainier Community Garden on 31st Street", label: "MR Community Garden",
+    intro: "Stretched along 31st Street between Windom and Arundel Roads, resident-tended garden beds turn city green space into a patchwork of tomatoes, greens, and neighborly tool-sharing.",
+    story: "Operating along 31st Street between Windom Road and Arundel Road just downhill from the Mount Rainier Nature Center, the Mount Rainier Community Garden gives apartment dwellers and rowhouse residents sunny plots to grow vegetables, herbs, and cut flowers. Alongside seasonal workdays and compost sharing, the longtime plots laid the community-gardening roots that later sparked Mount Rainier’s public food forests.",
+    media: {
+      wiki: "Raised-bed_gardening",
+      fallbackWiki: "Allotment_(gardening)",
+      commonsQuery: "community garden raised vegetable beds neighborhood plots",
+      caption: "Community garden beds; Mount Rainier’s resident plots sit along 31st Street between Windom Road and Arundel Road."
+    },
+    sources: [
+      ["City of Mount Rainier: Community Garden", "https://www.mountrainiermd.org/"]
     ]
   },
   {
@@ -3030,9 +3061,13 @@ const loreConnections = [
   // Food forests & community gardens threads
   { from: "monastery-garden-guild", to: "catacombs", kind: "thread", label: "Same 1899 monastery grounds", why: "The volunteer Garden Guild tends the 15-acre back vegetable farm and historic greenhouse right behind the Franciscan Monastery’s famous catacombs." },
   { from: "monastery-garden-guild", to: "eco-city-farms", kind: "thread", label: "Corridor urban farms", why: "Two volunteer-powered urban agriculture anchors minutes apart—Brookland’s Franciscan Monastery farm and Edmonston’s ECO City Farms." },
-  { from: "mr-food-forests", to: "food-forests", kind: "thread", label: "Corridor food forest chain", why: "Inspired by Hyattsville’s 2014 Emerson Street Food Forest, Mount Rainier planted public edible food forests at 31st and 37th Street parks." },
-  { from: "mr-food-forests", to: "glut-coop", kind: "thread", label: "Mount Rainier food commons", why: "Both reflect Mount Rainier’s decades-long grassroots food culture—from 1969’s Glut Food Co-op to free-to-forage neighborhood food forests." },
-  { from: "mr-food-forests", to: "backyard-wood-kiln", kind: "thread", label: "Same 37th Street corridor", why: "Mount Rainier’s 37th Street park food forest sits just down the street from the neighborhood’s backyard wood-fired pottery kiln." },
+  { from: "mr-31st-food-forest", to: "food-forests", kind: "thread", label: "Corridor food forest chain", why: "Inspired by Hyattsville’s 2014 Emerson Street Food Forest, Mount Rainier’s Green Team planted a public edible forest at 31st Street Park." },
+  { from: "mr-31st-food-forest", to: "mr-37th-food-forest", kind: "thread", label: "Mount Rainier’s twin food forests", why: "Mount Rainier’s 31st Street and 37th Street parks pair together as twin volunteer-tended public food forests on opposite sides of town." },
+  { from: "mr-31st-food-forest", to: "mr-community-garden", kind: "thread", label: "Same 31st Street corridor", why: "Mount Rainier’s 31st Street Food Forest grew out of the neighborhood gardening culture anchored just up 31st Street at the Community Garden." },
+  { from: "mr-37th-food-forest", to: "backyard-wood-kiln", kind: "thread", label: "Same 37th Street block", why: "Mount Rainier’s 37th Street Park food forest sits right down 37th Street from the neighborhood’s backyard wood-fired pottery kiln." },
+  { from: "mr-37th-food-forest", to: "washington-glass-school", kind: "thread", label: "37th & Otis St neighbors", why: "The 37th Street Food Forest sits around the corner from 3700 Otis Street and the Gateway Arts studio cluster." },
+  { from: "mr-community-garden", to: "glut-coop", kind: "thread", label: "Mount Rainier food commons", why: "Both anchor Mount Rainier’s decades-long grassroots food culture—from 1969’s Glut Food Co-op to resident-tended vegetable plots on 31st Street." },
+  { from: "mr-community-garden", to: "mr-nature-center", kind: "thread", label: "31st St to Nature Center", why: "Mount Rainier’s Community Garden between Windom and Arundel Roads sits just downhill on 31st Street from the wooded Nature Center." },
   { from: "cp-trolley-food-forest", to: "trolley-trail", kind: "thread", label: "Planted along Trolley Trail", why: "College Park’s public food forest sits right alongside the Rhode Island Avenue Trolley Trail between Greenbelt Road and Tecumseh Street." },
   { from: "cp-trolley-food-forest", to: "food-forests", kind: "thread", label: "Route 1 food forest wave", why: "Part of the municipal food-forest network linking Hyattsville’s Emerson Street lot, Mount Rainier, College Park, and Greenbelt." },
 
@@ -3046,7 +3081,7 @@ const loreConnections = [
   { from: "cheverly-garden-suburb", to: "driskell-park", kind: "thread", label: "Magruder family land", why: "Cheverly’s 1918 site was carved from historic Magruder family farmland, echoing Hyattsville’s former Magruder Park (now Driskell Park)." },
   { from: "northwestern-hs", to: "henson", kind: "thread", label: "Jim Henson (Class of ’54)", why: "Jim Henson honed his earliest television puppets as a student at Hyattsville’s Northwestern High School before heading to the University of Maryland." },
   { from: "northwestern-hs", to: "hyattsville-crossing", kind: "thread", label: "Adelphi Rd neighbors", why: "Northwestern High School sits on Adelphi Road just uphill from Hyattsville Crossing Metro station." },
-  { from: "mr-nature-center", to: "mr-food-forests", kind: "thread", label: "Mount Rainier green space", why: "Mount Rainier’s wooded Nature Center on 31st Place pairs wildlife education with the city’s nearby 31st and 37th Street food forests." },
+  { from: "mr-nature-center", to: "mr-31st-food-forest", kind: "thread", label: "Mount Rainier green space", why: "Mount Rainier’s wooded Nature Center on 31st Place pairs wildlife education with the city’s nearby 31st Street Park food forest." },
   { from: "mr-nature-center", to: "west-hyattsville-metro", kind: "thread", label: "Chillum–Hamilton corridor", why: "The wooded ridge of Mount Rainier Nature Center bridges Mount Rainier and the West Hyattsville Metro valley." },
   { from: "fort-totten", to: "fort-bunker-hill", kind: "thread", label: "1861 Civil War Fort Circle", why: "Neighboring 1861 Union earthworks in the Civil War Defenses of Washington guarding Brookland and the approaches to D.C." },
   { from: "fort-totten", to: "west-hyattsville-metro", kind: "thread", label: "Green Line gateway", why: "Today’s Fort Totten Metro hub carries Green Line trains directly north into West Hyattsville, Hyattsville Crossing, College Park, and Greenbelt." },

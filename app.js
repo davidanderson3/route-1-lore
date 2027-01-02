@@ -36,7 +36,8 @@ const TOPIC_COLLECTIONS = {
     "metrobar-bryant-st"
   ]),
   "Food Forests & Farms": new Set([
-    "food-forests", "eco-city-farms", "monastery-garden-guild", "mr-food-forests",
+    "food-forests", "eco-city-farms", "monastery-garden-guild",
+    "mr-31st-food-forest", "mr-37th-food-forest", "mr-community-garden",
     "cp-trolley-food-forest", "green-street", "leaf-blower-chicken-wars",
     "national-arboretum", "kenilworth-gardens"
   ]),
@@ -1328,12 +1329,14 @@ const CORRIDOR_GEO = {
   "mr-censure-drama":      [38.9418, -76.9652], // 1 Municipal Pl (Mount Rainier City Hall)
   "glut-coop":             [38.9436, -76.9639], // 4005 34th St
   "sears-houses":          [38.9438, -76.9672], // Mount Rainier residential bungalow streets
-  "mr-food-forests":       [38.9428, -76.9686], // 31st & 37th St Food Forests & Community Garden
+  "mr-31st-food-forest":   [38.9432, -76.9685], // 31st Street Park Food Forest
+  "mr-community-garden":   [38.9464, -76.9682], // 31st St between Windom Rd & Arundel Rd
   "mr-nature-center":      [38.9482, -76.9688], // 4701 31st Pl (Mount Rainier Nature Center)
   "bike-coop":             [38.9442, -76.9628], // Mount Rainier Bike Co-op
   "quique-aviles-gateway": [38.9432, -76.9612], // Mount Rainier / Gateway Arts District stages
   "clay-and-glass":        [38.9454, -76.9603], // 4051 34th St & 3706 Otis St
   "washington-glass-school":[38.9459, -76.9598], // 3700 Otis St
+  "mr-37th-food-forest":   [38.9451, -76.9589], // 37th Street Park Food Forest (near 37th & Otis)
   "backyard-wood-kiln":     [38.9445, -76.9585], // 3709 37th St
   "gateway-farmers-market":  [38.9438, -76.9567], // 3716 Rhode Island Ave (Bunker Hill Fire Station)
   "mixt-food-hall":          [38.9439, -76.9556], // 3809 Rhode Island Ave (Studio 3807)
