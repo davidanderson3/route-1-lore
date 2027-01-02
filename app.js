@@ -1478,24 +1478,27 @@ const MAJOR_ROADS = [
   // Primary Spine — U.S. Route 1 (Rhode Island Ave NE -> Baltimore Ave)
   {
     tier: "us1",
-    name: "US 1 · RHODE ISLAND AVE",
-    labelAt: 0.24,
-    label2: "US 1 · BALTIMORE AVE",
-    label2At: 0.72,
+    name: "ROUTE 1 · RHODE ISLAND AVE",
+    labelAt: 0.11,
+    label2: "ROUTE 1 · BALTIMORE AVE",
+    label2At: 0.56,
+    label3: "ROUTE 1 (US 1)",
+    label3At: 0.90,
     pts: [
-      [38.9155, -76.9960], [38.9225, -76.9850], [38.9284, -76.9739], [38.9355, -76.9675],
-      [38.9394, -76.9658], [38.9415, -76.9645], [38.9438, -76.9565], [38.9465, -76.9500],
-      [38.9485, -76.9410], [38.9522, -76.9403], [38.9566, -76.9403], [38.9640, -76.9388],
-      [38.9693, -76.9376], [38.9815, -76.9375], [38.9860, -76.9366], [38.9920, -76.9333],
-      [39.0030, -76.9315], [39.0170, -76.9300]
+      [38.9125, -77.0010], [38.9185, -76.9915], [38.9238, -76.9830], [38.9284, -76.9739],
+      [38.9355, -76.9675], [38.9394, -76.9658], [38.9415, -76.9645], [38.9438, -76.9565],
+      [38.9465, -76.9500], [38.9472, -76.9432], [38.9495, -76.9410], [38.9522, -76.9403],
+      [38.9566, -76.9403], [38.9640, -76.9388], [38.9693, -76.9376], [38.9765, -76.9376],
+      [38.9815, -76.9375], [38.9860, -76.9366], [38.9920, -76.9333], [39.0030, -76.9315],
+      [39.0170, -76.9300], [39.0265, -76.9275]
     ]
   },
   // Major State Routes & Arterials
   {
     tier: "arterial",
     name: "US 1 ALT · BLADENSBURG RD",
-    labelAt: 0.36,
-    pts: [[38.9120, -76.9730], [38.9200, -76.9630], [38.9277, -76.9537], [38.9333, -76.9477], [38.9393, -76.9392], [38.9462, -76.9418], [38.9485, -76.9410]]
+    labelAt: 0.24,
+    pts: [[38.9120, -76.9730], [38.9200, -76.9630], [38.9277, -76.9537], [38.9333, -76.9477], [38.9393, -76.9392], [38.9462, -76.9418], [38.9495, -76.9410]]
   },
   {
     tier: "arterial",
@@ -2546,21 +2549,22 @@ function drawCanvas(now) {
       ctx.save();
       ctx.translate(pt.x, pt.y);
       ctx.rotate(pt.ang);
-      ctx.font = isUs1 || isHighway
-        ? "700 9.5px 'Courier New', monospace"
-        : "600 8.5px 'Courier New', monospace";
-      const tw = ctx.measureText(text).width + 10;
-      ctx.fillStyle = "rgba(21,36,31,0.82)";
+      ctx.font = isUs1
+        ? "700 10.5px 'Courier New', monospace"
+        : (isHighway ? "700 9.5px 'Courier New', monospace" : "600 8.5px 'Courier New', monospace");
+      const tw = ctx.measureText(text).width + (isUs1 ? 14 : 10);
+      const bh = isUs1 ? 17 : 15;
+      ctx.fillStyle = isUs1 ? "rgba(26,42,35,0.95)" : "rgba(21,36,31,0.84)";
       ctx.beginPath();
-      ctx.roundRect(-tw / 2, -7.5, tw, 15, 3);
+      ctx.roundRect(-tw / 2, -bh / 2, tw, bh, isUs1 ? 4 : 3);
       ctx.fill();
       ctx.strokeStyle = isUs1
-        ? "rgba(222,191,122,0.45)"
+        ? "rgba(241,208,128,0.82)"
         : (isHighway ? "rgba(182,196,184,0.38)" : "rgba(155,176,162,0.26)");
-      ctx.lineWidth = 0.85;
+      ctx.lineWidth = isUs1 ? 1.25 : 0.85;
       ctx.stroke();
       ctx.fillStyle = isUs1
-        ? "rgba(241,218,158,0.92)"
+        ? "#fbe4a6"
         : (isHighway ? "rgba(220,231,219,0.86)" : "rgba(188,205,193,0.78)");
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -2575,8 +2579,15 @@ function drawCanvas(now) {
     const showLocalRoads = cam.scale >= 0.22;
     const showArterialLabels = cam.scale >= 0.14;
     const showLocalLabels = cam.scale >= 0.36;
+    const deferredRoadLabels = [];
 
-    for (const road of MAJOR_ROADS) {
+    // Draw non-US1 roads first so U.S. Route 1 always rides cleanly on top as the primary spine
+    const orderedRoads = [
+      ...MAJOR_ROADS.filter(r => r.tier !== "us1"),
+      ...MAJOR_ROADS.filter(r => r.tier === "us1")
+    ];
+
+    for (const road of orderedRoads) {
       if (road.tier === "local" && !showLocalRoads) continue;
       const sp = road.pts.map(([lat, lng]) => {
         const wpt = geoToWorld(lat, lng);
@@ -2589,22 +2600,23 @@ function drawCanvas(now) {
         ctx.stroke();
       };
 
-      const baseWidth = road.tier === "highway"
-        ? Math.max(2.6, 10.5 * cam.scale)
-        : road.tier === "us1"
-          ? Math.max(2.4, 9.2 * cam.scale)
+      const baseWidth = road.tier === "us1"
+        ? Math.max(3.6, 11.2 * cam.scale)
+        : road.tier === "highway"
+          ? Math.max(2.6, 10.0 * cam.scale)
           : road.tier === "arterial"
             ? Math.max(1.5, 5.8 * cam.scale)
             : Math.max(1.1, 3.6 * cam.scale);
 
       // Subtle dark road casing for crisp legibility over rivers & grid
-      ctx.strokeStyle = "rgba(12,24,20,0.58)";
-      ctx.lineWidth = baseWidth + 2.2;
+      ctx.setLineDash([]);
+      ctx.strokeStyle = road.tier === "us1" ? "rgba(10,20,17,0.82)" : "rgba(12,24,20,0.58)";
+      ctx.lineWidth = baseWidth + (road.tier === "us1" ? 3.4 : 2.2);
       drawPath();
 
       // Road fill stroke
       if (road.tier === "us1") {
-        ctx.strokeStyle = "rgba(218,187,118,0.44)";
+        ctx.strokeStyle = "rgba(235,196,112,0.78)";
       } else if (road.tier === "highway") {
         ctx.strokeStyle = "rgba(168,186,174,0.34)";
       } else if (road.tier === "arterial") {
@@ -2615,18 +2627,33 @@ function drawCanvas(now) {
       ctx.lineWidth = baseWidth;
       drawPath();
 
-      // Crisp road labels scaled cleanly by zoom tier
+      // Subtle center highway stripe on Route 1 so it reads unmistakably as the primary road
+      if (road.tier === "us1") {
+        ctx.strokeStyle = "rgba(24,40,34,0.55)";
+        ctx.lineWidth = Math.max(0.9, 1.8 * cam.scale);
+        ctx.setLineDash([7, 6]);
+        drawPath();
+        ctx.setLineDash([]);
+      }
+
+      // Queue road labels scaled cleanly by zoom tier
       const shouldLabel =
         road.tier === "us1" ||
         road.tier === "highway" ||
         (road.tier === "arterial" && showArterialLabels) ||
         (road.tier === "local" && showLocalLabels);
       if (shouldLabel) {
-        drawRoadLabel(sp, road.labelAt, road.name, road.tier === "us1", road.tier === "highway");
-        if (road.label2 && cam.scale >= 0.16) {
-          drawRoadLabel(sp, road.label2At, road.label2, road.tier === "us1", road.tier === "highway");
+        deferredRoadLabels.push({ sp, t: road.labelAt, text: road.name, isUs1: road.tier === "us1", isHighway: road.tier === "highway" });
+        if (road.label2 && (road.tier === "us1" || cam.scale >= 0.16)) {
+          deferredRoadLabels.push({ sp, t: road.label2At, text: road.label2, isUs1: road.tier === "us1", isHighway: road.tier === "highway" });
+        }
+        if (road.label3 && (road.tier === "us1" || cam.scale >= 0.18)) {
+          deferredRoadLabels.push({ sp, t: road.label3At, text: road.label3, isUs1: road.tier === "us1", isHighway: road.tier === "highway" });
         }
       }
+    }
+    for (const rl of deferredRoadLabels) {
+      drawRoadLabel(rl.sp, rl.t, rl.text, rl.isUs1, rl.isHighway);
     }
     ctx.restore();
 
