@@ -35,10 +35,10 @@ const TOPIC_COLLECTIONS = {
     "food-forests", "eco-city-farms", "monastery-garden-guild", "mr-food-forests",
     "cp-trolley-food-forest", "green-street",
     "leaf-blower-chicken-wars", "mussel-power", "anacostia-trails", "trolley-trail",
-    "trolley-trail-day", "mbt", "indian-creek-trail", "lakeland-lake",
-    "driskell-park", "crossing", "silted-port", "bike-coop", "festival-del-rio",
-    "national-arboretum", "kenilworth-gardens", "adelphi-mill", "mr-nature-center",
-    "glenwood-cemetery", "crossroads-farmers-market"
+    "mbt", "indian-creek-trail", "lakeland-lake",
+    "driskell-park", "festival-del-rio",
+    "national-arboretum", "kenilworth-gardens", "mr-nature-center",
+    "glenwood-cemetery"
   ]),
   "Arts & Culture": new Set([
     "chuck-brown", "driskell-park", "henson", "boondocks-dbk", "dance-place", "joes-movement", "clay-and-glass", "pyramid-atlantic",
@@ -47,13 +47,13 @@ const TOPIC_COLLECTIONS = {
     "district-clay", "backyard-wood-kiln", "pgaamcc",
     "hispanic-festival", "lois-mailou-jones", "vanadu-house", "brentwood-arts-exchange",
     "rinaldis-riverdale-bowl", "college-park-duckpins", "morgan-wootten",
-    "community-forklift", "testudo-fire", "exorcist-lore", "northwestern-hs", "glenwood-cemetery", "mess-hall-edgewood", "metrobar-bryant-st",
+    "community-forklift", "bike-coop", "trolley-trail-day", "testudo-fire", "exorcist-lore", "northwestern-hs", "glenwood-cemetery", "mess-hall-edgewood", "metrobar-bryant-st",
     "quique-aviles-gateway"
   ]),
   "Transit & Air": new Set([
-    "mbt", "line-82", "terminal", "trolley-trail", "trolley-trail-day",
+    "mbt", "line-82", "terminal", "trolley-trail", "trolley-trail-day", "bike-coop",
     "hyattsville-crossing", "west-hyattsville-metro", "riverdale-purple-line",
-    "purple-line-walkout", "purple-line-campus", "rfm-marc",
+    "purple-line-walkout", "purple-line-campus", "rfm-marc", "riverdale-marc",
     "north-central-freeway", "queens-chapel-barricade", "streetcar-82",
     "charlton-heights", "silted-port", "crossing", "anacostia-trails",
     "ercoupe", "airmail", "berliner", "van-deman", "carnes-balloon", "postmaster", "fort-totten", "seabrook-schoolhouse", "hollywood-cp",
@@ -62,7 +62,7 @@ const TOPIC_COLLECTIONS = {
   "Historic Places": new Set([
     "bellair", "fort-bunker-hill", "catacombs", "bunche-house", "library",
     "fort-lincoln", "boundary-stone", "sears-houses", "dueling-grounds",
-    "peace-cross", "bostwick", "bladensburg-1814", "battlefield-landmark",
+    "peace-cross", "bostwick", "bladensburg-1814", "battlefield-landmark", "silted-port",
     "armory", "lustine-glass", "missing-s", "rosalie-letters", "leland-hospital",
     "two-riverdales", "browning-baines", "matsudaira", "mount-rose", "bloomfield",
     "no-storefronts", "great-fire", "rossborough", "boys-reformatory",
@@ -73,7 +73,7 @@ const TOPIC_COLLECTIONS = {
     "kenilworth-gardens", "cheverly-garden-suburb", "adelphi-mill", "fort-totten",
     "seabrook-schoolhouse", "edgewood-chase-mansion", "glenwood-cemetery",
     "brentwood-mansion-latrobe", "brentwood-village-1938",
-    "langley-park-diaspora", "st-mark-st-bernard"
+    "langley-park-diaspora", "st-mark-st-bernard", "riverdale-marc"
   ]),
   "Black History": new Set([
     "bunche-house", "chuck-brown", "randalls", "siss-tavern", "windom-barrier",
@@ -1400,7 +1400,8 @@ const CORRIDOR_GEO = {
   "missing-s":           [38.9609, -76.9317], // 4811 Riverdale Rd (Riversdale House)
   "st-mark-st-bernard":  [38.9618, -76.9355], // 5700 St. Bernard Dr (Riverdale Park) & St. Mark (Hyattsville)
   "rosalie-letters":     [38.9610, -76.9312], // Riversdale House Museum
-  "rfm-marc":                [38.9633, -76.9347], // 4650 Queensbury Rd (MARC station)
+  "rfm-marc":                [38.9633, -76.9347], // 4650 Queensbury Rd (MARC station market plaza)
+  "riverdale-marc":          [38.9638, -76.9362], // Riverdale Park MARC Camden Line tracks & platform
   "calvert-family-cemetery": [38.9642, -76.9348], // 6220 Rhode Island Ave (across from MARC lot)
   "manifest-bread":          [38.9636, -76.9344], // 6208 Rhode Island Ave
   "leland-hospital":     [38.9647, -76.9396], // 4408 Queensbury Rd (West Riverdale)

@@ -1450,11 +1450,10 @@ const loreEntries = [
     intro: "Every Thursday evening year-round at 4650 Queensbury Road, the Riverdale Park Farmers Market turns the commuter-rail station plaza into a bustling town square.",
     story: "Unlike seasonal weekend-only markets, the Riverdale Park Farmers Market sets up rain or shine every Thursday evening right beside the Riverdale MARC commuter rail tracks at 4650 Queensbury Road. Commuters stepping off trains, cyclists rolling in off the Trolley Trail, and neighbors from both sides of Route 1 mingle around Maryland produce stalls, bakers, hot-food tents, and live acoustic sets—anchoring historic Riverdale Park Town Center.",
     media: {
-      commonsFile: "File:Riverdale Park Station Dec 08.jpg",
-      wiki: "Riverdale_station_(MARC)",
+      wiki: "Market_stall",
       fallbackWiki: "Farmers'_market",
-      commonsQuery: "Riverdale Park Station MARC Maryland",
-      caption: "Riverdale Park MARC station plaza, home to the year-round Thursday Riverdale Park Farmers Market."
+      commonsQuery: "outdoor farmers market produce tents stalls",
+      caption: "Outdoor farmers market stalls; every Thursday evening year-round, Riverdale Park’s market fills the plaza beside the MARC tracks."
     },
     sources: [
       ["Town of Riverdale Park", "https://www.riverdaleparkmd.gov/"],
@@ -2581,6 +2580,23 @@ const loreEntries = [
     sources: [
       ["Tacos a la Madre", "https://www.tacosalamadre.com/"]
     ]
+  },
+  {
+    id: "riverdale-marc", place: "Riverdale Park", year: "1835–present", theme: "Transit",
+    title: "Riverdale MARC Station on America’s 1835 B&O rail line", label: "Riverdale MARC",
+    intro: "Commuter trains rolling past Queensbury Road follow one of the oldest passenger rail corridors in the United States—first carved through the Calvert plantation in August 1835.",
+    story: "When the Baltimore & Ohio Railroad opened its Washington Branch in August 1835, tracks cut directly across the Calvert family’s Riversdale plantation—with a local flag stop serving the estate along one of America’s earliest passenger rail lines. After New York developers bought the tract in 1887 to market Riverdale Park as a commuter suburb, the B&O depot became the town’s lifeline to D.C. and Baltimore. Today, MARC Camden Line trains still stop at the exact same historic right-of-way at Riverdale Park Town Center, sharing tracks with CSX freight minutes from Union Station.",
+    media: {
+      commonsFile: "File:Riverdale Park Station Dec 08.jpg",
+      wiki: "Riverdale_station_(MARC)",
+      fallbackWiki: "MARC_Train",
+      commonsQuery: "Riverdale Park Station MARC Maryland",
+      caption: "Riverdale Park MARC station on the Camden Line (former 1835 B&O Washington Branch) at Queensbury Road."
+    },
+    sources: [
+      ["Riverdale station (MARC) (Wikipedia)", "https://en.wikipedia.org/wiki/Riverdale_station_(MARC)"],
+      ["MTA Maryland — MARC Camden Line", "https://www.mta.maryland.gov/"]
+    ]
   }
 ];
 
@@ -3159,5 +3175,13 @@ const loreConnections = [
   { from: "pupuseria-la-familiar", to: "taco-triangle-habanero", kind: "thread", label: "Corridor pupusería chain", why: "From College Park’s Pupusería La Familiar (2007) to Riverdale Park’s El Comalito and Langley Park, handmade pupusas link the entire Route 1 corridor." },
   { from: "pupuseria-la-familiar", to: "may-1970-route1", kind: "thread", label: "Baltimore Ave College Park", why: "Pupusería La Familiar sits right on Baltimore Avenue in downtown College Park, serving UMD students and corridor workers side by side." },
   { from: "tacos-a-la-madre", to: "edmonston-taco-row", kind: "thread", label: "Corridor taco craft", why: "From old-school Edmonston Road taco counters to Tacos a la Madre’s pandemic-born birria and crab-cake tacos in College Park." },
-  { from: "tacos-a-la-madre", to: "cp-trolley-food-forest", kind: "thread", label: "Berwyn & North CP neighbors", why: "Tacos a la Madre’s Berwyn Road shop sits minutes from north College Park’s Trolley Trail and Berwyn neighborhood." }
+  { from: "tacos-a-la-madre", to: "cp-trolley-food-forest", kind: "thread", label: "Berwyn & North CP neighbors", why: "Tacos a la Madre’s Berwyn Road shop sits minutes from north College Park’s Trolley Trail and Berwyn neighborhood." },
+
+  // Riverdale MARC station threads
+  { from: "riverdale-marc", to: "rfm-marc", kind: "thread", label: "Thursday market plaza", why: "The year-round Thursday Riverdale Park Farmers Market sets up directly on the commuter-rail station plaza at 4650 Queensbury Road." },
+  { from: "riverdale-marc", to: "missing-s", kind: "thread", label: "1835 Calvert flag stop", why: "The B&O Washington Branch cut across the Calvert family’s Riversdale estate in August 1835, and the train stop later anchored the 1889 Riverdale Park subdivision." },
+  { from: "riverdale-marc", to: "calvert-family-cemetery", kind: "thread", label: "Graves across the lot", why: "The fenced 1809–1864 Calvert Family Cemetery sits directly across Rhode Island Avenue from the Riverdale MARC station parking lot." },
+  { from: "riverdale-marc", to: "postmaster", kind: "thread", label: "Same 1835 B&O line", why: "Both Riverdale MARC and Christopher Hyatt’s original 1859 Hyattsville depot grew up along the exact same 1835 B&O Washington Branch tracks." },
+  { from: "riverdale-marc", to: "charlton-heights", kind: "thread", label: "B&O commuter suburbs", why: "Both Riverdale Park and Charlton/Berwyn Heights were marketed in the late 1880s as Washington Branch B&O railroad commuter suburbs." },
+  { from: "riverdale-marc", to: "manifest-bread", kind: "thread", label: "Town Center tracks", why: "Manifest Bread’s sourdough bakery sits just across the plaza from the Riverdale MARC tracks in Riverdale Park Town Center." }
 ];
