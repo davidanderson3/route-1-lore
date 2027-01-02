@@ -624,13 +624,14 @@ function buildStateUrl() {
       const af = $("archiveFilter").value;
       const ap = $("archivePlace")?.value;
       const ae = $("archiveEra")?.value;
-      const at = $("archiveTopic")?.value;
       const as = $("archiveSort")?.value;
       if (aq) params.set("q", aq);
-      if (af && af !== "All") params.set("theme", af);
+      if (af && af !== "All") {
+        if (af.startsWith("topic:")) params.set("topic", af.slice(6));
+        else params.set("theme", af);
+      }
       if (ap && ap !== "All") params.set("place", ap);
       if (ae && ae !== "All") params.set("era", ae);
-      if (at && at !== "All") params.set("topic", at);
       if (as && as !== "corridor") params.set("sort", as);
     }
   } else {
@@ -700,14 +701,13 @@ function applyUrlState(isInitial = false) {
   suppressUrlSync = true;
   if (nextPage === "archive") {
     $("archiveSearch").value = nextQuery;
-    $("archiveFilter").value = nextTheme;
+    $("archiveFilter").value = nextTopic !== "All" ? `topic:${nextTopic}` : nextTheme;
     if ($("archivePlace")) $("archivePlace").value = nextPlace;
     if ($("archiveEra")) $("archiveEra").value = nextEra;
-    if ($("archiveTopic")) $("archiveTopic").value = nextTopic;
     if ($("archiveSort")) $("archiveSort").value = nextSort;
     renderArchive();
   } else {
-    category = nextTheme;
+    category = nextTopic !== "All" ? "All" : nextTheme;
     placeFilter = nextPlace;
     eraFilter = nextEra;
     topicFilter = nextTopic;
@@ -717,9 +717,6 @@ function applyUrlState(isInitial = false) {
     $("search").value = nextQuery;
     updateFilterMatches();
     syncFilterControlsUI();
-    if (topicFilter !== "All" || pinnedOnly || hubsOnly) {
-      setMoreFiltersOpen(true);
-    }
   }
 
   viewMode = "corridor";
@@ -982,11 +979,13 @@ function renderCards(grid, items, message) {
 }
 
 function renderArchive() {
+  const af = $("archiveFilter").value || "All";
+  const isTopic = af.startsWith("topic:");
   const results = searchLore($("archiveSearch").value, {
-    theme: $("archiveFilter").value,
+    theme: isTopic ? "All" : af,
+    topic: isTopic ? af.slice(6) : "All",
     place: $("archivePlace")?.value || "All",
     era: $("archiveEra")?.value || "All",
-    topic: $("archiveTopic")?.value || "All",
     sort: $("archiveSort")?.value || "corridor"
   });
   const countEl = $("archiveCount");
@@ -994,7 +993,7 @@ function renderArchive() {
   renderCards(
     $("archiveGrid"),
     results,
-    "No matching lore. Try broadening your place, era, theme, or topic filter."
+    "No matching lore. Try broadening your place, era, or filter."
   );
 }
 
@@ -1997,20 +1996,20 @@ function computeCorridorLayout() {
     p.awayFromBorder = Math.abs(s) > 28;
   }
 
-  for (let iter = 0; iter < 75; iter++) {
-    const settling = iter >= 57;
+  for (let iter = 0; iter < 85; iter++) {
+    const settling = iter >= 62;
     for (let i = 0; i < pos.length; i++) {
       for (let j = i + 1; j < pos.length; j++) {
         const a = pos[i], b = pos[j];
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const dist = Math.hypot(dx, dy) || 0.01;
-        const minDist = (a.isPlace || b.isPlace) ? 88 : 76;
+        const minDist = (a.isPlace || b.isPlace) ? 148 : 124;
         if (dist < minDist) {
-          const overlap = (minDist - dist) * 0.48;
+          const overlap = (minDist - dist) * 0.50;
           const ux = dx / dist, uy = dy / dist;
-          const wa = a.isPlace ? 0.12 : 0.52;
-          const wb = b.isPlace ? 0.12 : 0.52;
+          const wa = a.isPlace ? 0.30 : 0.52;
+          const wb = b.isPlace ? 0.30 : 0.52;
           a.x -= ux * overlap * wa;
           a.y -= uy * overlap * wa;
           b.x += ux * overlap * wb;
@@ -2019,19 +2018,19 @@ function computeCorridorLayout() {
       }
     }
     for (const p of pos) {
-      const pull = p.isPlace ? 0.50 : (settling ? 0.065 : 0.18);
+      const pull = p.isPlace ? (settling ? 0.056 : 0.16) : (settling ? 0.018 : 0.07);
       p.x += (p.ax - p.x) * pull;
       p.y += (p.ay - p.y) * pull;
       const ox = p.x - p.ax, oy = p.y - p.ay;
       const od = Math.hypot(ox, oy);
-      if (od > 180) {
-        p.x = p.ax + (ox / od) * 180;
-        p.y = p.ay + (oy / od) * 180;
+      if (od > 320) {
+        p.x = p.ax + (ox / od) * 320;
+        p.y = p.ay + (oy / od) * 320;
       }
       if (p.awayFromBorder) {
         const s = sideOfBorder(p.x, p.y);
-        if (s * p.borderSign < 16) {
-          const push = (16 - s * p.borderSign) * p.borderSign;
+        if (s * p.borderSign < 18) {
+          const push = (18 - s * p.borderSign) * p.borderSign;
           p.x += bnx * push;
           p.y += bny * push;
         }
@@ -2667,7 +2666,7 @@ function drawCanvas(now) {
         const anchor = CORRIDOR_POS[n.id];
         if (!anchor) continue;
         const dWorld = Math.hypot(n.x - anchor.x, n.y - anchor.y);
-        if (dWorld < 26) continue;
+        if (dWorld < 55) continue;
         const sn = worldToScreen(n.x, n.y);
         const sa = worldToScreen(anchor.x, anchor.y);
         if (sa.x < -40 || sa.x > w + 40 || sa.y < -40 || sa.y > h + 40) continue;
@@ -3175,14 +3174,6 @@ $("shareLink").onclick = () => {
   }
 };
 
-function setMoreFiltersOpen(open) {
-  const btn = $("moreFiltersBtn");
-  const panel = $("moreFiltersPanel");
-  if (!btn || !panel) return;
-  btn.setAttribute("aria-expanded", String(open));
-  panel.hidden = !open;
-}
-
 function renderActiveFilterChips() {
   const host = $("activeFilters");
   if (!host) return;
@@ -3225,7 +3216,20 @@ function renderActiveFilterChips() {
 
 function syncFilterControlsUI() {
   for (const button of $("filters").children) {
-    button.classList.toggle("active", button.dataset.theme === category);
+    const kind = button.dataset.kind;
+    if (kind === "all") {
+      button.classList.toggle("active", category === "All" && topicFilter === "All" && !pinnedOnly && !hubsOnly);
+    } else if (kind === "theme") {
+      button.classList.toggle("active", category === button.dataset.value);
+    } else if (kind === "topic") {
+      button.classList.toggle("active", topicFilter === button.dataset.value);
+    } else if (kind === "pinned") {
+      button.classList.toggle("active", pinnedOnly);
+      button.setAttribute("aria-pressed", String(pinnedOnly));
+    } else if (kind === "hubs") {
+      button.classList.toggle("active", hubsOnly);
+      button.setAttribute("aria-pressed", String(hubsOnly));
+    }
   }
   const pf = $("placeFilter");
   if (pf) {
@@ -3241,28 +3245,6 @@ function syncFilterControlsUI() {
   if (sf) {
     sf.value = sortOrder;
     sf.classList.toggle("is-active", sortOrder !== "corridor");
-  }
-  const tf = $("topicFilters");
-  if (tf) {
-    for (const btn of tf.children) {
-      btn.classList.toggle("active", btn.dataset.topic === topicFilter);
-    }
-  }
-  const pb = $("pinnedOnlyBtn");
-  if (pb) {
-    pb.classList.toggle("active", pinnedOnly);
-    pb.setAttribute("aria-pressed", String(pinnedOnly));
-  }
-  const hb = $("hubsOnlyBtn");
-  if (hb) {
-    hb.classList.toggle("active", hubsOnly);
-    hb.setAttribute("aria-pressed", String(hubsOnly));
-  }
-  const moreCount = (topicFilter !== "All" ? 1 : 0) + (pinnedOnly ? 1 : 0) + (hubsOnly ? 1 : 0);
-  const badge = $("moreFiltersBadge");
-  if (badge) {
-    badge.textContent = String(moreCount);
-    badge.classList.toggle("hidden", moreCount === 0);
   }
   renderActiveFilterChips();
 }
@@ -3318,62 +3300,64 @@ if ($("sortFilter")) {
   };
 }
 
-// Populate Theme filter pills with color dots
-for (const name of categories) {
+// Populate ONE unified visible filter bar: All + core themes + subject filters + quick toggles
+$("archiveFilter").add(new Option("All filters", "All"));
+const addFilterPill = (kind, value, innerHtml, onclick) => {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "filter";
-  button.dataset.theme = name;
-  if (name === "All") {
-    button.textContent = "All";
-  } else {
-    button.innerHTML = `<i class="dot" style="--node:${themes[name]}" aria-hidden="true"></i><span>${name}</span>`;
-  }
-  button.onclick = () => {
-    category = name;
-    handleFilterChange({ fit: true });
-  };
+  button.dataset.kind = kind;
+  button.dataset.value = value;
+  button.innerHTML = innerHtml;
+  button.onclick = onclick;
   $("filters").append(button);
-  $("archiveFilter").add(new Option(name === "All" ? "All themes" : name, name));
-}
+};
 
-// Populate expandable Category pills + Archive category dropdown
-if ($("archiveTopic")) $("archiveTopic").add(new Option("All categories", "All"));
-if ($("topicFilters")) {
-  for (const tName of TOPIC_NAMES) {
-    const count = TOPIC_COLLECTIONS[tName].size;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "topic-pill";
-    btn.dataset.topic = tName;
-    btn.innerHTML = `<span>${tName}</span><span class="pill-n">${count}</span>`;
-    btn.onclick = () => {
-      topicFilter = topicFilter === tName ? "All" : tName;
+addFilterPill("all", "All", "<span>All</span>", () => {
+  category = "All";
+  topicFilter = "All";
+  pinnedOnly = false;
+  hubsOnly = false;
+  handleFilterChange({ fit: true });
+});
+
+for (const name of Object.keys(themes)) {
+  addFilterPill(
+    "theme",
+    name,
+    `<i class="dot" style="--node:${themes[name]}" aria-hidden="true"></i><span>${name}</span>`,
+    () => {
+      category = category === name ? "All" : name;
+      if (category !== "All") topicFilter = "All";
       handleFilterChange({ fit: true });
-    };
-    $("topicFilters").append(btn);
-    if ($("archiveTopic")) $("archiveTopic").add(new Option(`${tName} (${count})`, tName));
-  }
+    }
+  );
+  $("archiveFilter").add(new Option(name, name));
 }
 
-if ($("moreFiltersBtn")) {
-  $("moreFiltersBtn").onclick = () => {
-    const open = $("moreFiltersBtn").getAttribute("aria-expanded") !== "true";
-    setMoreFiltersOpen(open);
-  };
+for (const tName of TOPIC_NAMES) {
+  const count = TOPIC_COLLECTIONS[tName].size;
+  addFilterPill(
+    "topic",
+    tName,
+    `<span>${tName}</span><span class="pill-n">${count}</span>`,
+    () => {
+      topicFilter = topicFilter === tName ? "All" : tName;
+      if (topicFilter !== "All") category = "All";
+      handleFilterChange({ fit: true });
+    }
+  );
+  $("archiveFilter").add(new Option(`${tName} (${count})`, `topic:${tName}`));
 }
-if ($("pinnedOnlyBtn")) {
-  $("pinnedOnlyBtn").onclick = () => {
-    pinnedOnly = !pinnedOnly;
-    handleFilterChange({ fit: true });
-  };
-}
-if ($("hubsOnlyBtn")) {
-  $("hubsOnlyBtn").onclick = () => {
-    hubsOnly = !hubsOnly;
-    handleFilterChange({ fit: true });
-  };
-}
+
+addFilterPill("pinned", "pinned", "<span>★ Pinned</span>", () => {
+  pinnedOnly = !pinnedOnly;
+  handleFilterChange({ fit: true });
+});
+addFilterPill("hubs", "hubs", "<span>◎ Major hubs</span>", () => {
+  hubsOnly = !hubsOnly;
+  handleFilterChange({ fit: true });
+});
 
 $("legend").innerHTML =
   Object.entries(themes).map(([theme, color]) =>
@@ -3399,7 +3383,6 @@ $("archiveSearch").oninput = () => { renderArchive(); syncUrl(false); };
 $("archiveFilter").onchange = () => { renderArchive(); syncUrl(false); };
 if ($("archivePlace")) $("archivePlace").onchange = () => { renderArchive(); syncUrl(false); };
 if ($("archiveEra")) $("archiveEra").onchange = () => { renderArchive(); syncUrl(false); };
-if ($("archiveTopic")) $("archiveTopic").onchange = () => { renderArchive(); syncUrl(false); };
 if ($("archiveSort")) $("archiveSort").onchange = () => { renderArchive(); syncUrl(false); };
 
 document.addEventListener("keydown", event => {
