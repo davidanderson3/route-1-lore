@@ -1465,30 +1465,28 @@ const MAJOR_ROADS = [
     labelAt: 0.44,
     pts: [[38.9180, -76.9355], [38.9325, -76.9240], [38.9480, -76.9125], [38.9650, -76.9000], [38.9820, -76.8890], [38.9970, -76.8790], [39.0160, -76.8665]]
   },
-  // Primary Spine — U.S. Route 1 (Rhode Island Ave NE -> Baltimore Ave)
+  // Primary Spine — U.S. Route 1 (straight Rhode Island Ave NE diagonal -> smooth Hyattsville bend -> straight Baltimore Ave NNE)
   {
     tier: "us1",
     name: "ROUTE 1 · RHODE ISLAND AVE",
-    labelAt: 0.11,
+    labelAt: 0.14,
     label2: "ROUTE 1 · BALTIMORE AVE",
-    label2At: 0.56,
+    label2At: 0.62,
     label3: "ROUTE 1 (US 1)",
     label3At: 0.90,
     pts: [
-      [38.9125, -77.0010], [38.9185, -76.9915], [38.9238, -76.9830], [38.9284, -76.9739],
-      [38.9355, -76.9675], [38.9394, -76.9658], [38.9415, -76.9645], [38.9438, -76.9565],
-      [38.9465, -76.9500], [38.9472, -76.9432], [38.9495, -76.9410], [38.9522, -76.9403],
-      [38.9566, -76.9403], [38.9640, -76.9388], [38.9693, -76.9376], [38.9765, -76.9376],
-      [38.9815, -76.9375], [38.9860, -76.9366], [38.9920, -76.9333], [39.0030, -76.9315],
-      [39.0170, -76.9300], [39.0265, -76.9275]
+      [38.9165, -76.9985], [38.9267, -76.9793], [38.9375, -76.9595],
+      [38.9433, -76.9486], [38.9476, -76.9412], [38.9522, -76.9400],
+      [38.9687, -76.9374], [38.9835, -76.9352], [39.0003, -76.9305],
+      [39.0175, -76.9265], [39.0265, -76.9245]
     ]
   },
   // Major State Routes & Arterials
   {
     tier: "arterial",
     name: "US 1 ALT · BLADENSBURG RD",
-    labelAt: 0.24,
-    pts: [[38.9120, -76.9730], [38.9200, -76.9630], [38.9277, -76.9537], [38.9333, -76.9477], [38.9393, -76.9392], [38.9462, -76.9418], [38.9495, -76.9410]]
+    labelAt: 0.28,
+    pts: [[38.9120, -76.9730], [38.9277, -76.9537], [38.9393, -76.9392], [38.9476, -76.9412]]
   },
   {
     tier: "arterial",
@@ -2761,13 +2759,13 @@ function drawCanvas(now) {
     } else if (touchesFocus) {
       alpha = touchesParked ? 0.22 : (activeRings.activeCount >= 12 ? 0.68 : 0.88);
     } else if (viewMode === "corridor") {
-      if (edge.kind === "corridor") alpha = 0.78;
-      else if (edge.kind === "place" || edge.kind === "detour") alpha = 0.45;
+      if (edge.kind === "corridor" || edge.kind === "detour") alpha = 0.36;
+      else if (edge.kind === "place") alpha = 0.42;
       else alpha = 0.20;
     } else {
       const maxHop = Math.max(na.hop, nb.hop);
       const localAlpha = maxHop <= 2 ? 0.14 : 0.06;
-      const wideAlpha = edge.kind === "corridor" ? 0.70 : (edge.kind === "place" ? 0.40 : 0.22);
+      const wideAlpha = edge.kind === "corridor" || edge.kind === "detour" ? 0.36 : (edge.kind === "place" ? 0.40 : 0.22);
       alpha = wideAlpha * (1 - localFactor) + localAlpha * localFactor;
     }
 
@@ -2778,16 +2776,9 @@ function drawCanvas(now) {
     ctx.lineCap = "round";
 
     if (edge.kind === "corridor") {
-      ctx.strokeStyle = touchesFocus || touchesHover ? "#f0d79c" : "#bfa872";
-      ctx.lineWidth = touchesFocus || touchesHover ? 4.2 : 3.2;
-      ctx.setLineDash([]);
-      ctx.beginPath();
-      ctx.moveTo(sa.x, sa.y);
-      ctx.quadraticCurveTo(cx, cy, sb.x, sb.y);
-      ctx.stroke();
-
-      ctx.strokeStyle = "#1d312b";
-      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = touchesFocus || touchesHover ? "#f0d79c" : "#b8a373";
+      ctx.lineWidth = touchesFocus || touchesHover ? 2.4 : 1.4;
+      ctx.setLineDash([4, 5]);
       ctx.beginPath();
       ctx.moveTo(sa.x, sa.y);
       ctx.quadraticCurveTo(cx, cy, sb.x, sb.y);
