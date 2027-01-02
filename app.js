@@ -22,65 +22,79 @@ const ERA_OPTIONS = [
 const ERA_LABELS = Object.fromEntries(ERA_OPTIONS);
 const SORT_VALUES = ["corridor", "oldest", "newest", "connected", "alpha"];
 const TOPIC_COLLECTIONS = {
-  "Food & Drink": new Set([
-    "colonel-brooks", "glut-coop", "siss-tavern", "franklins", "streetcar-82",
-    "whole-foods-lawsuit", "rossborough", "thirsty-turtle", "right-proper-monroe", "subbs-by-carl", "vigilante-meadworks", "manifest-bread",
-    "town-hall-demolition", "rfm-marc", "pennyroyal-station", "potomac-fish-house",
-    "bass-liquors-feud", "edmonston-taco-row", "taco-triangle-habanero",
-    "gateway-farmers-market", "mixt-food-hall", "hollywood-cp",
-    "mess-hall-edgewood", "metrobar-bryant-st", "crossroads-farmers-market",
-    "peruvian-pollo-corridor", "pupuseria-la-familiar", "tacos-a-la-madre"
+  "Food & Markets": new Set([
+    "glut-coop", "whole-foods-lawsuit", "subbs-by-carl", "manifest-bread",
+    "rfm-marc", "potomac-fish-house", "edmonston-taco-row", "taco-triangle-habanero",
+    "gateway-farmers-market", "mixt-food-hall", "hollywood-cp", "mess-hall-edgewood",
+    "crossroads-farmers-market", "peruvian-pollo-corridor", "pupuseria-la-familiar",
+    "tacos-a-la-madre", "pennyroyal-station", "franklins"
   ]),
-  "Gardens & Nature": new Set([
+  "Bars & Breweries": new Set([
+    "colonel-brooks", "siss-tavern", "franklins", "streetcar-82", "rossborough",
+    "thirsty-turtle", "right-proper-monroe", "vigilante-meadworks",
+    "town-hall-demolition", "pennyroyal-station", "bass-liquors-feud",
+    "metrobar-bryant-st"
+  ]),
+  "Food Forests & Farms": new Set([
     "food-forests", "eco-city-farms", "monastery-garden-guild", "mr-food-forests",
-    "cp-trolley-food-forest", "green-street",
-    "leaf-blower-chicken-wars", "mussel-power", "anacostia-trails", "trolley-trail",
-    "mbt", "indian-creek-trail", "lakeland-lake",
-    "driskell-park", "festival-del-rio",
-    "national-arboretum", "kenilworth-gardens", "mr-nature-center",
-    "glenwood-cemetery"
+    "cp-trolley-food-forest", "green-street", "leaf-blower-chicken-wars",
+    "national-arboretum", "kenilworth-gardens"
   ]),
-  "Arts & Culture": new Set([
-    "chuck-brown", "driskell-park", "henson", "boondocks-dbk", "dance-place", "joes-movement", "clay-and-glass", "pyramid-atlantic",
-    "bunker-hill-murals", "windom-monument", "up-porchfest",
-    "sterling-brown", "cameo-theater", "washington-glass-school",
-    "district-clay", "backyard-wood-kiln", "pgaamcc",
-    "hispanic-festival", "lois-mailou-jones", "vanadu-house", "brentwood-arts-exchange",
+  "Parks & Trails": new Set([
+    "anacostia-trails", "trolley-trail", "mbt", "indian-creek-trail",
+    "lakeland-lake", "driskell-park", "chuck-brown", "mr-nature-center",
+    "mussel-power", "festival-del-rio"
+  ]),
+  "Arts & Makers": new Set([
+    "clay-and-glass", "pyramid-atlantic", "bunker-hill-murals", "windom-monument",
+    "washington-glass-school", "district-clay", "backyard-wood-kiln", "pgaamcc",
+    "lois-mailou-jones", "vanadu-house", "brentwood-arts-exchange",
+    "community-forklift", "bike-coop", "driskell-park"
+  ]),
+  "Music, Stage & Film": new Set([
+    "chuck-brown", "siss-tavern", "dance-place", "joes-movement", "cameo-theater",
+    "up-porchfest", "henson", "northwestern-hs", "quique-aviles-gateway",
+    "hispanic-festival", "sterling-brown", "boondocks-dbk"
+  ]),
+  "Sports & Games": new Set([
     "rinaldis-riverdale-bowl", "college-park-duckpins", "morgan-wootten",
-    "community-forklift", "bike-coop", "trolley-trail-day", "testudo-fire", "exorcist-lore", "northwestern-hs", "glenwood-cemetery", "mess-hall-edgewood", "metrobar-bryant-st",
-    "quique-aviles-gateway"
+    "knox-boxes-riots", "route-1-beating", "jimmys-place", "testudo-fire",
+    "pyramid-atlantic"
   ]),
-  "Transit & Air": new Set([
-    "mbt", "line-82", "terminal", "trolley-trail", "trolley-trail-day", "bike-coop",
-    "hyattsville-crossing", "west-hyattsville-metro", "riverdale-purple-line",
-    "purple-line-walkout", "purple-line-campus", "rfm-marc", "riverdale-marc",
-    "north-central-freeway", "queens-chapel-barricade", "streetcar-82",
-    "charlton-heights", "silted-port", "crossing", "anacostia-trails",
-    "ercoupe", "airmail", "berliner", "van-deman", "carnes-balloon", "postmaster", "fort-totten", "seabrook-schoolhouse", "hollywood-cp",
-    "metrobar-bryant-st", "brentwood-postal-2001", "rhode-island-metro-brentwood"
+  "Rail, Metro & Streets": new Set([
+    "mbt", "line-82", "terminal", "trolley-trail", "trolley-trail-day",
+    "hyattsville-crossing", "west-hyattsville-metro", "rhode-island-metro-brentwood",
+    "riverdale-purple-line", "purple-line-walkout", "purple-line-campus",
+    "riverdale-marc", "north-central-freeway", "queens-chapel-barricade",
+    "crossing", "silted-port", "hollywood-cp", "metrobar-bryant-st"
   ]),
-  "Historic Places": new Set([
-    "bellair", "fort-bunker-hill", "catacombs", "bunche-house", "library",
-    "fort-lincoln", "boundary-stone", "sears-houses", "dueling-grounds",
-    "peace-cross", "bostwick", "bladensburg-1814", "battlefield-landmark", "silted-port",
-    "armory", "lustine-glass", "missing-s", "rosalie-letters", "leland-hospital",
+  "Aviation & Mail": new Set([
+    "ercoupe", "airmail", "berliner", "van-deman", "carnes-balloon",
+    "postmaster", "brentwood-postal-2001"
+  ]),
+  "Houses & Landmarks": new Set([
+    "bellair", "bunche-house", "library", "sears-houses", "bostwick", "armory",
+    "lustine-glass", "missing-s", "rosalie-letters", "leland-hospital",
     "two-riverdales", "browning-baines", "matsudaira", "mount-rose", "bloomfield",
     "no-storefronts", "great-fire", "rossborough", "boys-reformatory",
-    "cameo-theater", "rosenwald-school", "odea-tower", "charlton-heights",
-    "fort-lincoln-spring-house", "evergreen-cemetery-1725", "calvert-family-cemetery",
-    "howard-divinity", "nb-historic-churches",
-    "lakeland-high-school", "casa-mansion", "tornado-2001", "national-arboretum",
-    "kenilworth-gardens", "cheverly-garden-suburb", "adelphi-mill", "fort-totten",
-    "seabrook-schoolhouse", "edgewood-chase-mansion", "glenwood-cemetery",
-    "brentwood-mansion-latrobe", "brentwood-village-1938",
-    "langley-park-diaspora", "st-mark-st-bernard", "riverdale-marc"
+    "rosenwald-school", "odea-tower", "charlton-heights", "howard-divinity",
+    "nb-historic-churches", "lakeland-high-school", "casa-mansion", "tornado-2001",
+    "cheverly-garden-suburb", "adelphi-mill", "edgewood-chase-mansion",
+    "brentwood-mansion-latrobe", "brentwood-village-1938", "st-mark-st-bernard",
+    "exorcist-lore", "randalls", "bartlett-usct"
+  ]),
+  "Forts & Cemeteries": new Set([
+    "fort-bunker-hill", "fort-lincoln", "fort-totten", "boundary-stone",
+    "dueling-grounds", "peace-cross", "bladensburg-1814", "battlefield-landmark",
+    "catacombs", "fort-lincoln-spring-house", "evergreen-cemetery-1725",
+    "calvert-family-cemetery", "glenwood-cemetery"
   ]),
   "Black History": new Set([
     "bunche-house", "chuck-brown", "randalls", "siss-tavern", "windom-barrier",
     "bartlett-usct", "driskell-park", "plummer-diary", "mount-rose", "lakeland-lake",
-    "windom-monument", "lakeland-reparations", "sterling-brown", "rosenwald-school", "pgaamcc", "lois-mailou-jones",
-    "howard-divinity", "nb-historic-churches", "lakeland-high-school",
-    "umd-pioneers-nyumburu", "boondocks-dbk",
+    "windom-monument", "lakeland-reparations", "sterling-brown", "rosenwald-school",
+    "pgaamcc", "lois-mailou-jones", "howard-divinity", "nb-historic-churches",
+    "lakeland-high-school", "umd-pioneers-nyumburu", "boondocks-dbk",
     "brentwood-postal-2001"
   ]),
   "Latino Heritage": new Set([
@@ -92,9 +106,11 @@ const TOPIC_COLLECTIONS = {
   ]),
   "Local Drama": new Set([
     "windom-barrier", "vote-16", "whole-foods-lawsuit", "purple-line-walkout",
-    "queens-chapel-barricade", "thirsty-turtle", "route-1-beating", "town-hall-demolition", "lakeland-reparations", "north-central-freeway", "single-tax", "may-1970-route1", "hospital-hill-annexation", "calvo-swat-raid", "jimmys-place",
-    "bass-liquors-feud", "mr-censure-drama", "leaf-blower-chicken-wars",
-    "knox-boxes-riots", "colonel-brooks",
+    "queens-chapel-barricade", "thirsty-turtle", "route-1-beating",
+    "town-hall-demolition", "lakeland-reparations", "north-central-freeway",
+    "single-tax", "may-1970-route1", "hospital-hill-annexation", "calvo-swat-raid",
+    "jimmys-place", "bass-liquors-feud", "mr-censure-drama",
+    "leaf-blower-chicken-wars", "knox-boxes-riots", "colonel-brooks",
     "hyattsville-crossing", "cheverly-garden-suburb", "edgewood-chase-mansion",
     "brentwood-village-1938", "brentwood-postal-2001", "deni-taveras-milestone"
   ])
@@ -1416,7 +1432,6 @@ const CORRIDOR_GEO = {
   "peruvian-pollo-corridor":[38.9692, -76.9265], // Kenilworth / Route 1 Peruvian pollo a la brasa belt
   "browning-baines":       [38.9668, -76.9192], // Historic East Riverdale
   "purple-line-walkout":   [38.9685, -76.9105], // East Riverdale / Beacon Heights Purple Line
-  "seabrook-schoolhouse":  [38.9768, -76.8668], // Good Luck Rd & Seabrook (1896 Schoolhouse)
 
   // College Park lore
   "van-deman":             [38.9798, -76.9235], // College Park Airport (1909 Wright field)

@@ -2285,21 +2285,6 @@ const loreEntries = [
     ]
   },
   {
-    id: "seabrook-schoolhouse", place: "Riverdale", year: "1896–present", theme: "Buildings",
-    title: "Seabrook’s 1896 schoolhouse along Good Luck Road", label: "Seabrook Schoolhouse",
-    intro: "East of Riverdale along Good Luck Road and the old Pennsylvania Railroad tracks, an 1896 frame schoolhouse preserves the rural village era before the BW Parkway.",
-    story: "Built in 1896 near the Pennsylvania Railroad’s Seabrook stop (now on the MARC Penn Line) along Good Luck Road east of East Riverdale, the historic Seabrook Schoolhouse served farm and railroad families for generations. Preserved by local historians as a rare surviving 19th-century county frame school, it anchors the eastern flank of the corridor between Riverdale, Lanham, and NASA Goddard.",
-    media: {
-      wiki: "One-room_school",
-      fallbackWiki: "Seabrook_station_(MARC)",
-      commonsQuery: "historic 1896 wooden schoolhouse Maryland",
-      caption: "Historic 19th-century frame schoolhouse architecture; Seabrook’s 1896 schoolhouse survives along Good Luck Road east of Riverdale."
-    },
-    sources: [
-      ["M-NCPPC: Prince George’s Historic Sites", "https://www.pgparks.com/"]
-    ]
-  },
-  {
     id: "hollywood-cp", place: "College Park", year: "1950s–present", theme: "Transit",
     title: "Hollywood’s mid-century Route 1 strip in North College Park", label: "Hollywood (North CP)",
     intro: "Just below the Capital Beltway, North College Park’s Hollywood neighborhood built a quirky 1950s main street anchored by independent bike builders, bakeries, and a Saturday market.",
@@ -3133,7 +3118,6 @@ const loreConnections = [
   { from: "mr-nature-center", to: "west-hyattsville-metro", kind: "thread", label: "Chillum–Hamilton corridor", why: "The wooded ridge of Mount Rainier Nature Center bridges Mount Rainier and the West Hyattsville Metro valley." },
   { from: "fort-totten", to: "fort-bunker-hill", kind: "thread", label: "1861 Civil War Fort Circle", why: "Neighboring 1861 Union earthworks in the Civil War Defenses of Washington guarding Brookland and the approaches to D.C." },
   { from: "fort-totten", to: "west-hyattsville-metro", kind: "thread", label: "Green Line gateway", why: "Today’s Fort Totten Metro hub carries Green Line trains directly north into West Hyattsville, Hyattsville Crossing, College Park, and Greenbelt." },
-  { from: "seabrook-schoolhouse", to: "two-riverdales", kind: "thread", label: "East of Kenilworth Ave", why: "East of unincorporated Riverdale, Good Luck Road and the old Pennsylvania Railroad linked rural crossroads like Seabrook." },
   { from: "hollywood-cp", to: "college-park-duckpins", kind: "thread", label: "North Baltimore Ave strip", why: "Hollywood’s 1950s shopping strip and Saturday farmers market anchor North College Park right up Route 1 from College Park Lanes." },
   { from: "hollywood-cp", to: "cp-trolley-food-forest", kind: "thread", label: "North CP Trolley Trail", why: "The Rhode Island Avenue Trolley Trail and its food forest run right up into Hollywood and North College Park." },
 
